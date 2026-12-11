@@ -386,8 +386,6 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .priority-general .general-wallet-value{font-size:36px;line-height:1.1;letter-spacing:-.7px;margin:0}
 .priority-general .general-wallet-value small{font-size:13px;margin-left:6px}
 .priority-general .general-wallet-note{font-size:12px;line-height:1.55;margin-top:12px;max-width:260px}
-.general-recharge{color:#a66327;font-size:11px;padding:8px 0 0;text-align:left;font-weight:650}
-.general-recharge .ico{width:13px;height:13px}
 .priority-analysis{border-radius:12px;padding:16px 19px;min-height:82px;gap:16px;margin-top:14px}
 .priority-analysis .analysis-card-main{gap:12px}
 .priority-analysis .analysis-card-symbol{width:40px;height:40px;border-radius:10px;background:#eaf6ff;border-color:#deeffe;color:#2388dc}
@@ -443,6 +441,7 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .ref-ai-wallet .ai-balance-display small{font-size:14px;color:#56718c;white-space:nowrap}
 .ref-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 0}
 .ref-actions .btn{padding:8px 12px;border-radius:7px}
+.ref-actions #ai-low-recharge{min-height:40px;padding-inline:16px}
 .ref-actions .transfer-available{font-size:11px;font-weight:550;border-left:1px solid #ffffff55;padding-left:7px}
 .ref-actions .btn.wallet-outline{color:#1874c0;background:#ffffffdd;border-color:#a2c9ec}
 .ref-actions .btn.wallet-outline:hover{background:#f3f9ff;border-color:#75b3e9}
@@ -458,9 +457,15 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .ref-support{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:13px;margin-top:13px;align-items:stretch}
 .ref-general-wallet{width:100%;min-height:104px;padding:13px 18px;border-radius:12px;background:linear-gradient(115deg,#fff6e8 0%,#ffe8ce 100%);border-color:#f0d1ac}
 .ref-general-wallet .general-wallet-heading{margin:0;color:#83542f}
-.ref-general-wallet .general-wallet-art{right:-8px;bottom:-27px;width:116px;height:116px;opacity:.23}
-.ref-general-wallet .general-wallet-value{margin-top:5px;font-size:27px;overflow-wrap:anywhere;white-space:normal}
-.ref-general-wallet .general-wallet-note{margin:4px 0 0;color:#8d684a}
+.ref-general-wallet .general-wallet-art{right:-8px;bottom:-34px;width:116px;height:116px;opacity:.18}
+.ref-general-wallet .general-wallet-body{width:100%;min-width:0}
+.ref-general-wallet .general-wallet-balance-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
+.ref-general-wallet .general-wallet-value{margin:0;min-width:0;font-size:27px;overflow-wrap:anywhere;white-space:normal}
+.ref-general-wallet .general-wallet-note{margin:6px 0 0;color:#8d684a}
+.ref-general-wallet .general-recharge{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;gap:4px;min-height:40px;padding:7px 10px 7px 13px;border:1px solid #d5aa79;border-radius:7px;background:#fff8ee;color:#845027;font-size:13px;font-weight:650;white-space:nowrap}
+.ref-general-wallet .general-recharge:hover{background:#ffefd9;border-color:#be8953}
+.ref-general-wallet .general-recharge:focus-visible{outline-color:#9c5f2c}
+.ref-general-wallet .general-recharge .ico{width:14px;height:14px}
 .ref-analysis-card{min-width:0;min-height:104px;padding:14px 18px;gap:13px;border-radius:12px;flex-wrap:wrap}
 .ref-analysis-card .analysis-card-main{min-width:0;gap:11px}
 .ref-analysis-card .analysis-card-symbol{width:40px;height:40px;color:#2887d6;border-color:#dceefa;background:#eef7ff;border-radius:9px}
@@ -914,7 +919,7 @@ function userHome(){
  '<div class="ref-actions">'+primaryAction+'<button class="btn wallet-outline" type="button" id="ai-transfer-out" onclick="openTransfer(\'out\')" '+(current.ai<=0?'disabled':'')+'>'+icon('transfer')+' 划出云贝</button></div></div>'+
  '<dl class="ref-wallet-summary">'+summary.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+money(value)+'<small>云贝</small></dd></div>').join('')+'</dl>'+
  '<p class="ref-wallet-note">'+icon('info')+'<span>AI 服务按实际用量扣费，未消费的云贝可划回通用账户。</span></p></section>'+
- '<div class="ref-support"><section class="general-wallet ref-general-wallet"><div class="general-wallet-art" aria-hidden="true"><span class="yunbei-coin"></span></div><div><h2 class="general-wallet-heading"><span class="yunbei-coin" aria-hidden="true"></span>通用账户余额</h2><div class="general-wallet-value">'+money(current.general)+'<small>云贝</small></div><p class="general-wallet-note">可用于平台其他应用或划入 AI 账户。</p>'+(embeddedHost||current.general<=0?'<button class="general-recharge" onclick="openGeneralRecharge()">去充值 '+icon('chev')+'</button>':'')+'</div></section>'+
+ '<div class="ref-support"><section class="general-wallet ref-general-wallet"><div class="general-wallet-art" aria-hidden="true"><span class="yunbei-coin"></span></div><div class="general-wallet-body"><h2 class="general-wallet-heading"><span class="yunbei-coin" aria-hidden="true"></span>通用账户余额</h2><div class="general-wallet-balance-row"><div class="general-wallet-value">'+money(current.general)+'<small>云贝</small></div><button class="general-recharge" type="button" aria-label="去充值通用账户" onclick="openGeneralRecharge()">去充值 '+icon('chev')+'</button></div><p class="general-wallet-note">可用于平台其他应用或划入 AI 账户。</p></div></section>'+
  '<section class="card analysis-card ref-analysis-card"><div class="analysis-card-main"><span class="analysis-card-symbol">'+icon('spark')+'</span><div><h2>AI 分析设置</h2><p id="analysisCloudTip">'+analysisTip()+'</p></div></div><label id="analysisCloudLabel" class="analysis-check '+(analysisCloudEnabled?'is-enabled':'')+'"><input type="checkbox" id="analysisCloudOption" '+(analysisCloudEnabled?'checked':'')+' aria-describedby="analysisCloudTip" onchange="setAnalysisCloud(this.checked)"><span class="check-name">使用全部云贝进行 AI 分析</span><span id="analysisCloudState" class="check-state">'+(analysisCloudEnabled?'已开启':'未开启')+'</span></label></section></div>'+
  '<section class="card ref-home-records home-records" id="homeRecords" aria-label="账户流水">'+homeRecords()+'</section>';
 }
