@@ -423,47 +423,48 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 @media(max-width:850px){.priority-wallet-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.priority-ai{min-height:0}.priority-ai .ai-balance-display{font-size:36px}.priority-general .general-wallet-heading{font-size:13px}.priority-general .general-wallet-value{font-size:29px}.priority-general .general-wallet-note{font-size:11px}.priority-general .general-wallet-art{width:110px;height:110px}.priority-analysis .analysis-card-main{min-width:0}.priority-analysis .analysis-check{width:auto}}
 @media(max-width:720px){.priority-intro{margin-bottom:15px}.priority-intro p{font-size:11px}.priority-wallet-grid{grid-template-columns:1fr;gap:10px}.priority-ai{padding:17px 16px 14px}.priority-ai .ai-wallet-title .ai-coin-svg{width:29px;height:29px}.priority-ai .ai-wallet-title h2{font-size:15px}.priority-ai .ai-balance-display{font-size:39px}.priority-balance-line{margin-top:13px}.priority-actions{margin-top:13px;margin-bottom:12px}.priority-actions .btn{padding:8px 12px;font-size:12px}.priority-rule{padding-top:10px;font-size:11px}.priority-general{padding:15px 16px;min-height:0}.priority-general .general-wallet-heading{font-size:13px}.priority-general .general-wallet-heading .yunbei-coin{width:26px;height:26px}.priority-general .general-wallet-balance-label{margin-top:12px;margin-bottom:5px;font-size:11px}.priority-general .general-wallet-value{font-size:28px}.priority-general .general-wallet-note{margin-top:7px}.priority-analysis{padding:14px;min-height:0;gap:11px;margin-top:10px}.priority-analysis .analysis-card-main{min-width:100%;gap:10px}.priority-analysis .analysis-card-main p{font-size:11px}.priority-analysis .analysis-check{width:100%;margin:0}.account-view .home-records{margin-top:13px}.home-record-head{padding:14px 14px 12px;gap:7px;align-items:flex-start}.home-record-head h2{font-size:15px}.home-record-head p{font-size:11px}.home-monthly{font-size:10px;align-items:flex-end;flex-direction:column;gap:3px}.home-monthly b{font-size:18px}.home-monthly b small{font-size:10px}.home-record-toolbar{padding:0 14px 9px;gap:5px;flex-wrap:wrap}.home-record-tabs{padding:2px;gap:2px}.home-record-tab{font-size:11px;padding:5px 8px}.home-record-all{font-size:11px;padding:4px 0}.home-record-all .ico{width:13px;height:13px}.home-records .recent-transfer-list{padding:0 14px}.home-records .recent-transfer-row{gap:3px 8px;padding:11px 0}.home-record-summary{padding:10px 14px;gap:7px;font-size:10px}.home-record-count{margin-left:auto}}
 
-/* User account home: general Yunbei first, AI dedicated account beside it, harmonious blue palette, low-balance reminder toggle, and transfer totals. */
+/* User account home: general Yunbei (soft champagne-orange) + AI dedicated account (soft sky-blue) + harmonized orange recharge reminder setting. */
 .account-view .ref-account-intro{margin:0 0 16px}
 .ref-account-intro h1{color:#172a42;font-size:27px;line-height:1.25;margin:0}
 .ref-account-intro p{color:#697990;font-size:13px;line-height:1.5;margin-top:5px}
 
-.low-yunbei-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 17px;margin:0 0 15px;border:1px solid #bddbf8;border-radius:12px;background:linear-gradient(90deg,#eef6ff 0%,#f6faff 100%);color:#294666;font-size:13px;box-shadow:0 2px 8px rgba(23,141,241,.06)}
+.low-yunbei-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 17px;margin:0 0 15px;border:1px solid #efd3b0;border-radius:12px;background:linear-gradient(90deg,#fff8ef 0%,#fffcf8 100%);color:#5f4631;font-size:13px;box-shadow:0 2px 8px rgba(198,125,52,.06)}
 .low-yunbei-banner-main{display:flex;align-items:center;gap:10px;min-width:0;line-height:1.5}
-.low-yunbei-banner-icon{width:28px;height:28px;border-radius:8px;background:#dceeff;color:#1677d2;display:grid;place-items:center;flex-shrink:0}
+.low-yunbei-banner-icon{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#fff2e0,#ffe4c4);border:1px solid #f2d3ad;color:#c9671a;display:grid;place-items:center;flex-shrink:0}
 .low-yunbei-banner-icon .ico{width:16px;height:16px}
-.low-yunbei-banner strong{font-weight:700;color:#153556;margin-right:4px}
-.low-yunbei-banner b{font-weight:700;color:#1572cc;font-variant-numeric:tabular-nums}
+.low-yunbei-banner strong{font-weight:700;color:#7a3f12;margin-right:4px}
+.low-yunbei-banner b{font-weight:700;color:#c25c12;font-variant-numeric:tabular-nums}
 .low-yunbei-banner-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.low-yunbei-banner .btn.low-recharge-btn{background:var(--ai-blue);border-color:var(--ai-blue);color:#fff;font-weight:650;padding:7px 14px;border-radius:7px;box-shadow:0 2px 6px rgba(23,141,241,.18)}
-.low-yunbei-banner .btn.low-recharge-btn:hover{background:var(--ai-deep);border-color:var(--ai-deep)}
-.low-yunbei-banner .btn.low-transfer-btn{background:#fff;border-color:#a2c9ec;color:#1874c0;padding:7px 12px;border-radius:7px}
-.low-yunbei-banner .btn.low-transfer-btn:hover{background:#f3f9ff;border-color:#75b3e9}
+.low-yunbei-banner .btn.low-recharge-btn{background:linear-gradient(135deg,#fff4e5 0%,#ffe3c5 54%,#ffd4ae 100%);border-color:#ebc196;color:#994f18;font-weight:650;padding:7px 14px;border-radius:7px;box-shadow:0 3px 9px rgba(224,142,67,.14),inset 0 1px 0 rgba(255,255,255,.75)}
+.low-yunbei-banner .btn.low-recharge-btn:hover{background:linear-gradient(135deg,#ffeed9 0%,#ffdcb7 54%,#ffca9e 100%);border-color:#e2b180;color:#874312}
+.low-yunbei-banner .btn.low-transfer-btn{background:#fff;border-color:#e7ceb0;color:#8c5121;padding:7px 12px;border-radius:7px}
+.low-yunbei-banner .btn.low-transfer-btn:hover{background:#fff8f0;border-color:#ddb88e}
 
 .ref-wallets-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:15px;align-items:stretch}
 
-.ref-general-wallet{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;width:100%;min-height:224px;padding:20px 22px 14px;border-radius:15px;background:linear-gradient(125deg,#ffffff 0%,#f9fbfd 60%,#f1f6fc 100%);border:1px solid #d8e3f0;box-shadow:0 3px 12px rgba(24,42,74,.04);overflow:hidden;color:#1e2d42}
-.ref-general-wallet.is-low{border-color:#93c6f7}
-.ref-general-wallet .general-wallet-art{position:absolute;right:-14px;top:-28px;bottom:auto;width:196px;height:196px;opacity:.11;transform:rotate(-13deg);pointer-events:none;z-index:-1}
+.ref-general-wallet{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;width:100%;min-height:224px;padding:20px 22px 14px;border-radius:15px;background:linear-gradient(125deg,#fffdf9 0%,#fff8ee 58%,#ffefdb 100%);border:1px solid #edd3b2;box-shadow:0 3px 12px rgba(185,120,48,.05);overflow:hidden;color:#2b231c}
+.ref-general-wallet.is-low{border-color:#e7be8e}
+.ref-general-wallet .general-wallet-art{position:absolute;right:-14px;top:-28px;bottom:auto;width:196px;height:196px;opacity:.13;transform:rotate(-13deg);pointer-events:none;z-index:-1}
 .ref-general-wallet .general-wallet-body{width:100%;min-width:0;display:flex;flex-direction:column;flex:1}
 .wallet-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.ref-general-wallet .general-wallet-heading{margin:0;display:flex;align-items:center;gap:9px;color:#1c2b40;font-size:16px;font-weight:700}
-.ref-general-wallet .general-wallet-heading h2{margin:0;font-size:16px;font-weight:700;color:#1c2b40}
-.ref-general-wallet .general-wallet-heading .yunbei-coin{width:33px;height:33px;filter:drop-shadow(0 2px 2px #b87a2520)}
-.general-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:10.5px;font-weight:600;color:#46607e;background:#eef3f9;border:1px solid #d7e2ef;white-space:nowrap}
-.general-balance-caption{font-size:12px;color:#62768d;font-weight:550;margin-bottom:2px}
-.ref-general-wallet .general-wallet-value{margin:0;min-width:0;font-size:clamp(36px,3.9vw,48px);line-height:1.08;letter-spacing:-1.3px;font-weight:690;color:#18283e;overflow-wrap:anywhere;white-space:normal;font-variant-numeric:tabular-nums}
-.ref-general-wallet .general-wallet-value small{font-size:14px;color:#5c728a;margin-left:6px;font-weight:550;letter-spacing:0;white-space:nowrap}
-.ref-general-wallet .general-recharge{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;gap:6px;min-height:38px;padding:8px 15px;border:1px solid #9dc7f0;border-radius:7px;background:#fff;color:#1673c8;font-size:13px;font-weight:650;white-space:nowrap;box-shadow:0 1px 2px rgba(22,115,200,.06);transition:.15s}
-.ref-general-wallet .general-recharge:hover{background:#eff7ff;border-color:#62aaec;color:#1162b0}
-.ref-general-wallet .general-recharge.is-urgent{background:var(--ai-blue);border-color:var(--ai-blue);color:#fff;box-shadow:0 2px 6px rgba(23,141,241,.2)}
-.ref-general-wallet .general-recharge.is-urgent:hover{background:var(--ai-deep);border-color:var(--ai-deep);color:#fff}
-.ref-general-wallet .general-recharge:focus-visible{outline-color:#81bce9}
+.ref-general-wallet .general-wallet-heading{margin:0;display:flex;align-items:center;gap:9px;color:#2c2219;font-size:16px;font-weight:700}
+.ref-general-wallet .general-wallet-heading h2{margin:0;font-size:16px;font-weight:700;color:#2c2219}
+.ref-general-wallet .general-wallet-heading .yunbei-coin{width:33px;height:33px;filter:drop-shadow(0 2px 2px #b87a2524)}
+.general-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:10.5px;font-weight:600;color:#9b561e;background:#fff4e4;border:1px solid #edd0aa;white-space:nowrap}
+.general-balance-caption{font-size:12px;color:#876b52;font-weight:550;margin-bottom:2px}
+.ref-general-wallet .general-wallet-value{margin:0;min-width:0;font-size:clamp(36px,3.9vw,48px);line-height:1.08;letter-spacing:-1.3px;font-weight:690;color:#2a2017;overflow-wrap:anywhere;white-space:normal;font-variant-numeric:tabular-nums}
+.ref-general-wallet .general-wallet-value small{font-size:14px;color:#866a50;margin-left:6px;font-weight:550;letter-spacing:0;white-space:nowrap}
+.ref-general-wallet .general-recharge{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;gap:6px;min-height:38px;padding:8px 16px;border:1px solid #eac297;border-radius:7px;background:linear-gradient(135deg,#fff5e8 0%,#ffe6ca 55%,#ffd8b3 100%);color:#994f18;font-size:13px;font-weight:650;white-space:nowrap;box-shadow:0 3px 9px rgba(224,142,67,.13),inset 0 1px 0 rgba(255,255,255,.76);transition:.15s}
+.ref-general-wallet .general-recharge:hover{background:linear-gradient(135deg,#ffefdc 0%,#ffdec0 55%,#ffcca1 100%);border-color:#e0b07e;color:#844110}
+.ref-general-wallet .general-recharge.is-urgent{border-color:#e4b483;box-shadow:0 4px 11px rgba(224,142,67,.18),inset 0 1px 0 rgba(255,255,255,.8)}
+.ref-general-wallet .general-recharge:focus-visible{outline-color:#df9a57}
 .ref-general-wallet .general-recharge .ico{width:15px;height:15px}
-.ref-general-wallet .general-wallet-note{display:flex;align-items:flex-start;gap:6px;margin:15px 0 0;padding:10px 0 0;border-top:1px solid #e3ebf4;color:#5b7189;font-size:12px;line-height:1.45}
-.ref-general-wallet .general-wallet-note .ico{width:15px;height:15px;margin-top:1px;color:#5a8bc0;flex-shrink:0}
+.ref-general-wallet .general-wallet-note{display:flex;align-items:flex-start;gap:6px;margin:15px 0 0;padding:10px 0 0;border-top:1px solid #eed8bc;color:#7e644c;font-size:12px;line-height:1.45}
+.ref-general-wallet .general-wallet-note .ico{width:15px;height:15px;margin-top:1px;color:#be7c3b;flex-shrink:0}
+.ref-general-wallet .wallet-inline-low{background:#fff4e5;border-color:#edd0a8;color:#9d5218}
+.ref-general-wallet .wallet-inline-low .ico{color:#cc6a1d}
 
-.ref-ai-wallet{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;width:100%;min-height:224px;padding:20px 22px 14px;border:1px solid #bcddf8;border-radius:15px;background:linear-gradient(118deg,#f4faff 0%,#eaf5ff 70%,#e3f0fe 100%);box-shadow:0 3px 12px #2979ba08;overflow:hidden}
+.ref-ai-wallet{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;width:100%;min-height:224px;padding:20px 22px 14px;border:1px solid #bcddf8;border-radius:15px;background:linear-gradient(118deg,#f5faff 0%,#ebf5ff 70%,#e3f0fe 100%);box-shadow:0 3px 12px #2979ba08;overflow:hidden}
 .ref-ai-wallet.is-low{border-color:#87c0f6}
 .ref-ai-wallet .ai-watermark{width:210px;height:210px;top:-42px;right:-22px;opacity:.11;transform:rotate(-13deg)}
 .ref-ai-wallet .ai-wallet-title{flex-wrap:nowrap;gap:9px}
@@ -490,15 +491,16 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .ref-wallet-note{display:flex;align-items:flex-start;gap:6px;margin:15px 0 0;padding:10px 0 0;border-top:1px solid #cde4f8;color:#516c87;font-size:12px;line-height:1.45}
 .ref-wallet-note .ico{width:15px;height:15px;margin-top:1px;color:#4c8ec5;flex-shrink:0}
 
-.ref-analysis-card{margin-top:13px;min-width:0;min-height:76px;padding:13px 18px;gap:13px;border-radius:12px;flex-wrap:wrap}
+.ref-analysis-card{margin-top:13px;min-width:0;min-height:76px;padding:13px 18px;gap:13px;border-radius:12px;flex-wrap:wrap;background:linear-gradient(90deg,#fffaf3 0%,#ffffff 56%);border:1px solid #eed9be;box-shadow:0 2px 8px rgba(185,120,48,.035)}
 .ref-analysis-card .analysis-card-main{min-width:0;gap:11px}
-.ref-analysis-card .analysis-card-symbol{width:38px;height:38px;color:#2887d6;border-color:#dceefa;background:#eef7ff;border-radius:9px}
+.ref-analysis-card .analysis-card-symbol{width:38px;height:38px;color:#cc6819;border:1px solid #f1d3ad;background:linear-gradient(135deg,#fff6ea 0%,#ffead1 100%);border-radius:9px}
 .ref-analysis-card .analysis-card-symbol .ico{width:20px;height:20px}
-.ref-analysis-card h2{color:#243954;font-size:15px}
-.ref-analysis-card .analysis-card-main p{font-size:12px;color:#697b91;margin-top:3px}
-.ref-analysis-card .analysis-check{margin:0;padding:8px 12px;gap:8px}
-.ref-analysis-card .analysis-check.is-enabled{border-color:#cce3f8;background:#f2f8ff;color:#1d69b4}
-.ref-analysis-card .analysis-check input{width:16px;height:16px;accent-color:#178df1}
+.ref-analysis-card h2{color:#2c241d;font-size:15px}
+.ref-analysis-card .analysis-card-main p{font-size:12px;color:#756759;margin-top:3px}
+.ref-analysis-card .analysis-check{margin:0;padding:8px 13px;gap:8px;border:1px solid #ead3b8;background:#fffaf4;color:#8a5627;border-radius:9px;transition:background .16s,border-color .16s}
+.ref-analysis-card .analysis-check:hover{border-color:#e2b786;background:#fff4e6}
+.ref-analysis-card .analysis-check.is-enabled{border-color:#eac092;background:linear-gradient(135deg,#fff6ea 0%,#ffecd6 100%);color:#a35116;box-shadow:0 1px 4px rgba(214,133,63,.10)}
+.ref-analysis-card .analysis-check input{width:16px;height:16px;accent-color:#d96b18}
 .ref-analysis-card .analysis-check .check-state{display:none}
 
 .transfer-totals-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:10px 17px;background:#f8fafd;border-bottom:1px solid #edf0f5;font-size:12px;color:#5d6e84}
@@ -506,14 +508,14 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .transfer-total-item{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
 .transfer-total-item .dot{width:6px;height:6px;border-radius:50%;align-self:center;flex-shrink:0}
 .transfer-total-item .dot.in{background:#187acc}
-.transfer-total-item .dot.out{background:#5279a8}
+.transfer-total-item .dot.out{background:#cc7424}
 .transfer-total-item .dot.net{background:#087e66}
 .transfer-total-item .dot.spend{background:#736cc7}
 .transfer-total-item b{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#24374e}
 .transfer-total-item b.in-val{color:#156fbe}
-.transfer-total-item b.out-val{color:#365880}
+.transfer-total-item b.out-val{color:#a85917}
 .transfer-total-item b.net-pos{color:#087e66}
-.transfer-total-item b.net-neg{color:#415b78}
+.transfer-total-item b.net-neg{color:#a85917}
 .transfer-total-item small{font-size:11px;color:#8795a8;font-weight:400}
 .transfer-totals-divider{width:1px;height:12px;background:#dce3ec;align-self:center}
 .transfer-totals-scope{font-size:11px;font-weight:600;color:#526782;background:#eef3f9;border:1px solid #dde6f1;padding:2px 8px;border-radius:5px;white-space:nowrap}
@@ -535,7 +537,7 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .ref-type-icon{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:7px;flex-shrink:0}
 .ref-type-icon .ico{width:14px;height:14px}
 .ref-type-icon.is-in{color:#187acc;background:#ebf5fe}
-.ref-type-icon.is-out{color:#3c6696;background:#eef4fb}
+.ref-type-icon.is-out{color:#b2621d;background:#fff4e6}
 .ref-type-icon.is-usage{color:#6662be;background:#f0effd}
 .ref-record-foot{padding:6px 17px 7px}
 .ref-record-foot .btn.flat{padding-right:0}
