@@ -1,6 +1,6 @@
 /* The AI account exchanges whole Yunbei with the existing demo platform wallet. */
 (() => {
-  const LOW_YUNBEI_THRESHOLD = 50;
+  const ASSET_VERSION = '20261211c';
   const defaultAccount = () => ({reward:10000, paid:0, transfers:[], lowRemindEnabled:true});
   const account = () => state.aiCloudAccount || defaultAccount();
   const blocked = message => ({ok:false,message});
@@ -9,7 +9,7 @@
   const currentView = () => isAdmin()
     ? (activeTab==='admin'&&adminView==='token'?'admin':null)
     : (activeTab==='token'?'user':null);
-  let dialog, dialogContent, activeDialog, lowBanner;
+  let dialog, dialogContent, activeDialog;
 
   // Cleanly undo the legacy one-time auto-sweep if no manual transfers occurred after it
   function migrateLegacyAutoSweep() {
@@ -28,59 +28,6 @@
       }
     }
     commitAccount({aiCloudAccount: {...a, lowRemindEnabled: typeof a.lowRemindEnabled === 'boolean' ? a.lowRemindEnabled : true, migratedLowRemindV1: true}}, false);
-  }
-
-  function ensureLowBanner() {
-    if (lowBanner && lowBanner.isConnected) return lowBanner;
-    const anchor = document.getElementById('yb-ai-return');
-    if (!anchor || !anchor.parentNode) return null;
-    if (!document.getElementById('yb-low-yunbei-style')) {
-      const st = document.createElement('style');
-      st.id = 'yb-low-yunbei-style';
-      st.textContent = `
-        .yb-low-yunbei-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 16px;margin:0 0 15px;border:1px solid #bddbf8;border-radius:11px;background:linear-gradient(90deg,#eef6ff 0%,#f6faff 100%);color:#294666;font-size:13px;line-height:1.5;box-shadow:0 2px 8px rgba(23,141,241,.06)}
-        .yb-low-yunbei-banner[hidden]{display:none!important}
-        .yb-low-yunbei-main{display:flex;align-items:center;gap:10px;min-width:0}
-        .yb-low-yunbei-icon{width:26px;height:26px;border-radius:7px;background:#dceeff;color:#1677d2;display:grid;place-items:center;flex-shrink:0}
-        .yb-low-yunbei-icon svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-        .yb-low-yunbei-banner strong{font-weight:700;color:#153556;margin-right:4px}
-        .yb-low-yunbei-banner b{font-weight:700;color:#1572cc;font-variant-numeric:tabular-nums}
-        .yb-low-yunbei-btn{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;padding:7px 14px;border-radius:7px;border:1px solid #178df1;background:#178df1;color:#fff;font-size:12.5px;font-weight:650;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(23,141,241,.18);transition:.15s}
-        .yb-low-yunbei-btn:hover{background:#1177d6;border-color:#1177d6}
-        @media(max-width:680px){.yb-low-yunbei-banner{flex-direction:column;align-items:stretch;gap:9px}.yb-low-yunbei-btn{align-self:flex-end}}
-      `;
-      document.head.append(st);
-    }
-    lowBanner = document.createElement('section');
-    lowBanner.id = 'yb-low-yunbei-banner';
-    lowBanner.className = 'yb-low-yunbei-banner';
-    lowBanner.setAttribute('role', 'status');
-    lowBanner.hidden = true;
-    anchor.after(lowBanner);
-    lowBanner.addEventListener('click', event => {
-      if (event.target.closest('[data-low-recharge]')) setTab('recharge');
-    });
-    return lowBanner;
-  }
-
-  function syncLowBanner() {
-    const banner = ensureLowBanner();
-    if (!banner) return;
-    const a = account();
-    const remindOn = a.lowRemindEnabled !== false;
-    const bal = Number(state?.balance ?? 0);
-    const shouldShow = remindOn && !isAdmin() && activeTab !== 'token' && Number.isFinite(bal) && bal < LOW_YUNBEI_THRESHOLD;
-    banner.hidden = !shouldShow;
-    if (!shouldShow) return;
-    const formatted = bal.toLocaleString('zh-CN');
-    const onRecharge = activeTab === 'recharge';
-    banner.innerHTML =
-      '<div class="yb-low-yunbei-main">' +
-      '<span class="yb-low-yunbei-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>' +
-      '<div><strong>云贝低于 50 个提醒：</strong><span>当前可用通用云贝仅剩 <b>' + formatted + '</b> 个（低于 50 个），' +
-      (onRecharge ? '请选择下方充值档位及时补充云贝。' : '建议及时去充值以免影响权益兑换与使用。') +
-      '</span></div></div>' +
-      (onRecharge ? '' : '<button type="button" class="yb-low-yunbei-btn" data-low-recharge="1">去充值 &rsaquo;</button>');
   }
 
   function closeAiDialog(frame,restoreFocus=true) {
@@ -136,12 +83,12 @@
     for(const [view,id] of Object.entries(mounts)){
       const frame=document.getElementById(id);
       if(!frame||mode!==view)continue;
-      if(!frame.getAttribute('src'))frame.setAttribute('src','ai-account.html?embedded='+view);
+      if(!frame.getAttribute('src'))frame.setAttribute('src','ai-account.html?embedded='+view+'&v='+ASSET_VERSION);
       else frame.contentWindow?.yunbeiAccountRefresh?.();
     }
     const back=document.getElementById('yb-ai-return');
     if(back)back.hidden=!returnFromRecharge||isAdmin()||activeTab!=='recharge';
-    syncLowBanner();
+    document.getElementById('yb-low-yunbei-banner')?.remove();
   }
   function commitAccount(updates,refresh=false){
     const own=Object.entries(updates).map(([key])=>[key,Object.hasOwn(state,key),state[key]]);
@@ -191,9 +138,7 @@
   function setLowRemind(checked) {
     if(isAdmin()||typeof checked!=='boolean')return false;
     const a=account();
-    const ok=commitAccount({aiCloudAccount:{...a,lowRemindEnabled:checked,migratedLowRemindV1:true}});
-    if(ok)syncLowBanner();
-    return ok;
+    return commitAccount({aiCloudAccount:{...a,lowRemindEnabled:checked,migratedLowRemindV1:true}});
   }
   function ensureAnalysisAllocation(){return true;}
   function recharge(){if(!isAdmin()){returnFromRecharge=true;setTab('recharge');}}
@@ -219,5 +164,4 @@
   document.getElementById('yb-ai-return-link')?.addEventListener('click',()=>{
     returnFromRecharge=false;setTab('token');
   });
-  syncLowBanner();
 })();

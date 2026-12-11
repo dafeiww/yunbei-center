@@ -917,7 +917,7 @@ function transferTotalsBar(items,id='',scopeLabel='',showSpend=true){
  return '<div class="transfer-totals-bar"'+(id?' id="'+id+'"':'')+' role="status" aria-label="订单划入划出合计">'+transferTotalsContent(items,scopeLabel,showSpend)+'</div>';
 }
 function lowYunbeiBanner(){
- if(role!=='user'||!lowRemindEnabled)return '';
+ if(role!=='user'||page!=='account'||!lowRemindEnabled)return '';
  const lowGeneral=current.general<LOW_YUNBEI_THRESHOLD,lowAi=current.ai<LOW_YUNBEI_THRESHOLD;
  if(!lowGeneral&&!lowAi)return '';
  let message='';
@@ -1080,7 +1080,6 @@ function filteredLedger(){
 function ledgerPage(){
  const items=filteredLedger();
  return pageHead('账户流水','查看每笔云贝划入、划出及 AI 实际扣费。')+
- lowYunbeiBanner()+
  '<section class="card">'+cardHead('账户记录','消费详情中可查看模型和 Token 用量。')+'<div class="toolbar"><div class="filters">'+searchBox('搜索流水号或模型')+typeFilter()+'</div><button class="btn small" onclick="exportData(\'ledger\')">'+icon('download')+' 导出流水</button></div>'+
  transferTotalsBar(items,'ledgerSummaryBar','当前筛选合计',filter.type!=='transfer'&&filter.type!=='in'&&filter.type!=='out')+
  '<div id="filteredTable">'+ledgerTable(items)+'</div><div class="table-foot"><span id="resultCount">共 '+items.length+' 条记录</span><span>金额单位：云贝</span></div></section>';
