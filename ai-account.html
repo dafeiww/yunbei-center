@@ -423,60 +423,102 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 @media(max-width:850px){.priority-wallet-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.priority-ai{min-height:0}.priority-ai .ai-balance-display{font-size:36px}.priority-general .general-wallet-heading{font-size:13px}.priority-general .general-wallet-value{font-size:29px}.priority-general .general-wallet-note{font-size:11px}.priority-general .general-wallet-art{width:110px;height:110px}.priority-analysis .analysis-card-main{min-width:0}.priority-analysis .analysis-check{width:auto}}
 @media(max-width:720px){.priority-intro{margin-bottom:15px}.priority-intro p{font-size:11px}.priority-wallet-grid{grid-template-columns:1fr;gap:10px}.priority-ai{padding:17px 16px 14px}.priority-ai .ai-wallet-title .ai-coin-svg{width:29px;height:29px}.priority-ai .ai-wallet-title h2{font-size:15px}.priority-ai .ai-balance-display{font-size:39px}.priority-balance-line{margin-top:13px}.priority-actions{margin-top:13px;margin-bottom:12px}.priority-actions .btn{padding:8px 12px;font-size:12px}.priority-rule{padding-top:10px;font-size:11px}.priority-general{padding:15px 16px;min-height:0}.priority-general .general-wallet-heading{font-size:13px}.priority-general .general-wallet-heading .yunbei-coin{width:26px;height:26px}.priority-general .general-wallet-balance-label{margin-top:12px;margin-bottom:5px;font-size:11px}.priority-general .general-wallet-value{font-size:28px}.priority-general .general-wallet-note{margin-top:7px}.priority-analysis{padding:14px;min-height:0;gap:11px;margin-top:10px}.priority-analysis .analysis-card-main{min-width:100%;gap:10px}.priority-analysis .analysis-card-main p{font-size:11px}.priority-analysis .analysis-check{width:100%;margin:0}.account-view .home-records{margin-top:13px}.home-record-head{padding:14px 14px 12px;gap:7px;align-items:flex-start}.home-record-head h2{font-size:15px}.home-record-head p{font-size:11px}.home-monthly{font-size:10px;align-items:flex-end;flex-direction:column;gap:3px}.home-monthly b{font-size:18px}.home-monthly b small{font-size:10px}.home-record-toolbar{padding:0 14px 9px;gap:5px;flex-wrap:wrap}.home-record-tabs{padding:2px;gap:2px}.home-record-tab{font-size:11px;padding:5px 8px}.home-record-all{font-size:11px;padding:4px 0}.home-record-all .ico{width:13px;height:13px}.home-records .recent-transfer-list{padding:0 14px}.home-records .recent-transfer-row{gap:3px 8px;padding:11px 0}.home-record-summary{padding:10px 14px;gap:7px;font-size:10px}.home-record-count{margin-left:auto}}
 
-/* User account home: pale blue wallet, supporting accounts and a compact record table. */
-.account-view .ref-account-intro{margin:0 0 17px}
+/* User account home: general Yunbei first, AI dedicated account beside it, low-balance prompt, and transfer totals. */
+.account-view .ref-account-intro{margin:0 0 16px}
 .ref-account-intro h1{color:#172a42;font-size:27px;line-height:1.25;margin:0}
 .ref-account-intro p{color:#697990;font-size:13px;line-height:1.5;margin-top:5px}
-.ref-ai-wallet{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.25fr);gap:0 22px;align-items:center;padding:21px 24px 0;border:1px solid #bcddf8;border-radius:15px;background:linear-gradient(112deg,#f3f9ff 0%,#eaf5ff 74%,#e4f1fe 100%);box-shadow:0 3px 12px #2979ba08}
-.ref-ai-wallet .ai-watermark{width:265px;height:265px;top:-80px;right:-25px;opacity:.11;transform:rotate(-13deg)}
+
+.low-yunbei-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;margin:0 0 15px;border:1px solid #f3c7be;border-radius:11px;background:linear-gradient(90deg,#fff6f4 0%,#fff9f2 100%);color:#9f3a28;font-size:13px;box-shadow:0 2px 8px rgba(185,68,45,.05)}
+.low-yunbei-banner-main{display:flex;align-items:center;gap:10px;min-width:0;line-height:1.5}
+.low-yunbei-banner-icon{width:28px;height:28px;border-radius:8px;background:#fee4df;color:#c8432e;display:grid;place-items:center;flex-shrink:0}
+.low-yunbei-banner-icon .ico{width:16px;height:16px}
+.low-yunbei-banner strong{font-weight:700;color:#932f1f;margin-right:4px}
+.low-yunbei-banner b{font-weight:700;color:#b43420;font-variant-numeric:tabular-nums}
+.low-yunbei-banner-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.low-yunbei-banner .btn.low-recharge-btn{background:#d95b38;border-color:#d95b38;color:#fff;font-weight:650;padding:7px 14px;border-radius:7px;box-shadow:0 2px 6px rgba(217,91,56,.22)}
+.low-yunbei-banner .btn.low-recharge-btn:hover{background:#c04a29;border-color:#c04a29}
+.low-yunbei-banner .btn.low-transfer-btn{background:#fff;border-color:#eabbb0;color:#9b3927;padding:7px 12px;border-radius:7px}
+.low-yunbei-banner .btn.low-transfer-btn:hover{background:#fff1ee;border-color:#dc9d8f}
+
+.ref-wallets-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:15px;align-items:stretch}
+
+.ref-general-wallet{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;width:100%;min-height:224px;padding:20px 22px 14px;border-radius:15px;background:linear-gradient(120deg,#fff8ee 0%,#ffefd9 62%,#ffe4c2 100%);border:1px solid #efd0aa;box-shadow:0 3px 12px rgba(176,115,45,.06);overflow:hidden;color:#6f411f}
+.ref-general-wallet.is-low{border-color:#ebb39e}
+.ref-general-wallet .general-wallet-art{position:absolute;right:-14px;top:-28px;bottom:auto;width:196px;height:196px;opacity:.14;transform:rotate(-13deg);pointer-events:none;z-index:-1}
+.ref-general-wallet .general-wallet-body{width:100%;min-width:0;display:flex;flex-direction:column;flex:1}
+.wallet-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ref-general-wallet .general-wallet-heading{margin:0;display:flex;align-items:center;gap:9px;color:#5e3518;font-size:16px;font-weight:700}
+.ref-general-wallet .general-wallet-heading h2{margin:0;font-size:16px;font-weight:700;color:#5e3518}
+.ref-general-wallet .general-wallet-heading .yunbei-coin{width:33px;height:33px;filter:drop-shadow(0 2px 2px #b87a2528)}
+.general-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:10.5px;font-weight:600;color:#995c26;background:#fff5e6;border:1px solid #edd0a8;white-space:nowrap}
+.general-balance-caption{font-size:12px;color:#976944;font-weight:550;margin-bottom:2px}
+.ref-general-wallet .general-wallet-value{margin:0;min-width:0;font-size:clamp(36px,3.9vw,48px);line-height:1.08;letter-spacing:-1.3px;font-weight:690;color:#7c431b;overflow-wrap:anywhere;white-space:normal;font-variant-numeric:tabular-nums}
+.ref-general-wallet .general-wallet-value small{font-size:14px;color:#996a44;margin-left:6px;font-weight:550;letter-spacing:0;white-space:nowrap}
+.ref-general-wallet .general-recharge{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;gap:6px;min-height:38px;padding:8px 15px;border:1px solid #cf9b64;border-radius:7px;background:#fffaf3;color:#7e471e;font-size:13px;font-weight:650;white-space:nowrap;transition:.15s}
+.ref-general-wallet .general-recharge:hover{background:#ffeed8;border-color:#b88047}
+.ref-general-wallet .general-recharge.is-urgent{background:#d96629;border-color:#d96629;color:#fff;box-shadow:0 2px 6px rgba(217,102,41,.22)}
+.ref-general-wallet .general-recharge.is-urgent:hover{background:#bf551d;border-color:#bf551d}
+.ref-general-wallet .general-recharge:focus-visible{outline-color:#9c5f2c}
+.ref-general-wallet .general-recharge .ico{width:15px;height:15px}
+.ref-general-wallet .general-wallet-note{display:flex;align-items:flex-start;gap:6px;margin:15px 0 0;padding:10px 0 0;border-top:1px solid #efd6b6;color:#8c6443;font-size:12px;line-height:1.45}
+.ref-general-wallet .general-wallet-note .ico{width:15px;height:15px;margin-top:1px;color:#b57a45;flex-shrink:0}
+
+.ref-ai-wallet{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;width:100%;min-height:224px;padding:20px 22px 14px;border:1px solid #bcddf8;border-radius:15px;background:linear-gradient(118deg,#f4faff 0%,#eaf5ff 70%,#e3f0fe 100%);box-shadow:0 3px 12px #2979ba08;overflow:hidden}
+.ref-ai-wallet.is-low{border-color:#e9be9f}
+.ref-ai-wallet .ai-watermark{width:210px;height:210px;top:-42px;right:-22px;opacity:.11;transform:rotate(-13deg)}
 .ref-ai-wallet .ai-wallet-title{flex-wrap:nowrap;gap:9px}
 .ref-ai-wallet .ai-wallet-title h2{font-size:16px}
 .ref-ai-wallet .ai-wallet-title .ai-coin-svg{width:33px;height:33px}
-.ref-ai-wallet .ai-badge{padding:3px 7px;font-size:10px}
+.ref-ai-wallet .ai-badge{padding:3px 8px;font-size:10.5px}
 .ref-ai-wallet .ai-badge .ico{width:12px;height:12px}
-.ref-wallet-main{min-width:0;position:relative}
-.ref-balance{margin-top:13px}
+.ai-month-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:20px;background:#ffffffc8;border:1px solid #cde3f7;color:#4f6d8a;font-size:11.5px;white-space:nowrap}
+.ai-month-pill b{color:#1e3a56;font-weight:670;font-variant-numeric:tabular-nums}
+.ref-wallet-main{min-width:0;position:relative;display:flex;flex-direction:column;flex:1}
+.ref-balance{margin-top:14px}
 .ref-ai-wallet .ai-balance-caption{color:#58758e;margin-bottom:2px}
-.ref-ai-wallet .ai-balance-display{font-size:clamp(38px,4.2vw,52px);line-height:1.08;color:#157bd6;overflow-wrap:anywhere;white-space:normal}
+.ref-ai-wallet .ai-balance-display{font-size:clamp(36px,3.9vw,48px);line-height:1.08;color:#157bd6;overflow-wrap:anywhere;white-space:normal}
 .ref-ai-wallet .ai-balance-display small{font-size:14px;color:#56718c;white-space:nowrap}
-.ref-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 0}
-.ref-actions .btn{padding:8px 12px;border-radius:7px}
-.ref-actions #ai-low-recharge{min-height:40px;padding-inline:16px}
+.wallet-inline-low{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:4px 9px;border-radius:6px;background:#fff3ef;border:1px solid #f4cbc2;color:#ad3b27;font-size:11.5px;line-height:1.4;width:fit-content;max-width:100%}
+.wallet-inline-low .ico{width:14px;height:14px;flex-shrink:0;color:#c9452f}
+.ref-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:auto 0 0;padding-top:14px}
+.ref-actions .btn{min-height:38px;padding:8px 13px;border-radius:7px}
+.ref-actions #ai-low-recharge{padding-inline:16px}
 .ref-actions .transfer-available{font-size:11px;font-weight:550;border-left:1px solid #ffffff55;padding-left:7px}
 .ref-actions .btn.wallet-outline{color:#1874c0;background:#ffffffdd;border-color:#a2c9ec}
 .ref-actions .btn.wallet-outline:hover{background:#f3f9ff;border-color:#75b3e9}
 .ref-actions .ico{width:15px;height:15px}
-.ref-wallet-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:15px 4px;margin:0 0 0 auto;width:100%;max-width:570px;background:#ffffffee;border:1px solid #d6e7f6;border-radius:10px;box-shadow:0 2px 8px #477aa408}
-.ref-wallet-summary div{min-width:0;padding:0 13px}
-.ref-wallet-summary div+div{border-left:1px solid #e8eef5}
-.ref-wallet-summary dt{font-size:11.5px;color:#62758d;margin:0 0 6px;line-height:1.35}
-.ref-wallet-summary dd{font-size:clamp(17px,2.1vw,24px);font-weight:690;letter-spacing:-.5px;line-height:1.22;color:#253e5c;margin:0;overflow-wrap:anywhere}
-.ref-wallet-summary dd small{font-size:10px;color:#62758d;letter-spacing:0;margin-left:4px;font-weight:500;white-space:nowrap}
-.ref-wallet-note{grid-column:1/-1;display:flex;align-items:flex-start;gap:6px;margin:16px 0 0;padding:10px 0 11px;border-top:1px solid #d0e6fa;color:#516c87;font-size:12px;line-height:1.45}
-.ref-wallet-note .ico{width:15px;height:15px;margin-top:1px;color:#4c8ec5}
-.ref-support{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:13px;margin-top:13px;align-items:stretch}
-.ref-general-wallet{width:100%;min-height:104px;padding:13px 18px;border-radius:12px;background:linear-gradient(115deg,#fff6e8 0%,#ffe8ce 100%);border-color:#f0d1ac}
-.ref-general-wallet .general-wallet-heading{margin:0;color:#83542f}
-.ref-general-wallet .general-wallet-art{right:-8px;bottom:-34px;width:116px;height:116px;opacity:.18}
-.ref-general-wallet .general-wallet-body{width:100%;min-width:0}
-.ref-general-wallet .general-wallet-balance-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
-.ref-general-wallet .general-wallet-value{margin:0;min-width:0;font-size:27px;overflow-wrap:anywhere;white-space:normal}
-.ref-general-wallet .general-wallet-note{margin:6px 0 0;color:#8d684a}
-.ref-general-wallet .general-recharge{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;gap:4px;min-height:40px;padding:7px 10px 7px 13px;border:1px solid #d5aa79;border-radius:7px;background:#fff8ee;color:#845027;font-size:13px;font-weight:650;white-space:nowrap}
-.ref-general-wallet .general-recharge:hover{background:#ffefd9;border-color:#be8953}
-.ref-general-wallet .general-recharge:focus-visible{outline-color:#9c5f2c}
-.ref-general-wallet .general-recharge .ico{width:14px;height:14px}
-.ref-analysis-card{min-width:0;min-height:104px;padding:14px 18px;gap:13px;border-radius:12px;flex-wrap:wrap}
+.ref-wallet-note{display:flex;align-items:flex-start;gap:6px;margin:15px 0 0;padding:10px 0 0;border-top:1px solid #cde4f8;color:#516c87;font-size:12px;line-height:1.45}
+.ref-wallet-note .ico{width:15px;height:15px;margin-top:1px;color:#4c8ec5;flex-shrink:0}
+
+.ref-analysis-card{margin-top:13px;min-width:0;min-height:76px;padding:13px 18px;gap:13px;border-radius:12px;flex-wrap:wrap}
 .ref-analysis-card .analysis-card-main{min-width:0;gap:11px}
-.ref-analysis-card .analysis-card-symbol{width:40px;height:40px;color:#2887d6;border-color:#dceefa;background:#eef7ff;border-radius:9px}
-.ref-analysis-card .analysis-card-symbol .ico{width:21px;height:21px}
+.ref-analysis-card .analysis-card-symbol{width:38px;height:38px;color:#2887d6;border-color:#dceefa;background:#eef7ff;border-radius:9px}
+.ref-analysis-card .analysis-card-symbol .ico{width:20px;height:20px}
 .ref-analysis-card h2{color:#243954;font-size:15px}
-.ref-analysis-card .analysis-card-main p{font-size:12px;color:#697b91}
-.ref-analysis-card .analysis-check{margin:0;padding:8px 10px;gap:7px}
+.ref-analysis-card .analysis-card-main p{font-size:12px;color:#697b91;margin-top:3px}
+.ref-analysis-card .analysis-check{margin:0;padding:8px 11px;gap:7px}
 .ref-analysis-card .analysis-check.is-enabled{border-color:#d4e8f8;background:#f3f9ff;color:#2368a7}
 .ref-analysis-card .analysis-check input{width:16px;height:16px;accent-color:#1980d9}
 .ref-analysis-card .analysis-check .check-state{display:none}
-.ref-home-records{margin-top:16px;border-radius:13px}
+
+.transfer-totals-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:10px 17px;background:#f8fafd;border-bottom:1px solid #edf0f5;font-size:12px;color:#5d6e84}
+.transfer-totals-group{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.transfer-total-item{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+.transfer-total-item .dot{width:6px;height:6px;border-radius:50%;align-self:center;flex-shrink:0}
+.transfer-total-item .dot.in{background:#187acc}
+.transfer-total-item .dot.out{background:#c57b28}
+.transfer-total-item .dot.net{background:#087e66}
+.transfer-total-item .dot.spend{background:#736cc7}
+.transfer-total-item b{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#24374e}
+.transfer-total-item b.in-val{color:#156fbe}
+.transfer-total-item b.out-val{color:#a86217}
+.transfer-total-item b.net-pos{color:#087e66}
+.transfer-total-item b.net-neg{color:#b4531e}
+.transfer-total-item small{font-size:11px;color:#8795a8;font-weight:400}
+.transfer-totals-divider{width:1px;height:12px;background:#dce3ec;align-self:center}
+.transfer-totals-scope{font-size:11px;font-weight:600;color:#526782;background:#eef3f9;border:1px solid #dde6f1;padding:2px 8px;border-radius:5px;white-space:nowrap}
+
+.ref-home-records{margin-top:15px;border-radius:13px}
 .ref-record-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 17px 0}
 .ref-record-head h2{margin:0;color:#253a55;font-size:16px;font-weight:680}
 .ref-export{font-size:12px;padding:5px 10px}
@@ -497,9 +539,9 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .ref-type-icon.is-usage{color:#6662be;background:#f0effd}
 .ref-record-foot{padding:6px 17px 7px}
 .ref-record-foot .btn.flat{padding-right:0}
-@media(max-width:1050px){.ref-ai-wallet{gap:0 15px;padding:18px 19px 0}.ref-wallet-summary div{padding:0 9px}.ref-support{gap:10px}.ref-general-wallet,.ref-analysis-card{padding-left:13px;padding-right:13px}.ref-analysis-card .analysis-card-main{flex-basis:100%}.ref-analysis-card .analysis-check{margin-left:51px}}
-@media(max-width:760px){.ref-ai-wallet{grid-template-columns:1fr;align-items:start;gap:0;padding:16px 15px 0}.ref-ai-wallet .ai-watermark{width:200px;height:200px;right:-30px;top:-44px}.ref-wallet-summary{max-width:none;margin:14px 0 0;padding:12px 1px}.ref-wallet-summary dd{font-size:19px}.ref-wallet-summary dt{font-size:11px}.ref-wallet-note{margin-top:12px;padding:9px 0;font-size:11px}.ref-balance{margin-top:11px}.ref-support{grid-template-columns:1fr}.ref-analysis-card,.ref-general-wallet{min-height:auto}.ref-analysis-card .analysis-check{margin-left:0}.ref-account-intro h1{font-size:24px}.ref-record-tabs{gap:7px}.ref-home-records .ref-home-table td{padding-top:4px;padding-bottom:4px}}
-@media(prefers-reduced-motion:reduce){.ref-home-records button,.ref-ai-wallet button{transition:none}}
+@media(max-width:1050px){.ref-wallets-row{gap:12px}.ref-general-wallet,.ref-ai-wallet{padding:18px 18px 13px}.ref-analysis-card{padding-left:15px;padding-right:15px}.ref-analysis-card .analysis-card-main{flex-basis:100%}.ref-analysis-card .analysis-check{margin-left:49px}}
+@media(max-width:760px){.low-yunbei-banner{flex-direction:column;align-items:stretch;gap:10px}.low-yunbei-banner-actions{justify-content:flex-end}.ref-wallets-row{grid-template-columns:1fr;gap:12px}.ref-general-wallet,.ref-ai-wallet{min-height:0;padding:16px 16px 13px}.ref-analysis-card{min-height:auto}.ref-analysis-card .analysis-check{margin-left:0}.ref-account-intro h1{font-size:24px}.ref-record-tabs{gap:7px}.transfer-totals-bar{padding:9px 14px;gap:8px}.transfer-totals-divider{display:none}.ref-home-records .ref-home-table td{padding-top:4px;padding-bottom:4px}}
+@media(prefers-reduced-motion:reduce){.ref-home-records button,.ref-ai-wallet button,.ref-general-wallet button{transition:none}}
 
 
 /* Selection and time sorting are scoped to the administrator records. */
@@ -792,6 +834,11 @@ function syncAdminSelection(items=adminItems()){
  });
  const countNode=document.getElementById('resultCount');
  if(countNode)countNode.textContent='共 '+items.length+' 条记录'+(count?' · 已选 '+count+' 条':'');
+ const summaryNode=document.getElementById('adminSummaryBar');
+ if(summaryNode){
+  const activeItems=count?items.filter(x=>adminSelectedIds.has(x.id)):items;
+  summaryNode.innerHTML=transferTotalsContent(activeItems,count?'已选 '+count+' 条合计':'当前筛选合计',true);
+ }
  const exportButton=document.getElementById('adminExport');
  if(exportButton){
   exportButton.disabled=items.length===0;
@@ -825,15 +872,61 @@ function toggleAdminTimeSort(buttonId){
 
 function sortedLedger(items){return [...items].sort((a,b)=>b.time.localeCompare(a.time))}
 
+const LOW_YUNBEI_THRESHOLD=50;
+function calcOrderTotals(items){
+ let inSum=0,inCount=0,outSum=0,outCount=0,spendSum=0,spendCount=0;
+ for(const x of items){
+  if(x.type==='云贝划入'){inSum=rounded(inSum+Math.abs(x.amount));inCount++;}
+  else if(x.type==='云贝划出'){outSum=rounded(outSum+Math.abs(x.amount));outCount++;}
+  else if(x.type==='AI 调用扣费'){spendSum=rounded(spendSum+Math.abs(x.amount));spendCount++;}
+ }
+ return {inSum,inCount,outSum,outCount,netTransfer:rounded(inSum-outSum),spendSum,spendCount};
+}
+function transferTotalsContent(items,scopeLabel='',showSpend=true){
+ const t=calcOrderTotals(items);
+ const netPrefix=t.netTransfer>0?'+':t.netTransfer<0?'−':'';
+ const netClass=t.netTransfer>0?'net-pos':t.netTransfer<0?'net-neg':'';
+ return '<div class="transfer-totals-group">'+
+  (scopeLabel?'<span class="transfer-totals-scope">'+escapeHtml(scopeLabel)+'</span>':'')+
+  '<span class="transfer-total-item"><span class="dot in"></span>划入合计<b class="in-val">'+(t.inSum>0?'+':'')+money(t.inSum)+' 云贝</b><small>（'+t.inCount+' 笔）</small></span>'+
+  '<span class="transfer-totals-divider" aria-hidden="true"></span>'+
+  '<span class="transfer-total-item"><span class="dot out"></span>划出合计<b class="out-val">'+(t.outSum>0?'−':'')+money(t.outSum)+' 云贝</b><small>（'+t.outCount+' 笔）</small></span>'+
+  '<span class="transfer-totals-divider" aria-hidden="true"></span>'+
+  '<span class="transfer-total-item"><span class="dot net"></span>划拨净额<b class="'+netClass+'">'+netPrefix+money(Math.abs(t.netTransfer))+' 云贝</b></span>'+
+  '</div>'+
+  (showSpend?'<span class="transfer-total-item"><span class="dot spend"></span>AI 消费合计<b>'+(t.spendSum>0?'−':'')+money(t.spendSum)+' 云贝</b><small>（'+t.spendCount+' 笔）</small></span>':'');
+}
+function transferTotalsBar(items,id='',scopeLabel='',showSpend=true){
+ return '<div class="transfer-totals-bar"'+(id?' id="'+id+'"':'')+' role="status" aria-label="订单划入划出合计">'+transferTotalsContent(items,scopeLabel,showSpend)+'</div>';
+}
+function lowYunbeiBanner(){
+ if(role!=='user')return '';
+ const lowGeneral=current.general<LOW_YUNBEI_THRESHOLD,lowAi=current.ai<LOW_YUNBEI_THRESHOLD;
+ if(!lowGeneral&&!lowAi)return '';
+ let message='';
+ if(lowGeneral&&lowAi){
+  message='<strong>云贝低于 50 个提醒：</strong><span>当前通用云贝仅剩 <b>'+money(current.general)+'</b> 个，AI 专用账户仅剩 <b>'+money(current.ai)+'</b> 个，请及时去充值以免影响使用。</span>';
+ }else if(lowGeneral){
+  message='<strong>云贝低于 50 个提醒：</strong><span>当前通用云贝仅剩 <b>'+money(current.general)+'</b> 个（低于 50 个），建议及时去充值补充云贝。</span>';
+ }else{
+  message='<strong>AI 账户低于 50 个提醒：</strong><span>当前 AI 专用账户仅剩 <b>'+money(current.ai)+'</b> 个云贝（低于 50 个），可从通用云贝划入或直接去充值。</span>';
+ }
+ const transferBtn=!lowGeneral&&lowAi&&page==='account'?'<button type="button" class="btn small low-transfer-btn" onclick="openTransfer(\'in\')">划入云贝</button>':'';
+ return '<div class="low-yunbei-banner" role="alert"><div class="low-yunbei-banner-main"><span class="low-yunbei-banner-icon">'+icon('alert')+'</span><div>'+message+'</div></div><div class="low-yunbei-banner-actions">'+transferBtn+'<button type="button" class="btn small low-recharge-btn" onclick="openGeneralRecharge()">去充值 '+icon('chev')+'</button></div></div>';
+}
 function homeRecordItems(){
  return sortedLedger(ledger.filter(x=>x.user===current.id&&(homeRecordFilter==='all'||(homeRecordFilter==='transfer'?x.type!=='AI 调用扣费':x.type==='AI 调用扣费'))));
 }
 function homeRecords(){
+ const userAll=ledger.filter(x=>x.user===current.id);
  const filtered=homeRecordItems(),items=filtered.slice(0,5);
+ const summarySource=homeRecordFilter==='spend'?userAll:filtered;
+ const scopeLabel=homeRecordFilter==='transfer'?'划入 / 划出订单合计':'全部订单合计';
  const tabs=[['all','全部记录'],['spend','AI 消费'],['transfer','划入 / 划出']];
  const heads=[['业务类型'],['说明'],['时间'],['云贝变动','num'],['操作','table-op']];
  return '<div class="ref-record-head"><h2>账户流水</h2><button class="btn small ref-export" onclick="exportHomeRecords()">'+icon('download')+' 导出</button></div>'+
  '<div class="ref-record-tabs" role="group" aria-label="按业务类型查看记录">'+tabs.map(([value,label])=>'<button class="ref-record-tab '+(homeRecordFilter===value?'active':'')+'" aria-pressed="'+(homeRecordFilter===value)+'" onclick="setHomeRecordFilter(\''+value+'\')">'+label+'</button>').join('')+'</div>'+
+ transferTotalsBar(summarySource,'homeSummaryBar',scopeLabel,homeRecordFilter!=='transfer')+
  recordTable(heads,[20,31,23,15,11],items,x=>{
   const spend=x.type==='AI 调用扣费', incoming=x.amount>0;
   return recordCell('业务类型','<span class="ref-record-type"><span class="ref-type-icon '+(spend?'is-usage':incoming?'is-in':'is-out')+'">'+icon(spend?'spark':incoming?'plus':'transfer')+'</span><strong>'+(spend?'AI 消费':x.type)+'</strong></span>','record-type')+
@@ -907,20 +1000,24 @@ function ledgerTable(items,admin=false){
 function aiCoin(){return '<span class="ai-coin-svg yunbei-coin" aria-hidden="true"></span>'}
 
 function userHome(){
- const low=current.ai<10,hasGeneral=current.general>0;
- const lowNotice=low?'<div class="ai-wallet-low" role="status">'+icon('alert')+'<span><strong>'+(current.ai===0?'AI 账户云贝不足':'AI 账户云贝余额较低')+'</strong>，'+(hasGeneral?'可从通用账户划入。':'请先给通用账户充值，再划入 AI 专用账户。')+'</span></div>':'';
- const primaryAction=low&&!hasGeneral
+ const lowGeneral=current.general<LOW_YUNBEI_THRESHOLD,lowAi=current.ai<LOW_YUNBEI_THRESHOLD,hasGeneral=current.general>0;
+ const generalLowTip=lowGeneral?'<div class="wallet-inline-low" role="status">'+icon('alert')+'<span>通用云贝低于 50 个，请及时去充值</span></div>':'';
+ const aiLowTip=lowAi?'<div class="wallet-inline-low" role="status">'+icon('alert')+'<span>'+(current.ai===0?'AI 专用账户云贝不足':'AI 专用账户低于 50 个')+'，'+(hasGeneral?'可从通用云贝划入或去充值':'请先充值通用云贝后再划入')+'</span></div>':'';
+ const primaryAction=lowAi&&!hasGeneral
   ?'<button class="btn primary" type="button" id="ai-low-recharge" onclick="openGeneralRecharge()">'+icon('plus')+' 去充值</button>'
   :'<button class="btn primary" type="button" id="ai-transfer-in" onclick="openTransfer(\'in\')">'+icon('plus')+' 从通用账户划入 <span class="transfer-available">可划入 '+money(current.general)+' 云贝</span></button>';
- const summary=[['累计划入',current.in],['累计划出',current.out],['本月 AI 消费',current.spend]];
- return '<div class="page-head account-page-intro ref-account-intro"><div><h1>AI 额度兑换</h1><p>查看 AI 云贝余额、划拨与消费记录。</p></div></div>'+
- '<section class="ai-wallet ref-ai-wallet" aria-label="AI 专用账户"><div class="ai-watermark">'+aiCoin()+'</div><div class="ref-wallet-main"><div class="ai-wallet-title">'+aiCoin()+'<h2>AI 专用账户</h2><span class="ai-badge">'+icon('lock')+' AI 专用</span></div>'+
- '<div class="ref-balance"><div class="ai-balance-caption">当前可用余额</div><div class="ai-balance-display">'+money(current.ai)+'<small>云贝</small></div></div>'+lowNotice+
- '<div class="ref-actions">'+primaryAction+'<button class="btn wallet-outline" type="button" id="ai-transfer-out" onclick="openTransfer(\'out\')" '+(current.ai<=0?'disabled':'')+'>'+icon('transfer')+' 划出云贝</button></div></div>'+
- '<dl class="ref-wallet-summary">'+summary.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+money(value)+'<small>云贝</small></dd></div>').join('')+'</dl>'+
- '<p class="ref-wallet-note">'+icon('info')+'<span>AI 服务按实际用量扣费，未消费的云贝可划回通用账户。</span></p></section>'+
- '<div class="ref-support"><section class="general-wallet ref-general-wallet"><div class="general-wallet-art" aria-hidden="true"><span class="yunbei-coin"></span></div><div class="general-wallet-body"><h2 class="general-wallet-heading"><span class="yunbei-coin" aria-hidden="true"></span>通用账户余额</h2><div class="general-wallet-balance-row"><div class="general-wallet-value">'+money(current.general)+'<small>云贝</small></div><button class="general-recharge" type="button" aria-label="去充值通用账户" onclick="openGeneralRecharge()">去充值 '+icon('chev')+'</button></div><p class="general-wallet-note">可用于平台其他应用或划入 AI 账户。</p></div></section>'+
- '<section class="card analysis-card ref-analysis-card"><div class="analysis-card-main"><span class="analysis-card-symbol">'+icon('spark')+'</span><div><h2>AI 分析设置</h2><p id="analysisCloudTip">'+analysisTip()+'</p></div></div><label id="analysisCloudLabel" class="analysis-check '+(analysisCloudEnabled?'is-enabled':'')+'"><input type="checkbox" id="analysisCloudOption" '+(analysisCloudEnabled?'checked':'')+' aria-describedby="analysisCloudTip" onchange="setAnalysisCloud(this.checked)"><span class="check-name">使用全部云贝进行 AI 分析</span><span id="analysisCloudState" class="check-state">'+(analysisCloudEnabled?'已开启':'未开启')+'</span></label></section></div>'+
+ const generalCard='<section class="general-wallet ref-general-wallet'+(lowGeneral?' is-low':'')+'" aria-label="通用云贝"><div class="general-wallet-art" aria-hidden="true"><span class="yunbei-coin"></span></div><div class="general-wallet-body"><div class="wallet-card-head"><div class="general-wallet-heading"><span class="yunbei-coin" aria-hidden="true"></span><h2>通用云贝</h2><span class="general-badge">通用账户</span></div></div>'+
+  '<div class="ref-balance"><div class="general-balance-caption">当前可用数量</div><div class="general-wallet-value">'+money(current.general)+'<small>云贝</small></div></div>'+generalLowTip+
+  '<div class="ref-actions"><button class="general-recharge'+(lowGeneral?' is-urgent':'')+'" type="button" aria-label="去充值通用云贝" onclick="openGeneralRecharge()">'+icon('plus')+' 去充值 '+icon('chev')+'</button></div></div>'+
+  '<p class="general-wallet-note">'+icon('info')+'<span>可用于平台其他应用，也可随时划入 AI 专用账户。</span></p></section>';
+ const aiCard='<section class="ai-wallet ref-ai-wallet'+(lowAi?' is-low':'')+'" aria-label="AI 专用账户"><div class="ai-watermark">'+aiCoin()+'</div><div class="ref-wallet-main"><div class="wallet-card-head"><div class="ai-wallet-title">'+aiCoin()+'<h2>AI 专用账户</h2><span class="ai-badge">'+icon('lock')+' AI 专用</span></div><span class="ai-month-pill">本月 AI 消费 <b>'+money(current.spend)+'</b> 云贝</span></div>'+
+  '<div class="ref-balance"><div class="ai-balance-caption">当前可用余额</div><div class="ai-balance-display">'+money(current.ai)+'<small>云贝</small></div></div>'+aiLowTip+
+  '<div class="ref-actions">'+primaryAction+'<button class="btn wallet-outline" type="button" id="ai-transfer-out" onclick="openTransfer(\'out\')" '+(current.ai<=0?'disabled':'')+'>'+icon('transfer')+' 划出云贝</button></div></div>'+
+  '<p class="ref-wallet-note">'+icon('info')+'<span>AI 服务按实际用量扣费，未消费的云贝可划回通用账户。</span></p></section>';
+ return '<div class="page-head account-page-intro ref-account-intro"><div><h1>AI 额度兑换</h1><p>查看通用云贝数量、AI 专用账户余额与划拨消费记录。</p></div></div>'+
+ lowYunbeiBanner()+
+ '<div class="ref-wallets-row">'+generalCard+aiCard+'</div>'+
+ '<section class="card analysis-card ref-analysis-card"><div class="analysis-card-main"><span class="analysis-card-symbol">'+icon('spark')+'</span><div><h2>AI 分析设置</h2><p id="analysisCloudTip">'+analysisTip()+'</p></div></div><label id="analysisCloudLabel" class="analysis-check '+(analysisCloudEnabled?'is-enabled':'')+'"><input type="checkbox" id="analysisCloudOption" '+(analysisCloudEnabled?'checked':'')+' aria-describedby="analysisCloudTip" onchange="setAnalysisCloud(this.checked)"><span class="check-name">使用全部云贝进行 AI 分析</span><span id="analysisCloudState" class="check-state">'+(analysisCloudEnabled?'已开启':'未开启')+'</span></label></section>'+
  '<section class="card ref-home-records home-records" id="homeRecords" aria-label="账户流水">'+homeRecords()+'</section>';
 }
 function analysisTip(){return analysisCloudEnabled?'勾选时将通用账户的可用云贝一次性划入。之后到账的云贝可手动划入。':'重新勾选会将通用账户当前的云贝全部划入。已划入的云贝可手动划出。'}
@@ -945,6 +1042,7 @@ function usagePage(){
  return pageHead('用户 AI 明细','在同一页查看各用户的 AI 消费、云贝划入和划出。')+
  '<section class="card">'+cardHead('明细记录','金额以 AI 账户为准：划入为增加，划出和消费为扣减。')+
  '<div class="toolbar"><div class="filters">'+searchBox('搜索用户、模型或流水号')+typeFilter()+'</div><button class="btn small" id="adminExport" onclick="exportData(\'usage\')">'+icon('download')+' <span id="adminExportLabel">导出筛选结果</span></button></div>'+
+ transferTotalsBar(items,'adminSummaryBar','当前筛选合计',true)+
  '<div id="filteredTable">'+adminDetailTable(items)+'</div><div class="table-foot"><span id="resultCount" aria-live="polite">共 '+items.length+' 条记录</span><span>金额单位：云贝</span></div></section>';
 }
 
@@ -965,7 +1063,10 @@ function filteredLedger(){
 function ledgerPage(){
  const items=filteredLedger();
  return pageHead('账户流水','查看每笔云贝划入、划出及 AI 实际扣费。')+
- '<section class="card">'+cardHead('账户记录','消费详情中可查看模型和 Token 用量。')+'<div class="toolbar"><div class="filters">'+searchBox('搜索流水号或模型')+typeFilter()+'</div><button class="btn small" onclick="exportData(\'ledger\')">'+icon('download')+' 导出流水</button></div><div id="filteredTable">'+ledgerTable(items)+'</div><div class="table-foot"><span id="resultCount">共 '+items.length+' 条记录</span><span>金额单位：云贝</span></div></section>';
+ lowYunbeiBanner()+
+ '<section class="card">'+cardHead('账户记录','消费详情中可查看模型和 Token 用量。')+'<div class="toolbar"><div class="filters">'+searchBox('搜索流水号或模型')+typeFilter()+'</div><button class="btn small" onclick="exportData(\'ledger\')">'+icon('download')+' 导出流水</button></div>'+
+ transferTotalsBar(items,'ledgerSummaryBar','当前筛选合计',filter.type!=='transfer'&&filter.type!=='in'&&filter.type!=='out')+
+ '<div id="filteredTable">'+ledgerTable(items)+'</div><div class="table-foot"><span id="resultCount">共 '+items.length+' 条记录</span><span>金额单位：云贝</span></div></section>';
 }
 function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 
@@ -977,6 +1078,8 @@ function changeFilter(key,value,live=false){
   const items=filteredLedger();
   document.getElementById('filteredTable').innerHTML=ledgerTable(items);
   document.getElementById('resultCount').textContent='共 '+items.length+' 条记录';
+  const summaryNode=document.getElementById('ledgerSummaryBar');
+  if(summaryNode)summaryNode.innerHTML=transferTotalsContent(items,'当前筛选合计',filter.type!=='transfer'&&filter.type!=='in'&&filter.type!=='out');
  }else{render()}
 }
 
@@ -1123,7 +1226,7 @@ function openUsage(id){
 
 function openLedger(id){
  const x=ledger.find(v=>v.id===id);if(!x)return;
- modal('账户流水详情',x.id+' · '+x.time,'<div class="dialog-rows"><span>业务类型</span><b>'+x.type+'</b><span>用户</span><b>'+person(x.user).name+'</b><span>变动说明</span><b>'+x.note+'</b><span>AI 账户变动</span><b class="'+(x.amount>0?'positive':'negative')+'">'+(x.amount>0?'+':'−')+money(Math.abs(x.amount))+' 云贝</b><span>变动前 AI 账户余额</span><b>'+money(x.before)+' 云贝</b><span>变动后 AI 账户余额</span><b>'+money(x.after)+' 云贝</b>'+(x.generalBefore!==undefined?'<span>通用账户变动</span><b class="'+(x.amount<0?'positive':'negative')+'">'+(x.amount<0?'+':'−')+money(Math.abs(x.amount))+' 云贝</b><span>变动前通用账户余额</span><b>'+money(x.generalBefore)+' 云贝</b><span>变动后通用账户余额</span><b>'+money(x.generalAfter)+' 云贝</b>':'')+'<span>处理状态</span><b>'+tag(recordStatus(x),'green')+'</b></div>',usage.some(y=>y.id===x.id)?'<button class="btn" type="button" data-dialog-action="usage" data-id="'+escapeHtml(x.id)+'">查看消费详情</button>'+doneButton():doneButton())
+ modal('账户流水详情',x.id+' · '+x.time,'<div class="dialog-rows"><span>业务类型</span><b>'+x.type+'</b><span>用户</span><b>'+person(x.user).name+'</b><span>变动说明</span><b>'+x.note+'</b><span>AI 账户变动</span><b class="'+(x.amount>0?'positive':'negative')+'">'+(x.amount>0?'+':'−')+money(Math.abs(x.amount))+' 云贝</b><span>变动后 AI 账户余额</span><b>'+money(x.after)+' 云贝</b>'+(x.generalAfter!==undefined?'<span>变动后通用账户余额</span><b>'+money(x.generalAfter)+' 云贝</b>':'')+'<span>处理状态</span><b>'+tag(recordStatus(x),'green')+'</b></div>',usage.some(y=>y.id===x.id)?'<button class="btn" type="button" data-dialog-action="usage" data-id="'+escapeHtml(x.id)+'">查看消费详情</button>'+doneButton():doneButton())
 }
 
 
@@ -1168,8 +1271,13 @@ if(embeddedHost){
  safeResize();
  if(!saved)toast('本次未能自动划入云贝，请稍后重试。');
 }else{
+ const embeddedParam=typeof location!=='undefined'?new URLSearchParams(location.search).get('embedded'):null;
+ if(embeddedParam==='user'||embeddedParam==='admin'){
+  document.documentElement.classList.add('is-embedded');
+  if(embeddedParam==='admin'){role='admin';page='usage';}
+ }
  restoreTransfers();
- const saved=setLocalAnalysis(analysisCloudEnabled);
+ const saved=role==='admin'||setLocalAnalysis(analysisCloudEnabled);
  render();
  if(!saved)toast('本次未能自动划入云贝，请稍后重试。');
 }

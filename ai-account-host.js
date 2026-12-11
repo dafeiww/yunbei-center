@@ -1,5 +1,6 @@
 /* The AI account exchanges whole Yunbei with the existing demo platform wallet. */
 (() => {
+  const LOW_YUNBEI_THRESHOLD = 50;
   const defaultAccount = () => ({reward:10000, paid:0, transfers:[], analysisEnabled:true});
   const account = () => state.aiCloudAccount || defaultAccount();
   const blocked = message => ({ok:false,message});
@@ -8,7 +9,59 @@
   const currentView = () => isAdmin()
     ? (activeTab==='admin'&&adminView==='token'?'admin':null)
     : (activeTab==='token'?'user':null);
-  let dialog, dialogContent, activeDialog;
+  let dialog, dialogContent, activeDialog, lowBanner;
+
+  function ensureLowBanner() {
+    if (lowBanner && lowBanner.isConnected) return lowBanner;
+    const anchor = document.getElementById('yb-ai-return');
+    if (!anchor || !anchor.parentNode) return null;
+    if (!document.getElementById('yb-low-yunbei-style')) {
+      const st = document.createElement('style');
+      st.id = 'yb-low-yunbei-style';
+      st.textContent = `
+        .yb-low-yunbei-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 16px;margin:0 0 15px;border:1px solid #f2c4ba;border-radius:11px;background:linear-gradient(90deg,#fff6f4 0%,#fff9f2 100%);color:#9e3927;font-size:13px;line-height:1.5;box-shadow:0 2px 8px rgba(185,68,45,.05)}
+        .yb-low-yunbei-banner[hidden]{display:none!important}
+        .yb-low-yunbei-main{display:flex;align-items:center;gap:10px;min-width:0}
+        .yb-low-yunbei-icon{width:26px;height:26px;border-radius:7px;background:#fee3de;color:#c8432e;display:grid;place-items:center;flex-shrink:0}
+        .yb-low-yunbei-icon svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+        .yb-low-yunbei-banner strong{font-weight:700;color:#922e1e;margin-right:4px}
+        .yb-low-yunbei-banner b{font-weight:700;color:#b43420;font-variant-numeric:tabular-nums}
+        .yb-low-yunbei-btn{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;padding:7px 14px;border-radius:7px;border:1px solid #d95b38;background:#d95b38;color:#fff;font-size:12.5px;font-weight:650;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(217,91,56,.2)}
+        .yb-low-yunbei-btn:hover{background:#c04a29;border-color:#c04a29}
+        @media(max-width:680px){.yb-low-yunbei-banner{flex-direction:column;align-items:stretch;gap:9px}.yb-low-yunbei-btn{align-self:flex-end}}
+      `;
+      document.head.append(st);
+    }
+    lowBanner = document.createElement('section');
+    lowBanner.id = 'yb-low-yunbei-banner';
+    lowBanner.className = 'yb-low-yunbei-banner';
+    lowBanner.setAttribute('role', 'status');
+    lowBanner.hidden = true;
+    anchor.after(lowBanner);
+    lowBanner.addEventListener('click', event => {
+      if (event.target.closest('[data-low-recharge]')) setTab('recharge');
+    });
+    return lowBanner;
+  }
+
+  function syncLowBanner() {
+    const banner = ensureLowBanner();
+    if (!banner) return;
+    const bal = Number(state?.balance ?? 0);
+    const shouldShow = !isAdmin() && activeTab !== 'token' && Number.isFinite(bal) && bal < LOW_YUNBEI_THRESHOLD;
+    banner.hidden = !shouldShow;
+    if (!shouldShow) return;
+    const formatted = bal.toLocaleString('zh-CN');
+    const onRecharge = activeTab === 'recharge';
+    banner.innerHTML =
+      '<div class="yb-low-yunbei-main">' +
+      '<span class="yb-low-yunbei-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 4.1a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v4.5M12 17h.01"/></svg></span>' +
+      '<div><strong>云贝低于 50 个提醒：</strong><span>当前可用通用云贝仅剩 <b>' + formatted + '</b> 个（低于 50 个），' +
+      (onRecharge ? '请选择下方充值档位及时补充云贝。' : '建议及时去充值以免影响权益兑换与使用。') +
+      '</span></div></div>' +
+      (onRecharge ? '' : '<button type="button" class="yb-low-yunbei-btn" data-low-recharge="1">去充值 &rsaquo;</button>');
+  }
+
   function closeAiDialog(frame,restoreFocus=true) {
     if(!activeDialog||(frame&&activeDialog.frame!==frame))return false;
     const closing=activeDialog;
@@ -67,6 +120,7 @@
     }
     const back=document.getElementById('yb-ai-return');
     if(back)back.hidden=!returnFromRecharge||isAdmin()||activeTab!=='recharge';
+    syncLowBanner();
   }
   function commitAccount(updates,refresh=false){
     const own=Object.entries(updates).map(([key])=>[key,Object.hasOwn(state,key),state[key]]);
@@ -157,4 +211,5 @@
   document.getElementById('yb-ai-return-link')?.addEventListener('click',()=>{
     returnFromRecharge=false;setTab('token');
   });
+  syncLowBanner();
 })();
