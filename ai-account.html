@@ -427,12 +427,13 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .account-view .ref-account-intro{margin:0 0 16px}
 .ref-account-intro h1{color:#172a42;font-size:27px;line-height:1.25;margin:0}
 
-.low-yunbei-float{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:115;display:flex;flex-direction:column;gap:10px;width:min(600px,calc(100% - 28px));pointer-events:none}
-.low-yunbei-float:empty{display:none}
-@keyframes lowNoticeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.low-yunbei-top-slot{display:block;width:100%;margin:0;padding:0}
+.low-yunbei-top-slot:empty{display:none}
+@keyframes lowNoticeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 @keyframes lowNoticeProgress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.low-yunbei-banner{position:relative;overflow:hidden;pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px 14px;margin:0;border:1px solid #e9c89f;border-radius:12px;background:linear-gradient(90deg,#fff9f1 0%,#ffffff 100%);color:#5f4631;font-size:13px;box-shadow:0 12px 30px rgba(45,32,18,.13),0 2px 8px rgba(198,125,52,.08);animation:lowNoticeIn .22s ease-out;transition:opacity .2s ease,transform .2s ease}
-.low-yunbei-banner.is-leaving{opacity:0;transform:translateY(-8px);pointer-events:none}
+.low-yunbei-banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:14px;max-height:150px;padding:11px 16px 13px;margin:0 0 12px;border:1px solid #e9c89f;border-radius:12px;background:linear-gradient(90deg,#fff9f1 0%,#ffffff 100%);color:#5f4631;font-size:13px;box-shadow:0 3px 10px rgba(198,125,52,.07);animation:lowNoticeIn .22s ease-out;transition:opacity .22s ease,transform .22s ease,max-height .24s ease,margin .24s ease,padding .24s ease,border-width .24s ease}
+.low-yunbei-banner.is-remount{animation:none}
+.low-yunbei-banner.is-leaving{opacity:0;max-height:0;margin-bottom:0;padding-top:0;padding-bottom:0;border-top-width:0;border-bottom-width:0;transform:translateY(-4px);pointer-events:none}
 .low-banner-timer{position:absolute;left:0;right:0;bottom:0;height:2.5px;background:#e5a55d;transform-origin:left center;animation:lowNoticeProgress 4.2s linear forwards}
 .low-yunbei-banner:hover .low-banner-timer{animation-play-state:paused}
 .low-yunbei-banner-main{display:flex;align-items:center;gap:10px;min-width:0;line-height:1.5}
@@ -446,7 +447,7 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .low-banner-close{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border-radius:7px;border:1px solid transparent;background:transparent;color:#9c7a5b;transition:.15s}
 .low-banner-close:hover{background:#fff1df;border-color:#ebd0b0;color:#7a4316}
 .low-banner-close .ico{width:14px;height:14px}
-.low-yunbei-banner.is-ai{border-color:#b2d7fa;background:linear-gradient(90deg,#f1f8ff 0%,#ffffff 100%);color:#2c4a6b;box-shadow:0 12px 30px rgba(18,45,78,.12),0 2px 8px rgba(21,119,219,.08)}
+.low-yunbei-banner.is-ai{border-color:#b2d7fa;background:linear-gradient(90deg,#f1f8ff 0%,#ffffff 100%);color:#2c4a6b;box-shadow:0 3px 10px rgba(21,119,219,.07)}
 .low-yunbei-banner.is-ai .low-banner-timer{background:#3b97ef}
 .low-yunbei-banner.is-ai .low-yunbei-banner-icon{background:linear-gradient(135deg,#e4f1ff,#d2e8ff);border-color:#b8daf9;color:#1675cc}
 .low-yunbei-banner.is-ai strong{color:#154b80}
@@ -758,7 +759,6 @@ html:has(#yb-ai-modal-shell[open]){overflow:hidden}
   <main><div class="content" id="content"></div></main>
 </div>
 <dialog id="yb-ai-modal-shell" aria-labelledby="modalTitle"><div class="yb-ai-dialog-content" id="modal"></div></dialog>
-<div class="low-yunbei-float" id="lowYunbeiFloat" aria-live="polite"></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1129,7 +1129,7 @@ function closeFloatingNotice(kind,immediate=false){
  if(!el)return;
  if(immediate){el.remove?.();return;}
  el.classList?.add('is-leaving');
- setTimeout(()=>el.remove?.(),200);
+ setTimeout(()=>el.remove?.(),240);
 }
 function actFromLowNotice(kind){
  closeFloatingNotice(kind,true);
@@ -1147,20 +1147,31 @@ function resumeFloatingNotice(kind){
  st.paused=false;st.startedAt=Date.now();
  st.timer=setTimeout(()=>closeFloatingNotice(kind),st.remaining);
 }
-function buildFloatingNoticeHtml(kind){
+function buildFloatingNoticeHtml(kind,durationMs=LOW_NOTICE_DURATION,paused=false,remount=false){
+ const timerStyle=' style="animation-duration:'+Math.max(400,Math.round(durationMs))+'ms;'+(paused?'animation-play-state:paused;':'')+'"';
+ const extraCls=remount?' is-remount':'';
  if(kind==='general'){
   const msg='<strong>通用云贝低于 50 云贝提醒：</strong><span>当前通用云贝仅剩 <b>'+money(current.general)+'</b> 云贝，请及时去充值。</span>';
-  return '<div class="low-yunbei-banner is-general" id="low-notice-general" role="alert" onmouseenter="pauseFloatingNotice(\'general\')" onmouseleave="resumeFloatingNotice(\'general\')"><div class="low-yunbei-banner-main"><span class="low-yunbei-banner-icon">'+icon('alert')+'</span><div>'+msg+'</div></div><div class="low-yunbei-banner-actions"><button type="button" class="btn small low-recharge-btn" onclick="actFromLowNotice(\'general\')">去充值 '+icon('chev')+'</button><button type="button" class="low-banner-close" aria-label="关闭通用云贝提醒" title="关闭" onclick="closeFloatingNotice(\'general\')">'+icon('close')+'</button></div><span class="low-banner-timer" aria-hidden="true"></span></div>';
+  return '<div class="low-yunbei-banner is-general'+extraCls+'" id="low-notice-general" role="alert" onmouseenter="pauseFloatingNotice(\'general\')" onmouseleave="resumeFloatingNotice(\'general\')"><div class="low-yunbei-banner-main"><span class="low-yunbei-banner-icon">'+icon('alert')+'</span><div>'+msg+'</div></div><div class="low-yunbei-banner-actions"><button type="button" class="btn small low-recharge-btn" onclick="actFromLowNotice(\'general\')">去充值 '+icon('chev')+'</button><button type="button" class="low-banner-close" aria-label="关闭通用云贝提醒" title="关闭" onclick="closeFloatingNotice(\'general\')">'+icon('close')+'</button></div><span class="low-banner-timer"'+timerStyle+' aria-hidden="true"></span></div>';
  }
  const msg='<strong>AI 专用账户低于 50 云贝提醒：</strong><span>当前 AI 专用账户仅剩 <b>'+money(current.ai)+'</b> 云贝，请及时去通用账户划入。</span>';
- return '<div class="low-yunbei-banner is-ai" id="low-notice-ai" role="alert" onmouseenter="pauseFloatingNotice(\'ai\')" onmouseleave="resumeFloatingNotice(\'ai\')"><div class="low-yunbei-banner-main"><span class="low-yunbei-banner-icon">'+icon('bell')+'</span><div>'+msg+'</div></div><div class="low-yunbei-banner-actions"><button type="button" class="btn small low-ai-in-btn" onclick="actFromLowNotice(\'ai\')">去划入 '+icon('arrow')+'</button><button type="button" class="low-banner-close" aria-label="关闭 AI 账户提醒" title="关闭" onclick="closeFloatingNotice(\'ai\')">'+icon('close')+'</button></div><span class="low-banner-timer" aria-hidden="true"></span></div>';
+ return '<div class="low-yunbei-banner is-ai'+extraCls+'" id="low-notice-ai" role="alert" onmouseenter="pauseFloatingNotice(\'ai\')" onmouseleave="resumeFloatingNotice(\'ai\')"><div class="low-yunbei-banner-main"><span class="low-yunbei-banner-icon">'+icon('bell')+'</span><div>'+msg+'</div></div><div class="low-yunbei-banner-actions"><button type="button" class="btn small low-ai-in-btn" onclick="actFromLowNotice(\'ai\')">去划入 '+icon('arrow')+'</button><button type="button" class="low-banner-close" aria-label="关闭 AI 账户提醒" title="关闭" onclick="closeFloatingNotice(\'ai\')">'+icon('close')+'</button></div><span class="low-banner-timer"'+timerStyle+' aria-hidden="true"></span></div>';
 }
 function spawnFloatingNotice(host,kind,valKey){
+ const prev=activeNoticeState[kind];
  const existing=document.getElementById('low-notice-'+kind);
- if(existing&&activeNoticeState[kind]?.valKey===valKey)return;
- if(existing)closeFloatingNotice(kind,true);
- host.insertAdjacentHTML?.('beforeend',buildFloatingNoticeHtml(kind));
- if(!host.insertAdjacentHTML)host.innerHTML+=buildFloatingNoticeHtml(kind);
+ if(prev&&prev.valKey===valKey){
+  if(existing)return;
+  const rem=prev.paused?prev.remaining:Math.max(400,prev.remaining-(Date.now()-prev.startedAt));
+  prev.remaining=rem;
+  if(!prev.paused){clearTimeout(prev.timer);prev.startedAt=Date.now();prev.timer=setTimeout(()=>closeFloatingNotice(kind),rem);}
+  const html=buildFloatingNoticeHtml(kind,rem,prev.paused,true);
+  if(host.insertAdjacentHTML)host.insertAdjacentHTML('beforeend',html);else host.innerHTML+=html;
+  return;
+ }
+ if(prev||existing)closeFloatingNotice(kind,true);
+ const html=buildFloatingNoticeHtml(kind,LOW_NOTICE_DURATION,false,false);
+ if(host.insertAdjacentHTML)host.insertAdjacentHTML('beforeend',html);else host.innerHTML+=html;
  activeNoticeState[kind]={valKey,remaining:LOW_NOTICE_DURATION,startedAt:Date.now(),paused:false,timer:setTimeout(()=>closeFloatingNotice(kind),LOW_NOTICE_DURATION)};
 }
 function syncLowYunbeiNotices(){
@@ -1378,13 +1389,14 @@ function userHome(){
  const aiCard='<section class="ai-wallet ref-ai-wallet'+(lowAi?' is-low':'')+'" aria-label="AI 专用账户"><div class="wallet-art-clip" aria-hidden="true"><div class="ai-watermark">'+aiCoin()+'</div></div><div class="ref-wallet-main"><div class="wallet-card-head"><div class="ai-wallet-title">'+aiCoin()+'<h2>AI 专用账户</h2>'+titleHelp('AI 专用账户说明','AI 服务按实际用量扣费，未消费的云贝可划回通用账户。')+'</div></div>'+
   '<div class="ref-balance"><div class="ai-balance-caption">当前可用余额</div><div class="ai-balance-display">'+money(current.ai)+'<small>云贝</small></div></div></div></section>';
  return '<div class="page-head account-page-intro ref-account-intro"><div><h1>AI 额度兑换</h1></div></div>'+
+ '<div class="low-yunbei-top-slot" id="lowYunbeiFloat" aria-live="polite"></div>'+
  '<div class="ref-wallets-row">'+generalCard+bridge+aiCard+'</div>'+
  '<section class="card analysis-card ref-analysis-card"><div class="analysis-card-main"><span class="analysis-card-symbol">'+icon('bell')+'</span><div><h2>账户低余额通知提醒</h2><p id="lowRemindTip">'+lowRemindTip()+'</p></div></div><label id="lowRemindLabel" class="analysis-check '+(lowRemindEnabled?'is-enabled':'')+'"><input type="checkbox" id="lowRemindOption" '+(lowRemindEnabled?'checked':'')+' aria-describedby="lowRemindTip" onchange="setLowRemind(this.checked)"><span class="check-name">低于 50 云贝页面通知提示</span><span id="lowRemindState" class="check-state">'+(lowRemindEnabled?'已开启':'未开启')+'</span></label></section>'+
  '<section class="card ref-home-records home-records" id="homeRecords" aria-label="账户流水">'+homeRecords()+'</section>';
 }
 function lowRemindTip(){
  return lowRemindEnabled
-  ?'通用云贝低于 50 云贝时页面浮动提示去充值；AI 专用账户低于 50 云贝时页面浮动提示去通用账户划入（约 4 秒自动消失，也可手动关闭）。'
+  ?'通用云贝低于 50 云贝时页面提示去充值；AI 专用账户低于 50 云贝时页面提示去通用账户划入。'
   :'已关闭；开启后，通用云贝低于 50 云贝提示去充值，AI 专用账户低于 50 云贝提示去通用账户划入。';
 }
 
