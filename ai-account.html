@@ -510,8 +510,9 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .ref-analysis-card .analysis-check input{width:16px;height:16px;accent-color:#d96b18}
 .ref-analysis-card .analysis-check .check-state{display:none}
 
-.transfer-totals-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:10px 17px;background:#f8fafd;border-bottom:1px solid #edf0f5;font-size:12px;color:#5d6e84}
-.transfer-totals-group{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.transfer-totals-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:10px 17px;background:linear-gradient(90deg,#f3f9ff 0%,#f9fbfe 100%);border-bottom:1px solid #dbe9f8;font-size:12px;color:#556880}
+.transfer-totals-group{display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap}
+.transfer-totals-right{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-left:auto}
 .transfer-total-item{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
 .transfer-total-item .dot{width:6px;height:6px;border-radius:50%;align-self:center;flex-shrink:0}
 .transfer-total-item .dot.in{background:#187acc}
@@ -519,13 +520,19 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .transfer-total-item .dot.net-zero{background:#94a3b8}
 .transfer-total-item .dot.spend{background:#64748b}
 .transfer-total-item b{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#24374e}
-.transfer-total-item b.in-val{color:#156fbe}
-.transfer-total-item b.out-val{color:#ad5714}
-.transfer-total-item b.net-pos{color:#156fbe}
-.transfer-total-item b.net-neg{color:#ad5714}
-.transfer-total-item small{font-size:11px;color:#8795a8;font-weight:400}
-.transfer-totals-divider{width:1px;height:12px;background:#dce3ec;align-self:center}
-.transfer-totals-scope{font-size:11px;font-weight:600;color:#526782;background:#eef3f9;border:1px solid #dde6f1;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.transfer-total-item b.in-val,.total-yunbei-pill b.in-val{color:#156fbe}
+.transfer-total-item b.out-val,.total-yunbei-pill b.out-val{color:#ad5714}
+.transfer-total-item b.net-pos,.total-yunbei-pill b.net-pos{color:#156fbe}
+.transfer-total-item b.net-neg,.total-yunbei-pill b.net-neg{color:#ad5714}
+.transfer-total-item small{font-size:11px;color:#8291a5;font-weight:400}
+.transfer-totals-divider{width:1px;height:12px;background:#d6e2ef;align-self:center}
+.transfer-totals-scope{font-size:11px;font-weight:650;color:#1668bc;background:#e6f2ff;border:1px solid #c6e0fa;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.total-yunbei-pill{display:inline-flex;align-items:baseline;gap:6px;padding:4px 10px;border-radius:7px;background:#fff;border:1px solid #d5e5f6;color:#41566f;font-size:12px;font-weight:600;box-shadow:0 1px 3px rgba(21,111,190,.06);white-space:nowrap}
+.total-yunbei-pill b{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:#20344c}
+.totals-action-btn{padding:3px 8px;border-radius:5px;border:1px solid #d7e2ee;background:#fff;color:#5a6c84;font-size:11.5px;font-weight:550;white-space:nowrap;transition:.15s}
+.totals-action-btn:hover{background:#f3f7fc;border-color:#bfd1e5;color:#243852}
+.totals-action-btn.is-update{background:#eaf4ff;border-color:#9bc9f5;color:#156ec4;font-weight:650}
+.totals-action-btn.is-update:hover{background:#dceeff;border-color:#78b6f2}
 
 .tag.blue,body.user-theme .tag.blue{padding:2px 8px;background:#eaf4ff;color:#156ec4;border:1px solid #d1e6fb}
 .tag.orange,body.user-theme .tag.orange{padding:2px 8px;background:#fff4e6;color:#ad5714;border:1px solid #f2d6b3}
@@ -536,10 +543,23 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .table-amount.amount-spend{color:#263650;font-weight:650}
 
 .ref-home-records{margin-top:15px;border-radius:13px}
-.ref-record-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 17px 0}
+.ref-record-head{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:13px 17px 2px}
+.ref-record-head-left{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;min-width:0}
 .ref-record-head h2{margin:0;color:#253a55;font-size:16px;font-weight:680}
-.ref-export{font-size:12px;padding:5px 10px}
-.ref-export .ico{width:14px;height:14px}
+.record-select-hint{font-size:12px;color:#8291a6}
+.record-selected-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;background:#eaf4ff;border:1px solid #c9e2fb;color:#1668bc;font-size:11.5px;font-weight:600}
+.record-selected-pill b{font-weight:700;font-variant-numeric:tabular-nums}
+.record-text-btn{padding:2px 4px;font-size:12px;font-weight:550;color:#1775cf;background:transparent;border:0;white-space:nowrap}
+.record-text-btn:hover{color:#105ca8;text-decoration:underline}
+.record-text-btn.is-muted{color:#77869c}
+.record-text-btn.is-muted:hover{color:#3d4e66}
+.ref-record-actions,.toolbar-actions{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ref-export,.ref-calc-btn{font-size:12px;padding:5px 11px}
+.ref-export .ico,.ref-calc-btn .ico{width:14px;height:14px}
+.btn.ref-calc-btn.is-ready{background:linear-gradient(135deg,#2292f3 0%,#1578dc 100%);border-color:#1474d5;color:#fff;box-shadow:0 2px 7px rgba(21,123,214,.20)}
+.btn.ref-calc-btn.is-ready:hover{background:linear-gradient(135deg,#1884e6 0%,#1068c4 100%);border-color:#0f63bb}
+.btn.ref-calc-btn.is-done{background:#eaf4ff;border-color:#a5cef7;color:#156ec4}
+.btn.ref-calc-btn.is-done:hover{background:#dfeeff;border-color:#85bef5}
 .ref-record-tabs{display:flex;align-items:stretch;gap:14px;padding:0 17px;min-height:37px;border-bottom:1px solid #edf0f5}
 .ref-record-tab{padding:7px 6px 6px;border-bottom:2px solid transparent;color:#65768d;font-size:12px;font-weight:550;white-space:nowrap}
 .ref-record-tab:hover,.ref-record-tab.active{color:#1675c7}
@@ -571,8 +591,8 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 @media(prefers-reduced-motion:reduce){.ref-home-records button,.ref-ai-wallet button,.ref-general-wallet button,.transfer-bridge button,.title-help-pop{transition:none}}
 
 
-/* Selection and time sorting are scoped to the administrator records. */
-.admin-detail-table th.admin-select-cell,.admin-detail-table td.admin-select-cell{padding-left:4px;padding-right:4px;text-align:center}
+/* Selection checkboxes and time sorting across user and administrator records. */
+.records-table th.admin-select-cell,.records-table td.admin-select-cell{padding-left:6px;padding-right:4px;text-align:center}
 .admin-record-checkbox{width:15px;height:15px;margin:0;vertical-align:middle;accent-color:var(--brand);cursor:pointer}
 .admin-record-checkbox:disabled{cursor:default;opacity:.5}
 .admin-detail-table .admin-time-inline{display:flex;align-items:baseline;column-gap:7px;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:0}
@@ -581,18 +601,18 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .admin-sort{display:inline-flex;align-items:center;gap:4px;padding:2px 0;text-align:left;color:var(--brand);font:inherit;white-space:nowrap}
 .admin-sort:hover{color:var(--brand-dark)}
 .admin-sort .ico{width:13px;height:13px}
-.admin-detail-table tbody tr.admin-selected td{background:#f2f5ff}
+.records-table tbody tr.admin-selected td{background:#f2f7ff}
 .admin-list-mobile-tools{display:none}
 @container (max-width:740px){
  .admin-list-mobile-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 13px 10px;font-size:12px;color:#64738a}
  .admin-list-mobile-tools label{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
- .admin-detail-table tbody tr td.admin-select-cell{grid-column:1/-1;padding-top:4px!important}
- .admin-detail-table tbody tr td.admin-select-cell::before{content:none}
- .admin-detail-table tbody tr td.admin-select-cell label{display:inline-flex;align-items:center;gap:7px;color:#64738a;font-size:11px;cursor:pointer}
+ .records-table tbody tr td.admin-select-cell{grid-column:1/-1;padding-top:4px!important}
+ .records-table tbody tr td.admin-select-cell::before{content:none}
+ .records-table tbody tr td.admin-select-cell label{display:inline-flex;align-items:center;gap:7px;color:#64738a;font-size:11px;cursor:pointer}
  .admin-detail-table .admin-time-inline{flex-wrap:wrap;row-gap:3px;white-space:normal}
  .admin-detail-table .admin-time-inline .table-meta{overflow-wrap:anywhere;white-space:normal;flex:auto}
 }
-@container (min-width:741px){.admin-detail-table .admin-row-select-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@container (min-width:741px){.records-table .admin-row-select-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 
 /* Embedded mode keeps the surrounding Yunbei Center navigation and recharge controls. */
 html.is-embedded,html.is-embedded body{background:transparent;min-height:0}
@@ -720,6 +740,7 @@ const paths={
  alert:'<path d="M10.3 4.1a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v4.5M12 17h.01"/>',
  search:'<circle cx="10.3" cy="10.3" r="5.8"/><path d="m15 15 5 5"/>',
  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',
+ sum:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7.5h8M8 12h3m2 0h3M8 16h3m2 0h3"/>',
  close:'<path d="m6 6 12 12M18 6 6 18"/>',
  check:'<path d="m5 12 5 5L20 7"/>',
  edit:'<path d="m5 16-1 5 5-1L20 9l-4-4L5 16zM14 7l4 4"/>',
@@ -835,8 +856,9 @@ function switchRole(next){if(next===role)return;role=next;page=next==='admin'?'u
 function navigate(next){if(!navs[role].some(([id])=>id===next))return;page=next;resetFilter();render();scrollAccountTop()}
 function navigateTransfers(){page='ledger';resetFilter();filter.type='transfer';render();scrollAccountTop()}
 let adminTimeOrder='descending';
-const adminSelectedIds=new Set();
-function resetFilter(){filter={search:'',type:'all'};adminTimeOrder='descending';adminSelectedIds.clear()}
+const homeSelectedIds=new Set(),ledgerSelectedIds=new Set(),adminSelectedIds=new Set();
+let homeCalcIds=null,ledgerCalcIds=null,adminCalcIds=null;
+function resetFilter(){filter={search:'',type:'all'};adminTimeOrder='descending';adminSelectedIds.clear();adminCalcIds=null;ledgerSelectedIds.clear();ledgerCalcIds=null}
 function render(){
  const item=navs[role].find(x=>x[0]===page);document.getElementById('nav').innerHTML=navs[role].map(n=>'<button class="nav-item '+(n[0]===page?'active':'')+'" aria-current="'+(n[0]===page?'page':'false')+'" title="'+n[1]+'" onclick="navigate(\''+n[0]+'\')">'+icon(n[2])+'<span>'+n[1]+'</span></button>').join('');
  document.getElementById('sideLabel').textContent=role==='user'?'个人中心':'记录查询';
@@ -845,13 +867,14 @@ function render(){
  document.getElementById('role-user').classList.toggle('active',role==='user');document.getElementById('role-admin').classList.toggle('active',role==='admin');
  document.getElementById('avatar').textContent=role==='user'?'林':'管';document.getElementById('accountName').textContent=role==='user'?'林一':'系统管理员';document.getElementById('accountRole').textContent=role==='user'?'个人账户':'财务 / 运营管理';
  let html=role==='admin'?usagePage():(page==='account'?userHome():ledgerPage());
- document.body.classList?.toggle('user-theme',role==='user');document.getElementById('content').classList.toggle('account-view',role==='user'&&page==='account');document.getElementById('content').innerHTML=html+footer();if(role==='admin')syncAdminSelection();
+ document.body.classList?.toggle('user-theme',role==='user');document.getElementById('content').classList.toggle('account-view',role==='user'&&page==='account');document.getElementById('content').innerHTML=html+footer();
+ if(role==='admin')syncAdminSelection();else if(page==='account')syncHomeCheckboxState();else syncLedgerCheckboxState();
 }
 
 
 function recordCell(label,body,cls=''){return '<td data-label="'+escapeHtml(label)+'"'+(cls?' class="'+cls+'"':'')+'>'+body+'</td>'}
-function recordTable(headers,widths,items,rowRenderer,kind){
- return '<div class="table-wrap records-wrap"><table class="records-table '+kind+'"><colgroup>'+widths.map(n=>'<col style="width:'+n+'%">').join('')+'</colgroup><thead><tr>'+headers.map(h=>'<th'+(h[1]?' class="'+h[1]+'"':'')+' scope="col"'+(h[2]?' '+h[2]:'')+'>'+h[0]+'</th>').join('')+'</tr></thead><tbody>'+(items.length?items.map(x=>'<tr>'+rowRenderer(x)+'</tr>').join(''):empty(headers.length))+'</tbody></table></div>';
+function recordTable(headers,widths,items,rowRenderer,kind,rowCls){
+ return '<div class="table-wrap records-wrap"><table class="records-table '+kind+'"><colgroup>'+widths.map(n=>'<col style="width:'+n+'%">').join('')+'</colgroup><thead><tr>'+headers.map(h=>'<th'+(h[1]?' class="'+h[1]+'"':'')+' scope="col"'+(h[2]?' '+h[2]:'')+'>'+h[0]+'</th>').join('')+'</tr></thead><tbody>'+(items.length?items.map(x=>'<tr'+(rowCls&&rowCls(x)?' class="'+rowCls(x)+'"':'')+'>'+rowRenderer(x)+'</tr>').join(''):empty(headers.length))+'</tbody></table></div>';
 }
 function recordMain(value,secondary){return '<span class="table-main">'+escapeHtml(value)+'</span>'+(secondary?'<span class="table-meta">'+escapeHtml(secondary)+'</span>':'')}
 function recordUser(id){return recordMain(person(id).name,id)}
@@ -889,13 +912,24 @@ function adminDetailTable(items){
    recordCell('状态',tag(recordStatus(x),'green'),'table-status')+
    recordCell('时间 / 流水号',adminTimeCell(x),'time-cell')+
    recordCell('操作',recordAction('详情',spend?'openUsage':'openLedger',x.id),'table-op');
- },'admin-detail-table');
+ },'admin-detail-table',x=>adminSelectedIds.has(x.id)?'admin-selected':'');
  const mobile='<div class="admin-list-mobile-tools"><label>'+adminSelectAllInput(items)+'<span>全选结果</span></label>'+adminSortButton(true)+'</div>';
  return table.replace('<table ',mobile+'<table ');
+}
+function sameIdSet(calcList,selectedSet){
+ if(!calcList||calcList.length!==selectedSet.size)return false;
+ return calcList.every(id=>selectedSet.has(id));
+}
+function calcButtonMeta(selectedSet,calcList){
+ const n=selectedSet.size,same=n>0&&sameIdSet(calcList,selectedSet);
+ const cls=n===0?'':same?' is-done':' is-ready';
+ const text=n===0?'合计':same?'已合计（'+n+'）':(calcList?'重新合计（'+n+'）':'合计（'+n+'）');
+ return {cls,text};
 }
 function syncAdminSelection(items=adminItems()){
  const ids=new Set(items.map(x=>x.id));
  for(const id of adminSelectedIds)if(!ids.has(id))adminSelectedIds.delete(id);
+ if(adminCalcIds){adminCalcIds=adminCalcIds.filter(id=>ids.has(id));if(!adminCalcIds.length)adminCalcIds=null;}
  const count=adminSelectedIds.size;
  document.querySelectorAll('[data-admin-select-all]').forEach(box=>{
   box.checked=count>0&&count===items.length;
@@ -907,20 +941,33 @@ function syncAdminSelection(items=adminItems()){
   box.closest('tr')?.classList.toggle('admin-selected',box.checked);
  });
  const countNode=document.getElementById('resultCount');
- if(countNode)countNode.textContent='共 '+items.length+' 条记录'+(count?' · 已选 '+count+' 条':'');
- const summaryNode=document.getElementById('adminSummaryBar');
- if(summaryNode){
-  const activeItems=count?items.filter(x=>adminSelectedIds.has(x.id)):items;
-  summaryNode.innerHTML=transferTotalsContent(activeItems,count?'已选 '+count+' 条合计':'当前筛选合计',true);
+ if(countNode)countNode.textContent='共 '+items.length+' 条记录'+(count?' · 已勾选 '+count+' 笔':'');
+ const calcBtn=document.getElementById('adminCalcBtn');
+ if(calcBtn){
+  const meta=calcButtonMeta(adminSelectedIds,adminCalcIds);
+  calcBtn.className='btn small ref-calc-btn'+meta.cls;
+  const lbl=document.getElementById('adminCalcLabel');if(lbl)lbl.textContent=meta.text;
+ }
+ const summaryWrap=document.getElementById('adminSummaryWrap');
+ if(summaryWrap){
+  const calcSet=adminCalcIds?new Set(adminCalcIds):null;
+  const calcItems=calcSet?items.filter(x=>calcSet.has(x.id)):[];
+  summaryWrap.innerHTML=calcItems.length?manualTotalsBar(calcItems,count,!sameIdSet(adminCalcIds,adminSelectedIds),'triggerAdminCalc()','closeAdminCalc()'):'';
  }
  const exportButton=document.getElementById('adminExport');
  if(exportButton){
   exportButton.disabled=items.length===0;
-  exportButton.classList.toggle('primary',count>0);
   const label=document.getElementById('adminExportLabel');
   if(label)label.textContent=count?'导出已选（'+count+'）':'导出筛选结果';
  }
 }
+function triggerAdminCalc(){
+ const items=adminItems();
+ if(!adminSelectedIds.size){toast('请先勾选需要合计的明细订单','info');return;}
+ adminCalcIds=[...adminSelectedIds];
+ syncAdminSelection(items);
+}
+function closeAdminCalc(){adminCalcIds=null;syncAdminSelection();}
 function updateAdminTable(){
  const items=adminItems(), wrap=document.getElementById('filteredTable');
  if(wrap)wrap.innerHTML=adminDetailTable(items);
@@ -948,31 +995,34 @@ function sortedLedger(items){return [...items].sort((a,b)=>b.time.localeCompare(
 
 const LOW_YUNBEI_THRESHOLD=50;
 function calcOrderTotals(items){
- let inSum=0,inCount=0,outSum=0,outCount=0,spendSum=0,spendCount=0;
+ let inSum=0,inCount=0,outSum=0,outCount=0,spendSum=0,spendCount=0,totalDelta=0;
  for(const x of items){
+  totalDelta=rounded(totalDelta+x.amount);
   if(x.type==='云贝划入'){inSum=rounded(inSum+Math.abs(x.amount));inCount++;}
   else if(x.type==='云贝划出'){outSum=rounded(outSum+Math.abs(x.amount));outCount++;}
   else if(x.type==='AI 调用扣费'){spendSum=rounded(spendSum+Math.abs(x.amount));spendCount++;}
  }
- return {inSum,inCount,outSum,outCount,netTransfer:rounded(inSum-outSum),spendSum,spendCount};
+ return {count:items.length,inSum,inCount,outSum,outCount,netTransfer:rounded(inSum-outSum),spendSum,spendCount,totalDelta};
 }
-function transferTotalsContent(items,scopeLabel='',showSpend=true){
- const t=calcOrderTotals(items);
- const netPrefix=t.netTransfer>0?'+':t.netTransfer<0?'−':'';
- const netDot=t.netTransfer>0?'in':t.netTransfer<0?'out':'net-zero';
- const netClass=t.netTransfer>0?'net-pos':t.netTransfer<0?'net-neg':'';
- return '<div class="transfer-totals-group">'+
-  (scopeLabel?'<span class="transfer-totals-scope">'+escapeHtml(scopeLabel)+'</span>':'')+
-  '<span class="transfer-total-item"><span class="dot in"></span>划入合计<b class="in-val">'+(t.inSum>0?'+':'')+money(t.inSum)+' 云贝</b><small>（'+t.inCount+' 笔）</small></span>'+
-  '<span class="transfer-totals-divider" aria-hidden="true"></span>'+
-  '<span class="transfer-total-item"><span class="dot out"></span>划出合计<b class="out-val">'+(t.outSum>0?'−':'')+money(t.outSum)+' 云贝</b><small>（'+t.outCount+' 笔）</small></span>'+
-  '<span class="transfer-totals-divider" aria-hidden="true"></span>'+
-  '<span class="transfer-total-item"><span class="dot '+netDot+'"></span>划拨净额<b class="'+netClass+'">'+netPrefix+money(Math.abs(t.netTransfer))+' 云贝</b></span>'+
-  '</div>'+
-  (showSpend?'<span class="transfer-total-item"><span class="dot spend"></span>AI 消费合计<b>'+(t.spendSum>0?'−':'')+money(t.spendSum)+' 云贝</b><small>（'+t.spendCount+' 笔）</small></span>':'');
-}
-function transferTotalsBar(items,id='',scopeLabel='',showSpend=true){
- return '<div class="transfer-totals-bar"'+(id?' id="'+id+'"':'')+' role="status" aria-label="订单划入划出合计">'+transferTotalsContent(items,scopeLabel,showSpend)+'</div>';
+function manualTotalsBar(calcItems,pendingCount,isDirty,onRecalc,onClose){
+ if(!calcItems||!calcItems.length)return '';
+ const t=calcOrderTotals(calcItems),parts=[];
+ if(t.inCount>0)parts.push('<span class="transfer-total-item"><span class="dot in"></span>划入合计<b class="in-val">+'+money(t.inSum)+' 云贝</b><small>（'+t.inCount+' 笔）</small></span>');
+ if(t.outCount>0)parts.push('<span class="transfer-total-item"><span class="dot out"></span>划出合计<b class="out-val">−'+money(t.outSum)+' 云贝</b><small>（'+t.outCount+' 笔）</small></span>');
+ if(t.spendCount>0)parts.push('<span class="transfer-total-item"><span class="dot spend"></span>AI 消费合计<b>−'+money(t.spendSum)+' 云贝</b><small>（'+t.spendCount+' 笔）</small></span>');
+ let totalLabel='总云贝净变动',totalVal='',totalCls='';
+ if(t.inCount>0&&!t.outCount&&!t.spendCount){totalLabel='划入总云贝';totalVal='+'+money(t.inSum)+' 云贝';totalCls='in-val';}
+ else if(t.outCount>0&&!t.inCount&&!t.spendCount){totalLabel='划出总云贝';totalVal='−'+money(t.outSum)+' 云贝';totalCls='out-val';}
+ else if(t.spendCount>0&&!t.inCount&&!t.outCount){totalLabel='消费总云贝';totalVal=money(t.spendSum)+' 云贝';totalCls='';}
+ else if(!t.spendCount){
+  const p=t.netTransfer>0?'+':t.netTransfer<0?'−':'';
+  totalLabel='划拨净额总云贝';totalVal=p+money(Math.abs(t.netTransfer))+' 云贝';totalCls=t.netTransfer>0?'net-pos':t.netTransfer<0?'net-neg':'';
+ }else{
+  const p=t.totalDelta>0?'+':t.totalDelta<0?'−':'';
+  totalLabel='合计净变动总云贝';totalVal=p+money(Math.abs(t.totalDelta))+' 云贝';totalCls=t.totalDelta>0?'net-pos':t.totalDelta<0?'net-neg':'';
+ }
+ const updateBtn=isDirty&&pendingCount>0?'<button type="button" class="totals-action-btn is-update" onclick="'+onRecalc+'">更新为已选 '+pendingCount+' 笔</button>':'';
+ return '<div class="transfer-totals-bar" role="status" aria-label="所选订单云贝合计"><div class="transfer-totals-group"><span class="transfer-totals-scope">已合计 '+t.count+' 笔订单</span>'+parts.join('<span class="transfer-totals-divider" aria-hidden="true"></span>')+'</div><div class="transfer-totals-right"><span class="total-yunbei-pill">'+totalLabel+'<b'+(totalCls?' class="'+totalCls+'"':'')+'>'+totalVal+'</b></span>'+updateBtn+'<button type="button" class="totals-action-btn" onclick="'+onClose+'">收起</button></div></div>';
 }
 function autoReplenishNeed(){
  if(current.ai>=LOW_YUNBEI_THRESHOLD)return 0;
@@ -1025,41 +1075,77 @@ function homeRecordPager(curr,totalPages){
  const btns=buildPageList(curr,totalPages).map(p=>p==='…'?'<span class="pager-ellipsis" aria-hidden="true">…</span>':'<button type="button" class="pager-btn'+(p===curr?' is-active':'')+'" onclick="setHomeRecordPage('+p+')" aria-label="第 '+p+' 页" aria-current="'+(p===curr?'page':'false')+'">'+p+'</button>').join('');
  return '<nav class="record-pager" aria-label="账户流水分页"><button type="button" class="pager-btn pager-nav" onclick="setHomeRecordPage('+(curr-1)+')" '+(curr<=1?'disabled':'')+' aria-label="上一页">上一页</button>'+btns+'<button type="button" class="pager-btn pager-nav" onclick="setHomeRecordPage('+(curr+1)+')" '+(curr>=totalPages?'disabled':'')+' aria-label="下一页">下一页</button></nav>';
 }
+function homePageSelectInput(items){
+ const checked=items.length>0&&items.every(x=>homeSelectedIds.has(x.id));
+ return '<input type="checkbox" class="admin-record-checkbox" id="homeSelectPageBox" aria-label="全选本页订单" onchange="toggleHomePageSelected(this.checked)" '+(checked?'checked ':'')+(items.length?'':'disabled')+'>';
+}
 function homeRecords(){
- const userAll=ledger.filter(x=>x.user===current.id);
  const filtered=homeRecordItems(),total=filtered.length;
+ const validIds=new Set(filtered.map(x=>x.id));
+ for(const id of homeSelectedIds)if(!validIds.has(id))homeSelectedIds.delete(id);
+ if(homeCalcIds){homeCalcIds=homeCalcIds.filter(id=>validIds.has(id));if(!homeCalcIds.length)homeCalcIds=null;}
  const totalPages=Math.max(1,Math.ceil(total/HOME_PAGE_SIZE));
  if(homeRecordPage>totalPages)homeRecordPage=totalPages;
  if(homeRecordPage<1)homeRecordPage=1;
  const start=(homeRecordPage-1)*HOME_PAGE_SIZE,items=filtered.slice(start,start+HOME_PAGE_SIZE);
- const summarySource=homeRecordFilter==='spend'?userAll:filtered;
- const scopeLabel=homeRecordFilter==='transfer'?'划入 / 划出订单合计':'全部订单合计';
+ const selectedCount=homeSelectedIds.size;
+ const calcMeta=calcButtonMeta(homeSelectedIds,homeCalcIds);
+ const calcSet=homeCalcIds?new Set(homeCalcIds):null;
+ const calcItems=calcSet?filtered.filter(x=>calcSet.has(x.id)):[];
  const tabs=[['all','全部记录'],['spend','AI 消费'],['transfer','划入 / 划出']];
- const heads=[['业务类型'],['说明'],['时间'],['云贝变动','num'],['操作','table-op']];
- const countText=total?'显示第 '+(start+1)+'–'+(start+items.length)+' 条 · 共 '+total+' 条':'共 0 条记录';
- return '<div class="ref-record-head"><h2>账户流水</h2><button class="btn small ref-export" onclick="exportHomeRecords()">'+icon('download')+' 导出</button></div>'+
+ const heads=[[homePageSelectInput(items),'admin-select-cell'],['业务类型'],['说明'],['时间'],['云贝变动','num'],['操作','table-op']];
+ const countText=total?'显示第 '+(start+1)+'–'+(start+items.length)+' 条 · 共 '+total+' 条'+(selectedCount?'（已勾选 '+selectedCount+' 笔）':''):'共 0 条记录';
+ const selectStatus=selectedCount
+  ?'<span class="record-selected-pill">已勾选 <b>'+selectedCount+'</b> 笔</span>'+(selectedCount<total?'<button type="button" class="record-text-btn" onclick="selectAllHomeFiltered()">全选全部 '+total+' 笔</button>':'')+'<button type="button" class="record-text-btn is-muted" onclick="clearHomeSelection()">清空</button>'
+  :'<span class="record-select-hint">勾选订单后点击「合计」可汇总云贝</span>'+(total?'<button type="button" class="record-text-btn" onclick="selectAllHomeFiltered()">全选（'+total+'）</button>':'');
+ return '<div class="ref-record-head"><div class="ref-record-head-left"><h2>账户流水</h2>'+selectStatus+'</div><div class="ref-record-actions"><button type="button" class="btn small ref-calc-btn'+calcMeta.cls+'" onclick="triggerHomeCalc()">'+icon('sum')+' '+calcMeta.text+'</button><button type="button" class="btn small ref-export" onclick="exportHomeRecords()">'+icon('download')+' '+(selectedCount?'导出已选（'+selectedCount+'）':'导出')+'</button></div></div>'+
  '<div class="ref-record-tabs" role="group" aria-label="按业务类型查看记录">'+tabs.map(([value,label])=>'<button class="ref-record-tab '+(homeRecordFilter===value?'active':'')+'" aria-pressed="'+(homeRecordFilter===value)+'" onclick="setHomeRecordFilter(\''+value+'\')">'+label+'</button>').join('')+'</div>'+
- transferTotalsBar(summarySource,'homeSummaryBar',scopeLabel,homeRecordFilter!=='transfer')+
- recordTable(heads,[20,31,23,15,11],items,x=>{
+ manualTotalsBar(calcItems,selectedCount,!sameIdSet(homeCalcIds,homeSelectedIds),'triggerHomeCalc()','closeHomeCalc()')+
+ recordTable(heads,[5,19,29,22,15,10],items,x=>{
   const spend=x.type==='AI 调用扣费', incoming=x.type==='云贝划入', typeCls=spend?'is-usage':incoming?'is-in':'is-out';
   const typeIco=spend?icon('spark'):incoming?icon('arrow'):'<span class="ico-reverse">'+icon('arrow')+'</span>';
-  return recordCell('业务类型','<span class="ref-record-type '+typeCls+'"><span class="ref-type-icon '+typeCls+'">'+typeIco+'</span><strong>'+(spend?'AI 消费':x.type)+'</strong></span>','record-type')+
+  const checked=homeSelectedIds.has(x.id);
+  return recordCell('选择','<label><input type="checkbox" class="admin-record-checkbox" data-home-record-id="'+escapeHtml(x.id)+'" aria-label="选择订单 '+escapeHtml(x.id)+'" onchange="toggleHomeRowSelected(this.dataset.homeRecordId,this.checked)" '+(checked?'checked':'')+'><span class="admin-row-select-text" aria-hidden="true">选择此订单</span></label>','admin-select-cell')+
+   recordCell('业务类型','<span class="ref-record-type '+typeCls+'"><span class="ref-type-icon '+typeCls+'">'+typeIco+'</span><strong>'+(spend?'AI 消费':x.type)+'</strong></span>','record-type')+
    recordCell('说明',recordMain(spend?x.note:x.note.replace('AI 专用账户','AI 账户'),''))+
    recordCell('时间',recordTime(x,false),'time-cell')+
    recordCell('云贝变动',(incoming?'+':'−')+money(Math.abs(x.amount)),'num table-amount '+amountClass(x))+
    recordCell('操作',recordAction('详情',spend?'openUsage':'openLedger',x.id),'table-op');
- },'ref-home-table')+
+ },'ref-home-table',x=>homeSelectedIds.has(x.id)?'admin-selected':'')+
  '<div class="table-foot ref-record-foot"><span aria-live="polite">'+countText+'</span>'+homeRecordPager(homeRecordPage,totalPages)+'</div>';
 }
+function refreshHomeRecords(){const box=document.getElementById('homeRecords');if(box){box.innerHTML=homeRecords();syncHomeCheckboxState();}}
+function syncHomeCheckboxState(){
+ const box=document.getElementById('homeSelectPageBox');if(!box)return;
+ const filtered=homeRecordItems(),start=(homeRecordPage-1)*HOME_PAGE_SIZE,items=filtered.slice(start,start+HOME_PAGE_SIZE);
+ const checkedCount=items.filter(x=>homeSelectedIds.has(x.id)).length;
+ box.checked=items.length>0&&checkedCount===items.length;
+ box.indeterminate=checkedCount>0&&checkedCount<items.length;
+}
+function toggleHomeRowSelected(id,checked){if(checked)homeSelectedIds.add(id);else homeSelectedIds.delete(id);refreshHomeRecords()}
+function toggleHomePageSelected(checked){
+ const filtered=homeRecordItems(),start=(homeRecordPage-1)*HOME_PAGE_SIZE,items=filtered.slice(start,start+HOME_PAGE_SIZE);
+ for(const x of items){if(checked)homeSelectedIds.add(x.id);else homeSelectedIds.delete(x.id);}
+ refreshHomeRecords();
+}
+function selectAllHomeFiltered(){homeRecordItems().forEach(x=>homeSelectedIds.add(x.id));refreshHomeRecords()}
+function clearHomeSelection(){homeSelectedIds.clear();homeCalcIds=null;refreshHomeRecords()}
+function triggerHomeCalc(){
+ if(!homeSelectedIds.size){toast('请先勾选需要合计的流水订单','info');return;}
+ homeCalcIds=[...homeSelectedIds];
+ refreshHomeRecords();
+}
+function closeHomeCalc(){homeCalcIds=null;refreshHomeRecords()}
 function exportHomeRecords(){
- const rows=[['流水号','时间','业务类型','云贝变动','AI 账户余额（前）','AI 账户余额（后）','通用账户余额（前）','通用账户余额（后）','说明'],...homeRecordItems().map(x=>[x.id,x.time,x.type==='AI 调用扣费'?'AI 消费':x.type,x.amount,x.before,x.after,x.generalBefore??'',x.generalAfter??'',x.note])];
+ const all=homeRecordItems(),exportItems=homeSelectedIds.size?all.filter(x=>homeSelectedIds.has(x.id)):all;
+ const rows=[['流水号','时间','业务类型','云贝变动','AI 账户余额（前）','AI 账户余额（后）','通用账户余额（前）','通用账户余额（后）','说明'],...exportItems.map(x=>[x.id,x.time,x.type==='AI 调用扣费'?'AI 消费':x.type,x.amount,x.before,x.after,x.generalBefore??'',x.generalAfter??'',x.note])];
  const csv='\uFEFF'+rows.map(row=>row.map(cell=>'"'+String(cell).replace(/"/g,'""')+'"').join(',')).join('\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
  const a=document.createElement('a');a.href=url;a.download='AI账户流水.csv';a.click();
- setTimeout(()=>URL.revokeObjectURL(url),500);toast('已导出 AI 账户流水');
+ setTimeout(()=>URL.revokeObjectURL(url),500);toast(homeSelectedIds.size?'已导出所选 '+exportItems.length+' 笔流水':'已导出 AI 账户流水');
 }
-function setHomeRecordFilter(value){if(!['all','spend','transfer'].includes(value))return;homeRecordFilter=value;homeRecordPage=1;const box=document.getElementById('homeRecords');if(box)box.innerHTML=homeRecords()}
-function setHomeRecordPage(next){const total=homeRecordItems().length,pages=Math.max(1,Math.ceil(total/HOME_PAGE_SIZE)),target=Math.min(pages,Math.max(1,Number(next)||1));if(target===homeRecordPage)return;homeRecordPage=target;const box=document.getElementById('homeRecords');if(box)box.innerHTML=homeRecords()}
+function setHomeRecordFilter(value){if(!['all','spend','transfer'].includes(value))return;homeRecordFilter=value;homeRecordPage=1;homeSelectedIds.clear();homeCalcIds=null;refreshHomeRecords()}
+function setHomeRecordPage(next){const total=homeRecordItems().length,pages=Math.max(1,Math.ceil(total/HOME_PAGE_SIZE)),target=Math.min(pages,Math.max(1,Number(next)||1));if(target===homeRecordPage)return;homeRecordPage=target;refreshHomeRecords()}
 function saveLocalAccount(transfers,remindEnabled){
  try{
   if(typeof localStorage!=='undefined')localStorage.setItem(localTransferKey,JSON.stringify({transfers,lowRemindEnabled:remindEnabled}));
@@ -1102,10 +1188,14 @@ function restoreTransfers(){
 
 
 
+function ledgerSelectAllInput(items){
+ const checked=items.length>0&&items.every(x=>ledgerSelectedIds.has(x.id));
+ return '<input type="checkbox" class="admin-record-checkbox" id="ledgerSelectAllBox" aria-label="全选当前流水" onchange="toggleLedgerAllSelected(this.checked)" '+(checked?'checked ':'')+(items.length?'':'disabled')+'>';
+}
 function ledgerTable(items,admin=false){
- const headers=[...(admin?[['用户']]:[]),['业务类型'],['变动云贝','num'],['变动前余额','num'],['变动后余额','num'],['时间 / 流水号'],['操作','table-op']];
- const widths=admin?[11,16,13,13,13,25,9]:[19,15,16,16,23,11];
- return recordTable(headers,widths,items,x=>(admin?recordCell('用户',recordUser(x.user)):'')+recordCell('业务类型',tag(x.type,typeTagKind(x))+(x.type==='AI 调用扣费'?'<span class="table-meta">'+escapeHtml(x.note)+'</span>':''),'record-type')+recordCell('变动云贝',(x.amount>0?'+':'−')+money(Math.abs(x.amount)),'num table-amount '+amountClass(x))+recordCell('变动前余额',money(x.before),'num table-amount')+recordCell('变动后余额',money(x.after),'num table-amount strong')+recordCell('时间 / 流水号',recordTime(x,true),'time-cell')+recordCell('操作',recordAction(x.type==='AI 调用扣费'?'消费详情':'查看',x.type==='AI 调用扣费'?'openUsage':'openLedger',x.id),'table-op'),'ledger-table');
+ const headers=[[ledgerSelectAllInput(items),'admin-select-cell'],...(admin?[['用户']]:[]),['业务类型'],['变动云贝','num'],['变动前余额','num'],['变动后余额','num'],['时间 / 流水号'],['操作','table-op']];
+ const widths=admin?[5,10,15,12,12,12,25,9]:[5,18,14,15,15,23,10];
+ return recordTable(headers,widths,items,x=>recordCell('选择','<label><input type="checkbox" class="admin-record-checkbox" data-ledger-record-id="'+escapeHtml(x.id)+'" aria-label="选择流水 '+escapeHtml(x.id)+'" onchange="toggleLedgerRowSelected(this.dataset.ledgerRecordId,this.checked)" '+(ledgerSelectedIds.has(x.id)?'checked':'')+'><span class="admin-row-select-text" aria-hidden="true">选择此订单</span></label>','admin-select-cell')+(admin?recordCell('用户',recordUser(x.user)):'')+recordCell('业务类型',tag(x.type,typeTagKind(x))+(x.type==='AI 调用扣费'?'<span class="table-meta">'+escapeHtml(x.note)+'</span>':''),'record-type')+recordCell('变动云贝',(x.amount>0?'+':'−')+money(Math.abs(x.amount)),'num table-amount '+amountClass(x))+recordCell('变动前余额',money(x.before),'num table-amount')+recordCell('变动后余额',money(x.after),'num table-amount strong')+recordCell('时间 / 流水号',recordTime(x,true),'time-cell')+recordCell('操作',recordAction(x.type==='AI 调用扣费'?'消费详情':'查看',x.type==='AI 调用扣费'?'openUsage':'openLedger',x.id),'table-op'),'ledger-table',x=>ledgerSelectedIds.has(x.id)?'admin-selected':'');
 }
 function aiCoin(){return '<span class="ai-coin-svg yunbei-coin" aria-hidden="true"></span>'}
 
@@ -1156,11 +1246,11 @@ function typeFilter(){
  return '<select class="field" aria-label="筛选业务类型" onchange="changeFilter(\'type\',this.value)">'+options.map(([value,label])=>'<option value="'+value+'"'+(filter.type===value?' selected':'')+'>'+label+'</option>').join('')+'</select>';
 }
 function usagePage(){
- const items=adminItems();
+ const items=adminItems(),meta=calcButtonMeta(adminSelectedIds,adminCalcIds);
  return pageHead('用户 AI 明细','在同一页查看各用户的 AI 消费、云贝划入和划出。')+
- '<section class="card">'+cardHead('明细记录','金额以 AI 账户为准：划入为增加，划出和消费为扣减。')+
- '<div class="toolbar"><div class="filters">'+searchBox('搜索用户、模型或流水号')+typeFilter()+'</div><button class="btn small" id="adminExport" onclick="exportData(\'usage\')">'+icon('download')+' <span id="adminExportLabel">导出筛选结果</span></button></div>'+
- transferTotalsBar(items,'adminSummaryBar','当前筛选合计',true)+
+ '<section class="card">'+cardHead('明细记录','勾选订单后点击「合计」可汇总所选划入、划出与 AI 消费云贝。')+
+ '<div class="toolbar"><div class="filters">'+searchBox('搜索用户、模型或流水号')+typeFilter()+'</div><div class="toolbar-actions"><button type="button" class="btn small ref-calc-btn'+meta.cls+'" id="adminCalcBtn" onclick="triggerAdminCalc()">'+icon('sum')+' <span id="adminCalcLabel">'+meta.text+'</span></button><button class="btn small" id="adminExport" onclick="exportData(\'usage\')">'+icon('download')+' <span id="adminExportLabel">导出筛选结果</span></button></div></div>'+
+ '<div id="adminSummaryWrap"></div>'+
  '<div id="filteredTable">'+adminDetailTable(items)+'</div><div class="table-foot"><span id="resultCount" aria-live="polite">共 '+items.length+' 条记录</span><span>金额单位：云贝</span></div></section>';
 }
 
@@ -1178,11 +1268,43 @@ function filteredLedger(){
  ));
 }
 
+function syncLedgerCheckboxState(items=filteredLedger()){
+ const validIds=new Set(items.map(x=>x.id));
+ for(const id of ledgerSelectedIds)if(!validIds.has(id))ledgerSelectedIds.delete(id);
+ if(ledgerCalcIds){ledgerCalcIds=ledgerCalcIds.filter(id=>validIds.has(id));if(!ledgerCalcIds.length)ledgerCalcIds=null;}
+ const count=ledgerSelectedIds.size;
+ const allBox=document.getElementById('ledgerSelectAllBox');
+ if(allBox){allBox.checked=items.length>0&&count===items.length;allBox.indeterminate=count>0&&count<items.length;allBox.disabled=items.length===0;}
+ document.querySelectorAll('[data-ledger-record-id]').forEach(box=>{
+  box.checked=ledgerSelectedIds.has(box.dataset.ledgerRecordId);
+  box.closest('tr')?.classList.toggle('admin-selected',box.checked);
+ });
+ const countNode=document.getElementById('resultCount');
+ if(countNode)countNode.textContent='共 '+items.length+' 条记录'+(count?' · 已勾选 '+count+' 笔':'');
+ const calcBtn=document.getElementById('ledgerCalcBtn');
+ if(calcBtn){
+  const meta=calcButtonMeta(ledgerSelectedIds,ledgerCalcIds);
+  calcBtn.className='btn small ref-calc-btn'+meta.cls;
+  const lbl=document.getElementById('ledgerCalcLabel');if(lbl)lbl.textContent=meta.text;
+ }
+ const expLbl=document.getElementById('ledgerExportLabel');
+ if(expLbl)expLbl.textContent=count?'导出已选（'+count+'）':'导出流水';
+ const wrap=document.getElementById('ledgerSummaryWrap');
+ if(wrap){
+  const calcSet=ledgerCalcIds?new Set(ledgerCalcIds):null;
+  const calcItems=calcSet?items.filter(x=>calcSet.has(x.id)):[];
+  wrap.innerHTML=calcItems.length?manualTotalsBar(calcItems,count,!sameIdSet(ledgerCalcIds,ledgerSelectedIds),'triggerLedgerCalc()','closeLedgerCalc()'):'';
+ }
+}
+function toggleLedgerRowSelected(id,checked){if(checked)ledgerSelectedIds.add(id);else ledgerSelectedIds.delete(id);syncLedgerCheckboxState()}
+function toggleLedgerAllSelected(checked){ledgerSelectedIds.clear();if(checked)filteredLedger().forEach(x=>ledgerSelectedIds.add(x.id));syncLedgerCheckboxState()}
+function triggerLedgerCalc(){if(!ledgerSelectedIds.size){toast('请先勾选需要合计的流水订单','info');return;}ledgerCalcIds=[...ledgerSelectedIds];syncLedgerCheckboxState()}
+function closeLedgerCalc(){ledgerCalcIds=null;syncLedgerCheckboxState()}
 function ledgerPage(){
- const items=filteredLedger();
+ const items=filteredLedger(),meta=calcButtonMeta(ledgerSelectedIds,ledgerCalcIds);
  return pageHead('账户流水','查看每笔云贝划入、划出及 AI 实际扣费。')+
- '<section class="card">'+cardHead('账户记录','消费详情中可查看模型和 Token 用量。')+'<div class="toolbar"><div class="filters">'+searchBox('搜索流水号或模型')+typeFilter()+'</div><button class="btn small" onclick="exportData(\'ledger\')">'+icon('download')+' 导出流水</button></div>'+
- transferTotalsBar(items,'ledgerSummaryBar','当前筛选合计',filter.type!=='transfer'&&filter.type!=='in'&&filter.type!=='out')+
+ '<section class="card">'+cardHead('账户记录','勾选订单后点击「合计」可汇总云贝；消费详情可查看模型和 Token 用量。')+'<div class="toolbar"><div class="filters">'+searchBox('搜索流水号或模型')+typeFilter()+'</div><div class="toolbar-actions"><button type="button" class="btn small ref-calc-btn'+meta.cls+'" id="ledgerCalcBtn" onclick="triggerLedgerCalc()">'+icon('sum')+' <span id="ledgerCalcLabel">'+meta.text+'</span></button><button class="btn small" onclick="exportData(\'ledger\')">'+icon('download')+' <span id="ledgerExportLabel">导出流水</span></button></div></div>'+
+ '<div id="ledgerSummaryWrap"></div>'+
  '<div id="filteredTable">'+ledgerTable(items)+'</div><div class="table-foot"><span id="resultCount">共 '+items.length+' 条记录</span><span>金额单位：云贝</span></div></section>';
 }
 function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
@@ -1194,9 +1316,7 @@ function changeFilter(key,value,live=false){
  if(live){
   const items=filteredLedger();
   document.getElementById('filteredTable').innerHTML=ledgerTable(items);
-  document.getElementById('resultCount').textContent='共 '+items.length+' 条记录';
-  const summaryNode=document.getElementById('ledgerSummaryBar');
-  if(summaryNode)summaryNode.innerHTML=transferTotalsContent(items,'当前筛选合计',filter.type!=='transfer'&&filter.type!=='in'&&filter.type!=='out');
+  syncLedgerCheckboxState(items);
  }else{render()}
 }
 
@@ -1350,12 +1470,13 @@ function openLedger(id){
 
 
 
-function toast(message){const el=document.getElementById('toast');el.innerHTML=icon('check')+escapeHtml(message);el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
+function toast(message,ico='check'){const el=document.getElementById('toast');el.innerHTML=icon(ico)+escapeHtml(message);el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
 
 
 function exportData(kind){
  const admin=kind==='usage',filtered=admin?adminItems():filteredLedger();
- const selected=admin?filtered.filter(x=>adminSelectedIds.has(x.id)):[];
+ const selSet=admin?adminSelectedIds:ledgerSelectedIds;
+ const selected=filtered.filter(x=>selSet.has(x.id));
  const items=selected.length?selected:filtered;
  if(admin&&!items.length)return;
  const ids=items.map(x=>[x.id,x.time,person(x.user).name]);
