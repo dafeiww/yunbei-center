@@ -1,6 +1,6 @@
 /* The AI account exchanges whole Yunbei with the existing demo platform wallet. */
 (() => {
-  const ASSET_VERSION = '20261212n';
+  const ASSET_VERSION = '20261212o';
   const LOW_AI_THRESHOLD = 50;
   const defaultAccount = () => ({reward:10000, paid:0, transfers:[], lowRemindEnabled:true});
   const account = () => state.aiCloudAccount || defaultAccount();
@@ -37,7 +37,7 @@
       const st = document.createElement('style');
       st.id = 'yb-global-right-notify-style';
       st.textContent = `
-        .yb-global-right-notify{position:fixed;top:14px;right:16px;left:auto;z-index:88;display:flex;flex-direction:column;gap:8px;width:min(344px,calc(100vw - 28px));pointer-events:none;font:12px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+        .yb-global-right-notify{position:fixed;top:calc(var(--yb-platform-height,68px) + 12px);right:20px;left:auto;z-index:88;display:flex;flex-direction:column;gap:8px;width:min(372px,calc(100vw - 32px));pointer-events:none;font:12px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
         .yb-global-right-notify:empty{display:none}
         @keyframes ybGlobalRightIn{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
         .yb-gn-card{position:relative;overflow:hidden;pointer-events:auto;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;max-height:140px;padding:11px 12px 11px 13px;margin:0;border:1px solid #ead0ae;border-left:3.5px solid #e09143;border-radius:11px;background:linear-gradient(96deg,#fffaf3 0%,#ffffff 62%);color:#5f4631;box-shadow:0 10px 28px rgba(28,38,54,.15),0 2px 6px rgba(198,125,52,.08);animation:ybGlobalRightIn .22s cubic-bezier(.22,1,.36,1);transition:opacity .2s ease,transform .2s ease,max-height .22s ease,padding .22s ease,border-width .22s ease}
