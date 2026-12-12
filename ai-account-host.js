@@ -1,6 +1,7 @@
 /* The AI account exchanges whole Yunbei with the existing demo platform wallet. */
 (() => {
-  const ASSET_VERSION = '20261211e';
+  const ASSET_VERSION = '20261212b';
+  const LOW_AI_THRESHOLD = 50;
   const defaultAccount = () => ({reward:10000, paid:0, transfers:[], lowRemindEnabled:true});
   const account = () => state.aiCloudAccount || defaultAccount();
   const blocked = message => ({ok:false,message});
@@ -11,7 +12,6 @@
     : (activeTab==='token'?'user':null);
   let dialog, dialogContent, activeDialog;
 
-  // Cleanly undo the legacy one-time auto-sweep if no manual transfers occurred after it
   function migrateLegacyAutoSweep() {
     const a = state?.aiCloudAccount;
     if (!a || a.migratedLowRemindV1) return;
@@ -109,7 +109,7 @@
   function usableWallet(wallet){
     return wallet&&[wallet.paid,wallet.reward,wallet.paid+wallet.reward].every(n=>Number.isSafeInteger(n)&&n>=0);
   }
-  function transferYunbei(direction,amount,settings={}){
+  function transferYunbei(direction,amount,settings={},customNote=''){
     if(!['in','out'].includes(direction)||!Number.isSafeInteger(amount)||amount<=0)return blocked('请输入大于 0 的整数云贝。');
     const a=account(), isIn=direction==='in', source=isIn?state.wallet:a;
     if(!usableWallet(state.wallet)||!usableWallet(a)||state.wallet.paid+state.wallet.reward!==state.balance)
@@ -122,25 +122,39 @@
     const balance=wallet.reward+wallet.paid,ai=next.reward+next.paid;
     if(![balance,ai].every(n=>Number.isSafeInteger(n)&&n>=0))return blocked('划拨金额超出可用范围。');
     const created=nowIso(), id=uid('AI');
-    const directionText=isIn?'通用账户 → AI 专用账户':'AI 专用账户 → 通用账户';
+    const directionText=customNote||(isIn?'通用账户 → AI 专用账户':'AI 专用账户 → 通用账户');
     const entry={id,user:'U1001',time:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(created)).replace(',',''),
       type:isIn?'云贝划入':'云贝划出',amount:sign*amount,before:a.reward+a.paid,after:ai,generalBefore:state.balance,generalAfter:balance,note:directionText};
     next.transfers=[entry,...a.transfers];
-    const ledger=[{id:uid('L'),label:isIn?'云贝划入 AI 专用账户':'云贝从 AI 专用账户划回',delta:-sign*amount,balance,created,orderId:id,source:'ai-transfer',category:'AI 账户划拨'},...state.ledger];
+    const ledger=[{id:uid('L'),label:customNote?(isIn?'自动补充 AI 专用账户':'云贝从 AI 专用账户划回'):(isIn?'云贝划入 AI 专用账户':'云贝从 AI 专用账户划回'),delta:-sign*amount,balance,created,orderId:id,source:'ai-transfer',category:'AI 账户划拨'},...state.ledger];
     if(!commitAccount({wallet,balance,aiCloudAccount:next,ledger},true))
       return blocked('浏览器未能保存，这笔划拨没有生效。');
-    return {ok:true,entry:{...entry}};
+    return {ok:true,moved:amount,entry:{...entry}};
   }
   function transfer(direction,amount){
     if(isAdmin())return blocked('管理员仅可查看账务记录。');
     return transferYunbei(direction,amount);
   }
+  function autoReplenish() {
+    if(isAdmin())return {ok:true,moved:0};
+    const a=account();
+    if(a.lowRemindEnabled===false)return {ok:true,moved:0};
+    if(!usableWallet(state.wallet)||!usableWallet(a)||state.wallet.paid+state.wallet.reward!==state.balance)return {ok:false,moved:0};
+    const aiBal=a.reward+a.paid;
+    if(aiBal>=LOW_AI_THRESHOLD||state.balance<=0)return {ok:true,moved:0};
+    const needed=Math.ceil(LOW_AI_THRESHOLD-aiBal);
+    const moveAmt=Math.min(state.balance,needed);
+    if(moveAmt<=0)return {ok:true,moved:0};
+    return transferYunbei('in',moveAmt,{lowRemindEnabled:true,migratedLowRemindV1:true},'自动补充（AI 专用账户低于 50 云贝）');
+  }
   function setLowRemind(checked) {
     if(isAdmin()||typeof checked!=='boolean')return false;
     const a=account();
-    return commitAccount({aiCloudAccount:{...a,lowRemindEnabled:checked,migratedLowRemindV1:true}});
+    const ok=commitAccount({aiCloudAccount:{...a,lowRemindEnabled:checked,migratedLowRemindV1:true}});
+    if(ok&&checked)autoReplenish();
+    return ok;
   }
-  function ensureAnalysisAllocation(){return true;}
+  function ensureAnalysisAllocation(){return autoReplenish().ok;}
   function recharge(){if(!isAdmin()){returnFromRecharge=true;setTab('recharge');}}
   function resize(frame,height){
     if(!Object.values(mounts).includes(frame?.id)||document.getElementById(frame.id)!==frame||!Number.isFinite(height))return;
@@ -148,7 +162,7 @@
   }
   function scrollFrame(frame){if(Object.values(mounts).includes(frame?.id))frame.scrollIntoView({block:'start'});}
   migrateLegacyAutoSweep();
-  window.YunbeiAiAccountHost=Object.freeze({snapshot,transfer,setLowRemind,setAnalysis:setLowRemind,ensureAnalysisAllocation,recharge,resize,scrollFrame,openAiDialog,closeAiDialog});
+  window.YunbeiAiAccountHost=Object.freeze({snapshot,transfer,autoReplenish,setLowRemind,setAnalysis:setLowRemind,ensureAnalysisAllocation,recharge,resize,scrollFrame,openAiDialog,closeAiDialog});
   const originalRender=renderAll;
   renderAll=function(...args){const value=originalRender(...args);sync();return value;};
   const originalTab=setTab;
