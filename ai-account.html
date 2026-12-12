@@ -490,8 +490,6 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .ref-ai-wallet .ai-wallet-title{flex-wrap:nowrap;gap:8px}
 .ref-ai-wallet .ai-wallet-title h2{font-size:16px}
 .ref-ai-wallet .ai-wallet-title .ai-coin-svg{width:33px;height:33px}
-.ai-month-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:20px;background:#ffffffc8;border:1px solid #cde3f7;color:#4f6d8a;font-size:11.5px;white-space:nowrap}
-.ai-month-pill b{color:#1e3a56;font-weight:670;font-variant-numeric:tabular-nums}
 .ref-wallet-main{min-width:0;position:relative;display:flex;flex-direction:column;flex:1}
 .ref-balance{margin-top:16px}
 .ref-ai-wallet .ai-balance-caption{color:#58758e;margin-bottom:4px}
@@ -1095,7 +1093,7 @@ function userHome(){
   '<button class="transfer-bridge-btn is-in" type="button" id="ai-transfer-in" aria-label="从通用云贝划入 AI 专用账户" onclick="openTransfer(\'in\')"><span>划入</span>'+icon('arrow')+'</button>'+
   '<button class="transfer-bridge-btn is-out" type="button" id="ai-transfer-out" aria-label="从 AI 专用账户划出到通用云贝" onclick="openTransfer(\'out\')" '+(current.ai<=0?'disabled':'')+'><span class="ico-reverse">'+icon('arrow')+'</span><span>划出</span></button>'+
   '</div>';
- const aiCard='<section class="ai-wallet ref-ai-wallet'+(lowAi?' is-low':'')+'" aria-label="AI 专用账户"><div class="wallet-art-clip" aria-hidden="true"><div class="ai-watermark">'+aiCoin()+'</div></div><div class="ref-wallet-main"><div class="wallet-card-head"><div class="ai-wallet-title">'+aiCoin()+'<h2>AI 专用账户</h2>'+titleHelp('AI 专用账户说明','AI 服务按实际用量扣费，未消费的云贝可划回通用账户。')+'</div><span class="ai-month-pill">本月 AI 消费 <b>'+money(current.spend)+'</b> 云贝</span></div>'+
+ const aiCard='<section class="ai-wallet ref-ai-wallet'+(lowAi?' is-low':'')+'" aria-label="AI 专用账户"><div class="wallet-art-clip" aria-hidden="true"><div class="ai-watermark">'+aiCoin()+'</div></div><div class="ref-wallet-main"><div class="wallet-card-head"><div class="ai-wallet-title">'+aiCoin()+'<h2>AI 专用账户</h2>'+titleHelp('AI 专用账户说明','AI 服务按实际用量扣费，未消费的云贝可划回通用账户。')+'</div></div>'+
   '<div class="ref-balance"><div class="ai-balance-caption">当前可用余额</div><div class="ai-balance-display">'+money(current.ai)+'<small>云贝</small></div></div>'+aiLowTip+'</div></section>';
  return '<div class="page-head account-page-intro ref-account-intro"><div><h1>AI 额度兑换</h1></div></div>'+
  lowYunbeiBanner()+
