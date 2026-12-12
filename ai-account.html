@@ -476,10 +476,11 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .transfer-bridge{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:10px;padding:0 2px}
 .transfer-bridge-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:104px;min-height:40px;padding:8px 15px;border-radius:9px;font-size:13px;font-weight:650;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}
 .transfer-bridge-btn .ico{width:15px;height:15px;flex-shrink:0}
-.transfer-bridge-btn.is-in{background:var(--ai-blue);border:1px solid var(--ai-blue);color:#fff;box-shadow:0 3px 9px rgba(23,141,241,.22)}
-.transfer-bridge-btn.is-in:hover{background:var(--ai-deep);border-color:var(--ai-deep)}
-.transfer-bridge-btn.is-out{background:#fff;border:1px solid #a6ccf0;color:#1773c8;box-shadow:0 2px 6px rgba(23,115,200,.06)}
-.transfer-bridge-btn.is-out:hover:not(:disabled){background:#f1f8ff;border-color:#6cb0ee}
+.transfer-bridge-btn.is-in{background:linear-gradient(135deg,#2292f3 0%,#1578dc 100%);border:1px solid #1474d5;color:#fff;box-shadow:0 3px 10px rgba(21,123,214,.21),inset 0 1px 0 rgba(255,255,255,.22)}
+.transfer-bridge-btn.is-in:hover:not(:disabled){background:linear-gradient(135deg,#1884e6 0%,#1068c4 100%);border-color:#0f63bb}
+.transfer-bridge-btn.is-out{background:linear-gradient(135deg,#fffaf3 0%,#ffefdc 100%);border:1px solid #e7c297;color:#9e5115;box-shadow:0 2px 7px rgba(198,125,52,.09),inset 0 1px 0 rgba(255,255,255,.86)}
+.transfer-bridge-btn.is-out:hover:not(:disabled){background:linear-gradient(135deg,#fff3e3 0%,#ffe4c6 100%);border-color:#ddb07d;color:#87420d}
+.transfer-bridge-btn.is-out:focus-visible{outline-color:#df9a57}
 .transfer-bridge-btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
 .transfer-bridge-btn .ico-reverse{transform:scaleX(-1)}
 
@@ -516,17 +517,25 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .transfer-total-item{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
 .transfer-total-item .dot{width:6px;height:6px;border-radius:50%;align-self:center;flex-shrink:0}
 .transfer-total-item .dot.in{background:#187acc}
-.transfer-total-item .dot.out{background:#cc7424}
-.transfer-total-item .dot.net{background:#087e66}
-.transfer-total-item .dot.spend{background:#736cc7}
+.transfer-total-item .dot.out{background:#cf7320}
+.transfer-total-item .dot.net-zero{background:#94a3b8}
+.transfer-total-item .dot.spend{background:#64748b}
 .transfer-total-item b{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#24374e}
 .transfer-total-item b.in-val{color:#156fbe}
-.transfer-total-item b.out-val{color:#a85917}
-.transfer-total-item b.net-pos{color:#087e66}
-.transfer-total-item b.net-neg{color:#a85917}
+.transfer-total-item b.out-val{color:#ad5714}
+.transfer-total-item b.net-pos{color:#156fbe}
+.transfer-total-item b.net-neg{color:#ad5714}
 .transfer-total-item small{font-size:11px;color:#8795a8;font-weight:400}
 .transfer-totals-divider{width:1px;height:12px;background:#dce3ec;align-self:center}
 .transfer-totals-scope{font-size:11px;font-weight:600;color:#526782;background:#eef3f9;border:1px solid #dde6f1;padding:2px 8px;border-radius:5px;white-space:nowrap}
+
+.tag.blue,body.user-theme .tag.blue{padding:2px 8px;background:#eaf4ff;color:#156ec4;border:1px solid #d1e6fb}
+.tag.orange,body.user-theme .tag.orange{padding:2px 8px;background:#fff4e6;color:#ad5714;border:1px solid #f2d6b3}
+.tag.gray,body.user-theme .tag.gray{padding:2px 8px;background:#f1f4f8;color:#5b697d;border:1px solid #e3e8f0}
+.tag.green,body.user-theme .tag.green{padding:2px 8px;background:#e9f8f2;color:#087e66;border:1px solid #cdeee1}
+.table-amount.amount-in{color:#156fbe;font-weight:650}
+.table-amount.amount-out{color:#ad5714;font-weight:650}
+.table-amount.amount-spend{color:#263650;font-weight:650}
 
 .ref-home-records{margin-top:15px;border-radius:13px}
 .ref-record-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 17px 0}
@@ -542,11 +551,15 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .ref-home-table .table-time{white-space:normal}
 .ref-record-type{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;color:#36485e}
 .ref-record-type strong{font-weight:650}
+.ref-record-type.is-in strong{color:#1567b8}
+.ref-record-type.is-out strong{color:#9e5115}
+.ref-record-type.is-usage strong{color:#36485e}
 .ref-type-icon{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:7px;flex-shrink:0}
 .ref-type-icon .ico{width:14px;height:14px}
-.ref-type-icon.is-in{color:#187acc;background:#ebf5fe}
-.ref-type-icon.is-out{color:#b2621d;background:#fff4e6}
-.ref-type-icon.is-usage{color:#6662be;background:#f0effd}
+.ref-type-icon .ico-reverse{display:inline-flex;transform:scaleX(-1)}
+.ref-type-icon.is-in{color:#1675cc;background:#eaf4ff;border:1px solid #d2e7fb}
+.ref-type-icon.is-out{color:#b25c16;background:#fff4e6;border:1px solid #f2d6b3}
+.ref-type-icon.is-usage{color:#5b6b82;background:#f1f4f8;border:1px solid #e2e8f0}
 .ref-record-foot{padding:6px 17px 7px}
 .ref-record-foot .btn.flat{padding-right:0}
 @media(max-width:1050px){.ref-wallets-row{gap:10px}.ref-general-wallet,.ref-ai-wallet{padding:18px 18px 16px}.transfer-bridge-btn{min-width:94px;padding:8px 12px}.ref-analysis-card{padding-left:15px;padding-right:15px}.ref-analysis-card .analysis-card-main{flex-basis:100%}.ref-analysis-card .analysis-check{margin-left:49px}}
@@ -609,18 +622,28 @@ html:has(#yb-ai-modal-shell[open]){overflow:hidden}
 .yb-ai-dialog-content .close:hover{background:#f1f5f9;color:#243857}
 .yb-ai-dialog-content .btn{display:inline-flex;justify-content:center;align-items:center;min-width:80px;padding:8px 14px;border:1px solid #dce4ee;border-radius:8px;background:white;font-size:13px;font-weight:650;white-space:nowrap}
 .yb-ai-dialog-content .btn:hover{background:#f5f8fc}
-.yb-ai-dialog-content .btn.primary{background:#1768ce;color:#fff;border-color:#1768ce}
-.yb-ai-dialog-content .btn.primary:hover{background:#125ab5}
-.yb-ai-dialog-content button:disabled{cursor:not-allowed;opacity:.5}
+.yb-ai-dialog-content .btn.primary{background:linear-gradient(135deg,#2292f3 0%,#1578dc 100%);color:#fff;border-color:#1474d5}
+.yb-ai-dialog-content .btn.primary:hover:not(:disabled){background:linear-gradient(135deg,#1884e6 0%,#1068c4 100%);border-color:#0f63bb}
+.yb-ai-dialog-content .modal.is-out .btn.primary{background:linear-gradient(135deg,#fff4e5 0%,#ffe3c4 55%,#ffd5ae 100%);border-color:#e5b889;color:#944a13;box-shadow:0 3px 9px rgba(224,142,67,.14),inset 0 1px 0 rgba(255,255,255,.78)}
+.yb-ai-dialog-content .modal.is-out .btn.primary:hover:not(:disabled){background:linear-gradient(135deg,#ffedd8 0%,#ffdab5 55%,#ffc99c 100%);border-color:#dca773;color:#7f3d0c}
+.yb-ai-dialog-content .modal.is-out button:focus-visible{outline-color:#df9a57}
+.yb-ai-dialog-content button:disabled{cursor:not-allowed;opacity:.5;box-shadow:none}
 .yb-ai-dialog-content .transfer-accounts{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:7px;margin-bottom:17px}
 .yb-ai-dialog-content .transfer-account{border:1px solid #e5eaf1;padding:10px 11px;border-radius:9px;background:#f8fafc;font-size:12px;color:#56667e}
-.yb-ai-dialog-content .transfer-account.target{background:#eef7ff;border-color:#d7eafa}
+.yb-ai-dialog-content .transfer-account.is-general{background:#fffaf4;border-color:#eed8bc;color:#7d5e40}
+.yb-ai-dialog-content .transfer-account.is-ai{background:#f4f9ff;border-color:#d6e8fa;color:#4e6d8c}
+.yb-ai-dialog-content .transfer-account.is-ai.target{background:linear-gradient(135deg,#f4faff 0%,#e7f3ff 100%);border-color:#bddcf9;color:#1a5f9e}
+.yb-ai-dialog-content .transfer-account.is-ai.target b{color:#156ec4}
+.yb-ai-dialog-content .transfer-account.is-general.target{background:linear-gradient(135deg,#fffaf3 0%,#fff1df 100%);border-color:#e7c094;color:#8c4e19}
+.yb-ai-dialog-content .transfer-account.is-general.target b{color:#944b12}
 .yb-ai-dialog-content .transfer-account b{display:block;font-size:20px;font-weight:700;margin-top:3px;color:#223551;overflow-wrap:anywhere}
 .yb-ai-dialog-content .transfer-account small{font-size:11px;font-weight:500;color:#627089}
-.yb-ai-dialog-content .transfer-arrow{display:grid;place-items:center;color:#7296bb}
+.yb-ai-dialog-content .transfer-arrow{display:grid;place-items:center;color:#187acc}
+.yb-ai-dialog-content .modal.is-out .transfer-arrow{color:#c56a1b}
 .yb-ai-dialog-content .form-label{display:block;font-size:13px;font-weight:650;color:#42516a;margin-bottom:7px}
 .yb-ai-dialog-content .amount-field{display:flex;align-items:center;gap:10px;border:1px solid #cbd7e6;border-radius:8px;padding:7px 11px;color:#627089;font-size:13px}
 .yb-ai-dialog-content .amount-field:focus-within{border-color:#3289d8;box-shadow:0 0 0 2px #e7f2ff}
+.yb-ai-dialog-content .modal.is-out .amount-field:focus-within{border-color:#df9f5d;box-shadow:0 0 0 2px #fff2e2}
 .yb-ai-dialog-content .amount-field input{min-width:0;width:0;flex:1;appearance:textfield;padding:2px;background:transparent;color:#26344b;border:0;outline:0;font:inherit;font-size:21px;font-weight:650}
 .yb-ai-dialog-content .amount-field input::-webkit-inner-spin-button,.yb-ai-dialog-content .amount-field input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .yb-ai-dialog-content .amount-field span{flex:none;white-space:nowrap}
@@ -629,14 +652,22 @@ html:has(#yb-ai-modal-shell[open]){overflow:hidden}
 .yb-ai-dialog-content .presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(61px,1fr));gap:6px;margin-top:10px}
 .yb-ai-dialog-content .presets button{background:#fff;border:1px solid #dfe7f1;color:#53657d;border-radius:7px;font-size:12px;padding:6px 3px;white-space:nowrap}
 .yb-ai-dialog-content .presets button:not(:disabled):is(:hover,.active){border-color:#91c4ef;color:#1768b2;background:#eef7ff}
+.yb-ai-dialog-content .modal.is-out .presets button:not(:disabled):is(:hover,.active){border-color:#e4b684;color:#994e15;background:#fff5e8}
 .yb-ai-dialog-content .transfer-feedback:not(:empty){margin-top:8px;font-size:12px;color:#a73237}
 .yb-ai-dialog-content .transfer-feedback button{border:0;background:transparent;color:#1768b2;padding:0;margin-left:8px;text-decoration:underline;font-weight:650}
 .yb-ai-dialog-content .after-transfer,.yb-ai-dialog-content .dialog-rows{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 12px;color:#56667e;font-size:13px}
 .yb-ai-dialog-content .after-transfer{margin-top:14px;background:#f7f9fc;padding:11px;border-radius:9px}
 .yb-ai-dialog-content :is(.after-transfer,.dialog-rows) b{color:#2d3b52;text-align:right;font-weight:650}
-.yb-ai-dialog-content .dialog-rows b.positive{color:#087e66}
+.yb-ai-dialog-content .dialog-rows b.positive,.yb-ai-dialog-content .dialog-rows b.amount-in{color:#156fbe}
+.yb-ai-dialog-content .dialog-rows b.amount-out{color:#ad5714}
+.yb-ai-dialog-content .dialog-rows b.amount-spend{color:#263650}
 .yb-ai-dialog-content .dialog-rows .total{padding-top:10px;border-top:1px dashed #e4e8ef;color:#1768b2;font-weight:650}
-.yb-ai-dialog-content .tag.green{display:inline-block;padding:3px 7px;border-radius:5px;color:#087e66;background:#e9f8f2;font-size:11px}
+.yb-ai-dialog-content .tag{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:550;line-height:1.4;border:1px solid transparent}
+.yb-ai-dialog-content .tag:before{content:"";height:5px;width:5px;border-radius:50%;background:currentColor}
+.yb-ai-dialog-content .tag.blue{color:#156ec4;background:#eaf4ff;border-color:#d1e6fb}
+.yb-ai-dialog-content .tag.orange{color:#ad5714;background:#fff4e6;border-color:#f2d6b3}
+.yb-ai-dialog-content .tag.gray{color:#5b697d;background:#f1f4f8;border-color:#e3e8f0}
+.yb-ai-dialog-content .tag.green{color:#087e66;background:#e9f8f2;border-color:#cdeee1}
 .yb-ai-dialog-content .notice{display:flex;align-items:flex-start;gap:9px;color:#425c78;background:#f0f6fc;border-radius:8px;padding:12px;margin:0}
 .yb-ai-dialog-content .notice .ico{margin-top:2px;color:#247cbe}
 @media(max-width:420px){
@@ -777,6 +808,8 @@ function model(id){return models.find(m=>m.id===id)}
 function person(id){return people.find(p=>p.id===id)}
 function sum(field){return rounded(people.reduce((a,p)=>a+p[field],0))}
 function tag(label,kind){return '<span class="tag '+kind+'">'+label+'</span>'}
+function typeTagKind(x){return x.type==='云贝划入'?'blue':x.type==='云贝划出'?'orange':'gray'}
+function amountClass(x){return x.type==='云贝划入'?'amount-in':x.type==='云贝划出'?'amount-out':'amount-spend'}
 function modelCell(m){return '<div class="model"><span class="model-icon '+m.style+'">'+m.mark+'</span><div><span class="name">'+m.name+'</span><span class="meta">'+m.desc+'</span></div></div>'}
 function personCell(p){return '<div class="person"><span class="person-dot">'+p.name[0]+'</span><div><strong>'+p.name+'</strong><small>'+p.id+' · '+p.dept+'</small></div></div>'}
 function stat(label,value,desc,ico,kind,unit){return '<div class="card kpi"><div class="kpi-top"><div class="stat-label">'+label+'</div><span class="stat-badge '+(kind||'')+'">'+icon(ico)+'</span></div><div class="stat-value">'+value+'<small>'+(unit||'云贝')+'</small></div><div class="stat-caption">'+desc+'</div></div>'}
@@ -837,9 +870,9 @@ function adminDetailTable(items){
   const label='选择 '+person(x.user).name+' 的记录 '+x.id;
   return recordCell('选择','<label><input type="checkbox" class="admin-record-checkbox" data-admin-record-id="'+escapeHtml(x.id)+'" aria-label="'+escapeHtml(label)+'" onchange="setAdminRowSelected(this.dataset.adminRecordId,this.checked)" '+(adminSelectedIds.has(x.id)?'checked':'')+'><span class="admin-row-select-text" aria-hidden="true">选择此记录</span></label>','admin-select-cell')+
    recordCell('用户',recordUser(x.user))+
-   recordCell('业务类型',tag(spend?'AI 消费':x.type,spend?'gray':x.amount>0?'blue':'green'),'record-type')+
+   recordCell('业务类型',tag(spend?'AI 消费':x.type,typeTagKind(x)),'record-type')+
    recordCell('模型 / 划拨方向',recordMain(spend?x.note:direction,''))+
-   recordCell('AI 账户变动',(x.amount>0?'+':x.amount<0?'−':'')+money(Math.abs(x.amount)),'num table-amount '+(x.amount>0?'positive':'negative'))+
+   recordCell('AI 账户变动',(x.amount>0?'+':x.amount<0?'−':'')+money(Math.abs(x.amount)),'num table-amount '+amountClass(x))+
    recordCell('状态',tag(recordStatus(x),'green'),'table-status')+
    recordCell('时间 / 流水号',adminTimeCell(x),'time-cell')+
    recordCell('操作',recordAction('详情',spend?'openUsage':'openLedger',x.id),'table-op');
@@ -913,6 +946,7 @@ function calcOrderTotals(items){
 function transferTotalsContent(items,scopeLabel='',showSpend=true){
  const t=calcOrderTotals(items);
  const netPrefix=t.netTransfer>0?'+':t.netTransfer<0?'−':'';
+ const netDot=t.netTransfer>0?'in':t.netTransfer<0?'out':'net-zero';
  const netClass=t.netTransfer>0?'net-pos':t.netTransfer<0?'net-neg':'';
  return '<div class="transfer-totals-group">'+
   (scopeLabel?'<span class="transfer-totals-scope">'+escapeHtml(scopeLabel)+'</span>':'')+
@@ -920,7 +954,7 @@ function transferTotalsContent(items,scopeLabel='',showSpend=true){
   '<span class="transfer-totals-divider" aria-hidden="true"></span>'+
   '<span class="transfer-total-item"><span class="dot out"></span>划出合计<b class="out-val">'+(t.outSum>0?'−':'')+money(t.outSum)+' 云贝</b><small>（'+t.outCount+' 笔）</small></span>'+
   '<span class="transfer-totals-divider" aria-hidden="true"></span>'+
-  '<span class="transfer-total-item"><span class="dot net"></span>划拨净额<b class="'+netClass+'">'+netPrefix+money(Math.abs(t.netTransfer))+' 云贝</b></span>'+
+  '<span class="transfer-total-item"><span class="dot '+netDot+'"></span>划拨净额<b class="'+netClass+'">'+netPrefix+money(Math.abs(t.netTransfer))+' 云贝</b></span>'+
   '</div>'+
   (showSpend?'<span class="transfer-total-item"><span class="dot spend"></span>AI 消费合计<b>'+(t.spendSum>0?'−':'')+money(t.spendSum)+' 云贝</b><small>（'+t.spendCount+' 笔）</small></span>':'');
 }
@@ -979,11 +1013,12 @@ function homeRecords(){
  '<div class="ref-record-tabs" role="group" aria-label="按业务类型查看记录">'+tabs.map(([value,label])=>'<button class="ref-record-tab '+(homeRecordFilter===value?'active':'')+'" aria-pressed="'+(homeRecordFilter===value)+'" onclick="setHomeRecordFilter(\''+value+'\')">'+label+'</button>').join('')+'</div>'+
  transferTotalsBar(summarySource,'homeSummaryBar',scopeLabel,homeRecordFilter!=='transfer')+
  recordTable(heads,[20,31,23,15,11],items,x=>{
-  const spend=x.type==='AI 调用扣费', incoming=x.amount>0;
-  return recordCell('业务类型','<span class="ref-record-type"><span class="ref-type-icon '+(spend?'is-usage':incoming?'is-in':'is-out')+'">'+icon(spend?'spark':incoming?'plus':'transfer')+'</span><strong>'+(spend?'AI 消费':x.type)+'</strong></span>','record-type')+
+  const spend=x.type==='AI 调用扣费', incoming=x.type==='云贝划入', typeCls=spend?'is-usage':incoming?'is-in':'is-out';
+  const typeIco=spend?icon('spark'):incoming?icon('arrow'):'<span class="ico-reverse">'+icon('arrow')+'</span>';
+  return recordCell('业务类型','<span class="ref-record-type '+typeCls+'"><span class="ref-type-icon '+typeCls+'">'+typeIco+'</span><strong>'+(spend?'AI 消费':x.type)+'</strong></span>','record-type')+
    recordCell('说明',recordMain(spend?x.note:x.note.replace('AI 专用账户','AI 账户'),''))+
    recordCell('时间',recordTime(x,false),'time-cell')+
-   recordCell('云贝变动',(incoming?'+':'−')+money(Math.abs(x.amount)),'num table-amount '+(incoming?'positive':'negative'))+
+   recordCell('云贝变动',(incoming?'+':'−')+money(Math.abs(x.amount)),'num table-amount '+amountClass(x))+
    recordCell('操作',recordAction('详情',spend?'openUsage':'openLedger',x.id),'table-op');
  },'ref-home-table')+
  '<div class="table-foot ref-record-foot"><span aria-live="polite">显示 '+items.length+' 条 · 共 '+filtered.length+' 条</span><button class="btn flat small" onclick="navigateHomeRecords()">查看全部 '+icon('chev')+'</button></div>';
@@ -1042,7 +1077,7 @@ function restoreTransfers(){
 function ledgerTable(items,admin=false){
  const headers=[...(admin?[['用户']]:[]),['业务类型'],['变动云贝','num'],['变动前余额','num'],['变动后余额','num'],['时间 / 流水号'],['操作','table-op']];
  const widths=admin?[11,16,13,13,13,25,9]:[19,15,16,16,23,11];
- return recordTable(headers,widths,items,x=>(admin?recordCell('用户',recordUser(x.user)):'')+recordCell('业务类型',tag(x.type,x.type==='云贝划入'?'blue':x.type==='云贝划出'?'green':'gray')+(x.type==='AI 调用扣费'?'<span class="table-meta">'+escapeHtml(x.note)+'</span>':''),'record-type')+recordCell('变动云贝',(x.amount>0?'+':'−')+money(Math.abs(x.amount)),'num table-amount '+(x.amount>0?'positive':'negative'))+recordCell('变动前余额',money(x.before),'num table-amount')+recordCell('变动后余额',money(x.after),'num table-amount strong')+recordCell('时间 / 流水号',recordTime(x,true),'time-cell')+recordCell('操作',recordAction(x.type==='AI 调用扣费'?'消费详情':'查看',x.type==='AI 调用扣费'?'openUsage':'openLedger',x.id),'table-op'),'ledger-table');
+ return recordTable(headers,widths,items,x=>(admin?recordCell('用户',recordUser(x.user)):'')+recordCell('业务类型',tag(x.type,typeTagKind(x))+(x.type==='AI 调用扣费'?'<span class="table-meta">'+escapeHtml(x.note)+'</span>':''),'record-type')+recordCell('变动云贝',(x.amount>0?'+':'−')+money(Math.abs(x.amount)),'num table-amount '+amountClass(x))+recordCell('变动前余额',money(x.before),'num table-amount')+recordCell('变动后余额',money(x.after),'num table-amount strong')+recordCell('时间 / 流水号',recordTime(x,true),'time-cell')+recordCell('操作',recordAction(x.type==='AI 调用扣费'?'消费详情':'查看',x.type==='AI 调用扣费'?'openUsage':'openLedger',x.id),'table-op'),'ledger-table');
 }
 function aiCoin(){return '<span class="ai-coin-svg yunbei-coin" aria-hidden="true"></span>'}
 
@@ -1148,8 +1183,8 @@ function afterModalClose(restoreFocus){
   target?.focus?.({preventScroll:true});
  }
 }
-function showModalContents(root,title,subtitle,body,buttons){
- root.innerHTML='<section class="modal"><div class="modal-head"><div><h2 id="modalTitle" tabindex="-1">'+title+'</h2>'+(subtitle?'<p>'+subtitle+'</p>':'')+'</div><button class="close" type="button" aria-label="关闭" data-dialog-action="close">'+icon('close')+'</button></div><div class="modal-body">'+body+'</div><div class="modal-foot">'+buttons+'</div></section>';
+function showModalContents(root,title,subtitle,body,buttons,modalCls=''){
+ root.innerHTML='<section class="modal'+(modalCls?' '+modalCls:'')+'"><div class="modal-head"><div><h2 id="modalTitle" tabindex="-1">'+title+'</h2>'+(subtitle?'<p>'+subtitle+'</p>':'')+'</div><button class="close" type="button" aria-label="关闭" data-dialog-action="close">'+icon('close')+'</button></div><div class="modal-body">'+body+'</div><div class="modal-foot">'+buttons+'</div></section>';
  const actions={
   close:()=>closeModal(),recharge:()=>openGeneralRecharge(),
   amount:button=>setAmount(Number(button.dataset.amount)),submit:()=>submitTransfer(),
@@ -1164,12 +1199,12 @@ function showModalContents(root,title,subtitle,body,buttons){
   input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();submitTransfer();}});
  }
 }
-function modal(title,subtitle,body,buttons,openerId){
+function modal(title,subtitle,body,buttons,openerId,modalCls=''){
  if(!modalRoot&&!localDialog.open){
   const active=document.activeElement;
   modalOpener=active?.closest?.('button')||(openerId&&document.getElementById(openerId));
  }
- const renderContents=root=>showModalContents(root,title,subtitle,body,buttons);
+ const renderContents=root=>showModalContents(root,title,subtitle,body,buttons,modalCls);
  if(embeddedHost?.openAiDialog?.(window.frameElement,title,{
    shell:document.getElementById('yb-ai-dialog-shell-style').textContent,
    content:document.getElementById('yb-ai-dialog-content-style').textContent,
@@ -1214,18 +1249,18 @@ function openTransfer(direction='in'){
    isIn?dialogButton('取消','close')+dialogButton('去充值','recharge',true):doneButton(),openerId);
   return;
  }
- const source=isIn?['通用账户 · 可划入',current.general]:['AI 专用账户 · 可划出',current.ai];
- const target=isIn?['AI 专用账户',current.ai]:['通用账户',current.general];
- const wallet=(data,cls='')=>'<div class="transfer-account'+cls+'"><span>'+data[0]+'</span><b>'+money(data[1])+' <small>云贝</small></b></div>';
+ const source=isIn?['通用账户 · 可划入',current.general,' is-general']:['AI 专用账户 · 可划出',current.ai,' is-ai'];
+ const target=isIn?['AI 专用账户',current.ai,' is-ai target']:['通用账户',current.general,' is-general target'];
+ const wallet=data=>'<div class="transfer-account'+data[2]+'"><span>'+data[0]+'</span><b>'+money(data[1])+' <small>云贝</small></b></div>';
  const presets=[50,100,200].filter(n=>n<available).map(n=>[n,n+' 云贝']).concat([[available,'全部'+action]]);
  modal(isIn?'从通用账户划入':'划出 AI 云贝',
   isIn?'划入后仅用于 AI 服务，未消费的云贝可随时划回。':'划回通用账户后，可用于平台其他应用。',
-  '<div class="transfer-accounts">'+wallet(source)+'<div class="transfer-arrow">'+icon('arrow')+'</div>'+wallet(target,' target')+'</div>'+
+  '<div class="transfer-accounts">'+wallet(source)+'<div class="transfer-arrow">'+icon('arrow')+'</div>'+wallet(target)+'</div>'+
   '<label class="form-label" for="amount">'+action+'数量</label><div class="amount-field"><input id="amount" type="number" min="'+(embeddedHost?'1':'0.000001')+'" step="'+(embeddedHost?'1':'0.000001')+'" inputmode="'+(embeddedHost?'numeric':'decimal')+'" placeholder="0" aria-describedby="transferError"><span>云贝</span></div>'+
   '<div class="presets">'+presets.map(([n,label])=>'<button type="button" data-dialog-action="amount" data-amount="'+n+'">'+label+'</button>').join('')+'</div>'+
   '<div class="transfer-feedback" id="transferFeedback" hidden><span id="transferError" aria-live="polite"></span><button id="rechargeHint" type="button" data-dialog-action="recharge" hidden>去充值</button></div>'+
   '<div class="after-transfer" id="transferAfter" hidden><span>'+action+'后通用账户余额</span><b id="generalAfter"></b><span>'+action+'后 AI 专用账户余额</span><b id="aiAfter"></b></div>',
-  dialogButton('取消','close')+'<button class="btn primary" id="transferConfirm" type="button" data-dialog-action="submit" disabled>确认'+action+'</button>',openerId);
+  dialogButton('取消','close')+'<button class="btn primary" id="transferConfirm" type="button" data-dialog-action="submit" disabled>确认'+action+'</button>',openerId,isIn?'is-in':'is-out');
 }
 function openGeneralRecharge(){
  if(embeddedHost){closeModal(false);embeddedHost.recharge();return;}
@@ -1280,7 +1315,7 @@ function openUsage(id){
 
 function openLedger(id){
  const x=ledger.find(v=>v.id===id);if(!x)return;
- modal('账户流水详情',x.id+' · '+x.time,'<div class="dialog-rows"><span>业务类型</span><b>'+x.type+'</b><span>用户</span><b>'+person(x.user).name+'</b><span>变动说明</span><b>'+x.note+'</b><span>AI 账户变动</span><b class="'+(x.amount>0?'positive':'negative')+'">'+(x.amount>0?'+':'−')+money(Math.abs(x.amount))+' 云贝</b><span>变动后 AI 账户余额</span><b>'+money(x.after)+' 云贝</b>'+(x.generalAfter!==undefined?'<span>变动后通用账户余额</span><b>'+money(x.generalAfter)+' 云贝</b>':'')+'<span>处理状态</span><b>'+tag(recordStatus(x),'green')+'</b></div>',usage.some(y=>y.id===x.id)?'<button class="btn" type="button" data-dialog-action="usage" data-id="'+escapeHtml(x.id)+'">查看消费详情</button>'+doneButton():doneButton())
+ modal('账户流水详情',x.id+' · '+x.time,'<div class="dialog-rows"><span>业务类型</span><b>'+tag(x.type==='AI 调用扣费'?'AI 消费':x.type,typeTagKind(x))+'</b><span>用户</span><b>'+person(x.user).name+'</b><span>变动说明</span><b>'+x.note+'</b><span>AI 账户变动</span><b class="'+amountClass(x)+'">'+(x.amount>0?'+':'−')+money(Math.abs(x.amount))+' 云贝</b><span>变动后 AI 账户余额</span><b>'+money(x.after)+' 云贝</b>'+(x.generalAfter!==undefined?'<span>变动后通用账户余额</span><b>'+money(x.generalAfter)+' 云贝</b>':'')+'<span>处理状态</span><b>'+tag(recordStatus(x),'green')+'</b></div>',usage.some(y=>y.id===x.id)?'<button class="btn" type="button" data-dialog-action="usage" data-id="'+escapeHtml(x.id)+'">查看消费详情</button>'+doneButton():doneButton())
 }
 
 

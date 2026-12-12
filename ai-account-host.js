@@ -1,6 +1,6 @@
 /* The AI account exchanges whole Yunbei with the existing demo platform wallet. */
 (() => {
-  const ASSET_VERSION = '20261212b';
+  const ASSET_VERSION = '20261212c';
   const LOW_AI_THRESHOLD = 50;
   const defaultAccount = () => ({reward:10000, paid:0, transfers:[], lowRemindEnabled:true});
   const account = () => state.aiCloudAccount || defaultAccount();
@@ -10,7 +10,7 @@
   const currentView = () => isAdmin()
     ? (activeTab==='admin'&&adminView==='token'?'admin':null)
     : (activeTab==='token'?'user':null);
-  let dialog, dialogContent, activeDialog;
+  let dialog, dialogContent, dialogContentStyle, activeDialog;
 
   function migrateLegacyAutoSweep() {
     const a = state?.aiCloudAccount;
@@ -50,11 +50,11 @@
       shellStyle.textContent=styles.shell;
       document.head.append(shellStyle);
       const shadow=shadowHost.attachShadow({mode:'open'});
-      const contentStyle=document.createElement('style');
-      contentStyle.textContent=styles.content;
+      dialogContentStyle=document.createElement('style');
+      dialogContentStyle.textContent=styles.content;
       dialogContent=document.createElement('div');
       dialogContent.className='yb-ai-dialog-content';
-      shadow.append(contentStyle,dialogContent);
+      shadow.append(dialogContentStyle,dialogContent);
       dialog.append(shadowHost);
       document.body.append(dialog);
       dialog.addEventListener('cancel',event=>{event.preventDefault();closeAiDialog();});
@@ -65,6 +65,7 @@
         pressedBackdrop=false;
       });
     }
+    if(dialogContentStyle&&styles?.content)dialogContentStyle.textContent=styles.content;
     if(activeDialog&&activeDialog.frame!==frame)closeAiDialog(undefined,false);
     activeDialog={frame,onClose:close};
     dialog.setAttribute('aria-label',title);
