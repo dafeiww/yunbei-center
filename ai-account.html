@@ -427,7 +427,8 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .account-view .ref-account-intro{margin:0 0 16px}
 .ref-account-intro h1{color:#172a42;font-size:27px;line-height:1.25;margin:0}
 
-.low-yunbei-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 17px;margin:0 0 15px;border:1px solid #efd3b0;border-radius:12px;background:linear-gradient(90deg,#fff8ef 0%,#fffcf8 100%);color:#5f4631;font-size:13px;box-shadow:0 2px 8px rgba(198,125,52,.06)}
+.low-yunbei-notices{display:flex;flex-direction:column;gap:10px;margin:0 0 15px}
+.low-yunbei-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 17px;margin:0;border:1px solid #efd3b0;border-radius:12px;background:linear-gradient(90deg,#fff8ef 0%,#fffcf8 100%);color:#5f4631;font-size:13px;box-shadow:0 2px 8px rgba(198,125,52,.06)}
 .low-yunbei-banner-main{display:flex;align-items:center;gap:10px;min-width:0;line-height:1.5}
 .low-yunbei-banner-icon{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#fff2e0,#ffe4c4);border:1px solid #f2d3ad;color:#c9671a;display:grid;place-items:center;flex-shrink:0}
 .low-yunbei-banner-icon .ico{width:16px;height:16px}
@@ -436,11 +437,17 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .low-yunbei-banner-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .low-yunbei-banner .btn.low-recharge-btn{background:linear-gradient(135deg,#fff4e5 0%,#ffe3c5 54%,#ffd4ae 100%);border-color:#ebc196;color:#994f18;font-weight:650;padding:7px 14px;border-radius:7px;box-shadow:0 3px 9px rgba(224,142,67,.14),inset 0 1px 0 rgba(255,255,255,.75)}
 .low-yunbei-banner .btn.low-recharge-btn:hover{background:linear-gradient(135deg,#ffeed9 0%,#ffdcb7 54%,#ffca9e 100%);border-color:#e2b180;color:#874312}
-.low-yunbei-banner .btn.low-transfer-btn{background:#fff;border-color:#e7ceb0;color:#8c5121;padding:7px 12px;border-radius:7px}
-.low-yunbei-banner .btn.low-transfer-btn:hover{background:#fff8f0;border-color:#ddb88e}
 .low-banner-close{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border-radius:7px;border:1px solid transparent;background:transparent;color:#9c7a5b;transition:.15s}
 .low-banner-close:hover{background:#fff1df;border-color:#ebd0b0;color:#7a4316}
 .low-banner-close .ico{width:14px;height:14px}
+.low-yunbei-banner.is-ai{border-color:#bddcf9;background:linear-gradient(90deg,#f0f7ff 0%,#f9fcff 100%);color:#2c4a6b;box-shadow:0 2px 8px rgba(21,119,219,.06)}
+.low-yunbei-banner.is-ai .low-yunbei-banner-icon{background:linear-gradient(135deg,#e4f1ff,#d2e8ff);border-color:#b8daf9;color:#1675cc}
+.low-yunbei-banner.is-ai strong{color:#154b80}
+.low-yunbei-banner.is-ai b{color:#156fbe}
+.low-yunbei-banner.is-ai .btn.low-ai-in-btn{background:linear-gradient(135deg,#2291f2 0%,#1577db 100%);border-color:#1474d5;color:#fff;font-weight:650;padding:7px 14px;border-radius:7px;box-shadow:0 3px 9px rgba(21,119,219,.18)}
+.low-yunbei-banner.is-ai .btn.low-ai-in-btn:hover{background:linear-gradient(135deg,#1884e6 0%,#1068c4 100%);border-color:#0f63bb}
+.low-yunbei-banner.is-ai .low-banner-close{color:#6689ac}
+.low-yunbei-banner.is-ai .low-banner-close:hover{background:#e6f2ff;border-color:#c2defa;color:#15538f}
 
 .ref-wallets-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.08fr);gap:12px;align-items:stretch}
 
@@ -565,11 +572,8 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .ref-record-tab{display:inline-flex;align-items:center;gap:6px;padding:7px 4px 6px;border-bottom:2px solid transparent;color:#65768d;font-size:12.5px;font-weight:550;white-space:nowrap;transition:color .15s,border-color .15s}
 .ref-record-tab:hover,.ref-record-tab.active{color:#1675c7}
 .ref-record-tab.active{border-bottom-color:#268de4;font-weight:650}
-.ref-record-tab.tab-out:hover,.ref-record-tab.tab-out.active{color:#a85514}
-.ref-record-tab.tab-out.active{border-bottom-color:#d87a24}
 .tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:18px;padding:0 6px;border-radius:10px;background:#eef2f7;color:#66768c;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
 .ref-record-tab.active .tab-count{background:#e7f2ff;color:#156ec4}
-.ref-record-tab.tab-out.active .tab-count{background:#fff2e1;color:#a85514}
 .ref-home-records .ref-home-table th{background:#f7f9fc;border-top:0}
 .ref-home-records .ref-home-table th,.ref-home-records .ref-home-table td{padding-top:9px;padding-bottom:9px}
 .ref-home-table .table-time{white-space:normal}
@@ -620,9 +624,8 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .records-table th.admin-select-cell,.records-table td.admin-select-cell{padding-left:6px;padding-right:4px;text-align:center}
 .admin-record-checkbox{width:15px;height:15px;margin:0;vertical-align:middle;accent-color:var(--brand);cursor:pointer}
 .admin-record-checkbox:disabled{cursor:default;opacity:.5}
-.admin-detail-table .admin-time-inline{display:flex;align-items:baseline;column-gap:7px;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:0}
-.admin-detail-table .admin-time-inline .table-time,.admin-detail-table .admin-time-inline .table-meta{display:inline;margin:0;white-space:nowrap;overflow-wrap:normal;flex:none}
-.admin-detail-table .admin-time-inline .table-meta::before{content:"·";margin-right:7px;color:#9ca8b9}
+.table-serial{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#4a5b73;font-variant-numeric:tabular-nums;letter-spacing:-.1px;overflow-wrap:anywhere}
+.serial-cell{color:#4a5b73}
 .admin-sort{display:inline-flex;align-items:center;gap:4px;padding:2px 0;text-align:left;color:var(--brand);font:inherit;white-space:nowrap}
 .admin-sort:hover{color:var(--brand-dark)}
 .admin-sort .ico{width:13px;height:13px}
@@ -709,6 +712,8 @@ html:has(#yb-ai-modal-shell[open]){overflow:hidden}
 .yb-ai-dialog-content :is(.after-transfer,.dialog-rows) b{color:#2d3b52;text-align:right;font-weight:650}
 .yb-ai-dialog-content .transfer-low-preview{display:flex;align-items:center;gap:7px;margin-top:10px;padding:8px 11px;border-radius:8px;background:#fff8ef;border:1px solid #efd5b3;color:#8c4e19;font-size:12px;line-height:1.45}
 .yb-ai-dialog-content .transfer-low-preview .ico{width:15px;height:15px;color:#c9671a;flex-shrink:0}
+.yb-ai-dialog-content .transfer-low-preview.is-ai{background:#f0f7ff;border-color:#c2defa;color:#1b568f}
+.yb-ai-dialog-content .transfer-low-preview.is-ai .ico{color:#1775cc}
 .yb-ai-dialog-content .dialog-rows b.positive,.yb-ai-dialog-content .dialog-rows b.amount-in{color:#156fbe}
 .yb-ai-dialog-content .dialog-rows b.amount-out{color:#ad5714}
 .yb-ai-dialog-content .dialog-rows b.amount-spend{color:#263650}
@@ -719,6 +724,7 @@ html:has(#yb-ai-modal-shell[open]){overflow:hidden}
 .yb-ai-dialog-content .tag.orange{color:#ad5714;background:#fff4e6;border-color:#f2d6b3}
 .yb-ai-dialog-content .tag.gray{color:#5b697d;background:#f1f4f8;border-color:#e3e8f0}
 .yb-ai-dialog-content .tag.green{color:#087e66;background:#e9f8f2;border-color:#cdeee1}
+.yb-ai-dialog-content .dialog-serial{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#3b4d66;letter-spacing:-.1px}
 .yb-ai-dialog-content .notice{display:flex;align-items:flex-start;gap:9px;color:#425c78;background:#f0f6fc;border-radius:8px;padding:12px;margin:0}
 .yb-ai-dialog-content .notice .ico{margin-top:2px;color:#247cbe}
 @media(max-width:420px){
@@ -906,7 +912,8 @@ function recordTable(headers,widths,items,rowRenderer,kind,rowCls){
 }
 function recordMain(value,secondary){return '<span class="table-main">'+escapeHtml(value)+'</span>'+(secondary?'<span class="table-meta">'+escapeHtml(secondary)+'</span>':'')}
 function recordUser(id){return recordMain(person(id).name,id)}
-function recordTime(x,showId){return '<span class="table-time">'+escapeHtml(x.time)+'</span>'+(showId?'<span class="table-meta">'+escapeHtml(x.id)+'</span>':'')}
+function recordSerial(x){return '<span class="table-serial">'+escapeHtml(x.id)+'</span>'}
+function recordTime(x){return '<span class="table-time">'+escapeHtml(x.time)+'</span>'}
 function recordAction(label,funcName,id){return '<button class="btn flat small" onclick="'+funcName+'(\''+id+'\')">'+label+'</button>'}
 function recordStatus(x){return x.type==='AI 调用扣费'?'已结算':'已完成'}
 function adminItems(){
@@ -915,7 +922,7 @@ function adminItems(){
 }
 function adminSortButton(mobile=false){
  const descending=adminTimeOrder==='descending';
- const text=mobile?(descending?'时间：最新优先':'时间：最早优先'):'时间 / 流水号';
+ const text=mobile?(descending?'时间：最新优先':'时间：最早优先'):'时间';
  const path=descending?'M12 5v14m-5-5 5 5 5-5':'M12 19V5m-5 5 5-5 5 5';
  return '<button type="button" class="admin-sort" id="'+(mobile?'adminTimeSortMobile':'adminTimeSort')+'" onclick="toggleAdminTimeSort(this.id)" aria-label="'+text+'，'+(descending?'最新优先，点击改为最早优先':'最早优先，点击改为最新优先')+'">'+text+'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg></button>';
 }
@@ -930,24 +937,22 @@ function adminSelectPageInput(pageItems){
  const checked=pageItems.length>0&&pageItems.every(x=>adminSelectedIds.has(x.id));
  return '<input type="checkbox" class="admin-record-checkbox" data-admin-select-all aria-label="全选本页记录" onchange="setAdminPageSelected(this.checked)" '+(checked?'checked ':'')+(pageItems.length?'':'disabled')+'>';
 }
-function adminTimeCell(x){
- return '<span class="admin-time-inline"><span class="table-time">'+escapeHtml(x.time)+'</span><span class="table-meta">'+escapeHtml(x.id)+'</span></span>';
-}
 function adminDetailTable(allItems){
  const {pageItems}=adminPageSlice(allItems);
  const detailColTitle=filter.type==='in'||filter.type==='out'?'划拨方向':filter.type==='spend'?'调用模型':'模型 / 划拨方向';
- const headers=[[adminSelectPageInput(pageItems),'admin-select-cell'],['用户'],['业务类型'],[detailColTitle],['AI 账户变动','num'],['状态','table-status'],[adminSortButton(),'','aria-sort="'+adminTimeOrder+'"'],['操作','table-op']];
- const widths=[5,10,10,16,12,8,32,7];
+ const headers=[[adminSelectPageInput(pageItems),'admin-select-cell'],['交易流水号'],['用户'],['业务类型'],[detailColTitle],['AI 账户变动','num'],['状态','table-status'],[adminSortButton(),'','aria-sort="'+adminTimeOrder+'"'],['操作','table-op']];
+ const widths=[4,16,11,10,16,12,8,16,7];
  const table=recordTable(headers,widths,pageItems,x=>{
   const spend=x.type==='AI 调用扣费', direction=x.type==='云贝划入'?'通用账户 → AI 账户':'AI 账户 → 通用账户';
   const label='选择 '+person(x.user).name+' 的记录 '+x.id;
   return recordCell('选择','<label><input type="checkbox" class="admin-record-checkbox" data-admin-record-id="'+escapeHtml(x.id)+'" aria-label="'+escapeHtml(label)+'" onchange="setAdminRowSelected(this.dataset.adminRecordId,this.checked)" '+(adminSelectedIds.has(x.id)?'checked':'')+'><span class="admin-row-select-text" aria-hidden="true">选择此记录</span></label>','admin-select-cell')+
+   recordCell('交易流水号',recordSerial(x),'serial-cell')+
    recordCell('用户',recordUser(x.user))+
    recordCell('业务类型',tag(spend?'AI 消费':x.type,typeTagKind(x)),'record-type')+
    recordCell(detailColTitle,recordMain(spend?x.note:direction,''))+
    recordCell('AI 账户变动',(x.amount>0?'+':x.amount<0?'−':'')+money(Math.abs(x.amount)),'num table-amount '+amountClass(x))+
    recordCell('状态',tag(recordStatus(x),'green'),'table-status')+
-   recordCell('时间 / 流水号',adminTimeCell(x),'time-cell')+
+   recordCell('时间',recordTime(x),'time-cell')+
    recordCell('操作',recordAction('详情',spend?'openUsage':'openLedger',x.id),'table-op');
  },'admin-detail-table',x=>adminSelectedIds.has(x.id)?'admin-selected':'');
  const mobile='<div class="admin-list-mobile-tools"><label>'+adminSelectPageInput(pageItems)+'<span>全选本页</span></label>'+adminSortButton(true)+'</div>';
@@ -1103,26 +1108,25 @@ function triggerManualReplenish(){
  render();
  if(!moved&&current.ai<LOW_YUNBEI_THRESHOLD)openGeneralRecharge();
 }
-let dismissedBannerKey='';
-function currentBannerKey(){return current.general+'|'+current.ai+'|'+lowRemindEnabled}
-function dismissLowBanner(){dismissedBannerKey=currentBannerKey();render()}
+let dismissedGeneralKey='',dismissedAiKey='';
+function dismissLowNotice(kind){if(kind==='general')dismissedGeneralKey=String(current.general);else dismissedAiKey=String(current.ai);render()}
 function lowYunbeiBanner(){
- if(role!=='user'||page!=='account')return '';
- const lowGeneral=current.general<LOW_YUNBEI_THRESHOLD,lowAi=lowRemindEnabled&&current.ai<LOW_YUNBEI_THRESHOLD;
+ if(role!=='user'||page!=='account'||!lowRemindEnabled)return '';
+ const lowGeneral=current.general<LOW_YUNBEI_THRESHOLD&&dismissedGeneralKey!==String(current.general);
+ const lowAi=current.ai<LOW_YUNBEI_THRESHOLD&&dismissedAiKey!==String(current.ai);
  if(!lowGeneral&&!lowAi)return '';
- if(dismissedBannerKey===currentBannerKey())return '';
- const closeBtn='<button type="button" class="low-banner-close" aria-label="关闭页面提示" title="暂不提示" onclick="dismissLowBanner()">'+icon('close')+'</button>';
- const needed=autoReplenishNeed(),insufficientGeneral=lowAi&&current.general<needed;
- if(lowAi&&insufficientGeneral){
-  const msg='<strong>云贝余额不足提醒：</strong><span>当前通用云贝仅剩 <b>'+money(current.general)+'</b> 云贝，AI 专用账户仅剩 <b>'+money(current.ai)+'</b> 云贝（低于 50 云贝），不足以自动补充，请及时去充值。</span>';
-  return '<div class="low-yunbei-banner" role="alert"><div class="low-yunbei-banner-main"><span class="low-yunbei-banner-icon">'+icon('alert')+'</span><div>'+msg+'</div></div><div class="low-yunbei-banner-actions"><button type="button" class="btn small low-recharge-btn" onclick="openGeneralRecharge()">去充值 '+icon('chev')+'</button>'+closeBtn+'</div></div>';
- }
+ const notices=[];
  if(lowGeneral){
-  const msg='<strong>通用云贝低于 50 提醒：</strong><span>当前通用云贝仅剩 <b>'+money(current.general)+'</b> 云贝（低于 50 云贝），为避免影响平台应用消费及 AI 专用账户后续补充，建议及时充值。</span>';
-  return '<div class="low-yunbei-banner" role="status"><div class="low-yunbei-banner-main"><span class="low-yunbei-banner-icon">'+icon('alert')+'</span><div>'+msg+'</div></div><div class="low-yunbei-banner-actions"><button type="button" class="btn small low-recharge-btn" onclick="openGeneralRecharge()">去充值 '+icon('chev')+'</button>'+closeBtn+'</div></div>';
+  const closeGen='<button type="button" class="low-banner-close" aria-label="关闭通用云贝提醒" title="暂不提示" onclick="dismissLowNotice(\'general\')">'+icon('close')+'</button>';
+  const msgGen='<strong>通用云贝低于 50 云贝提醒：</strong><span>当前通用云贝仅剩 <b>'+money(current.general)+'</b> 云贝（低于 50 云贝），请及时去充值。</span>';
+  notices.push('<div class="low-yunbei-banner is-general" role="status"><div class="low-yunbei-banner-main"><span class="low-yunbei-banner-icon">'+icon('alert')+'</span><div>'+msgGen+'</div></div><div class="low-yunbei-banner-actions"><button type="button" class="btn small low-recharge-btn" onclick="openGeneralRecharge()">去充值 '+icon('chev')+'</button>'+closeGen+'</div></div>');
  }
- const msg='<strong>AI 专用账户提醒：</strong><span>当前 AI 专用账户仅剩 <b>'+money(current.ai)+'</b> 云贝（低于 50 云贝），分析时将从通用云贝自动补充 <b>'+money(needed)+'</b> 云贝至 AI 专用账户。</span>';
- return '<div class="low-yunbei-banner" role="status"><div class="low-yunbei-banner-main"><span class="low-yunbei-banner-icon">'+icon('bell')+'</span><div>'+msg+'</div></div><div class="low-yunbei-banner-actions"><button type="button" class="btn small low-recharge-btn" onclick="triggerManualReplenish()">立即补充</button>'+closeBtn+'</div></div>';
+ if(lowAi){
+  const closeAi='<button type="button" class="low-banner-close" aria-label="关闭 AI 账户提醒" title="暂不提示" onclick="dismissLowNotice(\'ai\')">'+icon('close')+'</button>';
+  const msgAi='<strong>AI 专用账户低于 50 云贝提醒：</strong><span>当前 AI 专用账户仅剩 <b>'+money(current.ai)+'</b> 云贝（低于 50 云贝），请及时从通用账户划入云贝。</span>';
+  notices.push('<div class="low-yunbei-banner is-ai" role="status"><div class="low-yunbei-banner-main"><span class="low-yunbei-banner-icon">'+icon('bell')+'</span><div>'+msgAi+'</div></div><div class="low-yunbei-banner-actions"><button type="button" class="btn small low-ai-in-btn" onclick="openTransfer(\'in\')">去划入 '+icon('arrow')+'</button>'+closeAi+'</div></div>');
+ }
+ return '<div class="low-yunbei-notices">'+notices.join('')+'</div>';
 }
 function matchRecordType(x,typeKey){
  if(typeKey==='in')return x.type==='云贝划入';
@@ -1200,21 +1204,22 @@ function homeRecords(){
  const calcMeta=calcButtonMeta(homeSelectedIds,homeCalcIds);
  const calcSet=homeCalcIds?new Set(homeCalcIds):null;
  const calcItems=calcSet?filtered.filter(x=>calcSet.has(x.id)):[];
- const heads=[[homePageSelectInput(items),'admin-select-cell'],['业务类型'],['说明'],['时间'],['云贝变动','num'],['操作','table-op']];
+ const heads=[[homePageSelectInput(items),'admin-select-cell'],['交易流水号'],['业务类型'],['说明'],['时间'],['云贝变动','num'],['操作','table-op']];
  const selectStatus=selectedCount
   ?'<span class="record-selected-pill">已勾选 <b>'+selectedCount+'</b> 笔</span>'+(selectedCount<total?'<button type="button" class="record-text-btn" onclick="selectAllHomeFiltered()">全选全部 '+total+' 笔</button>':'')+'<button type="button" class="record-text-btn is-muted" onclick="clearHomeSelection()">清空</button>'
   :'<span class="record-select-hint">勾选订单后点击「合计」可汇总云贝</span>'+(total?'<button type="button" class="record-text-btn" onclick="selectAllHomeFiltered()">全选（'+total+'）</button>':'');
  return '<div class="ref-record-head"><div class="ref-record-head-left"><h2>账户流水</h2>'+selectStatus+'</div><div class="ref-record-actions"><button type="button" class="btn small ref-calc-btn'+calcMeta.cls+'" onclick="triggerHomeCalc()">'+icon('sum')+' '+calcMeta.text+'</button><button type="button" class="btn small ref-export" onclick="exportHomeRecords()">'+icon('download')+' '+(selectedCount?'导出已选（'+selectedCount+'）':'导出')+'</button></div></div>'+
  recordTypeTabs(homeRecordFilter,homeTabCounts(),'setHomeRecordFilter',false)+
  manualTotalsBar(calcItems,selectedCount,!sameIdSet(homeCalcIds,homeSelectedIds),'triggerHomeCalc()','closeHomeCalc()')+
- recordTable(heads,[5,19,29,22,15,10],items,x=>{
+ recordTable(heads,[4,18,16,22,17,14,9],items,x=>{
   const spend=x.type==='AI 调用扣费', incoming=x.type==='云贝划入', typeCls=spend?'is-usage':incoming?'is-in':'is-out';
   const typeIco=spend?icon('spark'):incoming?icon('arrow'):'<span class="ico-reverse">'+icon('arrow')+'</span>';
   const checked=homeSelectedIds.has(x.id);
   return recordCell('选择','<label><input type="checkbox" class="admin-record-checkbox" data-home-record-id="'+escapeHtml(x.id)+'" aria-label="选择订单 '+escapeHtml(x.id)+'" onchange="toggleHomeRowSelected(this.dataset.homeRecordId,this.checked)" '+(checked?'checked':'')+'><span class="admin-row-select-text" aria-hidden="true">选择此订单</span></label>','admin-select-cell')+
+   recordCell('交易流水号',recordSerial(x),'serial-cell')+
    recordCell('业务类型','<span class="ref-record-type '+typeCls+'"><span class="ref-type-icon '+typeCls+'">'+typeIco+'</span><strong>'+(spend?'AI 消费':x.type)+'</strong></span>','record-type')+
    recordCell('说明',recordMain(spend?x.note:x.note.replace('AI 专用账户','AI 账户'),''))+
-   recordCell('时间',recordTime(x,false),'time-cell')+
+   recordCell('时间',recordTime(x),'time-cell')+
    recordCell('云贝变动',(incoming?'+':'−')+money(Math.abs(x.amount)),'num table-amount '+amountClass(x))+
    recordCell('操作',recordAction('详情',spend?'openUsage':'openLedger',x.id),'table-op');
  },'ref-home-table',x=>homeSelectedIds.has(x.id)?'admin-selected':'')+
@@ -1244,7 +1249,7 @@ function triggerHomeCalc(){
 function closeHomeCalc(){homeCalcIds=null;refreshHomeRecords()}
 function exportHomeRecords(){
  const all=homeRecordItems(),exportItems=homeSelectedIds.size?all.filter(x=>homeSelectedIds.has(x.id)):all;
- const rows=[['流水号','时间','业务类型','云贝变动','AI 账户余额（前）','AI 账户余额（后）','通用账户余额（前）','通用账户余额（后）','说明'],...exportItems.map(x=>[x.id,x.time,x.type==='AI 调用扣费'?'AI 消费':x.type,x.amount,x.before,x.after,x.generalBefore??'',x.generalAfter??'',x.note])];
+ const rows=[['交易流水号','时间','业务类型','云贝变动','AI 账户余额（前）','AI 账户余额（后）','通用账户余额（前）','通用账户余额（后）','说明'],...exportItems.map(x=>[x.id,x.time,x.type==='AI 调用扣费'?'AI 消费':x.type,x.amount,x.before,x.after,x.generalBefore??'',x.generalAfter??'',x.note])];
  const csv='\uFEFF'+rows.map(row=>row.map(cell=>'"'+String(cell).replace(/"/g,'""')+'"').join(',')).join('\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
  const a=document.createElement('a');a.href=url;a.download='AI账户流水.csv';a.click();
@@ -1307,9 +1312,9 @@ function ledgerSelectAllInput(pageItems){
 }
 function ledgerTable(allItems,admin=false){
  const {pageItems}=ledgerPageSlice(allItems);
- const headers=[[ledgerSelectAllInput(pageItems),'admin-select-cell'],...(admin?[['用户']]:[]),['业务类型'],['变动云贝','num'],['变动前余额','num'],['变动后余额','num'],['时间 / 流水号'],['操作','table-op']];
- const widths=admin?[5,10,15,12,12,12,25,9]:[5,18,14,15,15,23,10];
- return recordTable(headers,widths,pageItems,x=>recordCell('选择','<label><input type="checkbox" class="admin-record-checkbox" data-ledger-record-id="'+escapeHtml(x.id)+'" aria-label="选择流水 '+escapeHtml(x.id)+'" onchange="toggleLedgerRowSelected(this.dataset.ledgerRecordId,this.checked)" '+(ledgerSelectedIds.has(x.id)?'checked':'')+'><span class="admin-row-select-text" aria-hidden="true">选择此订单</span></label>','admin-select-cell')+(admin?recordCell('用户',recordUser(x.user)):'')+recordCell('业务类型',tag(x.type,typeTagKind(x))+(x.type==='AI 调用扣费'?'<span class="table-meta">'+escapeHtml(x.note)+'</span>':''),'record-type')+recordCell('变动云贝',(x.amount>0?'+':'−')+money(Math.abs(x.amount)),'num table-amount '+amountClass(x))+recordCell('变动前余额',money(x.before),'num table-amount')+recordCell('变动后余额',money(x.after),'num table-amount strong')+recordCell('时间 / 流水号',recordTime(x,true),'time-cell')+recordCell('操作',recordAction(x.type==='AI 调用扣费'?'消费详情':'查看',x.type==='AI 调用扣费'?'openUsage':'openLedger',x.id),'table-op'),'ledger-table',x=>ledgerSelectedIds.has(x.id)?'admin-selected':'');
+ const headers=[[ledgerSelectAllInput(pageItems),'admin-select-cell'],['交易流水号'],...(admin?[['用户']]:[]),['业务类型'],['变动云贝','num'],['变动前余额','num'],['变动后余额','num'],['时间'],['操作','table-op']];
+ const widths=admin?[4,15,10,13,11,11,11,16,9]:[4,17,15,13,13,13,16,9];
+ return recordTable(headers,widths,pageItems,x=>recordCell('选择','<label><input type="checkbox" class="admin-record-checkbox" data-ledger-record-id="'+escapeHtml(x.id)+'" aria-label="选择流水 '+escapeHtml(x.id)+'" onchange="toggleLedgerRowSelected(this.dataset.ledgerRecordId,this.checked)" '+(ledgerSelectedIds.has(x.id)?'checked':'')+'><span class="admin-row-select-text" aria-hidden="true">选择此订单</span></label>','admin-select-cell')+recordCell('交易流水号',recordSerial(x),'serial-cell')+(admin?recordCell('用户',recordUser(x.user)):'')+recordCell('业务类型',tag(x.type,typeTagKind(x))+(x.type==='AI 调用扣费'?'<span class="table-meta">'+escapeHtml(x.note)+'</span>':''),'record-type')+recordCell('变动云贝',(x.amount>0?'+':'−')+money(Math.abs(x.amount)),'num table-amount '+amountClass(x))+recordCell('变动前余额',money(x.before),'num table-amount')+recordCell('变动后余额',money(x.after),'num table-amount strong')+recordCell('时间',recordTime(x),'time-cell')+recordCell('操作',recordAction(x.type==='AI 调用扣费'?'消费详情':'查看',x.type==='AI 调用扣费'?'openUsage':'openLedger',x.id),'table-op'),'ledger-table',x=>ledgerSelectedIds.has(x.id)?'admin-selected':'');
 }
 function aiCoin(){return '<span class="ai-coin-svg yunbei-coin" aria-hidden="true"></span>'}
 
@@ -1317,10 +1322,9 @@ function titleHelp(label,tipText){
  return '<span class="title-help-wrap"><button type="button" class="title-help" aria-label="'+escapeHtml(label)+'">'+icon('help')+'</button><span class="title-help-pop" role="tooltip">'+escapeHtml(tipText)+'</span></span>';
 }
 function userHome(){
- const lowGeneral=current.general<LOW_YUNBEI_THRESHOLD,lowAi=lowRemindEnabled&&current.ai<LOW_YUNBEI_THRESHOLD;
- const needed=autoReplenishNeed(),insufficientGeneral=lowAi&&current.general<needed;
- const generalLowTip=lowGeneral?'<div class="wallet-inline-low" role="status">'+icon('info')+'<span>'+(insufficientGeneral?'通用云贝不足以补充至 50 云贝，请及时去充值':'当前通用云贝低于 50 云贝，建议及时去充值')+'</span></div>':'';
- const aiLowTip=lowAi?'<div class="wallet-inline-low" role="status">'+icon('info')+'<span>'+(insufficientGeneral?'低于 50 云贝且通用云贝不足，请及时去充值':'低于 50 云贝，分析时将自动从通用云贝补充')+'</span></div>':'';
+ const lowGeneral=lowRemindEnabled&&current.general<LOW_YUNBEI_THRESHOLD,lowAi=lowRemindEnabled&&current.ai<LOW_YUNBEI_THRESHOLD;
+ const generalLowTip=lowGeneral?'<div class="wallet-inline-low" role="status">'+icon('info')+'<span>当前通用云贝低于 50 云贝，请及时去充值</span></div>':'';
+ const aiLowTip=lowAi?'<div class="wallet-inline-low" role="status">'+icon('info')+'<span>当前 AI 专用账户低于 50 云贝，请从通用账户划入</span></div>':'';
  const generalCard='<section class="general-wallet ref-general-wallet'+(lowGeneral?' is-low':'')+'" aria-label="通用云贝"><div class="wallet-art-clip" aria-hidden="true"><div class="general-wallet-art"><span class="yunbei-coin"></span></div></div><div class="general-wallet-body"><div class="wallet-card-head"><div class="general-wallet-heading"><span class="yunbei-coin" aria-hidden="true"></span><h2>通用云贝</h2>'+titleHelp('通用云贝说明','可用于平台其他应用，也可随时划入 AI 专用账户。')+'</div></div>'+
   '<div class="ref-balance"><div class="general-balance-caption">当前可用数量</div><div class="general-balance-line"><div class="general-wallet-value">'+money(current.general)+'<small>云贝</small></div><button class="general-recharge'+(lowGeneral?' is-urgent':'')+'" type="button" aria-label="去充值通用云贝" onclick="openGeneralRecharge()">'+icon('plus')+' 去充值 '+icon('chev')+'</button></div></div>'+generalLowTip+'</div></section>';
  const bridge='<div class="transfer-bridge" role="group" aria-label="账户云贝划拨">'+
@@ -1332,28 +1336,25 @@ function userHome(){
  return '<div class="page-head account-page-intro ref-account-intro"><div><h1>AI 额度兑换</h1></div></div>'+
  lowYunbeiBanner()+
  '<div class="ref-wallets-row">'+generalCard+bridge+aiCard+'</div>'+
- '<section class="card analysis-card ref-analysis-card"><div class="analysis-card-main"><span class="analysis-card-symbol">'+icon('bell')+'</span><div><h2>AI 专用账户提醒</h2><p id="lowRemindTip">'+lowRemindTip()+'</p></div></div><label id="lowRemindLabel" class="analysis-check '+(lowRemindEnabled?'is-enabled':'')+'"><input type="checkbox" id="lowRemindOption" '+(lowRemindEnabled?'checked':'')+' aria-describedby="lowRemindTip" onchange="setLowRemind(this.checked)"><span class="check-name">低于 50 云贝自动补充与充值提醒</span><span id="lowRemindState" class="check-state">'+(lowRemindEnabled?'已开启':'未开启')+'</span></label></section>'+
+ '<section class="card analysis-card ref-analysis-card"><div class="analysis-card-main"><span class="analysis-card-symbol">'+icon('bell')+'</span><div><h2>账户低余额通知提醒</h2><p id="lowRemindTip">'+lowRemindTip()+'</p></div></div><label id="lowRemindLabel" class="analysis-check '+(lowRemindEnabled?'is-enabled':'')+'"><input type="checkbox" id="lowRemindOption" '+(lowRemindEnabled?'checked':'')+' aria-describedby="lowRemindTip" onchange="setLowRemind(this.checked)"><span class="check-name">低于 50 云贝页面通知提示</span><span id="lowRemindState" class="check-state">'+(lowRemindEnabled?'已开启':'未开启')+'</span></label></section>'+
  '<section class="card ref-home-records home-records" id="homeRecords" aria-label="账户流水">'+homeRecords()+'</section>';
 }
 function lowRemindTip(){
  return lowRemindEnabled
-  ?'低于 50 云贝时，通用账户云贝会自动补充到 AI 专用账户去分析；如果通用云贝不足，则提醒去充值。'
-  :'已关闭；开启后，AI 专用账户低于 50 云贝时将自动从通用账户补充，通用云贝不足则提醒去充值。';
+  ?'通用云贝低于 50 云贝时页面提示去充值；AI 专用账户低于 50 云贝时页面提示去通用账户划入。'
+  :'已关闭；开启后，通用云贝低于 50 云贝提醒去充值，AI 专用账户低于 50 云贝提醒去通用账户划入。';
 }
 
 function setLowRemind(checked){
  if(role!=='user')return;
  const refocus=document.activeElement?.id==='lowRemindOption';
- const prevAi=current.ai;
  const saved=embeddedHost?(embeddedHost.setLowRemind?embeddedHost.setLowRemind(!!checked):embeddedHost.setAnalysis(!!checked)):setLocalLowRemind(!!checked);
  if(!saved){const box=document.getElementById('lowRemindOption');if(box)box.checked=lowRemindEnabled;toast('未能保存设置，请重试。');return;}
  if(embeddedHost)hydrateEmbedded();
- else if(checked)runAutoReplenish(false);
- const autoMoved=rounded(current.ai-prevAi);
+ dismissedGeneralKey='';dismissedAiKey='';
  render();
  if(refocus)document.getElementById('lowRemindOption')?.focus?.({preventScroll:true});
- if(checked&&autoMoved>0)toast('已开启并从通用云贝自动补充 '+money(autoMoved)+' 云贝至 AI 专用账户');
- else toast(checked?'已开启 AI 专用账户自动补充与充值提醒':'已关闭 AI 专用账户自动补充与充值提醒');
+ toast(checked?'已开启账户低于 50 云贝页面通知提示':'已关闭账户低于 50 云贝页面通知提示');
 }
 function ledgerTabCounts(){
  return {all:filteredLedger('all').length,in:filteredLedger('in').length,out:filteredLedger('out').length,spend:filteredLedger('spend').length};
@@ -1563,9 +1564,11 @@ function updateTransfer(){
   modalElement('generalAfter').textContent=money(nextGen)+' 云贝';
   modalElement('aiAfter').textContent=money(nextAi)+' 云贝';
   if(lowPreview){
-   const warnLowGen=isIn&&nextGen<LOW_YUNBEI_THRESHOLD;
-   lowPreview.hidden=!warnLowGen;
-   if(warnLowGen)lowPreview.innerHTML=icon('info')+'<span>划入后通用云贝将剩 <b>'+money(nextGen)+'</b> 云贝（低于 50 云贝），页面将提示及时充值。</span>';
+   const warnLowGen=isIn&&nextGen<LOW_YUNBEI_THRESHOLD,warnLowAi=!isIn&&nextAi<LOW_YUNBEI_THRESHOLD;
+   lowPreview.hidden=!warnLowGen&&!warnLowAi;
+   lowPreview.className='transfer-low-preview'+(warnLowAi?' is-ai':'');
+   if(warnLowGen)lowPreview.innerHTML=icon('info')+'<span>划入后通用云贝将剩 <b>'+money(nextGen)+'</b> 云贝（低于 50 云贝），页面将通知提醒去充值。</span>';
+   else if(warnLowAi)lowPreview.innerHTML=icon('info')+'<span>划出后 AI 专用账户将剩 <b>'+money(nextAi)+'</b> 云贝（低于 50 云贝），页面将通知提醒从通用账户划入。</span>';
   }
  }else if(lowPreview){lowPreview.hidden=true;}
  (modalRoot||document).querySelectorAll('.presets button').forEach(b=>b.classList.toggle('active',Number(b.dataset.amount)===r.v));
@@ -1589,12 +1592,12 @@ function submitTransfer(){const r=transferValidation();if(!r.valid)return;
 
 function openUsage(id){
  const x=usage.find(v=>v.id===id);if(!x)return;const m=model(x.model);
- modal('AI 消费详情',x.id+' · '+x.time,'<div class="dialog-rows">'+(role==='admin'?'<span>用户</span><b>'+person(x.user).name+'</b>':'')+'<span>使用模型</span><b>'+m.name+'</b>'+(role==='user'?'<span>输入 Token</span><b>'+number(x.input)+'</b><span>输出 Token</span><b>'+number(x.output)+'</b>':'')+'<span class="total">实际扣费</span><b class="total">'+money(x.charge)+' 云贝</b><span>扣费前 AI 余额</span><b>'+money(x.before)+' 云贝</b><span>扣费后 AI 余额</span><b>'+money(x.after)+' 云贝</b><span>结算状态</span><b>'+tag('已结算','green')+'</b></div>',doneButton())
+ modal('AI 消费详情','','<div class="dialog-rows"><span>交易流水号</span><b class="dialog-serial">'+escapeHtml(x.id)+'</b><span>交易时间</span><b>'+escapeHtml(x.time)+'</b>'+(role==='admin'?'<span>用户</span><b>'+person(x.user).name+'</b>':'')+'<span>使用模型</span><b>'+m.name+'</b>'+(role==='user'?'<span>输入 Token</span><b>'+number(x.input)+'</b><span>输出 Token</span><b>'+number(x.output)+'</b>':'')+'<span class="total">实际扣费</span><b class="total">'+money(x.charge)+' 云贝</b><span>扣费前 AI 余额</span><b>'+money(x.before)+' 云贝</b><span>扣费后 AI 余额</span><b>'+money(x.after)+' 云贝</b><span>结算状态</span><b>'+tag('已结算','green')+'</b></div>',doneButton())
 }
 
 function openLedger(id){
  const x=ledger.find(v=>v.id===id);if(!x)return;
- modal('账户流水详情',x.id+' · '+x.time,'<div class="dialog-rows"><span>业务类型</span><b>'+tag(x.type==='AI 调用扣费'?'AI 消费':x.type,typeTagKind(x))+'</b><span>用户</span><b>'+person(x.user).name+'</b><span>变动说明</span><b>'+x.note+'</b><span>AI 账户变动</span><b class="'+amountClass(x)+'">'+(x.amount>0?'+':'−')+money(Math.abs(x.amount))+' 云贝</b><span>变动后 AI 账户余额</span><b>'+money(x.after)+' 云贝</b>'+(x.generalAfter!==undefined?'<span>变动后通用账户余额</span><b>'+money(x.generalAfter)+' 云贝</b>':'')+'<span>处理状态</span><b>'+tag(recordStatus(x),'green')+'</b></div>',usage.some(y=>y.id===x.id)?'<button class="btn" type="button" data-dialog-action="usage" data-id="'+escapeHtml(x.id)+'">查看消费详情</button>'+doneButton():doneButton())
+ modal('账户流水详情','','<div class="dialog-rows"><span>交易流水号</span><b class="dialog-serial">'+escapeHtml(x.id)+'</b><span>交易时间</span><b>'+escapeHtml(x.time)+'</b><span>业务类型</span><b>'+tag(x.type==='AI 调用扣费'?'AI 消费':x.type,typeTagKind(x))+'</b><span>用户</span><b>'+person(x.user).name+'</b><span>变动说明</span><b>'+x.note+'</b><span>AI 账户变动</span><b class="'+amountClass(x)+'">'+(x.amount>0?'+':'−')+money(Math.abs(x.amount))+' 云贝</b><span>变动后 AI 账户余额</span><b>'+money(x.after)+' 云贝</b>'+(x.generalAfter!==undefined?'<span>变动后通用账户余额</span><b>'+money(x.generalAfter)+' 云贝</b>':'')+'<span>处理状态</span><b>'+tag(recordStatus(x),'green')+'</b></div>',usage.some(y=>y.id===x.id)?'<button class="btn" type="button" data-dialog-action="usage" data-id="'+escapeHtml(x.id)+'">查看消费详情</button>'+doneButton():doneButton())
 }
 
 
@@ -1612,9 +1615,9 @@ function exportData(kind){
  if(admin&&!items.length)return;
  const ids=items.map(x=>[x.id,x.time,person(x.user).name]);
  const rows=admin?
-  [['流水号','时间','用户','用户 ID','业务类型','模型 / 划拨方向','AI 变动云贝','状态'],
+  [['交易流水号','时间','用户','用户 ID','业务类型','模型 / 划拨方向','AI 变动云贝','状态'],
    ...items.map((x,i)=>[...ids[i],x.user,x.type==='AI 调用扣费'?'AI 消费':x.type,x.note,x.amount,recordStatus(x)])]:
-  [['流水号','时间','用户','业务类型','AI变动云贝','AI余额前','AI余额后','通用余额前','通用余额后','说明'],
+  [['交易流水号','时间','用户','业务类型','AI变动云贝','AI余额前','AI余额后','通用余额前','通用余额后','说明'],
    ...items.map((x,i)=>[...ids[i],x.type,x.amount,x.before,x.after,x.generalBefore??'',x.generalAfter??'',x.note])];
  const name=admin?'用户AI明细':'AI账户流水';
  const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
@@ -1626,15 +1629,11 @@ if(embeddedHost){
  document.documentElement.classList.add('is-embedded');
  if(window.frameElement.id==='yb-ai-admin-frame'){role='admin';page='usage';}
  hydrateEmbedded();
- runAutoReplenish(true);
  let lastView=JSON.stringify(embeddedHost.snapshot());
  window.yunbeiAccountRefresh=()=>{
   const snap=embeddedHost.snapshot(),view=JSON.stringify(snap);
   if(view!==lastView){
-   const prevGeneral=current.general;
    lastView=view;hydrateEmbedded();
-   if(current.general>prevGeneral)runAutoReplenish(true);
-   lastView=JSON.stringify(embeddedHost.snapshot());
    render();
   }
  };
@@ -1651,7 +1650,6 @@ if(embeddedHost){
   if(embeddedParam==='admin'){role='admin';page='usage';}
  }
  restoreTransfers();
- runAutoReplenish(true);
  render();
 }
 </script>

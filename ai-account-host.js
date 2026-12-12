@@ -1,6 +1,6 @@
 /* The AI account exchanges whole Yunbei with the existing demo platform wallet. */
 (() => {
-  const ASSET_VERSION = '20261212h';
+  const ASSET_VERSION = '20261212i';
   const LOW_AI_THRESHOLD = 50;
   const defaultAccount = () => ({reward:10000, paid:0, transfers:[], lowRemindEnabled:true});
   const account = () => state.aiCloudAccount || defaultAccount();
@@ -151,11 +151,9 @@
   function setLowRemind(checked) {
     if(isAdmin()||typeof checked!=='boolean')return false;
     const a=account();
-    const ok=commitAccount({aiCloudAccount:{...a,lowRemindEnabled:checked,migratedLowRemindV1:true}});
-    if(ok&&checked)autoReplenish();
-    return ok;
+    return commitAccount({aiCloudAccount:{...a,lowRemindEnabled:checked,migratedLowRemindV1:true}});
   }
-  function ensureAnalysisAllocation(){return autoReplenish().ok;}
+  function ensureAnalysisAllocation(){return true;}
   function recharge(){if(!isAdmin()){returnFromRecharge=true;setTab('recharge');}}
   function resize(frame,height){
     if(!Object.values(mounts).includes(frame?.id)||document.getElementById(frame.id)!==frame||!Number.isFinite(height))return;
