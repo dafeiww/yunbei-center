@@ -1,6 +1,6 @@
 /* The AI account exchanges whole Yunbei with the existing demo platform wallet. */
 (() => {
-  const ASSET_VERSION = '20261212i';
+  const ASSET_VERSION = '20261212j';
   const LOW_AI_THRESHOLD = 50;
   const defaultAccount = () => ({reward:10000, paid:0, transfers:[], lowRemindEnabled:true});
   const account = () => state.aiCloudAccount || defaultAccount();
