@@ -872,7 +872,7 @@ function scrollAccountTop(){
 const localTransferKey='yunbei-ai-transfer-history-v3';
 let recordedTransfers=[];
 const PAGE_SIZE_OPTIONS=[5,10,20,50];
-let homePageSize=5,adminPageSize=10,ledgerPageSize=10,ledgerPageNum=1;
+let homePageSize=10,adminPageSize=10,ledgerPageSize=10,ledgerPageNum=1;
 let role='user',page='account',lowRemindEnabled=true,homeRecordFilter='all',homeRecordPage=1,transferDirection='in',transferSeq=0,filter={search:'',type:'all'},toastTimer;
 function money(n){return Number(n).toLocaleString('zh-CN',{maximumFractionDigits:6})}
 function rounded(n){return Math.round((n+Number.EPSILON)*1000000)/1000000}
