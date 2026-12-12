@@ -1,12 +1,13 @@
 /* The AI account exchanges whole Yunbei with the existing demo platform wallet. */
 (() => {
-  const ASSET_VERSION = '20261212m';
+  const ASSET_VERSION = '20261212n';
   const LOW_AI_THRESHOLD = 50;
   const defaultAccount = () => ({reward:10000, paid:0, transfers:[], lowRemindEnabled:true});
   const account = () => state.aiCloudAccount || defaultAccount();
   const blocked = message => ({ok:false,message});
   let returnFromRecharge = false;
   let pendingTransferDir = null;
+  let lastObservedRole = null;
   const mounts = {user:'yb-ai-user-frame',admin:'yb-ai-admin-frame'};
   const currentView = () => isAdmin()
     ? (activeTab==='admin'&&adminView==='token'?'admin':null)
@@ -30,15 +31,17 @@
 
   function ensureGlobalNotifyHost() {
     if (notifyHost && notifyHost.isConnected) return notifyHost;
-    if (!document.getElementById('yb-global-left-notify-style')) {
+    document.getElementById('yb-global-left-notify')?.remove();
+    document.getElementById('yb-global-left-notify-style')?.remove();
+    if (!document.getElementById('yb-global-right-notify-style')) {
       const st = document.createElement('style');
-      st.id = 'yb-global-left-notify-style';
+      st.id = 'yb-global-right-notify-style';
       st.textContent = `
-        .yb-global-left-notify{position:fixed;top:14px;left:16px;z-index:88;display:flex;flex-direction:column;gap:8px;width:min(344px,calc(100vw - 28px));pointer-events:none;font:12px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
-        .yb-global-left-notify:empty{display:none}
-        @keyframes ybGlobalLeftIn{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:translateX(0)}}
-        .yb-gn-card{position:relative;overflow:hidden;pointer-events:auto;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;max-height:140px;padding:11px 12px 11px 13px;margin:0;border:1px solid #ead0ae;border-left:3.5px solid #e09143;border-radius:11px;background:linear-gradient(96deg,#fffaf3 0%,#ffffff 62%);color:#5f4631;box-shadow:0 10px 28px rgba(28,38,54,.15),0 2px 6px rgba(198,125,52,.08);animation:ybGlobalLeftIn .22s cubic-bezier(.22,1,.36,1);transition:opacity .2s ease,transform .2s ease,max-height .22s ease,padding .22s ease,border-width .22s ease}
-        .yb-gn-card.is-leaving{opacity:0;max-height:0;padding-top:0;padding-bottom:0;border-top-width:0;border-bottom-width:0;transform:translateX(-18px);pointer-events:none}
+        .yb-global-right-notify{position:fixed;top:14px;right:16px;left:auto;z-index:88;display:flex;flex-direction:column;gap:8px;width:min(344px,calc(100vw - 28px));pointer-events:none;font:12px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+        .yb-global-right-notify:empty{display:none}
+        @keyframes ybGlobalRightIn{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+        .yb-gn-card{position:relative;overflow:hidden;pointer-events:auto;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;max-height:140px;padding:11px 12px 11px 13px;margin:0;border:1px solid #ead0ae;border-left:3.5px solid #e09143;border-radius:11px;background:linear-gradient(96deg,#fffaf3 0%,#ffffff 62%);color:#5f4631;box-shadow:0 10px 28px rgba(28,38,54,.15),0 2px 6px rgba(198,125,52,.08);animation:ybGlobalRightIn .22s cubic-bezier(.22,1,.36,1);transition:opacity .2s ease,transform .2s ease,max-height .22s ease,padding .22s ease,border-width .22s ease}
+        .yb-gn-card.is-leaving{opacity:0;max-height:0;padding-top:0;padding-bottom:0;border-top-width:0;border-bottom-width:0;transform:translateX(18px);pointer-events:none}
         .yb-gn-main{display:flex;align-items:flex-start;gap:9px;min-width:0;flex:1}
         .yb-gn-badge{width:26px;height:26px;margin-top:1px;border-radius:7px;background:linear-gradient(135deg,#fff2e0,#ffe4c4);border:1px solid #f2d3ad;color:#c9671a;display:grid;place-items:center;flex-shrink:0}
         .yb-gn-ico{display:inline-block;width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -63,11 +66,11 @@
       `;
       document.head.append(st);
     }
-    notifyHost = document.getElementById('yb-global-left-notify');
+    notifyHost = document.getElementById('yb-global-right-notify');
     if (!notifyHost) {
       notifyHost = document.createElement('div');
-      notifyHost.id = 'yb-global-left-notify';
-      notifyHost.className = 'yb-global-left-notify';
+      notifyHost.id = 'yb-global-right-notify';
+      notifyHost.className = 'yb-global-right-notify';
       notifyHost.setAttribute('aria-live', 'polite');
       document.body.append(notifyHost);
       notifyHost.addEventListener('click', event => {
@@ -131,7 +134,7 @@
   function upsertGlobalNotice(host, kind, balance) {
     const valKey = String(balance);
     const existing = document.getElementById('yb-gn-' + kind);
-    if (existing && activeGlobalNotices[kind] === valKey) return;
+    if (existing && !existing.classList.contains('is-leaving') && activeGlobalNotices[kind] === valKey) return;
     if (existing) removeGlobalNoticeDom(kind, true);
     const html = kind === 'general'
       ? `<div class="yb-gn-card is-general" id="yb-gn-general" role="alert"><div class="yb-gn-main"><span class="yb-gn-badge">${NOTIFY_ICONS.alert}</span><div class="yb-gn-copy"><strong>通用云贝余额不足提醒</strong><span>当前仅剩 <b>${fmtYunbei(balance)}</b> 云贝，请及时去充值。</span></div></div><div class="yb-gn-actions"><button type="button" class="yb-gn-btn" data-gn-act="general">去充值 ${NOTIFY_ICONS.chev}</button><button type="button" class="yb-gn-close" data-gn-close="general" aria-label="关闭通用云贝通知" title="手动关闭">${NOTIFY_ICONS.close}</button></div></div>`
@@ -142,6 +145,11 @@
 
   function syncNotifications() {
     if (typeof document === 'undefined' || !document.body) return;
+    const roleNow = isAdmin() ? 'admin' : 'user';
+    if (lastObservedRole !== null && lastObservedRole !== roleNow) {
+      resetDismissedNotifications();
+    }
+    lastObservedRole = roleNow;
     const host = ensureGlobalNotifyHost();
     const snap = snapshot();
     if (isAdmin() || !snap.lowRemindEnabled) {
@@ -324,14 +332,23 @@
   renderAll=function(...args){const value=originalRender(...args);sync();return value;};
   const originalTab=setTab;
   setTab=function(tab,...args){
+    const prevTab=activeTab;
     const alias=tab==='ai-account'||tab==='ai-details';
     if(alias&&isAdmin())adminView='token';
     const next=alias?(isAdmin()?'admin':'token'):tab;
     if(activeDialog&&(next!==activeTab||activeDialog.frame.id!==mounts[currentView()]))closeAiDialog(undefined,false);
+    if(next!==prevTab)resetDismissedNotifications();
     const value=originalTab(next,...args);sync();return value;
   };
   const originalAdmin=syncAdminView;
   syncAdminView=function(...args){const value=originalAdmin(...args);sync();return value;};
+  document.addEventListener('click',event=>{
+    const sub=event.target.closest?.('[data-invoice-view]');
+    if(sub&&!isAdmin()){
+      resetDismissedNotifications();
+      setTimeout(syncNotifications,0);
+    }
+  });
   document.getElementById('yb-ai-return-link')?.addEventListener('click',()=>{
     returnFromRecharge=false;setTab('token');
   });
