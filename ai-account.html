@@ -427,28 +427,29 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .account-view .ref-account-intro{margin:0 0 16px}
 .ref-account-intro h1{color:#172a42;font-size:27px;line-height:1.25;margin:0}
 
-.low-yunbei-top-slot{display:block;width:100%;margin:0;padding:0}
-.low-yunbei-top-slot:empty{display:none}
-@keyframes lowNoticeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
-.low-yunbei-banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:14px;max-height:150px;padding:11px 16px;margin:0 0 12px;border:1px solid #e9c89f;border-radius:12px;background:linear-gradient(90deg,#fff9f1 0%,#ffffff 100%);color:#5f4631;font-size:13px;box-shadow:0 3px 10px rgba(198,125,52,.07);animation:lowNoticeIn .22s ease-out;transition:opacity .22s ease,transform .22s ease,max-height .24s ease,margin .24s ease,padding .24s ease,border-width .24s ease}
+.yb-left-notify-stack{position:fixed;top:14px;left:16px;z-index:95;display:flex;flex-direction:column;gap:8px;width:min(344px,calc(100vw - 28px));pointer-events:none}
+.yb-left-notify-stack:empty{display:none}
+@keyframes lowNoticeLeftIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+.low-yunbei-banner{position:relative;overflow:hidden;pointer-events:auto;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;max-height:140px;padding:11px 12px 11px 13px;margin:0;border:1px solid #ead0ae;border-left:3.5px solid #e09143;border-radius:11px;background:linear-gradient(96deg,#fffaf3 0%,#ffffff 62%);color:#5f4631;font-size:12px;box-shadow:0 10px 28px rgba(28,38,54,.14),0 2px 6px rgba(198,125,52,.08);animation:lowNoticeLeftIn .22s cubic-bezier(.22,1,.36,1);transition:opacity .2s ease,transform .2s ease,max-height .22s ease,padding .22s ease,border-width .22s ease}
 .low-yunbei-banner.is-remount{animation:none}
-.low-yunbei-banner.is-leaving{opacity:0;max-height:0;margin-bottom:0;padding-top:0;padding-bottom:0;border-top-width:0;border-bottom-width:0;transform:translateY(-4px);pointer-events:none}
-.low-yunbei-banner-main{display:flex;align-items:center;gap:10px;min-width:0;line-height:1.5}
-.low-yunbei-banner-icon{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#fff2e0,#ffe4c4);border:1px solid #f2d3ad;color:#c9671a;display:grid;place-items:center;flex-shrink:0}
-.low-yunbei-banner-icon .ico{width:16px;height:16px}
-.low-yunbei-banner strong{font-weight:700;color:#7a3f12;margin-right:4px}
+.low-yunbei-banner.is-leaving{opacity:0;max-height:0;padding-top:0;padding-bottom:0;border-top-width:0;border-bottom-width:0;transform:translateX(-18px);pointer-events:none}
+.low-yunbei-banner-main{display:flex;align-items:flex-start;gap:9px;min-width:0;flex:1}
+.low-yunbei-banner-icon{width:26px;height:26px;margin-top:1px;border-radius:7px;background:linear-gradient(135deg,#fff2e0,#ffe4c4);border:1px solid #f2d3ad;color:#c9671a;display:grid;place-items:center;flex-shrink:0}
+.low-yunbei-banner-icon .ico{width:15px;height:15px}
+.low-yunbei-banner-copy{min-width:0;line-height:1.45}
+.low-yunbei-banner strong{display:block;font-size:13px;font-weight:700;color:#7a3f12;margin:0 0 2px}
 .low-yunbei-banner b{font-weight:700;color:#c25c12;font-variant-numeric:tabular-nums}
-.low-yunbei-banner-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.low-yunbei-banner .btn.low-recharge-btn{background:linear-gradient(135deg,#fff4e5 0%,#ffe3c5 54%,#ffd4ae 100%);border-color:#ebc196;color:#994f18;font-weight:650;padding:6px 13px;border-radius:7px;box-shadow:0 2px 7px rgba(224,142,67,.14),inset 0 1px 0 rgba(255,255,255,.75)}
+.low-yunbei-banner-actions{display:flex;align-items:center;gap:5px;flex-shrink:0;align-self:center}
+.low-yunbei-banner .btn.low-recharge-btn{background:linear-gradient(135deg,#fff4e5 0%,#ffe3c5 54%,#ffd4ae 100%);border-color:#ebc196;color:#994f18;font-size:12px;font-weight:650;padding:5px 10px;border-radius:7px;box-shadow:0 2px 6px rgba(224,142,67,.13),inset 0 1px 0 rgba(255,255,255,.75)}
 .low-yunbei-banner .btn.low-recharge-btn:hover{background:linear-gradient(135deg,#ffeed9 0%,#ffdcb7 54%,#ffca9e 100%);border-color:#e2b180;color:#874312}
-.low-banner-close{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border-radius:7px;border:1px solid transparent;background:transparent;color:#9c7a5b;transition:.15s}
+.low-banner-close{display:inline-grid;place-items:center;width:24px;height:24px;padding:0;border-radius:6px;border:1px solid transparent;background:transparent;color:#9c7a5b;transition:.15s}
 .low-banner-close:hover{background:#fff1df;border-color:#ebd0b0;color:#7a4316}
-.low-banner-close .ico{width:14px;height:14px}
-.low-yunbei-banner.is-ai{border-color:#b2d7fa;background:linear-gradient(90deg,#f1f8ff 0%,#ffffff 100%);color:#2c4a6b;box-shadow:0 3px 10px rgba(21,119,219,.07)}
+.low-banner-close .ico{width:13px;height:13px}
+.low-yunbei-banner.is-ai{border-color:#bddbfa;border-left:3.5px solid #1880e5;background:linear-gradient(96deg,#f2f8ff 0%,#ffffff 62%);color:#2c4a6b;box-shadow:0 10px 28px rgba(18,42,76,.14),0 2px 6px rgba(21,119,219,.08)}
 .low-yunbei-banner.is-ai .low-yunbei-banner-icon{background:linear-gradient(135deg,#e4f1ff,#d2e8ff);border-color:#b8daf9;color:#1675cc}
 .low-yunbei-banner.is-ai strong{color:#154b80}
 .low-yunbei-banner.is-ai b{color:#156fbe}
-.low-yunbei-banner.is-ai .btn.low-ai-in-btn{background:linear-gradient(135deg,#2291f2 0%,#1577db 100%);border-color:#1474d5;color:#fff;font-weight:650;padding:6px 13px;border-radius:7px;box-shadow:0 2px 7px rgba(21,119,219,.18)}
+.low-yunbei-banner.is-ai .btn.low-ai-in-btn{background:linear-gradient(135deg,#2291f2 0%,#1577db 100%);border-color:#1474d5;color:#fff;font-size:12px;font-weight:650;padding:5px 10px;border-radius:7px;box-shadow:0 2px 6px rgba(21,119,219,.18)}
 .low-yunbei-banner.is-ai .btn.low-ai-in-btn:hover{background:linear-gradient(135deg,#1884e6 0%,#1068c4 100%);border-color:#0f63bb}
 .low-yunbei-banner.is-ai .low-banner-close{color:#6689ac}
 .low-yunbei-banner.is-ai .low-banner-close:hover{background:#e6f2ff;border-color:#c2defa;color:#15538f}
@@ -755,6 +756,7 @@ html:has(#yb-ai-modal-shell[open]){overflow:hidden}
   <main><div class="content" id="content"></div></main>
 </div>
 <dialog id="yb-ai-modal-shell" aria-labelledby="modalTitle"><div class="yb-ai-dialog-content" id="modal"></div></dialog>
+<div class="yb-left-notify-stack" id="lowYunbeiFloat" aria-live="polite"></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -973,11 +975,6 @@ function calcButtonMeta(selectedSet,calcList){
  const text=n===0?'合计':same?'已合计（'+n+'）':(calcList?'重新合计（'+n+'）':'合计（'+n+'）');
  return {cls,text};
 }
-function adminSelectStatusHtml(total,selectedCount){
- return selectedCount
-  ?'<span class="record-selected-pill">已勾选 <b>'+selectedCount+'</b> 笔</span>'+(selectedCount<total?'<button type="button" class="record-text-btn" onclick="selectAllAdminFiltered()">全选全部 '+total+' 笔</button>':'')+'<button type="button" class="record-text-btn is-muted" onclick="clearAdminSelection()">清空</button>'
-  :'<span class="record-select-hint">勾选订单后点击「合计」可汇总云贝</span>'+(total?'<button type="button" class="record-text-btn" onclick="selectAllAdminFiltered()">全选（'+total+'）</button>':'');
-}
 function syncAdminSelection(items=adminItems()){
  const ids=new Set(items.map(x=>x.id));
  for(const id of adminSelectedIds)if(!ids.has(id))adminSelectedIds.delete(id);
@@ -994,8 +991,6 @@ function syncAdminSelection(items=adminItems()){
   box.checked=adminSelectedIds.has(box.dataset.adminRecordId);
   box.closest('tr')?.classList.toggle('admin-selected',box.checked);
  });
- const statusNode=document.getElementById('adminSelectStatus');
- if(statusNode)statusNode.innerHTML=adminSelectStatusHtml(total,count);
  const tabsNode=document.getElementById('adminTypeTabs');
  if(tabsNode)tabsNode.innerHTML=recordTypeTabs(filter.type,ledgerTabCounts(),'setAdminTypeTab',true);
  const countNode=document.getElementById('resultCount');
@@ -1135,11 +1130,9 @@ function actFromLowNotice(kind){
 function buildFloatingNoticeHtml(kind,remount=false){
  const extraCls=remount?' is-remount':'';
  if(kind==='general'){
-  const msg='<strong>通用云贝低于 50 云贝提醒：</strong><span>当前通用云贝仅剩 <b>'+money(current.general)+'</b> 云贝，请及时去充值。</span>';
-  return '<div class="low-yunbei-banner is-general'+extraCls+'" id="low-notice-general" role="alert"><div class="low-yunbei-banner-main"><span class="low-yunbei-banner-icon">'+icon('alert')+'</span><div>'+msg+'</div></div><div class="low-yunbei-banner-actions"><button type="button" class="btn small low-recharge-btn" onclick="actFromLowNotice(\'general\')">去充值 '+icon('chev')+'</button><button type="button" class="low-banner-close" aria-label="关闭通用云贝提醒" title="关闭" onclick="closeFloatingNotice(\'general\')">'+icon('close')+'</button></div></div>';
+  return '<div class="low-yunbei-banner is-general'+extraCls+'" id="low-notice-general" role="alert"><div class="low-yunbei-banner-main"><span class="low-yunbei-banner-icon">'+icon('alert')+'</span><div class="low-yunbei-banner-copy"><strong>通用云贝余额不足提醒</strong><span>当前仅剩 <b>'+money(current.general)+'</b> 云贝，请及时去充值。</span></div></div><div class="low-yunbei-banner-actions"><button type="button" class="btn small low-recharge-btn" onclick="actFromLowNotice(\'general\')">去充值 '+icon('chev')+'</button><button type="button" class="low-banner-close" aria-label="关闭通用云贝通知" title="手动关闭" onclick="closeFloatingNotice(\'general\')">'+icon('close')+'</button></div></div>';
  }
- const msg='<strong>AI 专用账户低于 50 云贝提醒：</strong><span>当前 AI 专用账户仅剩 <b>'+money(current.ai)+'</b> 云贝，请及时去通用账户划入。</span>';
- return '<div class="low-yunbei-banner is-ai'+extraCls+'" id="low-notice-ai" role="alert"><div class="low-yunbei-banner-main"><span class="low-yunbei-banner-icon">'+icon('bell')+'</span><div>'+msg+'</div></div><div class="low-yunbei-banner-actions"><button type="button" class="btn small low-ai-in-btn" onclick="actFromLowNotice(\'ai\')">去划入 '+icon('arrow')+'</button><button type="button" class="low-banner-close" aria-label="关闭 AI 账户提醒" title="关闭" onclick="closeFloatingNotice(\'ai\')">'+icon('close')+'</button></div></div>';
+ return '<div class="low-yunbei-banner is-ai'+extraCls+'" id="low-notice-ai" role="alert"><div class="low-yunbei-banner-main"><span class="low-yunbei-banner-icon">'+icon('bell')+'</span><div class="low-yunbei-banner-copy"><strong>AI 专用账户余额不足提醒</strong><span>当前仅剩 <b>'+money(current.ai)+'</b> 云贝，请及时去划入。</span></div></div><div class="low-yunbei-banner-actions"><button type="button" class="btn small low-ai-in-btn" onclick="actFromLowNotice(\'ai\')">去划入 '+icon('arrow')+'</button><button type="button" class="low-banner-close" aria-label="关闭 AI 账户通知" title="手动关闭" onclick="closeFloatingNotice(\'ai\')">'+icon('close')+'</button></div></div>';
 }
 function spawnFloatingNotice(host,kind,valKey){
  const prev=activeNoticeState[kind];
@@ -1156,8 +1149,14 @@ function spawnFloatingNotice(host,kind,valKey){
  activeNoticeState[kind]={valKey};
 }
 function syncLowYunbeiNotices(){
- const host=document.getElementById('lowYunbeiFloat');if(!host)return;
- if(role!=='user'||page!=='account'||!lowRemindEnabled){
+ const host=document.getElementById('lowYunbeiFloat');
+ if(embeddedHost){
+  if(host)host.innerHTML='';
+  embeddedHost.syncNotifications?.();
+  return;
+ }
+ if(!host)return;
+ if(role!=='user'||!lowRemindEnabled){
   ['general','ai'].forEach(k=>{delete activeNoticeState[k];});
   host.innerHTML='';return;
  }
@@ -1243,10 +1242,7 @@ function homeRecords(){
  const calcSet=homeCalcIds?new Set(homeCalcIds):null;
  const calcItems=calcSet?filtered.filter(x=>calcSet.has(x.id)):[];
  const heads=[[homePageSelectInput(items),'admin-select-cell'],['交易流水号'],['业务类型'],['说明'],['时间'],['云贝变动','num'],['操作','table-op']];
- const selectStatus=selectedCount
-  ?'<span class="record-selected-pill">已勾选 <b>'+selectedCount+'</b> 笔</span>'+(selectedCount<total?'<button type="button" class="record-text-btn" onclick="selectAllHomeFiltered()">全选全部 '+total+' 笔</button>':'')+'<button type="button" class="record-text-btn is-muted" onclick="clearHomeSelection()">清空</button>'
-  :'<span class="record-select-hint">勾选订单后点击「合计」可汇总云贝</span>'+(total?'<button type="button" class="record-text-btn" onclick="selectAllHomeFiltered()">全选（'+total+'）</button>':'');
- return '<div class="ref-record-head"><div class="ref-record-head-left"><h2>账户流水</h2>'+selectStatus+'</div><div class="ref-record-actions"><button type="button" class="btn small ref-calc-btn'+calcMeta.cls+'" onclick="triggerHomeCalc()">'+icon('sum')+' '+calcMeta.text+'</button><button type="button" class="btn small ref-export" onclick="exportHomeRecords()">'+icon('download')+' '+(selectedCount?'导出已选（'+selectedCount+'）':'导出')+'</button></div></div>'+
+ return '<div class="ref-record-head"><div class="ref-record-head-left"><h2>账户流水</h2></div><div class="ref-record-actions"><button type="button" class="btn small ref-calc-btn'+calcMeta.cls+'" onclick="triggerHomeCalc()">'+icon('sum')+' '+calcMeta.text+'</button><button type="button" class="btn small ref-export" onclick="exportHomeRecords()">'+icon('download')+' '+(selectedCount?'导出已选（'+selectedCount+'）':'导出')+'</button></div></div>'+
  recordTypeTabs(homeRecordFilter,homeTabCounts(),'setHomeRecordFilter',false)+
  manualTotalsBar(calcItems,selectedCount,!sameIdSet(homeCalcIds,homeSelectedIds),'triggerHomeCalc()','closeHomeCalc()')+
  recordTable(heads,[4,18,16,22,17,14,9],items,x=>{
@@ -1370,7 +1366,6 @@ function userHome(){
  const aiCard='<section class="ai-wallet ref-ai-wallet'+(lowAi?' is-low':'')+'" aria-label="AI 专用账户"><div class="wallet-art-clip" aria-hidden="true"><div class="ai-watermark">'+aiCoin()+'</div></div><div class="ref-wallet-main"><div class="wallet-card-head"><div class="ai-wallet-title">'+aiCoin()+'<h2>AI 专用账户</h2>'+titleHelp('AI 专用账户说明','AI 服务按实际用量扣费，未消费的云贝可划回通用账户。')+'</div></div>'+
   '<div class="ref-balance"><div class="ai-balance-caption">当前可用余额</div><div class="ai-balance-display">'+money(current.ai)+'<small>云贝</small></div></div></div></section>';
  return '<div class="page-head account-page-intro ref-account-intro"><div><h1>AI 额度兑换</h1></div></div>'+
- '<div class="low-yunbei-top-slot" id="lowYunbeiFloat" aria-live="polite"></div>'+
  '<div class="ref-wallets-row">'+generalCard+bridge+aiCard+'</div>'+
  '<section class="card analysis-card ref-analysis-card"><div class="analysis-card-main"><span class="analysis-card-symbol">'+icon('bell')+'</span><div><h2>账户低余额通知提醒</h2><p id="lowRemindTip">'+lowRemindTip()+'</p></div></div><label id="lowRemindLabel" class="analysis-check '+(lowRemindEnabled?'is-enabled':'')+'"><input type="checkbox" id="lowRemindOption" '+(lowRemindEnabled?'checked':'')+' aria-describedby="lowRemindTip" onchange="setLowRemind(this.checked)"><span class="check-name">低于 50 云贝页面通知提示</span><span id="lowRemindState" class="check-state">'+(lowRemindEnabled?'已开启':'未开启')+'</span></label></section>'+
  '<section class="card ref-home-records home-records" id="homeRecords" aria-label="账户流水">'+homeRecords()+'</section>';
@@ -1386,7 +1381,7 @@ function setLowRemind(checked){
  const refocus=document.activeElement?.id==='lowRemindOption';
  const saved=embeddedHost?(embeddedHost.setLowRemind?embeddedHost.setLowRemind(!!checked):embeddedHost.setAnalysis(!!checked)):setLocalLowRemind(!!checked);
  if(!saved){const box=document.getElementById('lowRemindOption');if(box)box.checked=lowRemindEnabled;toast('未能保存设置，请重试。');return;}
- if(embeddedHost)hydrateEmbedded();
+ if(embeddedHost){embeddedHost.resetDismissedNotifications?.();hydrateEmbedded();}
  shownGeneralKey='';shownAiKey='';
  render();
  if(refocus)document.getElementById('lowRemindOption')?.focus?.({preventScroll:true});
@@ -1399,7 +1394,7 @@ function usagePage(){
  const items=adminItems(),meta=calcButtonMeta(adminSelectedIds,adminCalcIds);
  const {total,totalPages,start,pageItems}=adminPageSlice(items);
  return pageHead('用户 AI 明细','按业务类型分开查看各用户的云贝划入、云贝划出与 AI 消费明细。')+
- '<section class="card"><div class="ref-record-head" style="padding:16px 20px 8px"><div class="ref-record-head-left"><h2>明细记录</h2><span id="adminSelectStatus">'+adminSelectStatusHtml(total,adminSelectedIds.size)+'</span></div><div class="toolbar-actions">'+searchBox('搜索用户、模型或流水号')+'<button type="button" class="btn small ref-calc-btn'+meta.cls+'" id="adminCalcBtn" onclick="triggerAdminCalc()">'+icon('sum')+' <span id="adminCalcLabel">'+meta.text+'</span></button><button class="btn small" id="adminExport" onclick="exportData(\'usage\')">'+icon('download')+' <span id="adminExportLabel">导出筛选结果</span></button></div></div>'+
+ '<section class="card"><div class="ref-record-head" style="padding:16px 20px 8px"><div class="ref-record-head-left"><h2>明细记录</h2></div><div class="toolbar-actions">'+searchBox('搜索用户、模型或流水号')+'<button type="button" class="btn small ref-calc-btn'+meta.cls+'" id="adminCalcBtn" onclick="triggerAdminCalc()">'+icon('sum')+' <span id="adminCalcLabel">'+meta.text+'</span></button><button class="btn small" id="adminExport" onclick="exportData(\'usage\')">'+icon('download')+' <span id="adminExportLabel">导出筛选结果</span></button></div></div>'+
  '<div id="adminTypeTabs">'+recordTypeTabs(filter.type,ledgerTabCounts(),'setAdminTypeTab',true)+'</div>'+
  '<div id="adminSummaryWrap"></div>'+
  '<div id="filteredTable">'+adminDetailTable(items)+'</div><div class="table-foot ref-record-foot"><span class="pager-total-info" id="resultCount" aria-live="polite">'+pagerTotalHtml(total,start,pageItems.length,adminSelectedIds.size)+'</span><span id="adminPagerWrap">'+mainstreamPagerHtml('admin',adminPage,totalPages,adminPageSize,'用户明细分页')+'</span></div></section>';
@@ -1464,7 +1459,7 @@ function ledgerPage(){
  const items=filteredLedger(),meta=calcButtonMeta(ledgerSelectedIds,ledgerCalcIds);
  const {total,totalPages,start,pageItems}=ledgerPageSlice(items);
  return pageHead('账户流水','按业务类型分开查看每笔云贝划入、云贝划出及 AI 实际扣费。')+
- '<section class="card"><div class="ref-record-head" style="padding:16px 20px 8px"><div class="ref-record-head-left"><h2>账户记录</h2><span class="record-select-hint">勾选订单后点击「合计」可汇总云贝</span></div><div class="toolbar-actions">'+searchBox('搜索流水号或模型')+'<button type="button" class="btn small ref-calc-btn'+meta.cls+'" id="ledgerCalcBtn" onclick="triggerLedgerCalc()">'+icon('sum')+' <span id="ledgerCalcLabel">'+meta.text+'</span></button><button class="btn small" onclick="exportData(\'ledger\')">'+icon('download')+' <span id="ledgerExportLabel">导出流水</span></button></div></div>'+
+ '<section class="card"><div class="ref-record-head" style="padding:16px 20px 8px"><div class="ref-record-head-left"><h2>账户记录</h2></div><div class="toolbar-actions">'+searchBox('搜索流水号或模型')+'<button type="button" class="btn small ref-calc-btn'+meta.cls+'" id="ledgerCalcBtn" onclick="triggerLedgerCalc()">'+icon('sum')+' <span id="ledgerCalcLabel">'+meta.text+'</span></button><button class="btn small" onclick="exportData(\'ledger\')">'+icon('download')+' <span id="ledgerExportLabel">导出流水</span></button></div></div>'+
  '<div id="ledgerTypeTabs">'+recordTypeTabs(filter.type,ledgerTabCounts(),'setLedgerTypeTab',true)+'</div>'+
  '<div id="ledgerSummaryWrap"></div>'+
  '<div id="filteredTable">'+ledgerTable(items)+'</div><div class="table-foot ref-record-foot"><span class="pager-total-info" id="resultCount">'+pagerTotalHtml(total,start,pageItems.length,ledgerSelectedIds.size)+'</span><span id="ledgerPagerWrap">'+mainstreamPagerHtml('ledger',ledgerPageNum,totalPages,ledgerPageSize,'账户流水分页')+'</span></div></section>';
@@ -1666,14 +1661,18 @@ if(embeddedHost){
  if(window.frameElement.id==='yb-ai-admin-frame'){role='admin';page='usage';}
  hydrateEmbedded();
  let lastView=JSON.stringify(embeddedHost.snapshot());
+ window.yunbeiOpenTransfer=dir=>{if(role==='user'){if(page!=='account'){page='account';render();}openTransfer(dir||'in');}};
+ const checkPendingTransfer=()=>{const dir=embeddedHost.consumePendingTransfer?.();if(dir&&role==='user')setTimeout(()=>window.yunbeiOpenTransfer(dir),0);};
  window.yunbeiAccountRefresh=()=>{
   const snap=embeddedHost.snapshot(),view=JSON.stringify(snap);
   if(view!==lastView){
    lastView=view;hydrateEmbedded();
    render();
   }
+  checkPendingTransfer();
  };
  render();
+ checkPendingTransfer();
  const shell=document.querySelector('.shell');
  const safeResize=()=>embeddedHost.resize(window.frameElement,shell.getBoundingClientRect().height);
  if(typeof ResizeObserver==='function')new ResizeObserver(safeResize).observe(shell);

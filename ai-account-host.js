@@ -1,16 +1,168 @@
 /* The AI account exchanges whole Yunbei with the existing demo platform wallet. */
 (() => {
-  const ASSET_VERSION = '20261212l';
+  const ASSET_VERSION = '20261212m';
   const LOW_AI_THRESHOLD = 50;
   const defaultAccount = () => ({reward:10000, paid:0, transfers:[], lowRemindEnabled:true});
   const account = () => state.aiCloudAccount || defaultAccount();
   const blocked = message => ({ok:false,message});
   let returnFromRecharge = false;
+  let pendingTransferDir = null;
   const mounts = {user:'yb-ai-user-frame',admin:'yb-ai-admin-frame'};
   const currentView = () => isAdmin()
     ? (activeTab==='admin'&&adminView==='token'?'admin':null)
     : (activeTab==='token'?'user':null);
   let dialog, dialogContent, dialogContentStyle, activeDialog;
+  let notifyHost = null;
+  let dismissedGeneralKey = '', dismissedAiKey = '';
+  const activeGlobalNotices = {};
+
+  const NOTIFY_ICONS = {
+    alert: '<svg class="yb-gn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>',
+    bell: '<svg class="yb-gn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 7 3 7 3 8H3c0-1 3-1 3-8Zm4.3 11a2 2 0 0 0 3.4 0"/></svg>',
+    chev: '<svg class="yb-gn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+    arrow: '<svg class="yb-gn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5"/></svg>',
+    close: '<svg class="yb-gn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+  };
+
+  function fmtYunbei(n) {
+    return Number(n).toLocaleString('zh-CN', {maximumFractionDigits: 6});
+  }
+
+  function ensureGlobalNotifyHost() {
+    if (notifyHost && notifyHost.isConnected) return notifyHost;
+    if (!document.getElementById('yb-global-left-notify-style')) {
+      const st = document.createElement('style');
+      st.id = 'yb-global-left-notify-style';
+      st.textContent = `
+        .yb-global-left-notify{position:fixed;top:14px;left:16px;z-index:88;display:flex;flex-direction:column;gap:8px;width:min(344px,calc(100vw - 28px));pointer-events:none;font:12px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+        .yb-global-left-notify:empty{display:none}
+        @keyframes ybGlobalLeftIn{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:translateX(0)}}
+        .yb-gn-card{position:relative;overflow:hidden;pointer-events:auto;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;max-height:140px;padding:11px 12px 11px 13px;margin:0;border:1px solid #ead0ae;border-left:3.5px solid #e09143;border-radius:11px;background:linear-gradient(96deg,#fffaf3 0%,#ffffff 62%);color:#5f4631;box-shadow:0 10px 28px rgba(28,38,54,.15),0 2px 6px rgba(198,125,52,.08);animation:ybGlobalLeftIn .22s cubic-bezier(.22,1,.36,1);transition:opacity .2s ease,transform .2s ease,max-height .22s ease,padding .22s ease,border-width .22s ease}
+        .yb-gn-card.is-leaving{opacity:0;max-height:0;padding-top:0;padding-bottom:0;border-top-width:0;border-bottom-width:0;transform:translateX(-18px);pointer-events:none}
+        .yb-gn-main{display:flex;align-items:flex-start;gap:9px;min-width:0;flex:1}
+        .yb-gn-badge{width:26px;height:26px;margin-top:1px;border-radius:7px;background:linear-gradient(135deg,#fff2e0,#ffe4c4);border:1px solid #f2d3ad;color:#c9671a;display:grid;place-items:center;flex-shrink:0}
+        .yb-gn-ico{display:inline-block;width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+        .yb-gn-copy{min-width:0}
+        .yb-gn-copy strong{display:block;font-size:13px;font-weight:700;color:#7a3f12;margin:0 0 2px;line-height:1.35}
+        .yb-gn-copy b{font-weight:700;color:#c25c12;font-variant-numeric:tabular-nums}
+        .yb-gn-actions{display:flex;align-items:center;gap:5px;flex-shrink:0;align-self:center}
+        .yb-gn-btn{display:inline-flex;align-items:center;gap:3px;cursor:pointer;font:inherit;font-size:12px;font-weight:650;white-space:nowrap;padding:5px 10px;border-radius:7px;border:1px solid #ebc196;background:linear-gradient(135deg,#fff4e5 0%,#ffe3c5 54%,#ffd4ae 100%);color:#994f18;box-shadow:0 2px 6px rgba(224,142,67,.13),inset 0 1px 0 rgba(255,255,255,.75);transition:.15s}
+        .yb-gn-btn:hover{background:linear-gradient(135deg,#ffeed9 0%,#ffdcb7 54%,#ffca9e 100%);border-color:#e2b180;color:#874312}
+        .yb-gn-btn .yb-gn-ico{width:13px;height:13px}
+        .yb-gn-close{display:inline-grid;place-items:center;width:24px;height:24px;padding:0;border-radius:6px;border:1px solid transparent;background:transparent;color:#9c7a5b;cursor:pointer;transition:.15s}
+        .yb-gn-close:hover{background:#fff1df;border-color:#ebd0b0;color:#7a4316}
+        .yb-gn-close .yb-gn-ico{width:13px;height:13px}
+        .yb-gn-card.is-ai{border-color:#bddbfa;border-left:3.5px solid #1880e5;background:linear-gradient(96deg,#f2f8ff 0%,#ffffff 62%);color:#2c4a6b;box-shadow:0 10px 28px rgba(18,42,76,.15),0 2px 6px rgba(21,119,219,.08)}
+        .yb-gn-card.is-ai .yb-gn-badge{background:linear-gradient(135deg,#e4f1ff,#d2e8ff);border-color:#b8daf9;color:#1675cc}
+        .yb-gn-card.is-ai .yb-gn-copy strong{color:#154b80}
+        .yb-gn-card.is-ai .yb-gn-copy b{color:#156fbe}
+        .yb-gn-card.is-ai .yb-gn-btn{background:linear-gradient(135deg,#2291f2 0%,#1577db 100%);border-color:#1474d5;color:#fff;box-shadow:0 2px 6px rgba(21,119,219,.18)}
+        .yb-gn-card.is-ai .yb-gn-btn:hover{background:linear-gradient(135deg,#1884e6 0%,#1068c4 100%);border-color:#0f63bb}
+        .yb-gn-card.is-ai .yb-gn-close{color:#6689ac}
+        .yb-gn-card.is-ai .yb-gn-close:hover{background:#e6f2ff;border-color:#c2defa;color:#15538f}
+      `;
+      document.head.append(st);
+    }
+    notifyHost = document.getElementById('yb-global-left-notify');
+    if (!notifyHost) {
+      notifyHost = document.createElement('div');
+      notifyHost.id = 'yb-global-left-notify';
+      notifyHost.className = 'yb-global-left-notify';
+      notifyHost.setAttribute('aria-live', 'polite');
+      document.body.append(notifyHost);
+      notifyHost.addEventListener('click', event => {
+        const btn = event.target.closest('[data-gn-act],[data-gn-close]');
+        if (!btn) return;
+        if (btn.dataset.gnClose) {
+          dismissGlobalNotice(btn.dataset.gnClose);
+        } else if (btn.dataset.gnAct === 'general') {
+          recharge();
+        } else if (btn.dataset.gnAct === 'ai') {
+          openGlobalTransferIn();
+        }
+      });
+    }
+    return notifyHost;
+  }
+
+  function removeGlobalNoticeDom(kind, immediate = false) {
+    delete activeGlobalNotices[kind];
+    const el = document.getElementById('yb-gn-' + kind);
+    if (!el) return;
+    if (immediate) { el.remove(); return; }
+    el.classList.add('is-leaving');
+    setTimeout(() => el.remove(), 230);
+  }
+
+  function dismissGlobalNotice(kind) {
+    const snap = snapshot();
+    if (kind === 'general') dismissedGeneralKey = String(snap.general);
+    else if (kind === 'ai') dismissedAiKey = String(snap.ai);
+    removeGlobalNoticeDom(kind, false);
+  }
+
+  function resetDismissedNotifications() {
+    dismissedGeneralKey = '';
+    dismissedAiKey = '';
+  }
+
+  function openGlobalTransferIn() {
+    if (isAdmin()) return;
+    const frame = document.getElementById('yb-ai-user-frame');
+    if (activeTab === 'token' && frame?.contentWindow?.yunbeiOpenTransfer) {
+      frame.contentWindow.yunbeiOpenTransfer('in');
+      return;
+    }
+    pendingTransferDir = 'in';
+    setTab('token');
+    const updatedFrame = document.getElementById('yb-ai-user-frame');
+    if (updatedFrame?.contentWindow?.yunbeiOpenTransfer) {
+      pendingTransferDir = null;
+      updatedFrame.contentWindow.yunbeiOpenTransfer('in');
+    }
+  }
+
+  function consumePendingTransfer() {
+    const dir = pendingTransferDir;
+    pendingTransferDir = null;
+    return dir;
+  }
+
+  function upsertGlobalNotice(host, kind, balance) {
+    const valKey = String(balance);
+    const existing = document.getElementById('yb-gn-' + kind);
+    if (existing && activeGlobalNotices[kind] === valKey) return;
+    if (existing) removeGlobalNoticeDom(kind, true);
+    const html = kind === 'general'
+      ? `<div class="yb-gn-card is-general" id="yb-gn-general" role="alert"><div class="yb-gn-main"><span class="yb-gn-badge">${NOTIFY_ICONS.alert}</span><div class="yb-gn-copy"><strong>通用云贝余额不足提醒</strong><span>当前仅剩 <b>${fmtYunbei(balance)}</b> 云贝，请及时去充值。</span></div></div><div class="yb-gn-actions"><button type="button" class="yb-gn-btn" data-gn-act="general">去充值 ${NOTIFY_ICONS.chev}</button><button type="button" class="yb-gn-close" data-gn-close="general" aria-label="关闭通用云贝通知" title="手动关闭">${NOTIFY_ICONS.close}</button></div></div>`
+      : `<div class="yb-gn-card is-ai" id="yb-gn-ai" role="alert"><div class="yb-gn-main"><span class="yb-gn-badge">${NOTIFY_ICONS.bell}</span><div class="yb-gn-copy"><strong>AI 专用账户余额不足提醒</strong><span>当前仅剩 <b>${fmtYunbei(balance)}</b> 云贝，请及时去划入。</span></div></div><div class="yb-gn-actions"><button type="button" class="yb-gn-btn" data-gn-act="ai">去划入 ${NOTIFY_ICONS.arrow}</button><button type="button" class="yb-gn-close" data-gn-close="ai" aria-label="关闭 AI 账户通知" title="手动关闭">${NOTIFY_ICONS.close}</button></div></div>`;
+    host.insertAdjacentHTML('beforeend', html);
+    activeGlobalNotices[kind] = valKey;
+  }
+
+  function syncNotifications() {
+    if (typeof document === 'undefined' || !document.body) return;
+    const host = ensureGlobalNotifyHost();
+    const snap = snapshot();
+    if (isAdmin() || !snap.lowRemindEnabled) {
+      delete activeGlobalNotices.general;
+      delete activeGlobalNotices.ai;
+      host.innerHTML = '';
+      return;
+    }
+    if (snap.general >= LOW_AI_THRESHOLD) {
+      dismissedGeneralKey = '';
+      removeGlobalNoticeDom('general', true);
+    } else if (dismissedGeneralKey !== String(snap.general)) {
+      upsertGlobalNotice(host, 'general', snap.general);
+    }
+    if (snap.ai >= LOW_AI_THRESHOLD) {
+      dismissedAiKey = '';
+      removeGlobalNoticeDom('ai', true);
+    } else if (dismissedAiKey !== String(snap.ai)) {
+      upsertGlobalNotice(host, 'ai', snap.ai);
+    }
+  }
 
   function migrateLegacyAutoSweep() {
     const a = state?.aiCloudAccount;
@@ -90,6 +242,7 @@
     const back=document.getElementById('yb-ai-return');
     if(back)back.hidden=!returnFromRecharge||isAdmin()||activeTab!=='recharge';
     document.getElementById('yb-low-yunbei-banner')?.remove();
+    syncNotifications();
   }
   function commitAccount(updates,refresh=false){
     const own=Object.entries(updates).map(([key])=>[key,Object.hasOwn(state,key),state[key]]);
@@ -151,7 +304,12 @@
   function setLowRemind(checked) {
     if(isAdmin()||typeof checked!=='boolean')return false;
     const a=account();
-    return commitAccount({aiCloudAccount:{...a,lowRemindEnabled:checked,migratedLowRemindV1:true}});
+    const ok=commitAccount({aiCloudAccount:{...a,lowRemindEnabled:checked,migratedLowRemindV1:true}});
+    if(ok){
+      resetDismissedNotifications();
+      syncNotifications();
+    }
+    return ok;
   }
   function ensureAnalysisAllocation(){return true;}
   function recharge(){if(!isAdmin()){returnFromRecharge=true;setTab('recharge');}}
@@ -161,7 +319,7 @@
   }
   function scrollFrame(frame){if(Object.values(mounts).includes(frame?.id))frame.scrollIntoView({block:'start'});}
   migrateLegacyAutoSweep();
-  window.YunbeiAiAccountHost=Object.freeze({snapshot,transfer,autoReplenish,setLowRemind,setAnalysis:setLowRemind,ensureAnalysisAllocation,recharge,resize,scrollFrame,openAiDialog,closeAiDialog});
+  window.YunbeiAiAccountHost=Object.freeze({snapshot,transfer,autoReplenish,setLowRemind,setAnalysis:setLowRemind,ensureAnalysisAllocation,recharge,resize,scrollFrame,openAiDialog,closeAiDialog,syncNotifications,resetDismissedNotifications,consumePendingTransfer});
   const originalRender=renderAll;
   renderAll=function(...args){const value=originalRender(...args);sync();return value;};
   const originalTab=setTab;
