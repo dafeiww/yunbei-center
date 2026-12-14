@@ -2597,7 +2597,7 @@ body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not(
   </aside>
   <main class="main">
     <div class="content">
-      <div class="page-head"><div><h1 id="page-title" tabindex="-1">云贝充值</h1><p id="page-description" hidden></p></div><div class="page-heading-controls"><div class="role-switcher" id="yb-balance-demo-switcher" role="group" aria-label="余额状态演示"><span class="role-switcher-label">余额演示</span><div class="role-switcher-options"><button type="button" class="active" data-yb-demo-state="normal" title="通用云贝 120 / AI 账户 80">正常 120</button><button type="button" class="is-neg-demo" data-yb-demo-state="neg-general" title="模拟通用云贝超支为负值 (-15.6)">通用负值</button><button type="button" class="is-neg-demo" data-yb-demo-state="neg-ai" title="模拟 AI 账户超支为负值 (-12.8)">AI 负值</button><button type="button" class="is-neg-demo" data-yb-demo-state="neg-both" title="模拟通用与 AI 账户同时为负值">双负值</button></div></div><div class="role-switcher" role="group" aria-label="项目角色"><span class="role-switcher-label">项目角色</span><div class="role-switcher-options"><button type="button" data-set-role="admin" aria-pressed="false">管理员</button><button type="button" class="active" data-set-role="user" aria-pressed="true">用户</button></div></div><div class="page-head-actions"><button class="page-balance" data-tab="ledger" id="page-balance"><svg class="icon"><use href="#i-coin-nav-orange"></use></svg><span>可用云贝</span><strong class="num" id="page-balance-value">3,000</strong></button><button class="subtle-btn" data-action="rules"><svg class="icon"><use href="#i-help"></use></svg>使用规则</button></div></div></div>
+      <div class="page-head"><div><h1 id="page-title" tabindex="-1">云贝充值</h1><p id="page-description" hidden></p></div><div class="page-heading-controls"><div class="role-switcher" id="yb-balance-demo-switcher" role="group" aria-label="余额状态演示"><span class="role-switcher-label">余额演示</span><div class="role-switcher-options"><button type="button" class="active" data-yb-demo-state="normal" title="通用云贝 120 / AI 账户 80">正常 120</button><button type="button" class="is-neg-demo" data-yb-demo-state="neg-general" title="模拟通用云贝超支为负值 (-16)">通用负值</button><button type="button" class="is-neg-demo" data-yb-demo-state="neg-ai" title="模拟 AI 账户超支为负值 (-12)">AI 负值</button><button type="button" class="is-neg-demo" data-yb-demo-state="neg-both" title="模拟通用与 AI 账户同时为负值">双负值</button></div></div><div class="role-switcher" role="group" aria-label="项目角色"><span class="role-switcher-label">项目角色</span><div class="role-switcher-options"><button type="button" data-set-role="admin" aria-pressed="false">管理员</button><button type="button" class="active" data-set-role="user" aria-pressed="true">用户</button></div></div><div class="page-head-actions"><button class="page-balance" data-tab="ledger" id="page-balance"><svg class="icon"><use href="#i-coin-nav-orange"></use></svg><span>可用云贝</span><strong class="num" id="page-balance-value">3,000</strong></button><button class="subtle-btn" data-action="rules"><svg class="icon"><use href="#i-help"></use></svg>使用规则</button></div></div></div>
 <section id="yb-ai-return" class="yb-ai-return" aria-label="返回 AI 额度兑换" hidden>
 <button class="btn" type="button" id="yb-ai-return-link">返回 AI 额度兑换</button>
 </section>
@@ -4108,7 +4108,7 @@ const $=(s,root=document)=>root.querySelector(s);
 const $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const icon=name=>`<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:6});
+const fmt=n=>(Math.round(Number(n)||0)||0).toLocaleString('en-US');
 const money=cents=>`¥${(cents/100).toFixed(2)}`;
 const STORE='gene-cloud-weekly-supply-prototype-v3';
 const CHECKIN_REWARDS=[1,1,1,1,1];
@@ -4306,7 +4306,7 @@ prepareState();
 function checkinWeek(){const start=weekStart(),end=shiftedDay(start,6),rewards=checkinRewards(),days=[...new Map(state.checkins.filter(c=>c.day>=start&&c.day<=end).sort((a,b)=>a.day.localeCompare(b.day)).map(c=>[c.day,c])).values()].slice(0,5),count=Math.min(5,days.length),earned=rewards.slice(0,count).reduce((s,c)=>s+c,0);return {start,end,days,count,earned,nextReward:rewards[count]||0,total:rewards.reduce((s,c)=>s+c,0),checkedIn:state.lastCheckin===today()||days.some(c=>c.day===today())};}
 function addCredit(points,source,label,orderId='—',created=nowIso()){
  if(points<=0)return;
- const r6=v=>Math.round((Number(v)+Number.EPSILON)*1000000)/1000000;
+ const r6=v=>Math.round(Number(v)||0)||0;
  state.wallet[source==='recharge'?'paid':'reward']=r6(state.wallet[source==='recharge'?'paid':'reward']+points);
  const tot=r6(state.wallet.paid+state.wallet.reward);
  if(tot<0){state.wallet.paid=tot;state.wallet.reward=0;}
@@ -5916,7 +5916,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
 
 
 
-<script src="ai-account-host.js?v=20261214c"></script>
+<script src="ai-account-host.js?v=20261214d"></script>
 <script>
 (() => {
   let userFilter = 'all', userPage = 1, userPageSize = 10, userShopView = 'products';
@@ -5981,23 +5981,23 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     }
 
     if (mode === 'neg-general') {
-      state.balance = -15.6;
-      state.wallet = { paid: -15.6, reward: 0 };
+      state.balance = -16;
+      state.wallet = { paid: -16, reward: 0 };
       state.aiCloudAccount = { ...curAi, paid: 0, reward: 80, manualOutHoldAi: null, manualOutHoldGen: null, transfers: cleanTransfers };
-      state.ledger = [{ id: 'DEMO_NEG_GEN', label: '生信云分析任务后结算扣费（超额透支）', delta: -135.6, balance: -15.6, created: now, orderId: 'ORD-OVER-01', source: 'drawing', category: '平台算力结算' }, ...cleanLedger];
+      state.ledger = [{ id: 'DEMO_NEG_GEN', label: '生信云分析任务后结算扣费（超额透支）', delta: -136, balance: -16, created: now, orderId: 'ORD-OVER-01', source: 'drawing', category: '平台算力结算' }, ...cleanLedger];
     } else if (mode === 'neg-ai') {
-      // General = 8 (< 10 reserve, so auto-replenish protects remaining 8 Yunbei), AI = -12.8
+      // General = 8 (< 10 reserve, so auto-replenish protects remaining 8 Yunbei), AI = -12
       state.balance = 8;
       state.wallet = { paid: 0, reward: 8 };
-      const negEntry = { id: 'DEMO_NEG_AI', user: 'U1001', time: fmtTime, type: 'AI 调用扣费', amount: -92.8, before: 80, after: -12.8, note: '推理模型 R（长上下文超额结算）' };
-      state.aiCloudAccount = { ...curAi, paid: -12.8, reward: 0, manualOutHoldAi: null, manualOutHoldGen: null, transfers: [negEntry, ...cleanTransfers] };
+      const negEntry = { id: 'DEMO_NEG_AI', user: 'U1001', time: fmtTime, type: 'AI 调用扣费', amount: -92, before: 80, after: -12, note: '推理模型 R（长上下文超额结算）' };
+      state.aiCloudAccount = { ...curAi, paid: -12, reward: 0, manualOutHoldAi: null, manualOutHoldGen: null, transfers: [negEntry, ...cleanTransfers] };
       state.ledger = cleanLedger;
     } else if (mode === 'neg-both') {
-      state.balance = -15.6;
-      state.wallet = { paid: -15.6, reward: 0 };
-      const negEntry = { id: 'DEMO_NEG_AI', user: 'U1001', time: fmtTime, type: 'AI 调用扣费', amount: -92.8, before: 80, after: -12.8, note: '推理模型 R（长上下文超额结算）' };
-      state.aiCloudAccount = { ...curAi, paid: -12.8, reward: 0, manualOutHoldAi: null, manualOutHoldGen: null, transfers: [negEntry, ...cleanTransfers] };
-      state.ledger = [{ id: 'DEMO_NEG_GEN', label: '生信云分析任务后结算扣费（超额透支）', delta: -135.6, balance: -15.6, created: now, orderId: 'ORD-OVER-01', source: 'drawing', category: '平台算力结算' }, ...cleanLedger];
+      state.balance = -16;
+      state.wallet = { paid: -16, reward: 0 };
+      const negEntry = { id: 'DEMO_NEG_AI', user: 'U1001', time: fmtTime, type: 'AI 调用扣费', amount: -92, before: 80, after: -12, note: '推理模型 R（长上下文超额结算）' };
+      state.aiCloudAccount = { ...curAi, paid: -12, reward: 0, manualOutHoldAi: null, manualOutHoldGen: null, transfers: [negEntry, ...cleanTransfers] };
+      state.ledger = [{ id: 'DEMO_NEG_GEN', label: '生信云分析任务后结算扣费（超额透支）', delta: -136, balance: -16, created: now, orderId: 'ORD-OVER-01', source: 'drawing', category: '平台算力结算' }, ...cleanLedger];
     }
 
     persist();

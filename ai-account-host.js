@@ -1,12 +1,12 @@
 /* The AI account exchanges Yunbei with the platform general wallet, supporting auto-replenish and overdrafts. */
 (() => {
-  const ASSET_VERSION = '20261214c';
+  const ASSET_VERSION = '20261214d';
   const LOW_AI_THRESHOLD = 50;
   const AUTO_TRANSFER_STEP = 50;
   const AUTO_MIN_GENERAL_RESERVE = 10;
   const NEGATIVE_NOTIFY_THRESHOLD = 0;
 
-  const round6 = n => Math.round((Number(n) + Number.EPSILON) * 1000000) / 1000000;
+  const round6 = n => Math.round(Number(n) || 0) || 0;
   const defaultAccount = () => ({reward:10000, paid:0, transfers:[], lowRemindEnabled:true, manualOutHoldAi:null, manualOutHoldGen:null});
   const account = () => state.aiCloudAccount || defaultAccount();
   const blocked = message => ({ok:false,message});
@@ -32,7 +32,7 @@
   };
 
   function fmtYunbei(n) {
-    return Number(n).toLocaleString('zh-CN', {maximumFractionDigits: 6});
+    return (Math.round(Number(n) || 0) || 0).toLocaleString('zh-CN');
   }
 
   function normalizeWallet(w) {
@@ -401,6 +401,19 @@
     frame.style.height=Math.max(300,Math.ceil(height))+'px';
   }
   function scrollFrame(frame){if(Object.values(mounts).includes(frame?.id))frame.scrollIntoView({block:'start'});}
+  (function sanitizeIntegerBalances(){
+    if(!state)return;
+    if(state.wallet){state.wallet=normalizeWallet({paid:round6(state.wallet.paid),reward:round6(state.wallet.reward)});state.balance=round6(state.wallet.paid+state.wallet.reward);}
+    if(Array.isArray(state.ledger)){state.ledger.forEach(r=>{if(r){r.delta=round6(r.delta);r.balance=round6(r.balance);}});}
+    if(state.aiCloudAccount){
+      const a=state.aiCloudAccount,norm=normalizeWallet({paid:round6(a.paid),reward:round6(a.reward)});
+      a.paid=norm.paid;a.reward=norm.reward;
+      if(a.manualOutHoldAi!==null&&a.manualOutHoldAi!==undefined)a.manualOutHoldAi=round6(a.manualOutHoldAi);
+      if(a.manualOutHoldGen!==null&&a.manualOutHoldGen!==undefined)a.manualOutHoldGen=round6(a.manualOutHoldGen);
+      if(Array.isArray(a.transfers)){a.transfers.forEach(t=>{if(t){t.amount=round6(t.amount);t.before=round6(t.before);t.after=round6(t.after);if(t.generalBefore!==undefined)t.generalBefore=round6(t.generalBefore);if(t.generalAfter!==undefined)t.generalAfter=round6(t.generalAfter);}});}
+    }
+    try{persist();}catch{}
+  })();
   migrateLegacyAutoSweep();
   if(!isAdmin())autoReplenish();
   window.YunbeiAiAccountHost=Object.freeze({snapshot,transfer,autoReplenish,deductAiUsage,deductGeneralUsage,setLowRemind,setAnalysis:checked=>setLowRemind(checked).ok,ensureAnalysisAllocation,recharge,resize,scrollFrame,openAiDialog,closeAiDialog,syncNotifications,resetDismissedNotifications,consumePendingTransfer});

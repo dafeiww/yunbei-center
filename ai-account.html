@@ -803,11 +803,11 @@ function icon(name){return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 
 document.getElementById('logo').innerHTML='<span class="yunbei-coin" aria-hidden="true"></span>';
 const navs={user:[['account','AI 额度兑换','wallet'],['ledger','账户流水','ledger']],admin:[['usage','用户 AI 明细','usage']]};
 const people=[
- {id:'U1001',name:'林一',dept:'产品研发部',general:120,ai:10000,in:10153.4,out:100,spend:53.4},
- {id:'U1002',name:'周悦',dept:'市场运营部',general:290,ai:42.7,in:200,out:100,spend:57.3},
- {id:'U1003',name:'陈晨',dept:'技术研发部',general:15,ai:-12.6,in:110,out:50,spend:72.6},
- {id:'U1004',name:'王宁',dept:'产品研发部',general:890,ai:216.8,in:400,out:150,spend:33.2},
- {id:'U1005',name:'赵可',dept:'设计中心',general:80,ai:5.4,in:50,out:20,spend:24.6},
+ {id:'U1001',name:'林一',dept:'产品研发部',general:120,ai:10000,in:10154,out:100,spend:54},
+ {id:'U1002',name:'周悦',dept:'市场运营部',general:290,ai:43,in:200,out:100,spend:57},
+ {id:'U1003',name:'陈晨',dept:'技术研发部',general:15,ai:-13,in:110,out:50,spend:73},
+ {id:'U1004',name:'王宁',dept:'产品研发部',general:890,ai:217,in:400,out:150,spend:33},
+ {id:'U1005',name:'赵可',dept:'设计中心',general:80,ai:5,in:50,out:20,spend:25},
  {id:'U1006',name:'陆远',dept:'生信分析部',general:510,ai:290,in:500,out:210,spend:0},
  {id:'U1007',name:'许嘉',dept:'科研服务部',general:470,ai:150,in:300,out:150,spend:0},
  {id:'U1008',name:'沈楠',dept:'数据平台部',general:280,ai:260,in:360,out:100,spend:0}
@@ -817,36 +817,36 @@ const models=[
  {id:'general-lite',name:'通用 Lite',mark:'L',style:'green',desc:'通用 · 轻量型'},
  {id:'reasoning-r',name:'深度推理 R',mark:'R',style:'violet',desc:'推理 · 高复杂度'}
 ];
-// 示例用量及实际结算金额；按模型计费由服务端处理，页面不读取或展示单价。
+// 示例用量及实际结算云贝（全部按整数云贝结算展示）。
 const usage=[
- {id:'AI-20261210-018',user:'U1001',time:'2026-12-10 14:25',model:'general-pro',input:1200000,output:300000,charge:8.4,before:10008.4,after:10000},
- {id:'AI-20261209-012',user:'U1001',time:'2026-12-09 16:42',model:'reasoning-r',input:600000,output:200000,charge:7.6,before:10016,after:10008.4},
- {id:'AI-20261208-006',user:'U1001',time:'2026-12-08 09:18',model:'general-lite',input:3000000,output:1200000,charge:5.4,before:10021.4,after:10016},
- {id:'AI-20261207-015',user:'U1001',time:'2026-12-07 19:05',model:'general-pro',input:1650000,output:420000,charge:11.2,before:10032.6,after:10021.4},
- {id:'AI-20261206-011',user:'U1001',time:'2026-12-06 11:20',model:'reasoning-r',input:780000,output:260000,charge:9.8,before:10042.4,after:10032.6},
- {id:'AI-20261205-009',user:'U1001',time:'2026-12-05 15:40',model:'general-lite',input:2400000,output:900000,charge:4.2,before:10046.6,after:10042.4},
- {id:'AI-20261204-004',user:'U1001',time:'2026-12-04 10:12',model:'general-pro',input:980000,output:240000,charge:6.8,before:10053.4,after:10046.6},
- {id:'AI-20261206-020',user:'U1002',time:'2026-12-06 15:10',model:'general-pro',input:9000000,output:1775000,charge:57.3,before:160,after:102.7},
- {id:'AI-20261207-020',user:'U1003',time:'2026-12-07 12:30',model:'reasoning-r',input:6050000,output:1820000,charge:72.6,before:60,after:-12.6},
- {id:'AI-20261208-025',user:'U1004',time:'2026-12-08 15:10',model:'general-pro',input:5000000,output:1100000,charge:33.2,before:320,after:286.8},
- {id:'AI-20261209-028',user:'U1005',time:'2026-12-09 11:20',model:'general-lite',input:10000000,output:7300000,charge:24.6,before:30,after:5.4}
+ {id:'AI-20261210-018',user:'U1001',time:'2026-12-10 14:25',model:'general-pro',input:1200000,output:300000,charge:8,before:10008,after:10000},
+ {id:'AI-20261209-012',user:'U1001',time:'2026-12-09 16:42',model:'reasoning-r',input:600000,output:200000,charge:8,before:10016,after:10008},
+ {id:'AI-20261208-006',user:'U1001',time:'2026-12-08 09:18',model:'general-lite',input:3000000,output:1200000,charge:5,before:10021,after:10016},
+ {id:'AI-20261207-015',user:'U1001',time:'2026-12-07 19:05',model:'general-pro',input:1650000,output:420000,charge:11,before:10032,after:10021},
+ {id:'AI-20261206-011',user:'U1001',time:'2026-12-06 11:20',model:'reasoning-r',input:780000,output:260000,charge:10,before:10042,after:10032},
+ {id:'AI-20261205-009',user:'U1001',time:'2026-12-05 15:40',model:'general-lite',input:2400000,output:900000,charge:5,before:10047,after:10042},
+ {id:'AI-20261204-004',user:'U1001',time:'2026-12-04 10:12',model:'general-pro',input:980000,output:240000,charge:7,before:10054,after:10047},
+ {id:'AI-20261206-020',user:'U1002',time:'2026-12-06 15:10',model:'general-pro',input:9000000,output:1775000,charge:57,before:160,after:103},
+ {id:'AI-20261207-020',user:'U1003',time:'2026-12-07 12:30',model:'reasoning-r',input:6050000,output:1820000,charge:73,before:60,after:-13},
+ {id:'AI-20261208-025',user:'U1004',time:'2026-12-08 15:10',model:'general-pro',input:5000000,output:1100000,charge:33,before:320,after:287},
+ {id:'AI-20261209-028',user:'U1005',time:'2026-12-09 11:20',model:'general-lite',input:10000000,output:7300000,charge:25,before:30,after:5}
 ];
 const ledger=[
  ...usage.map(x=>({id:x.id,user:x.user,time:x.time,type:'AI 调用扣费',amount:-x.charge,before:x.before,after:x.after,note:models.find(m=>m.id===x.model).name})),
- {id:'TR-20261201-001',user:'U1001',time:'2026-12-01 10:20',type:'云贝划入',amount:9853.4,before:0,after:9853.4,generalBefore:10633.4,generalAfter:780,note:'通用账户 → AI 专用账户'},
- {id:'TR-20261201-009',user:'U1001',time:'2026-12-01 14:20',type:'云贝划出',amount:-30,before:9853.4,after:9823.4,generalBefore:780,generalAfter:810,note:'AI 专用账户 → 通用账户'},
- {id:'TR-20261202-001',user:'U1001',time:'2026-12-02 09:45',type:'云贝划入',amount:200,before:9823.4,after:10023.4,generalBefore:810,generalAfter:610,note:'通用账户 → AI 专用账户'},
- {id:'TR-20261202-002',user:'U1001',time:'2026-12-02 15:10',type:'云贝划出',amount:-50,before:10023.4,after:9973.4,generalBefore:610,generalAfter:660,note:'AI 专用账户 → 通用账户'},
- {id:'TR-20261203-001',user:'U1001',time:'2026-12-03 11:30',type:'云贝划入',amount:100,before:9973.4,after:10073.4,generalBefore:660,generalAfter:560,note:'通用账户 → AI 专用账户'},
- {id:'TR-20261203-002',user:'U1001',time:'2026-12-03 16:30',type:'云贝划出',amount:-20,before:10073.4,after:10053.4,generalBefore:560,generalAfter:580,note:'AI 专用账户 → 通用账户'},
+ {id:'TR-20261201-001',user:'U1001',time:'2026-12-01 10:20',type:'云贝划入',amount:9854,before:0,after:9854,generalBefore:10634,generalAfter:780,note:'通用账户 → AI 专用账户'},
+ {id:'TR-20261201-009',user:'U1001',time:'2026-12-01 14:20',type:'云贝划出',amount:-30,before:9854,after:9824,generalBefore:780,generalAfter:810,note:'AI 专用账户 → 通用账户'},
+ {id:'TR-20261202-001',user:'U1001',time:'2026-12-02 09:45',type:'云贝划入',amount:200,before:9824,after:10024,generalBefore:810,generalAfter:610,note:'通用账户 → AI 专用账户'},
+ {id:'TR-20261202-002',user:'U1001',time:'2026-12-02 15:10',type:'云贝划出',amount:-50,before:10024,after:9974,generalBefore:610,generalAfter:660,note:'AI 专用账户 → 通用账户'},
+ {id:'TR-20261203-001',user:'U1001',time:'2026-12-03 11:30',type:'云贝划入',amount:100,before:9974,after:10074,generalBefore:660,generalAfter:560,note:'通用账户 → AI 专用账户'},
+ {id:'TR-20261203-002',user:'U1001',time:'2026-12-03 16:30',type:'云贝划出',amount:-20,before:10074,after:10054,generalBefore:560,generalAfter:580,note:'AI 专用账户 → 通用账户'},
  {id:'TR-20261201-002',user:'U1002',time:'2026-12-01 10:24',type:'云贝划入',amount:200,before:0,after:200,generalBefore:390,generalAfter:190,note:'通用账户 → AI 专用账户'},
  {id:'TR-20261204-002',user:'U1002',time:'2026-12-04 11:15',type:'云贝划出',amount:-40,before:200,after:160,generalBefore:190,generalAfter:230,note:'AI 专用账户 → 通用账户'},
- {id:'TR-20261209-004',user:'U1002',time:'2026-12-09 17:05',type:'云贝划出',amount:-60,before:102.7,after:42.7,generalBefore:230,generalAfter:290,note:'AI 专用账户 → 通用账户'},
+ {id:'TR-20261209-004',user:'U1002',time:'2026-12-09 17:05',type:'云贝划出',amount:-60,before:103,after:43,generalBefore:230,generalAfter:290,note:'AI 专用账户 → 通用账户'},
  {id:'TR-20261201-003',user:'U1003',time:'2026-12-01 10:25',type:'云贝划入',amount:110,before:0,after:110,generalBefore:180,generalAfter:70,note:'通用账户 → AI 专用账户'},
  {id:'TR-20261205-003',user:'U1003',time:'2026-12-05 14:20',type:'云贝划出',amount:-50,before:110,after:60,generalBefore:70,generalAfter:120,note:'AI 专用账户 → 通用账户'},
  {id:'TR-20261201-004',user:'U1004',time:'2026-12-01 10:26',type:'云贝划入',amount:400,before:0,after:400,generalBefore:1140,generalAfter:740,note:'通用账户 → AI 专用账户'},
  {id:'TR-20261203-005',user:'U1004',time:'2026-12-03 16:40',type:'云贝划出',amount:-80,before:400,after:320,generalBefore:740,generalAfter:820,note:'AI 专用账户 → 通用账户'},
- {id:'TR-20261210-006',user:'U1004',time:'2026-12-10 10:12',type:'云贝划出',amount:-70,before:286.8,after:216.8,generalBefore:820,generalAfter:890,note:'AI 专用账户 → 通用账户'},
+ {id:'TR-20261210-006',user:'U1004',time:'2026-12-10 10:12',type:'云贝划出',amount:-70,before:287,after:217,generalBefore:820,generalAfter:890,note:'AI 专用账户 → 通用账户'},
  {id:'TR-20261201-005',user:'U1005',time:'2026-12-01 10:28',type:'云贝划入',amount:50,before:0,after:50,generalBefore:110,generalAfter:60,note:'通用账户 → AI 专用账户'},
  {id:'TR-20261206-007',user:'U1005',time:'2026-12-06 09:48',type:'云贝划出',amount:-20,before:50,after:30,generalBefore:60,generalAfter:80,note:'AI 专用账户 → 通用账户'},
  {id:'TR-20261202-006',user:'U1006',time:'2026-12-02 09:30',type:'云贝划入',amount:500,before:0,after:500,generalBefore:800,generalAfter:300,note:'通用账户 → AI 专用账户'},
@@ -886,8 +886,8 @@ let recordedTransfers=[];
 const PAGE_SIZE_OPTIONS=[5,10,20,50];
 let homePageSize=10,adminPageSize=10,ledgerPageSize=10,ledgerPageNum=1;
 let role='user',page='account',lowRemindEnabled=true,homeRecordFilter='all',homeRecordPage=1,transferDirection='in',transferSeq=0,filter={search:'',type:'all'},toastTimer;
-function money(n){return Number(n).toLocaleString('zh-CN',{maximumFractionDigits:6})}
-function rounded(n){return Math.round((n+Number.EPSILON)*1000000)/1000000}
+function money(n){return (Math.round(Number(n)||0)||0).toLocaleString('zh-CN')}
+function rounded(n){return Math.round(Number(n)||0)||0}
 function number(n){return Number(n).toLocaleString('zh-CN')}
 function now(){const d=new Date();return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(d).replace(',','')}
 function model(id){return models.find(m=>m.id===id)}
@@ -1582,7 +1582,7 @@ function openTransfer(direction='in'){
  modal(isIn?'从通用账户划入':'划出 AI 云贝',
   isIn?'划入后仅用于 AI 服务，未消费的云贝可随时划回。':'划回通用账户后，可用于平台其他应用。',
   '<div class="transfer-accounts">'+wallet(source)+'<div class="transfer-arrow">'+icon('arrow')+'</div>'+wallet(target)+'</div>'+
-  '<label class="form-label" for="amount">'+action+'数量</label><div class="amount-field"><input id="amount" type="number" min="'+(embeddedHost?'1':'0.000001')+'" step="'+(embeddedHost?'1':'0.000001')+'" inputmode="'+(embeddedHost?'numeric':'decimal')+'" placeholder="0" aria-describedby="transferError"><span>云贝</span></div>'+
+  '<label class="form-label" for="amount">'+action+'数量</label><div class="amount-field"><input id="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="0" aria-describedby="transferError"><span>云贝</span></div>'+
   '<div class="presets">'+presets.map(([n,label])=>'<button type="button" data-dialog-action="amount" data-amount="'+n+'">'+label+'</button>').join('')+'</div>'+
   '<div class="transfer-feedback" id="transferFeedback" hidden><span id="transferError" aria-live="polite"></span><button id="rechargeHint" type="button" data-dialog-action="recharge" hidden>去充值</button></div>'+
   '<div class="after-transfer" id="transferAfter" hidden><span>'+action+'后通用账户余额</span><b id="generalAfter"></b><span>'+action+'后 AI 专用账户余额</span><b id="aiAfter"></b></div>'+
@@ -1597,8 +1597,7 @@ function setAmount(n){modalElement('amount').value=String(n);updateTransfer()}
 function transferValidation(){
  const input=modalElement('amount'),raw=input.value.trim(),v=Number(raw),isIn=transferDirection==='in',available=isIn?current.general:current.ai;
  let error='';
- if(input.validity?.badInput||raw&&(!/^\d+(\.\d{1,6})?$/.test(raw)||!Number.isFinite(v)||v<=0))error=embeddedHost?'请输入大于 0 的整数。':'请输入大于 0 且最多六位小数的数量。';
- else if(embeddedHost&&raw&&!Number.isSafeInteger(v))error='请输入大于 0 的整数。';
+ if(input.validity?.badInput||raw&&(!/^\d+$/.test(raw)||!Number.isSafeInteger(v)||v<=0))error='请输入大于 0 的整数。';
  else if(v>available)error=isIn?'超出通用账户可划入余额。':'超出 AI 专用账户可划出余额。';
  return {v,error,valid:!!raw&&v>0&&!error,recharge:isIn&&v>available};
 }
