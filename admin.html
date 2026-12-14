@@ -6526,6 +6526,7 @@ function renderRechargeOrders(){
   roAllBox.disabled=pageEligible.length===0;
  }
  updateRechargeOrderMergeSummary();$('#recharge-order-total').textContent=pageCaption(rows.length,rechargeOrderPage);$('#recharge-order-pagination').innerHTML=pager(pages,rechargeOrderPage,'recharge-order-page');
+ window.YunbeiRechargeOrders?.onAfterRender?.();
 }
 function rechargeOrderDetail(id){const o=rechargeOrderRecords().find(x=>x.id===id);if(!o)return;const failed=o.status==='failed';openModal('充值订单详情',`<div class="exchange-preview">${icon(failed?'file':'coin')}<div><h3>${esc(o.name)} · ${failed?'充值失败':'已支付'}</h3><p>${failed?esc(o.failReason||'支付未完成'):'云贝已到账'}</p></div></div><div class="detail-line"><span>充值订单号</span><strong style="font-size:11px">${esc(o.id)}</strong></div><div class="detail-line"><span>充值时间</span><strong>${displayDate(o.created,true)}</strong></div><div class="detail-line"><span>充值原价</span><strong>${money(o.faceCents)}</strong></div>${failed?'<div class="detail-line"><span>实付金额</span><strong>¥0.00</strong></div><div class="detail-line"><span>到账云贝</span><strong>0 云贝</strong></div>':`<div class="detail-line"><span>实付金额</span><strong>${money(o.paidCents)}</strong></div><div class="detail-line"><span>到账云贝</span><strong>${fmt((o.principal||0)+(o.bonus||0))} 云贝</strong></div>`}<div class="detail-line"><span>支付方式</span><strong>${o.paymentMethod==='alipay'?'支付宝':'微信支付'}</strong></div>${failed?'<div class="modal-actions"><button class="btn" data-action="close">关闭</button><button class="btn primary" data-tab="recharge">重新充值</button></div>':`<div class="detail-line"><span>可开票金额</span><strong>${money(o.invoiceCents||o.paidCents)}</strong></div><div class="modal-actions"><button class="btn" data-action="close">关闭</button><button class="btn primary" data-invoice-order="${esc(o.id)}">申请开票</button></div>`}`);
 }
@@ -6533,6 +6534,17 @@ document.addEventListener('change',e=>{const c=e.target.closest('[data-order-che
 document.addEventListener('click',e=>{const cp=e.target.closest('[data-action="confirm-pay"]');if(cp){confirmPayNow();return;}if(e.target.id==='recharge-order-merge-btn'){const ids=[...selectedRechargeOrders];if(!ids.length){toast('请先勾选可开票的充值订单。');return;}invoiceForm(ids);return;}const roTab=e.target.closest('[data-recharge-order-tab]');if(roTab){rechargeOrderFilter=roTab.dataset.rechargeOrderTab;rechargeOrderPage=1;selectedRechargeOrders.clear();renderRechargeOrders();return;}const invTab=e.target.closest('[data-invoice-status-tab]');if(invTab){invoiceFilter=invTab.dataset.invoiceStatusTab;invoicePage=1;selectedInvoices.clear();renderInvoices();return;}const inv=e.target.closest('[data-recharge-invoice]');if(inv){invoiceForm([inv.dataset.rechargeInvoice]);return;}const d=e.target.closest('[data-recharge-order]');if(d){rechargeOrderDetail(d.dataset.rechargeOrder);}});
 document.addEventListener('click',e=>{const page=e.target.closest('[data-recharge-order-page]');if(page){rechargeOrderPage=Number(page.dataset.rechargeOrderPage);renderRechargeOrders();}});
 const nativeAllOrders=renderAll;renderAll=function(){nativeAllOrders();renderRechargeOrders();};
+window.YunbeiRechargeOrders={
+ getRecords:()=>rechargeOrderRecords(),
+ getFilter:()=>rechargeOrderFilter,
+ setFilter:v=>{rechargeOrderFilter=v;},
+ getKeyword:()=>rechargeOrderKeyword,
+ setKeyword:v=>{rechargeOrderKeyword=v;},
+ setPage:p=>{rechargeOrderPage=p;},
+ clearSelected:()=>{selectedRechargeOrders.clear();},
+ render:()=>{renderRechargeOrders();},
+ onAfterRender:null
+};
 
 
 if(state.config.catalog.some(p=>p.kind==='aiToken')){state.config.catalog=state.config.catalog.filter(p=>p.kind!=='aiToken');applyConfig();}
@@ -6780,7 +6792,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
 
 
 
-<script src="ai-account-host.js?v=20261214h"></script>
+<script src="ai-account-host.js?v=20261214i"></script>
 <script>
 (() => {
   let userCatFilter = 'all', userStatusFilter = 'all', userOrderQuery = '';
@@ -6967,8 +6979,9 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     updateHeaderTriggerUi('admin-shop-cat', adminCatFilter !== 'all', adminCatFilter !== 'all' ? adminCatFilter : '');
     updateHeaderTriggerUi('admin-shop-status', adminStatusFilter !== 'all', adminStatusFilter === 'success' ? '兑换成功' : (adminStatusFilter === 'failed' ? '兑换失败' : ''));
 
-    const roQ = (typeof rechargeOrderKeyword === 'string' ? rechargeOrderKeyword : '').trim();
-    const roSt = typeof rechargeOrderFilter === 'string' ? rechargeOrderFilter : 'all';
+    const roApi = window.YunbeiRechargeOrders;
+    const roQ = String(roApi ? roApi.getKeyword() : '').trim();
+    const roSt = roApi ? roApi.getFilter() : 'all';
     updateHeaderTriggerUi('ro-order', Boolean(roQ), roQ);
     updateHeaderTriggerUi('ro-status', roSt !== 'all', roSt === 'paid' ? '充值成功' : (roSt === 'failed' ? '充值失败' : ''));
 
@@ -7202,11 +7215,12 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
       };
     }
     if (key === 'ro-order') {
+      const roApi = window.YunbeiRechargeOrders;
       return {
         kind: 'search',
         placeholder: '输入订单编号搜索',
-        getValue: () => rechargeOrderKeyword,
-        setValue: v => { rechargeOrderKeyword = v; rechargeOrderPage = 1; selectedRechargeOrders.clear(); renderRechargeOrders(); syncAllHeaderTriggers(); }
+        getValue: () => (roApi ? roApi.getKeyword() : ''),
+        setValue: v => { if (!roApi) return; roApi.setKeyword(v); roApi.setPage(1); roApi.clearSelected(); roApi.render(); syncAllHeaderTriggers(); }
       };
     }
     if (key === 'inv-order') {
@@ -7280,16 +7294,17 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
       };
     }
     if (key === 'ro-status') {
-      const all = rechargeOrderRecords();
+      const roApi = window.YunbeiRechargeOrders;
+      const all = roApi ? roApi.getRecords() : [];
       return {
         kind: 'select',
-        value: rechargeOrderFilter,
+        value: roApi ? roApi.getFilter() : 'all',
         options: [
           { value: 'all', label: '全部订单', count: all.length, dot: '#94a3b8' },
           { value: 'paid', label: '充值成功', count: all.filter(o => (o.status || 'paid') === 'paid').length, dot: '#16a34a' },
           { value: 'failed', label: '充值失败', count: all.filter(o => o.status === 'failed').length, dot: '#dc2626' }
         ],
-        onSelect: v => { rechargeOrderFilter = v; rechargeOrderPage = 1; selectedRechargeOrders.clear(); renderRechargeOrders(); syncAllHeaderTriggers(); }
+        onSelect: v => { if (!roApi) return; roApi.setFilter(v); roApi.setPage(1); roApi.clearSelected(); roApi.render(); syncAllHeaderTriggers(); }
       };
     }
     if (key === 'inv-status') {
@@ -7431,12 +7446,30 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
       return res;
     };
   }
-  const prevRenderRechargeOrders = renderRechargeOrders;
-  renderRechargeOrders = function(...args) {
-    const res = prevRenderRechargeOrders(...args);
-    syncAllHeaderTriggers();
-    return res;
-  };
+  if (window.YunbeiRechargeOrders) {
+    window.YunbeiRechargeOrders.onAfterRender = syncAllHeaderTriggers;
+  }
+  function downloadCsvRows(filename, rows) {
+    if (typeof window.exportCsv === 'function') {
+      window.exportCsv(filename, rows);
+      return;
+    }
+    const csvCell = value => {
+      if (typeof value === 'number') return String(value);
+      const s = String(value ?? '');
+      const safe = /^(?:\s*[=+@-]|[\t\r\n])/.test(s) ? "'" + s : s;
+      return '"' + safe.replaceAll('"', '""') + '"';
+    };
+    const csv = rows.map(row => row.map(csvCell).join(',')).join('\r\n');
+    const url = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   const prevRenderInvoices = renderInvoices;
   renderInvoices = function(...args) {
     const res = prevRenderInvoices(...args);
@@ -7475,11 +7508,14 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
       return;
     }
     if (e.target.id === 'ro-reset-filters') {
-      rechargeOrderFilter = 'all';
-      rechargeOrderKeyword = '';
-      rechargeOrderPage = 1;
-      selectedRechargeOrders.clear();
-      renderRechargeOrders();
+      const roApi = window.YunbeiRechargeOrders;
+      if (roApi) {
+        roApi.setFilter('all');
+        roApi.setKeyword('');
+        roApi.setPage(1);
+        roApi.clearSelected();
+        roApi.render();
+      }
       return;
     }
     if (e.target.id === 'inv-reset-filters') {
@@ -7507,7 +7543,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     if (uExp) {
       const all = userFilteredOrders();
       const rows = userSelectedIds.size ? all.filter(o => userSelectedIds.has(o.id)) : all;
-      exportCsv('我的兑换记录.csv', [
+      downloadCsvRows('我的兑换记录.csv', [
         ['订单编号', '兑换商品', '权益分类', '兑换单位', '消耗云贝', '兑换时间', '状态'],
         ...rows.map(o => {
           const p = productsById[o.productId] || {};
@@ -7553,7 +7589,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     if (aExp) {
       const all = adminFilteredOrders();
       const rows = adminSelectedIds.size ? all.filter(r => adminSelectedIds.has(r.id)) : all;
-      exportCsv('商城兑换记录.csv', [
+      downloadCsvRows('商城兑换记录.csv', [
         ['订单编号', '用户ID', '兑换用户', '兑换商品', '权益分类', '兑换单位', '消耗云贝', '兑换时间', '状态'],
         ...rows.map(r => {
           const st = adminStatusMeta(r.status);
