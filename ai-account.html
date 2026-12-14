@@ -646,6 +646,36 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .admin-sort{display:inline-flex;align-items:center;gap:4px;padding:2px 0;text-align:left;color:var(--brand);font:inherit;white-space:nowrap}
 .admin-sort:hover{color:var(--brand-dark)}
 .admin-sort .ico{width:13px;height:13px}
+th.yb-th-interactive{padding-top:7px!important;padding-bottom:7px!important}
+.yb-th-btn,.yb-th-sort{appearance:none;border:1px solid transparent;background:transparent;color:inherit;font:inherit;font-weight:600;padding:4px 7px;margin:-4px -7px;border-radius:6px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;line-height:1.35;white-space:nowrap;transition:background .14s,color .14s,border-color .14s}
+.yb-th-btn:hover,.yb-th-btn.is-open,.yb-th-sort:hover{background:#eff6ff;color:#1890ff}
+.yb-th-btn.is-filtered{color:#1890ff;background:#eef6ff;border-color:#c6e0ff}
+.yb-th-btn .yb-th-ico{width:13px;height:13px;flex:0 0 13px;color:#94a3b8;transition:color .14s}
+.yb-th-btn:hover .yb-th-ico,.yb-th-btn.is-open .yb-th-ico,.yb-th-btn.is-filtered .yb-th-ico{color:#1890ff}
+.yb-th-chip{display:inline-flex;align-items:center;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 6px;border-radius:999px;background:#1890ff;color:#fff;font-size:11px;font-weight:600;line-height:1.45}
+.yb-th-sort.is-asc,.yb-th-sort.is-desc{color:#3b4e66}
+.yb-th-sort:hover{color:#1890ff}
+.yb-sort-arrows{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5px;width:11px;height:14px;flex:0 0 11px}
+.yb-sort-arrows svg{width:9px;height:6px;display:block;fill:#cbd5e1;stroke:none;transition:fill .14s}
+.yb-th-sort.is-asc .yb-sort-arrows .arr-up{fill:#1890ff}
+.yb-th-sort.is-desc .yb-sort-arrows .arr-down{fill:#1890ff}
+.yb-reset-filter-link{appearance:none;border:1px solid #d7e3f0;background:#f6faff;color:#1677ff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;line-height:1.4;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:background .15s,border-color .15s}
+.yb-reset-filter-link:hover{background:#e8f3ff;border-color:#9ecaff}
+.yb-ai-th-popover{position:fixed;z-index:260;min-width:236px;max-width:300px;background:#fff;border:1px solid #dbe4ef;border-radius:12px;box-shadow:0 14px 34px rgba(15,29,46,.14),0 3px 8px rgba(15,29,46,.06);padding:10px;color:#1e293b}
+.yb-ai-th-popover[hidden]{display:none!important}
+.yb-pop-search-box{position:relative;display:flex;align-items:center}
+.yb-pop-search-ico{position:absolute;left:10px;width:14px;height:14px;color:#94a3b8;pointer-events:none}
+.yb-pop-search-input{width:100%;height:34px;padding:0 28px 0 31px;border:1px solid #d5e0ec;border-radius:8px;font-size:13px;color:#1e293b;background:#f9fbfd;outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+.yb-pop-search-input:focus{background:#fff;border-color:#1890ff;box-shadow:0 0 0 3px rgba(24,144,255,.14)}
+.yb-pop-clear{position:absolute;right:6px;width:20px;height:20px;border:0;border-radius:50%;background:#e2e8f0;color:#475569;font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.yb-pop-clear:hover{background:#cbd5e1;color:#0f172a}
+.yb-pop-clear[hidden]{display:none!important}
+.yb-pop-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #eef2f7}
+.yb-pop-btn-reset,.yb-pop-btn-ok{appearance:none;height:28px;padding:0 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;line-height:1}
+.yb-pop-btn-reset{border:1px solid #dce4ec;background:#fff;color:#526375}
+.yb-pop-btn-reset:hover{border-color:#b7c6d6;background:#f8fafc;color:#1e293b}
+.yb-pop-btn-ok{border:1px solid #1890ff;background:#1890ff;color:#fff}
+.yb-pop-btn-ok:hover{background:#0c7ce6}
 .records-table tbody tr.admin-selected td{background:#f2f7ff}
 .admin-list-mobile-tools{display:none}
 @container (max-width:740px){
@@ -907,10 +937,11 @@ function empty(cols){return '<tr><td colspan="'+cols+'" class="empty">暂无符�
 function switchRole(next){if(next===role)return;role=next;page=next==='admin'?'usage':'account';shownGeneralKey='';shownAiKey='';resetFilter();closeModal();render();scrollAccountTop()}
 function navigate(next){if(!navs[role].some(([id])=>id===next))return;if(next!==page){shownGeneralKey='';shownAiKey='';}page=next;resetFilter();render();scrollAccountTop()}
 function navigateTransfers(){if(page!=='ledger'){shownGeneralKey='';shownAiKey='';}page='ledger';resetFilter();filter.type='in';render();scrollAccountTop()}
-let adminTimeOrder='descending',adminPage=1;
+let homeTimeOrder='descending',adminTimeOrder='descending',ledgerTimeOrder='descending',adminPage=1;
+let homeSerialQuery='',adminSerialQuery='',ledgerSerialQuery='';
 const homeSelectedIds=new Set(),ledgerSelectedIds=new Set(),adminSelectedIds=new Set();
 let homeCalcIds=null,ledgerCalcIds=null,adminCalcIds=null;
-function resetFilter(){filter={search:'',type:'all'};adminTimeOrder='descending';adminPage=1;ledgerPageNum=1;adminSelectedIds.clear();adminCalcIds=null;ledgerSelectedIds.clear();ledgerCalcIds=null}
+function resetFilter(){filter={search:'',type:'all'};homeTimeOrder='descending';adminTimeOrder='descending';ledgerTimeOrder='descending';homeSerialQuery='';adminSerialQuery='';ledgerSerialQuery='';homeRecordPage=1;adminPage=1;ledgerPageNum=1;homeSelectedIds.clear();homeCalcIds=null;adminSelectedIds.clear();adminCalcIds=null;ledgerSelectedIds.clear();ledgerCalcIds=null;if(typeof closeSerialPopover==='function')closeSerialPopover();}
 function render(){
  const item=navs[role].find(x=>x[0]===page);document.getElementById('nav').innerHTML=navs[role].map(n=>'<button class="nav-item '+(n[0]===page?'active':'')+'" aria-current="'+(n[0]===page?'page':'false')+'" title="'+n[1]+'" onclick="navigate(\''+n[0]+'\')">'+icon(n[2])+'<span>'+n[1]+'</span></button>').join('');
  document.getElementById('sideLabel').textContent=role==='user'?'个人中心':'记录查询';
@@ -936,15 +967,33 @@ function recordSerial(x){return '<span class="table-serial">'+escapeHtml(x.id)+'
 function recordTime(x){return '<span class="table-time">'+escapeHtml(x.time)+'</span>'}
 function recordAction(label,funcName,id){return '<button class="btn flat small" onclick="'+funcName+'(\''+id+'\')">'+label+'</button>'}
 function recordStatus(x){return x.type==='AI 调用扣费'?'已结算':'已完成'}
+function sortRecordsByTime(list,order='descending'){
+ const indexed=list.map((item,idx)=>({item,idx}));
+ indexed.sort((a,b)=>{
+  const cmp=order==='ascending'?a.item.time.localeCompare(b.item.time):b.item.time.localeCompare(a.item.time);
+  if(cmp!==0)return cmp;
+  return order==='ascending'?(b.idx-a.idx):(a.idx-b.idx);
+ });
+ return indexed.map(x=>x.item);
+}
+function serialHeaderBtnHtml(scope,queryVal){
+ const q=String(queryVal||'').trim(),filtered=Boolean(q);
+ return '<button type="button" class="yb-th-btn'+(filtered?' is-filtered':'')+'" data-serial-pop="'+scope+'" aria-haspopup="dialog" aria-expanded="false"><span>交易流水号</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>'+(filtered?'<span class="yb-th-chip">'+escapeHtml(q)+'</span>':'')+'</button>';
+}
+function timeSortHeaderBtnHtml(order,onclickExpr,btnId=''){
+ const desc=order==='descending';
+ const tip=desc?'当前按时间降序（最新在前），点击切换为升序':'当前按时间升序（最早在前），点击切换为降序';
+ return '<button type="button" class="yb-th-sort '+(desc?'is-desc':'is-asc')+'"'+(btnId?' id="'+btnId+'"':'')+' onclick="'+onclickExpr+'" title="'+tip+'" aria-label="时间排序：'+tip+'"><span>时间</span><span class="yb-sort-arrows" aria-hidden="true"><svg class="arr-up" viewBox="0 0 10 6"><path d="M5 0 9.5 5.5H.5Z"/></svg><svg class="arr-down" viewBox="0 0 10 6"><path d="M5 6 .5.5h9Z"/></svg></span></button>';
+}
 function adminItems(){
- const items=filteredLedger();
- return adminTimeOrder==='ascending'?items.sort((a,b)=>a.time.localeCompare(b.time)):items;
+ return sortRecordsByTime(filteredLedger(),adminTimeOrder);
 }
 function adminSortButton(mobile=false){
  const descending=adminTimeOrder==='descending';
- const text=mobile?(descending?'时间：最新优先':'时间：最早优先'):'时间';
+ if(!mobile)return timeSortHeaderBtnHtml(adminTimeOrder,"toggleAdminTimeSort('adminTimeSort')",'adminTimeSort');
+ const text=descending?'时间：最新优先':'时间：最早优先';
  const path=descending?'M12 5v14m-5-5 5 5 5-5':'M12 19V5m-5 5 5-5 5 5';
- return '<button type="button" class="admin-sort" id="'+(mobile?'adminTimeSortMobile':'adminTimeSort')+'" onclick="toggleAdminTimeSort(this.id)" aria-label="'+text+'，'+(descending?'最新优先，点击改为最早优先':'最早优先，点击改为最新优先')+'">'+text+'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg></button>';
+ return '<button type="button" class="admin-sort" id="adminTimeSortMobile" onclick="toggleAdminTimeSort(this.id)" aria-label="'+text+'，'+(descending?'最新优先，点击改为最早优先':'最早优先，点击改为最新优先')+'">'+text+'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg></button>';
 }
 function adminPageSlice(allItems){
  const total=allItems.length,totalPages=Math.max(1,Math.ceil(total/adminPageSize));
@@ -960,7 +1009,7 @@ function adminSelectPageInput(pageItems){
 function adminDetailTable(allItems){
  const {pageItems}=adminPageSlice(allItems);
  const detailColTitle=filter.type==='in'||filter.type==='out'?'划拨方向':filter.type==='spend'?'调用模型':'模型 / 划拨方向';
- const headers=[[adminSelectPageInput(pageItems),'admin-select-cell'],['交易流水号'],['用户'],['业务类型'],[detailColTitle],['AI 账户变动','num'],['状态','table-status'],[adminSortButton(),'','aria-sort="'+adminTimeOrder+'"'],['操作','table-op']];
+ const headers=[[adminSelectPageInput(pageItems),'admin-select-cell'],[serialHeaderBtnHtml('admin',adminSerialQuery),'yb-th-interactive'],['用户'],['业务类型'],[detailColTitle],['AI 账户变动','num'],['状态','table-status'],[adminSortButton(),'yb-th-interactive','aria-sort="'+adminTimeOrder+'"'],['操作','table-op']];
  const widths=[4,16,11,10,16,12,8,16,7];
  const table=recordTable(headers,widths,pageItems,x=>{
   const spend=x.type==='AI 调用扣费', direction=x.type==='云贝划入'?'通用账户 → AI 账户':'AI 账户 → 通用账户';
@@ -1193,7 +1242,24 @@ function recordTypeTabs(activeKey,counts,handlerName,inCard=false){
  return '<div class="ref-record-tabs'+(inCard?' in-admin-card':'')+'" role="group" aria-label="按业务类型分开查看">'+tabs.map(([value,label,cnt,cls])=>'<button type="button" class="ref-record-tab '+(cls?cls+' ':'')+(activeKey===value?'active':'')+'" aria-pressed="'+(activeKey===value)+'" onclick="'+handlerName+'(\''+value+'\')"><span>'+label+'</span><span class="tab-count">'+cnt+'</span></button>').join('')+'</div>';
 }
 function homeRecordItems(typeKey=homeRecordFilter){
- return sortedLedger(ledger.filter(x=>x.user===current.id&&matchRecordType(x,typeKey)));
+ const q=homeSerialQuery.trim().toLowerCase();
+ const base=ledger.filter(x=>x.user===current.id&&matchRecordType(x,typeKey)&&(!q||String(x.id||'').toLowerCase().includes(q)));
+ return sortRecordsByTime(base,homeTimeOrder);
+}
+function toggleHomeTimeSort(){
+ homeTimeOrder=homeTimeOrder==='descending'?'ascending':'descending';
+ homeRecordPage=1;
+ refreshHomeRecords();
+ document.getElementById('homeTimeSortBtn')?.focus?.({preventScroll:true});
+}
+function resetHomeTableFilters(){
+ homeSerialQuery='';
+ homeTimeOrder='descending';
+ homeRecordPage=1;
+ homeSelectedIds.clear();
+ homeCalcIds=null;
+ closeSerialPopover();
+ refreshHomeRecords();
 }
 function homeTabCounts(){
  return {all:homeRecordItems('all').length,in:homeRecordItems('in').length,out:homeRecordItems('out').length,spend:homeRecordItems('spend').length};
@@ -1258,8 +1324,10 @@ function homeRecords(){
  const calcMeta=calcButtonMeta(homeSelectedIds,homeCalcIds);
  const calcSet=homeCalcIds?new Set(homeCalcIds):null;
  const calcItems=calcSet?filtered.filter(x=>calcSet.has(x.id)):[];
- const heads=[[homePageSelectInput(items),'admin-select-cell'],['交易流水号'],['业务类型'],['说明'],['时间'],['云贝变动','num'],['操作','table-op']];
- return '<div class="ref-record-head"><div class="ref-record-head-left"><h2>账户流水</h2></div><div class="ref-record-actions"><button type="button" class="btn small ref-calc-btn'+calcMeta.cls+'" onclick="triggerHomeCalc()">'+icon('sum')+' '+calcMeta.text+'</button><button type="button" class="btn small ref-export" onclick="exportHomeRecords()">'+icon('download')+' '+(selectedCount?'导出已选（'+selectedCount+'）':'导出')+'</button></div></div>'+
+ const heads=[[homePageSelectInput(items),'admin-select-cell'],[serialHeaderBtnHtml('home',homeSerialQuery),'yb-th-interactive'],['业务类型'],['说明'],[timeSortHeaderBtnHtml(homeTimeOrder,'toggleHomeTimeSort()','homeTimeSortBtn'),'yb-th-interactive','aria-sort="'+homeTimeOrder+'"'],['云贝变动','num'],['操作','table-op']];
+ const hasHomeQueryOrAsc=Boolean(homeSerialQuery.trim())||homeTimeOrder!=='descending';
+ const resetBtn=hasHomeQueryOrAsc?'<button type="button" class="yb-reset-filter-link" onclick="resetHomeTableFilters()">重置</button>':'';
+ return '<div class="ref-record-head"><div class="ref-record-head-left"><h2>账户流水</h2></div><div class="ref-record-actions">'+resetBtn+'<button type="button" class="btn small ref-calc-btn'+calcMeta.cls+'" onclick="triggerHomeCalc()">'+icon('sum')+' '+calcMeta.text+'</button><button type="button" class="btn small ref-export" onclick="exportHomeRecords()">'+icon('download')+' '+(selectedCount?'导出已选（'+selectedCount+'）':'导出')+'</button></div></div>'+
  recordTypeTabs(homeRecordFilter,homeTabCounts(),'setHomeRecordFilter',false)+
  manualTotalsBar(calcItems,selectedCount,!sameIdSet(homeCalcIds,homeSelectedIds),'triggerHomeCalc()','closeHomeCalc()')+
  recordTable(heads,[4,18,16,22,17,14,9],items,x=>{
@@ -1363,7 +1431,7 @@ function ledgerSelectAllInput(pageItems){
 }
 function ledgerTable(allItems,admin=false){
  const {pageItems}=ledgerPageSlice(allItems);
- const headers=[[ledgerSelectAllInput(pageItems),'admin-select-cell'],['交易流水号'],...(admin?[['用户']]:[]),['业务类型'],['变动云贝','num'],['变动前余额','num'],['变动后余额','num'],['时间'],['操作','table-op']];
+ const headers=[[ledgerSelectAllInput(pageItems),'admin-select-cell'],[serialHeaderBtnHtml('ledger',ledgerSerialQuery),'yb-th-interactive'],...(admin?[['用户']]:[]),['业务类型'],['变动云贝','num'],['变动前余额','num'],['变动后余额','num'],[timeSortHeaderBtnHtml(ledgerTimeOrder,'toggleLedgerTimeSort()','ledgerTimeSortBtn'),'yb-th-interactive','aria-sort="'+ledgerTimeOrder+'"'],['操作','table-op']];
  const widths=admin?[4,15,10,13,11,11,11,16,9]:[4,17,15,13,13,13,16,9];
  return recordTable(headers,widths,pageItems,x=>recordCell('选择','<label><input type="checkbox" class="admin-record-checkbox" data-ledger-record-id="'+escapeHtml(x.id)+'" aria-label="选择流水 '+escapeHtml(x.id)+'" onchange="toggleLedgerRowSelected(this.dataset.ledgerRecordId,this.checked)" '+(ledgerSelectedIds.has(x.id)?'checked':'')+'><span class="admin-row-select-text" aria-hidden="true">选择此订单</span></label>','admin-select-cell')+recordCell('交易流水号',recordSerial(x),'serial-cell')+(admin?recordCell('用户',recordUser(x.user)):'')+recordCell('业务类型',tag(x.type,typeTagKind(x))+(x.type==='AI 调用扣费'?'<span class="table-meta">'+escapeHtml(x.note)+'</span>':''),'record-type')+recordCell('变动云贝',(x.amount>0?'+':'−')+money(Math.abs(x.amount)),'num table-amount '+amountClass(x))+recordCell('变动前余额',money(x.before),'num table-amount')+recordCell('变动后余额',money(x.after),'num table-amount strong'+(x.after<0?' neg-val':''))+recordCell('时间',recordTime(x),'time-cell')+recordCell('操作',recordAction(x.type==='AI 调用扣费'?'消费详情':'查看',x.type==='AI 调用扣费'?'openUsage':'openLedger',x.id),'table-op'),'ledger-table',x=>ledgerSelectedIds.has(x.id)?'admin-selected':'');
 }
@@ -1429,13 +1497,22 @@ function searchBox(placeholder){return '<label class="search">'+icon('search')+'
 
 
 
+function toggleLedgerTimeSort(){
+ ledgerTimeOrder=ledgerTimeOrder==='descending'?'ascending':'descending';
+ ledgerPageNum=1;
+ updateLedgerTableView();
+ document.getElementById('ledgerTimeSortBtn')?.focus?.({preventScroll:true});
+}
 function filteredLedger(typeKey=filter.type){
  const q=filter.search.trim().toLowerCase();
- return sortedLedger(ledger.filter(x=>
+ const sq=(role==='admin'?adminSerialQuery:ledgerSerialQuery).trim().toLowerCase();
+ const matched=ledger.filter(x=>
   (role==='admin'||x.user===current.id)&&
   matchRecordType(x,typeKey)&&
+  (!sq||String(x.id||'').toLowerCase().includes(sq))&&
   (!q||[x.id,person(x.user).name,x.user,x.note,x.type,x.type==='AI 调用扣费'?'AI 消费':'',recordStatus(x)].join(' ').toLowerCase().includes(q))
- ));
+ );
+ return role==='admin'?sortRecordsByTime(matched,'descending'):sortRecordsByTime(matched,ledgerTimeOrder);
 }
 
 function syncLedgerCheckboxState(items=filteredLedger()){
@@ -1664,6 +1741,121 @@ function exportData(kind){
  const a=document.createElement('a');a.href=url;a.download=name+'.csv';a.click();
  setTimeout(()=>URL.revokeObjectURL(url),500);toast('已生成 '+name);
 }
+const serialPopEl=document.createElement('div');
+serialPopEl.id='yb-ai-th-popover';
+serialPopEl.className='yb-ai-th-popover';
+serialPopEl.hidden=true;
+document.body.appendChild(serialPopEl);
+let activeSerialScope=null,activeSerialBtn=null,notifyFrameResize=null;
+
+function positionSerialPopover(){
+ if(!activeSerialBtn||serialPopEl.hidden)return;
+ const rect=activeSerialBtn.getBoundingClientRect();
+ const popW=serialPopEl.offsetWidth||244,popH=serialPopEl.offsetHeight||106;
+ let left=rect.left;
+ if(left+popW>window.innerWidth-12)left=Math.max(12,window.innerWidth-popW-12);
+ let top=rect.bottom+6;
+ serialPopEl.style.left=Math.round(left)+'px';
+ serialPopEl.style.top=Math.round(top)+'px';
+ if(notifyFrameResize)notifyFrameResize();
+}
+function closeSerialPopover(){
+ if(activeSerialBtn){
+  activeSerialBtn.classList.remove('is-open');
+  activeSerialBtn.setAttribute('aria-expanded','false');
+ }
+ activeSerialScope=null;
+ activeSerialBtn=null;
+ serialPopEl.hidden=true;
+ serialPopEl.innerHTML='';
+ if(notifyFrameResize)notifyFrameResize();
+}
+function applySerialScopeQuery(scope,val){
+ if(scope==='home'){
+  homeSerialQuery=val;homeRecordPage=1;homeSelectedIds.clear();homeCalcIds=null;
+  refreshHomeRecords();
+ }else if(scope==='admin'){
+  adminSerialQuery=val;adminPage=1;adminSelectedIds.clear();adminCalcIds=null;
+  updateAdminTable();
+ }else if(scope==='ledger'){
+  ledgerSerialQuery=val;ledgerPageNum=1;ledgerSelectedIds.clear();ledgerCalcIds=null;
+  updateLedgerTableView();
+ }
+ if(activeSerialScope===scope){
+  const refreshedBtn=document.querySelector('[data-serial-pop="'+scope+'"]');
+  if(refreshedBtn){
+   activeSerialBtn=refreshedBtn;
+   activeSerialBtn.classList.add('is-open');
+   activeSerialBtn.setAttribute('aria-expanded','true');
+  }
+ }
+ if(notifyFrameResize)notifyFrameResize();
+}
+function openSerialPopover(btn){
+ const scope=btn.dataset.serialPop;
+ if(activeSerialScope===scope&&!serialPopEl.hidden){closeSerialPopover();return;}
+ closeSerialPopover();
+ activeSerialScope=scope;
+ activeSerialBtn=btn;
+ btn.classList.add('is-open');
+ btn.setAttribute('aria-expanded','true');
+ const curVal=scope==='home'?homeSerialQuery:(scope==='admin'?adminSerialQuery:ledgerSerialQuery);
+ serialPopEl.innerHTML=
+  '<div class="yb-pop-search-box">'+
+   '<svg class="yb-pop-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>'+
+   '<input type="text" class="yb-pop-search-input" id="yb-ai-serial-input" value="'+escapeHtml(curVal)+'" placeholder="输入交易流水号搜索" autocomplete="off">'+
+   '<button type="button" class="yb-pop-clear" id="yb-ai-serial-clear" aria-label="清空流水号"'+(curVal?'':' hidden')+'>×</button>'+
+  '</div>'+
+  '<div class="yb-pop-actions">'+
+   '<button type="button" class="yb-pop-btn-reset" data-serial-act="reset">重置</button>'+
+   '<button type="button" class="yb-pop-btn-ok" data-serial-act="ok">搜索</button>'+
+  '</div>';
+ serialPopEl.hidden=false;
+ positionSerialPopover();
+ const inp=document.getElementById('yb-ai-serial-input');
+ const clr=document.getElementById('yb-ai-serial-clear');
+ if(inp){
+  inp.focus();
+  inp.setSelectionRange(inp.value.length,inp.value.length);
+  inp.addEventListener('input',()=>{
+   if(clr)clr.hidden=!inp.value;
+   applySerialScopeQuery(scope,inp.value);
+  });
+  inp.addEventListener('keydown',ev=>{
+   if(ev.key==='Enter'){ev.preventDefault();applySerialScopeQuery(scope,inp.value);closeSerialPopover();}
+   else if(ev.key==='Escape'){ev.preventDefault();closeSerialPopover();}
+  });
+ }
+ if(clr){
+  clr.addEventListener('click',ev=>{
+   ev.stopPropagation();
+   if(inp){inp.value='';inp.focus();}
+   clr.hidden=true;
+   applySerialScopeQuery(scope,'');
+  });
+ }
+}
+serialPopEl.addEventListener('click',e=>{
+ const act=e.target.closest('[data-serial-act]');
+ if(!act||!activeSerialScope)return;
+ if(act.dataset.serialAct==='reset'){
+  applySerialScopeQuery(activeSerialScope,'');
+  closeSerialPopover();
+ }else if(act.dataset.serialAct==='ok'){
+  const inp=document.getElementById('yb-ai-serial-input');
+  if(inp)applySerialScopeQuery(activeSerialScope,inp.value);
+  closeSerialPopover();
+ }
+});
+document.addEventListener('click',e=>{
+ const sb=e.target.closest('[data-serial-pop]');
+ if(sb){e.preventDefault();e.stopPropagation();openSerialPopover(sb);return;}
+ if(!serialPopEl.hidden&&!serialPopEl.contains(e.target))closeSerialPopover();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!serialPopEl.hidden)closeSerialPopover();});
+window.addEventListener('resize',()=>{if(!serialPopEl.hidden)positionSerialPopover();});
+window.addEventListener('scroll',()=>{if(!serialPopEl.hidden)positionSerialPopover();},true);
+
 if(embeddedHost){
  document.documentElement.classList.add('is-embedded');
  if(window.frameElement.id==='yb-ai-admin-frame'){role='admin';page='usage';}
@@ -1682,7 +1874,12 @@ if(embeddedHost){
  render();
  checkPendingTransfer();
  const shell=document.querySelector('.shell');
- const safeResize=()=>embeddedHost.resize(window.frameElement,shell.getBoundingClientRect().height);
+ const safeResize=()=>{
+  const shellH=shell.getBoundingClientRect().height;
+  const popBottom=(!serialPopEl.hidden)?(serialPopEl.getBoundingClientRect().bottom+16):0;
+  embeddedHost.resize(window.frameElement,Math.max(shellH,popBottom));
+ };
+ notifyFrameResize=safeResize;
  if(typeof ResizeObserver==='function')new ResizeObserver(safeResize).observe(shell);
  window.addEventListener('resize',safeResize);
  safeResize();
