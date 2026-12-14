@@ -1834,6 +1834,10 @@ body.is-admin #yb-balance-demo-switcher { display:none !important; }
 .shop-records-tab.active .cnt { background:rgba(255,255,255,.22); color:#fff; }
 .shop-records-head-right { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
 .shop-records-head-right .search { min-width:220px; margin:0; }
+.shop-records-outer-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+.shop-records-outer-bar .categories { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.shop-records-outer-bar .category .cat-cnt { display:inline-block; margin-left:5px; padding:1px 6px; border-radius:999px; font-size:11px; background:rgba(15,23,42,.06); color:inherit; font-variant-numeric:tabular-nums; }
+.shop-records-outer-bar .category.active .cat-cnt { background:rgba(24,144,255,.15); color:#1890ff; }
 .shop-order-mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:#4b6072; white-space:nowrap; }
 .shop-user-cell { display:flex; flex-direction:column; gap:2px; line-height:1.35; }
 .shop-user-cell strong { font-size:13px; color:#2b3d4f; font-weight:600; }
@@ -2675,22 +2679,15 @@ body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not(
           <div class="shop-heading"><h2>精选商品与权益</h2><span id="product-count" hidden></span><select class="sort" id="sort-select" aria-label="权益排序"><option value="0">推荐排序</option><option value="1">云贝从低到高</option><option value="2">云贝从高到低</option></select></div>
           <div class="product-grid" id="products"></div>
         </div>
-        <article class="list-card shop-records-card" id="shop-exchange-records-card" aria-label="兑换记录" hidden>
-          <div class="shop-records-toolbar">
-            <div class="shop-records-head-left">
-              <h3>兑换记录</h3>
-              <div class="shop-records-tabs" role="group" aria-label="兑换状态筛选">
-                <button type="button" class="shop-records-tab active" data-shop-order-filter="all">全部 <span class="cnt" id="shop-cnt-all">0</span></button>
-                <button type="button" class="shop-records-tab" data-shop-order-filter="success">兑换成功 <span class="cnt" id="shop-cnt-success">0</span></button>
-                <button type="button" class="shop-records-tab" data-shop-order-filter="pending">兑换中 <span class="cnt" id="shop-cnt-pending">0</span></button>
-                <button type="button" class="shop-records-tab" data-shop-order-filter="failed">兑换失败 <span class="cnt" id="shop-cnt-failed">0</span></button>
-              </div>
-            </div>
+        <div id="shop-exchange-records-card" hidden>
+          <div class="shop-records-outer-bar">
+            <div class="categories" id="shop-order-cat-tabs" role="group" aria-label="按权益分类筛选"></div>
             <div class="shop-records-head-right">
               <label class="search"><svg class="icon"><use href="#i-search"></use></svg><input id="shop-order-search" type="search" placeholder="搜索商品名称或订单号" aria-label="搜索我的兑换记录"></label>
-              <button type="button" class="btn" data-shop-orders-export><svg class="icon"><use href="#i-download"></use></svg>导出记录</button>
+              <button type="button" class="btn primary" data-shop-orders-export><svg class="icon"><use href="#i-download"></use></svg>导出记录</button>
             </div>
           </div>
+          <article class="list-card shop-records-card" aria-label="兑换记录">
           <div class="table-wrap">
             <table>
               <thead><tr><th>订单编号</th><th>兑换商品</th><th>权益分类</th><th>兑换单位</th><th>消耗云贝</th><th>兑换时间</th><th>状态</th><th>操作</th></tr></thead>
@@ -2704,7 +2701,8 @@ body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not(
               <nav id="shop-exchange-pagination" aria-label="商城兑换记录分页"></nav>
             </div>
           </div>
-        </article>
+          </article>
+        </div>
       </section>
       <section class="page-panel" id="panel-orders" role="region" aria-labelledby="page-title" hidden><div class="list-tools"><div class="categories" id="order-filters"><button class="category active" data-order-status="all" aria-pressed="true">全部兑换<span class="order-filter-count" id="all-order-count">30</span></button><button class="category" data-order-status="active" aria-pressed="false">生效中<span class="order-filter-count" id="active-order-count">16</span></button><button class="category" data-order-status="expired" aria-pressed="false">已到期<span class="order-filter-count" id="expired-order-count">14</span></button></div><label class="search"><svg class="icon"><use href="#i-search"></use></svg><input id="order-search" type="search" placeholder="搜索权益名称或订单号" aria-label="搜索兑换记录"></label></div><div class="list-card"><div class="list-head"><h2>我的兑换</h2><small>每一份权益，都有迹可循</small><button class="btn" data-action="export-orders"><svg class="icon"><use href="#i-download"></use></svg>导出记录</button></div><div class="table-wrap"><table><thead><tr><th>兑换权益 / 订单编号</th><th>消耗云贝</th><th>兑换时间</th><th>权益状态</th><th>操作</th></tr></thead><tbody id="order-rows"></tbody></table></div><div class="invoice-pagination"><span id="orders-total" role="status"></span><nav id="order-pagination" aria-label="兑换记录分页"></nav></div></div><p class="info-line"><svg class="icon"><use href="#i-info"></use></svg>兑换成功后权益自动生效，使用优先扣减奖励云贝；只有充值订单可开票，兑换记录不重复开票。</p></section>
       <section class="page-panel" id="panel-ledger" role="region" aria-labelledby="page-title" hidden><div class="records-summary"><div class="record-stat balance-stat"><span>当前可用云贝</span><strong class="num" id="ledger-balance">3,000</strong><svg class="stat-cloud-coin" aria-hidden="true"><use href="#i-coin"></use></svg></div><div class="record-stat earned-stat"><span>累计获得</span><strong class="num positive" id="ledger-earned">4,000</strong><svg class="stat-cloud-coin" aria-hidden="true"><use href="#i-coin"></use></svg></div><div class="record-stat spent-stat"><span>累计使用</span><strong class="num" id="ledger-spent">1,000</strong><svg class="stat-cloud-coin" aria-hidden="true"><use href="#i-coin"></use></svg></div></div><div class="list-card ledger-card">
@@ -2794,19 +2792,11 @@ body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not(
             <p class="admin-caption">新增商品默认不上架；点击上架并确认后，商品才会在兑换商城展示。</p>
             </div>
             <div class="admin-shop-records-wrap" id="admin-shop-records-wrap" hidden>
-              <div class="shop-records-toolbar">
-                <div class="shop-records-head-left">
-                  <h4>兑换记录</h4>
-                  <div class="shop-records-tabs" role="group" aria-label="商城兑换记录状态筛选">
-                    <button type="button" class="shop-records-tab active" data-admin-shop-order-filter="all">全部 <span class="cnt" id="admin-shop-cnt-all">0</span></button>
-                    <button type="button" class="shop-records-tab" data-admin-shop-order-filter="success">兑换成功 <span class="cnt" id="admin-shop-cnt-success">0</span></button>
-                    <button type="button" class="shop-records-tab" data-admin-shop-order-filter="pending">兑换中 <span class="cnt" id="admin-shop-cnt-pending">0</span></button>
-                    <button type="button" class="shop-records-tab" data-admin-shop-order-filter="failed">兑换失败 <span class="cnt" id="admin-shop-cnt-failed">0</span></button>
-                  </div>
-                </div>
+              <div class="shop-records-outer-bar">
+                <div class="categories" id="admin-shop-order-cat-tabs" role="group" aria-label="商城兑换记录分类筛选"></div>
                 <div class="shop-records-head-right">
                   <label class="search"><svg class="icon"><use href="#i-search"></use></svg><input id="admin-shop-order-search" type="search" placeholder="搜索用户、商品名称或订单号" aria-label="搜索商城兑换记录"></label>
-                  <button type="button" class="btn" data-admin-shop-orders-export><svg class="icon"><use href="#i-download"></use></svg>导出记录</button>
+                  <button type="button" class="btn primary" data-admin-shop-orders-export><svg class="icon"><use href="#i-download"></use></svg>导出记录</button>
                 </div>
               </div>
               <div class="table-wrap">
@@ -4183,24 +4173,26 @@ function rechargeQuote(planId=selectedPlan){
 function prepareState(){
  if(!state.config)state.config=defaultConfig();applyConfig();
  if(state.skillBundleVersion!==1){if(!state.config.catalog.some(p=>p.id==='bio-skill'))state.config.catalog.push(skillBundleProduct());state.skillBundleVersion=1;applyConfig();}
- const activeSampleProducts=()=>shopCatalog().length?shopCatalog():defaultCatalog();
+ const activeSampleProducts=()=>{
+  const list=(Array.isArray(catalog)&&catalog.length?catalog:defaultCatalog()).filter(p=>p&&p.id!=='storage'&&p.id!=='share'&&p.kind!=='storage'&&p.enabled!==false);
+  return list.length?list:defaultCatalog();
+ };
  const buildUserExchangeDemos=()=>{
   const prods=activeSampleProducts();
   const list=[];
-  // 12 records for EVERY product (5 * 12 = 60 records; rounds 0..2 pending=15, rounds 3..5 failed=15, rounds 6..11 success=30 -> every product & every status >= 12)
+  // 12 records for EVERY product (5 * 12 = 60 records, all status: 'success'; 生信分析 = 12, 实物周边 = 48)
   for(let round=0;round<12;round++){
-   const st=round<3?'pending':(round<6?'failed':'success');
    for(let pi=0;pi<prods.length;pi++){
     const idx=round*prods.length+pi,p=prods[pi];
     const created=new Date(Date.now()-(idx*10+2)*3600000).toISOString();
-    list.push({id:'YB202612'+String(1001+idx),kind:'exchange',productId:p.id,name:p.name,category:p.category,unit:p.unit||'件',price:p.price,created,expires:null,status:st,demo:true});
+    list.push({id:'YB202612'+String(1001+idx),kind:'exchange',productId:p.id,name:p.name,category:p.category,unit:p.unit||'件',price:p.price,created,expires:null,status:'success',demo:true});
    }
   }
   return list;
  };
  if(!['user','admin'].includes(state.role))state.role='user';
- if(state.catalogVersion!==8){
-  state.catalogVersion=8;
+ if(state.catalogVersion!==9){
+  state.catalogVersion=9;
   state.config.catalog=(state.config.catalog||[]).filter(p=>p&&p.id!=='share'&&p.id!=='storage'&&p.kind!=='storage');
   for(const item of defaultCatalog()){
    const existing=state.config.catalog.find(p=>p.id===item.id);
@@ -4208,8 +4200,8 @@ function prepareState(){
    else state.config.catalog.push(item);
   }
   applyConfig();
-  const allowed=new Set(shopCatalog().map(p=>p.id));
-  state.orders=(state.orders||[]).filter(o=>allowed.has(o.productId)&&o.productId!=='storage'&&o.productId!=='share');
+  const allowed=new Set((catalog||[]).filter(p=>p&&p.id!=='storage'&&p.id!=='share'&&p.kind!=='storage').map(p=>p.id));
+  state.orders=(state.orders||[]).filter(o=>allowed.has(o.productId)&&o.productId!=='storage'&&o.productId!=='share').map(o=>({...o,status:'success'}));
   if(Array.isArray(state.ledger)){
    state.ledger.forEach(r=>{
     if(r.label==='兑换 50 GB 云存储扩容包'){r.label='兑换 科研主题折叠伞';r.category='实物周边';}
@@ -4218,7 +4210,7 @@ function prepareState(){
    });
   }
   state.invoiceExamples=buildUserExchangeDemos();
-  state.redemptionDemoVersion=2;
+  state.redemptionDemoVersion=3;
   persist();
  }
  if(state.ledgerVersion!==3){const rows=[
@@ -4276,9 +4268,10 @@ function prepareState(){
   persist();
  }
  if(!Array.isArray(state.checkins)){state.checkins=[];for(const r of state.ledger){if(r.delta>0&&(r.id?.startsWith('CHECK')||r.label?.includes('签到奖励'))){const day=dateKey(new Date(r.created));if(!state.checkins.some(c=>c.day===day))state.checkins.push({day,reward:r.delta,legacy:true});}}}
- if(!Array.isArray(state.invoiceExamples)||state.redemptionDemoVersion!==2||state.invoiceExamples.some(o=>o.productId==='storage'||o.name?.includes('50 GB'))){
+ if(!Array.isArray(state.invoiceExamples)||!state.invoiceExamples.length||state.redemptionDemoVersion!==3||state.invoiceExamples.some(o=>o.productId==='storage'||o.name?.includes('50 GB')||o.status!=='success')){
   state.invoiceExamples=buildUserExchangeDemos();
-  state.redemptionDemoVersion=2;
+  state.redemptionDemoVersion=3;
+  persist();
  }
  if(state.walletVersion!==2||!state.wallet){state.wallet={paid:0,reward:state.balance};state.walletVersion=2;}
  if(!Array.isArray(state.recharges))state.recharges=[];
@@ -5092,7 +5085,7 @@ const operationsCurrentUser={id:'current-user',name:'科研探索者（当前账
 
 function operationsExamples(){
  const activeProducts=(typeof shopCatalog==='function'&&shopCatalog().length)?shopCatalog():defaultCatalog();
- if(state.operationsExamples?.version===4&&!state.operationsExamples.exchange?.some(r=>r.name?.includes('50 GB'))){
+ if(state.operationsExamples?.version===5&&Array.isArray(state.operationsExamples.exchange)&&state.operationsExamples.exchange.length&&!state.operationsExamples.exchange.some(r=>r.name?.includes('50 GB')||r.status!=='success')){
   return state.operationsExamples;
  }
  const plans=defaultRechargePlans();
@@ -5101,10 +5094,9 @@ function operationsExamples(){
   const plan=plans[index%plans.length],user=OPERATIONS_DEMO_USERS[index%OPERATIONS_DEMO_USERS.length];
   return {id:'OPCZ'+String(index+1).padStart(6,'0'),user,created:new Date(Date.now()-(index*18+3)*3600000).toISOString(),paidCents:Math.round(plan.yuan*100*0.8),total:plan.principal+plan.bonus,status:rechargeStatus(index)};
  });
- // 13 records for EVERY active product (5 * 13 = 65 records; 15 pending, 15 failed, 35 success -> every product & every status >= 13)
+ // 13 records for EVERY active product (5 * 13 = 65 records, all status: 'success'; 生信分析 = 13, 实物周边 = 52)
  const exchange=[];
  for(let round=0;round<13;round++){
-  const st=round<3?'pending':(round<6?'failed':'success');
   for(let pi=0;pi<activeProducts.length;pi++){
    const idx=round*activeProducts.length+pi;
    const product=activeProducts[pi];
@@ -5118,11 +5110,11 @@ function operationsExamples(){
     category:product.category,
     unit:product.unit||'件',
     price:product.price,
-    status:st
+    status:'success'
    });
   }
  }
- state.operationsExamples={version:4,recharge,exchange};persist();return state.operationsExamples;
+ state.operationsExamples={version:5,recharge,exchange};persist();return state.operationsExamples;
 }
 let operationsAppliedPeriod='30',operationsSavedCustom=null;
 function operationsValidateRange(start,end,currentDay){
@@ -5158,16 +5150,23 @@ function operationsRecords(range=operationsActiveRange()){
  const included=row=>operationsDateInRange(operationsRecordDate(row),range);
  return {recharge:recharge.filter(included).sort((a,b)=>Date.parse(b.created)-Date.parse(a.created)),exchange:exchange.filter(included).sort((a,b)=>Date.parse(b.created)-Date.parse(a.created))};
 }
-function operationsStatusDefinitions(){
- return operationsView==='recharge'?[
+function operationsExchangeCategories(exchangeRows=[]){
+ const cats=[];
+ const pushCat=c=>{const v=String(c||'').trim();if(v&&!cats.includes(v))cats.push(v);};
+ ['生信分析','实物周边'].forEach(pushCat);
+ (typeof shopCatalog==='function'?shopCatalog():defaultCatalog()).forEach(p=>pushCat(p.category));
+ exchangeRows.forEach(r=>pushCat(r.category));
+ return cats;
+}
+function operationsStatusDefinitions(exchangeRows=[]){
+ if(operationsView==='recharge')return [
   {key:'all',label:'全部记录',fallback:'paid'},{key:'paid',label:'充值成功',fallback:'paid'},{key:'failed',label:'充值失败',fallback:'failed'}
- ]:[
-  {key:'all',label:'全部记录',fallback:'success'},{key:'success',label:'兑换成功',fallback:'success'},{key:'pending',label:'兑换中',fallback:'pending'},{key:'failed',label:'兑换失败',fallback:'failed'}
  ];
+ return [{key:'all',label:'全部'},...operationsExchangeCategories(exchangeRows).map(cat=>({key:'cat:'+cat,label:cat}))];
 }
 function operationsStatusMeta(row){
  if(operationsView==='recharge')return {label:{paid:'充值成功',pending:'充值中',failed:'充值失败'}[row.status||'paid']||'充值成功',className:{paid:'tag',pending:'tag pending',failed:'tag failed'}[row.status||'paid']||'tag'};
- return {label:{success:'兑换成功',pending:'兑换中',failed:'兑换失败'}[row.status||'success']||'兑换成功',className:{success:'tag',pending:'tag pending',failed:'tag failed'}[row.status||'success']||'tag'};
+ return {label:'兑换成功',className:'tag'};
 }
 function renderOperations(){
  const panel=$('#panel-operations');if(!panel||!isAdmin())return;
@@ -5187,10 +5186,16 @@ function renderOperations(){
  $('#operations-spent').innerHTML=fmt(successExchange.reduce((sum,row)=>sum+row.price,0))+'<small>云贝</small>';
  $('#operations-recharge-tab-count').textContent=recharge.length;$('#operations-exchange-tab-count').textContent=exchange.length;
  $$('[data-operations-view]').forEach(button=>{const selected=button.dataset.operationsView===operationsView;button.classList.toggle('active',selected);button.setAttribute('aria-selected',String(selected));});
- const statusDefs=operationsStatusDefinitions();
- $('#operations-status-tabs').innerHTML=statusDefs.map(def=>{const count=def.key==='all'?records[operationsView].length:records[operationsView].filter(row=>(row.status||def.fallback)===def.key).length;const selected=operationsStatus===def.key;return `<button type="button" class="operations-status-tab${selected?' active':''}" role="tab" aria-selected="${selected}" data-operations-status="${def.key}">${def.label}<span>${fmt(count)}</span></button>`;}).join('');
+ const statusDefs=operationsStatusDefinitions(exchange);
+ if(!statusDefs.some(d=>d.key===operationsStatus))operationsStatus='all';
+ const matchOpsRow=(row,key)=>{
+  if(key==='all')return true;
+  if(operationsView==='recharge')return (row.status||'paid')===key;
+  return key.startsWith('cat:')?(row.category||'商品兑换')===key.slice(4):true;
+ };
+ $('#operations-status-tabs').innerHTML=statusDefs.map(def=>{const count=records[operationsView].filter(row=>matchOpsRow(row,def.key)).length;const selected=operationsStatus===def.key;return `<button type="button" class="operations-status-tab${selected?' active':''}" role="tab" aria-selected="${selected}" data-operations-status="${esc(def.key)}">${esc(def.label)}<span>${fmt(count)}</span></button>`;}).join('');
  const query=$('#operations-search').value.trim().toLowerCase();
- const filtered=records[operationsView].filter(row=>operationsStatus==='all'||(row.status||operationsStatusDefinitions().find(def=>def.key===operationsStatus).fallback)===operationsStatus).filter(row=>[row.user.name,row.user.account,row.user.id,row.id,row.name||'',operationsStatusMeta(row).label].join(' ').toLowerCase().includes(query));
+ const filtered=records[operationsView].filter(row=>matchOpsRow(row,operationsStatus)).filter(row=>[row.user.name,row.user.account,row.user.id,row.id,row.name||'',row.category||'',operationsStatusMeta(row).label].join(' ').toLowerCase().includes(query));
  const pages=Math.max(1,Math.ceil(filtered.length/10));operationsPage=Math.max(1,Math.min(operationsPage,pages));
  const headers=operationsView==='recharge'?['用户','充值订单','实付金额','到账云贝','充值时间','状态']:['用户','兑换商品','权益分类','兑换单位','消耗云贝','兑换时间','状态'];
  $('#operations-table-head').innerHTML='<tr>'+headers.map(label=>`<th scope="col">${label}</th>`).join('')+'</tr>';
@@ -5358,7 +5363,7 @@ function confirmExchange(){
 function orderDetails(id){
  const o=exchangeOrders().find(r=>r.id===id);if(!o)return;
  const p=productsById[o.productId]||{unit:o.unit||'件',category:o.category||'商城权益',icon:o.productIcon||'gift'};
- const stText=o.status==='pending'?'兑换中':(o.status==='failed'?'兑换失败':'兑换成功');
+ const stText='兑换成功';
  openModal('兑换详情',`<div class="exchange-preview">${icon(p.icon||'gift')}<div><h3>${esc(o.name)}</h3><p>${esc(o.category||p.category||'商城权益')} · 单位：${esc(o.unit||p.unit||'件')} · ${stText}</p></div></div><div class="detail-line"><span>兑换订单</span><strong style="font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${esc(o.id)}</strong></div><div class="detail-line"><span>兑换时间</span><strong>${displayDate(o.created,true)}</strong></div><div class="detail-line"><span>消耗云贝</span><strong>${fmt(o.price)} 云贝</strong></div><div class="detail-line"><span>订单状态</span><strong>${stText}</strong></div>${o.funding?`<div class="detail-line"><span>扣减明细</span><strong>奖励 ${fmt(o.funding.reward)} + 充值 ${fmt(o.funding.paid)} 云贝</strong></div>`:''}<p class="payment-demo">权益兑换不重复开票。发票仅支持已支付充值订单，按充值实付金额申请。</p><div class="modal-actions"><button class="btn primary" data-action="close">关闭</button></div>`);
 }
 function checkin(){const week=checkinWeek();if(week.checkedIn||week.count>=5){earn();return;}const reward=week.nextReward;state.lastCheckin=today();state.checkins.push({day:today(),reward});addCredit(reward,'checkin',`本周第 ${week.count+1} 次签到奖励`);persist();renderAll();earn(reward);}
@@ -6019,29 +6024,44 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     return btns.join('');
   }
 
-  function userOrderStatus(o) {
-    const st = o.status || 'success';
-    if (st === 'pending') return { key: 'pending', text: '兑换中', cls: 'tag pending' };
-    if (st === 'failed') return { key: 'failed', text: '兑换失败', cls: 'tag failed' };
+  function collectShopCategories(rows) {
+    const cats = [];
+    const add = c => { const v = String(c || '').trim(); if (v && !cats.includes(v)) cats.push(v); };
+    ['生信分析', '实物周边'].forEach(add);
+    (typeof shopCatalog === 'function' ? shopCatalog() : defaultCatalog()).forEach(p => add(p.category));
+    rows.forEach(r => add(r.category || productsById[r.productId]?.category));
+    return cats;
+  }
+
+  function renderCategoryPills(containerId, rows, activeCat, dataAttr) {
+    const box = document.getElementById(containerId);
+    if (!box) return;
+    const cats = collectShopCategories(rows);
+    const items = [{ key: 'all', label: '全部', count: rows.length }, ...cats.map(c => ({
+      key: c,
+      label: c,
+      count: rows.filter(r => (r.category || productsById[r.productId]?.category || '') === c).length
+    }))];
+    box.innerHTML = items.map(it => {
+      const on = activeCat === it.key;
+      return `<button type="button" class="category${on ? ' active' : ''}" data-${dataAttr}="${esc(it.key)}" aria-pressed="${on}">${esc(it.label)}<span class="cat-cnt">${it.count}</span></button>`;
+    }).join('');
+  }
+
+  function userOrderStatus() {
     return { key: 'success', text: '兑换成功', cls: 'tag success' };
   }
 
   function userFilteredOrders() {
     const all = (typeof exchangeOrders === 'function' ? exchangeOrders() : []).filter(o => o && o.productId !== 'storage' && !String(o.name || '').includes('50 GB'));
+    const cats = collectShopCategories(all);
+    if (userFilter !== 'all' && !cats.includes(userFilter)) userFilter = 'all';
+    renderCategoryPills('shop-order-cat-tabs', all, userFilter, 'shop-order-filter');
     const q = (document.getElementById('shop-order-search')?.value || '').trim().toLowerCase();
-    const cAll = document.getElementById('shop-cnt-all');
-    const cSuc = document.getElementById('shop-cnt-success');
-    const cPen = document.getElementById('shop-cnt-pending');
-    const cFai = document.getElementById('shop-cnt-failed');
-    if (cAll) cAll.textContent = all.length;
-    if (cSuc) cSuc.textContent = all.filter(o => userOrderStatus(o).key === 'success').length;
-    if (cPen) cPen.textContent = all.filter(o => userOrderStatus(o).key === 'pending').length;
-    if (cFai) cFai.textContent = all.filter(o => userOrderStatus(o).key === 'failed').length;
     return all.filter(o => {
-      const stKey = userOrderStatus(o).key;
-      if (userFilter !== 'all' && stKey !== userFilter) return false;
-      if (!q) return true;
       const cat = o.category || productsById[o.productId]?.category || '商城权益';
+      if (userFilter !== 'all' && cat !== userFilter) return false;
+      if (!q) return true;
       return `${o.id} ${o.name} ${cat}`.toLowerCase().includes(q);
     });
   }
@@ -6052,17 +6072,11 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     const items = userFilteredOrders();
     const pages = Math.max(1, Math.ceil(items.length / userPageSize));
     userPage = Math.max(1, Math.min(userPage, pages));
-    document.querySelectorAll('[data-shop-order-filter]').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.shopOrderFilter === userFilter);
-    });
     const slice = items.slice((userPage - 1) * userPageSize, userPage * userPageSize);
     tbody.innerHTML = slice.map(o => {
       const p = productsById[o.productId] || {};
       const cat = o.category || p.category || '商城权益';
       const unit = o.unit || p.unit || '件';
-      const meta = userOrderStatus(o);
-      const statusText = meta.text;
-      const statusCls = meta.cls;
       return `<tr>
         <td data-label="订单编号" class="shop-order-mono">${esc(o.id)}</td>
         <td data-label="兑换商品" class="record-title"><div class="order-name">${esc(o.name)}</div></td>
@@ -6070,7 +6084,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
         <td data-label="兑换单位">${esc(unit)}</td>
         <td data-label="消耗云贝" class="num" style="color:#475d70;font-weight:600">−${fmt(o.price)}</td>
         <td data-label="兑换时间">${displayDate(o.created, true)}</td>
-        <td data-label="状态"><span class="${statusCls}">${statusText}</span></td>
+        <td data-label="状态"><span class="tag success">兑换成功</span></td>
         <td data-label="操作" class="record-actions"><button type="button" class="table-action" data-order-detail="${esc(o.id)}">查看详情</button></td>
       </tr>`;
     }).join('') || `<tr><td colspan="8" style="text-align:center;padding:38px 16px;color:#788a99">暂无符合条件的兑换记录</td></tr>`;
@@ -6084,48 +6098,40 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
   function adminAllShopOrders() {
     const ex = typeof operationsExamples === 'function' ? (operationsExamples().exchange || []) : [];
     const currentName = state.profile?.nickname || state.profile?.name || '科研探索者';
-    const live = (state.orders || []).map(o => ({
+    const live = (state.orders || []).filter(o => o && o.productId !== 'storage' && !String(o.name || '').includes('50 GB')).map(o => ({
       ...o,
-      status: o.status || 'success',
+      status: 'success',
       user: o.user && o.user.name ? o.user : { id: 'U1001', name: currentName },
       category: o.category || productsById[o.productId]?.category || '商品兑换',
-      unit: o.unit || productsById[o.productId]?.unit || '份'
+      unit: o.unit || productsById[o.productId]?.unit || '件'
     }));
     const seen = new Set();
     const merged = [];
     for (const r of [...live, ...ex]) {
       if (!r || seen.has(r.id)) continue;
       seen.add(r.id);
-      merged.push(r);
+      merged.push({ ...r, status: 'success' });
     }
     return merged.sort((a, b) => Date.parse(b.created) - Date.parse(a.created));
   }
 
-  function adminStatusMeta(status) {
-    const s = status || 'success';
-    if (s === 'pending') return { text: '兑换中', cls: 'tag pending' };
-    if (s === 'failed') return { text: '兑换失败', cls: 'tag failed' };
+  function adminStatusMeta() {
     return { text: '兑换成功', cls: 'tag success' };
   }
 
   function adminFilteredOrders() {
     const all = adminAllShopOrders();
+    const cats = collectShopCategories(all);
+    if (adminFilter !== 'all' && !cats.includes(adminFilter)) adminFilter = 'all';
+    renderCategoryPills('admin-shop-order-cat-tabs', all, adminFilter, 'admin-shop-order-filter');
     const q = (document.getElementById('admin-shop-order-search')?.value || '').trim().toLowerCase();
-    const cAll = document.getElementById('admin-shop-cnt-all');
-    const cSuc = document.getElementById('admin-shop-cnt-success');
-    const cPen = document.getElementById('admin-shop-cnt-pending');
-    const cFai = document.getElementById('admin-shop-cnt-failed');
-    if (cAll) cAll.textContent = all.length;
-    if (cSuc) cSuc.textContent = all.filter(r => (r.status || 'success') === 'success').length;
-    if (cPen) cPen.textContent = all.filter(r => r.status === 'pending').length;
-    if (cFai) cFai.textContent = all.filter(r => r.status === 'failed').length;
     return all.filter(r => {
-      const st = r.status || 'success';
-      if (adminFilter !== 'all' && st !== adminFilter) return false;
+      const cat = r.category || '商品兑换';
+      if (adminFilter !== 'all' && cat !== adminFilter) return false;
       if (!q) return true;
       const uName = r.user?.name || '';
       const uId = r.user?.id || '';
-      return `${r.id} ${uName} ${uId} ${r.name} ${r.category || ''}`.toLowerCase().includes(q);
+      return `${r.id} ${uName} ${uId} ${r.name} ${cat}`.toLowerCase().includes(q);
     });
   }
 
