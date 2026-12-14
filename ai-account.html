@@ -527,6 +527,15 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .ref-analysis-card .analysis-check.is-enabled{border-color:#eac092;background:linear-gradient(135deg,#fff6ea 0%,#ffecd6 100%);color:#a35116;box-shadow:0 1px 4px rgba(214,133,63,.10)}
 .ref-analysis-card .analysis-check input{width:16px;height:16px;accent-color:#d96b18}
 .ref-analysis-card .analysis-check .check-state{display:none}
+.ref-analysis-card .analysis-switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;padding:4px 2px;margin-left:auto;position:relative}
+.ref-analysis-card .analysis-switch input{position:absolute;opacity:0;width:0;height:0;margin:0}
+.ref-analysis-card .analysis-switch .switch-label{font-size:13px;font-weight:600;color:#7a8696;transition:color .18s}
+.ref-analysis-card .analysis-switch.is-enabled .switch-label{color:#1677db}
+.ref-analysis-card .analysis-switch .switch-track{position:relative;display:inline-block;width:44px;height:24px;border-radius:999px;background:#cbd5e1;box-shadow:inset 0 1px 2px rgba(15,23,42,.12);transition:background .2s ease}
+.ref-analysis-card .analysis-switch .switch-track i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(15,23,42,.22);transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.ref-analysis-card .analysis-switch input:checked ~ .switch-track{background:linear-gradient(135deg,#2593f5 0%,#1677db 100%)}
+.ref-analysis-card .analysis-switch input:checked ~ .switch-track i{transform:translateX(20px)}
+.ref-analysis-card .analysis-switch input:focus-visible ~ .switch-track{outline:3px solid rgba(24,144,255,.28);outline-offset:2px}
 
 .transfer-totals-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:10px 17px;background:linear-gradient(90deg,#f5f9fe 0%,#fafcfe 100%);border-bottom:1px solid #dde8f5;font-size:12px;color:#556880}
 .transfer-totals-group{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
@@ -1376,7 +1385,7 @@ function userHome(){
   '<div class="ref-balance"><div class="ai-balance-caption">当前可用余额</div><div class="ai-balance-display'+(negAi?' is-negative':'')+'">'+money(current.ai)+'<small>云贝</small></div></div></div></section>';
  return '<div class="page-head account-page-intro ref-account-intro"><div><h1>AI 额度兑换</h1></div></div>'+
  '<div class="ref-wallets-row">'+generalCard+bridge+aiCard+'</div>'+
- '<section class="card analysis-card ref-analysis-card"><div class="analysis-card-main"><span class="analysis-card-symbol">'+icon('transfer')+'</span><div><h2>AI 账户自动划入</h2><p id="lowRemindTip">'+lowRemindTip()+'</p></div></div><label id="lowRemindLabel" class="analysis-check '+(lowRemindEnabled?'is-enabled':'')+'"><input type="checkbox" id="lowRemindOption" '+(lowRemindEnabled?'checked':'')+' aria-describedby="lowRemindTip" onchange="setLowRemind(this.checked)"><span class="check-name">低于 50 云贝自动划入</span><span id="lowRemindState" class="check-state">'+(lowRemindEnabled?'已开启':'未开启')+'</span></label></section>'+
+ '<section class="card analysis-card ref-analysis-card"><div class="analysis-card-main"><span class="analysis-card-symbol">'+icon('transfer')+'</span><div><h2>AI 账户自动划入</h2><p id="lowRemindTip">'+lowRemindTip()+'</p></div></div><label id="lowRemindLabel" class="analysis-switch '+(lowRemindEnabled?'is-enabled':'')+'" title="'+(lowRemindEnabled?'点击关闭自动划入':'点击开启自动划入')+'"><input type="checkbox" role="switch" id="lowRemindOption" '+(lowRemindEnabled?'checked':'')+' aria-label="AI 账户自动划入开关" aria-describedby="lowRemindTip" onchange="setLowRemind(this.checked)"><span id="lowRemindState" class="switch-label">'+(lowRemindEnabled?'已开启':'已关闭')+'</span><span class="switch-track" aria-hidden="true"><i></i></span></label></section>'+
  '<section class="card ref-home-records home-records" id="homeRecords" aria-label="账户流水">'+homeRecords()+'</section>';
 }
 function lowRemindTip(){
