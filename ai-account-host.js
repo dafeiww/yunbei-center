@@ -1,6 +1,6 @@
 /* The AI account exchanges Yunbei with the platform general wallet, supporting auto-replenish and overdrafts. */
 (() => {
-  const ASSET_VERSION = '20261214k';
+  const ASSET_VERSION = '20261214l';
   const LOW_AI_THRESHOLD = 50;
   const AUTO_TRANSFER_STEP = 50;
   const AUTO_MIN_GENERAL_RESERVE = 10;
@@ -175,12 +175,8 @@
       host.innerHTML = '';
       return;
     }
-    if (snap.general >= NEGATIVE_NOTIFY_THRESHOLD) {
-      dismissedGeneralKey = '';
-      removeGlobalNoticeDom('general', true);
-    } else if (dismissedGeneralKey !== String(snap.general)) {
-      upsertGlobalNotice(host, 'general', snap.general);
-    }
+    dismissedGeneralKey = '';
+    removeGlobalNoticeDom('general', true);
     if (snap.ai >= NEGATIVE_NOTIFY_THRESHOLD) {
       dismissedAiKey = '';
       removeGlobalNoticeDom('ai', true);
@@ -253,7 +249,7 @@
   }
   function snapshot() {
     const a=account();
-    return {general:round6(state.balance),ai:round6(a.reward+a.paid),lowRemindEnabled:a.lowRemindEnabled!==false,
+    return {general:Math.max(0,round6(state.balance)),ai:round6(a.reward+a.paid),lowRemindEnabled:a.lowRemindEnabled!==false,
       autoMinReserve:AUTO_MIN_GENERAL_RESERVE,autoStep:AUTO_TRANSFER_STEP,
       transfers:(a.transfers||[]).map(x=>({...x}))};
   }

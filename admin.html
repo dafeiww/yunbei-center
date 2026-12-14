@@ -1820,7 +1820,8 @@ body.is-admin:not(.admin-recharge-active) .admin-tabs button.active { background
 #yunbei-sidebar + .main :is(#panel-shop, #admin-shop-panel) .shop-top-tabs .tab:hover { color:#1890ff; }
 #yunbei-sidebar + .main :is(#panel-shop, #admin-shop-panel) .shop-top-tabs .tab.active { color:#1890ff; }
 #yunbei-sidebar + .main :is(#panel-shop, #admin-shop-panel) .shop-top-tabs .tab.active::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; border-radius:2px; background:#1890ff; }
-body.is-admin #yb-balance-demo-switcher { display:none !important; }
+body.is-admin #yb-balance-demo-switcher,
+body:not(.token-tab-active) #yb-balance-demo-switcher { display:none !important; }
 #yb-balance-demo-switcher .role-switcher-options button.is-neg-demo.active { color:#cf3434 !important; border-color:#f2c3be !important; background:#fff6f5 !important; }
 .shop-records-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:16px 20px; border-bottom:1px solid #edf1f5; }
 .admin-shop-records-wrap .shop-records-toolbar { padding:0 0 14px; border-bottom:0; }
@@ -3382,7 +3383,7 @@ th.yb-th-filterable {
   </aside>
   <main class="main">
     <div class="content">
-      <div class="page-head"><div><h1 id="page-title" tabindex="-1">云贝充值</h1><p id="page-description" hidden></p></div><div class="page-heading-controls"><div class="role-switcher" id="yb-balance-demo-switcher" role="group" aria-label="余额状态演示"><span class="role-switcher-label">余额演示</span><div class="role-switcher-options"><button type="button" class="active" data-yb-demo-state="normal" title="通用云贝 120 / AI 账户 80">正常 120</button><button type="button" class="is-neg-demo" data-yb-demo-state="neg-general" title="模拟通用云贝超支为负值 (-16)">通用负值</button><button type="button" class="is-neg-demo" data-yb-demo-state="neg-ai" title="模拟 AI 账户超支为负值 (-12)">AI 负值</button><button type="button" class="is-neg-demo" data-yb-demo-state="neg-both" title="模拟通用与 AI 账户同时为负值">双负值</button></div></div><div class="role-switcher" role="group" aria-label="项目角色"><span class="role-switcher-label">项目角色</span><div class="role-switcher-options"><button type="button" data-set-role="admin" aria-pressed="false">管理员</button><button type="button" class="active" data-set-role="user" aria-pressed="true">用户</button></div></div><div class="page-head-actions"><button class="page-balance" data-tab="ledger" id="page-balance"><svg class="icon"><use href="#i-coin-nav-orange"></use></svg><span>可用云贝</span><strong class="num" id="page-balance-value">3,000</strong></button><button class="subtle-btn" data-action="rules"><svg class="icon"><use href="#i-help"></use></svg>使用规则</button></div></div></div>
+      <div class="page-head"><div><h1 id="page-title" tabindex="-1">云贝充值</h1><p id="page-description" hidden></p></div><div class="page-heading-controls"><div class="role-switcher" id="yb-balance-demo-switcher" role="group" aria-label="AI 账户余额演示" hidden><span class="role-switcher-label">余额演示</span><div class="role-switcher-options"><button type="button" class="active" data-yb-demo-state="normal" title="通用云贝 120 / AI 专用账户 80">正常 120</button><button type="button" class="is-neg-demo" data-yb-demo-state="neg-ai" title="通用云贝 8 / AI 专用账户 -12（超额结算欠费）">AI 负值</button></div></div><div class="role-switcher" role="group" aria-label="项目角色"><span class="role-switcher-label">项目角色</span><div class="role-switcher-options"><button type="button" data-set-role="admin" aria-pressed="false">管理员</button><button type="button" class="active" data-set-role="user" aria-pressed="true">用户</button></div></div><div class="page-head-actions"><button class="page-balance" data-tab="ledger" id="page-balance"><svg class="icon"><use href="#i-coin-nav-orange"></use></svg><span>可用云贝</span><strong class="num" id="page-balance-value">3,000</strong></button><button class="subtle-btn" data-action="rules"><svg class="icon"><use href="#i-help"></use></svg>使用规则</button></div></div></div>
 <section id="yb-ai-return" class="yb-ai-return" aria-label="返回 AI 额度兑换" hidden>
 <button class="btn" type="button" id="yb-ai-return-link">返回 AI 额度兑换</button>
 </section>
@@ -6362,6 +6363,7 @@ function setTab(tab,updateHash=true){
  $$('.page-panel').forEach(el=>el.hidden=el.id!=='panel-'+tab);
  syncSidebarNavigation(tab);
  document.body.classList.toggle('recharge-tab-active',tab==='recharge');
+ document.body.classList.toggle('token-tab-active',tab==='token'&&!isAdmin());
  renderPageHeading(tab);
  $('#page-balance').hidden=false;
  if(updateHash&&location.hash!=='#'+tab)history.pushState(null,'','#'+tab);
@@ -6938,7 +6940,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
 
 
 
-<script src="ai-account-host.js?v=20261214j"></script>
+<script src="ai-account-host.js?v=20261214l"></script>
 <script>
 (() => {
   let userCatFilter = 'all', userStatusFilter = 'all', userOrderQuery = '';
@@ -6983,15 +6985,55 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     if (adminShopView === 'records') renderAdminShopRecords();
   }
 
+  function healNegativeGeneralBalance() {
+    let changed = false;
+    if (Array.isArray(state.ledger) && state.ledger.some(r => r && r.id === 'DEMO_NEG_GEN')) {
+      state.ledger = state.ledger.filter(r => r && r.id !== 'DEMO_NEG_GEN');
+      changed = true;
+    }
+    const aiBal = Math.round((Number(state.aiCloudAccount?.paid) || 0) + (Number(state.aiCloudAccount?.reward) || 0));
+    const paidCur = Number(state.wallet?.paid) || 0;
+    const rewCur = Number(state.wallet?.reward) || 0;
+    if ((Number(state.balance) || 0) < 0 || paidCur < 0 || rewCur < 0) {
+      const targetBal = aiBal < 0 ? 8 : Math.max(120, Math.round((Number(state.balance) || 0) + 136));
+      state.balance = targetBal;
+      state.wallet = { paid: 0, reward: targetBal };
+      changed = true;
+    }
+    if (Array.isArray(state.ledger) && state.ledger.some(r => Number(r?.balance) < 0)) {
+      const minBal = Math.min(...state.ledger.map(r => Number(r?.balance) || 0));
+      const lift = Math.abs(Math.round(minBal)) + (aiBal < 0 ? 8 : 120);
+      state.ledger.forEach(r => {
+        if (r && Number(r.balance) < 0) r.balance = Math.round(Number(r.balance) + lift);
+      });
+      changed = true;
+    }
+    if (changed) {
+      try { persist(); } catch {}
+    }
+  }
+  healNegativeGeneralBalance();
+
   function syncDemoSwitcherActive() {
+    healNegativeGeneralBalance();
+    const sw = document.getElementById('yb-balance-demo-switcher');
+    const show = !isAdmin() && activeTab === 'token';
+    document.body.classList.toggle('token-tab-active', show);
+    if (sw) sw.hidden = !show;
     const host = window.YunbeiAiAccountHost;
     const snap = host ? host.snapshot() : { general: state.balance, ai: (state.aiCloudAccount?.paid || 0) + (state.aiCloudAccount?.reward || 0) };
-    const negGen = snap.general < 0, negAi = snap.ai < 0;
-    const mode = (negGen && negAi) ? 'neg-both' : (negGen ? 'neg-general' : (negAi ? 'neg-ai' : 'normal'));
+    const mode = snap.ai < 0 ? 'neg-ai' : 'normal';
     document.querySelectorAll('[data-yb-demo-state]').forEach(b => {
       b.classList.toggle('active', b.dataset.ybDemoState === mode);
     });
   }
+
+  const prevSetTabForDemo = setTab;
+  setTab = function(...args) {
+    const res = prevSetTabForDemo(...args);
+    syncDemoSwitcherActive();
+    return res;
+  };
 
   function applyDemoBalanceState(mode) {
     if (isAdmin()) return;
@@ -7001,7 +7043,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     const cleanTransfers = (curAi.transfers || []).filter(t => !String(t.id || '').startsWith('DEMO_NEG_'));
     const cleanLedger = (state.ledger || []).filter(r => !String(r.id || '').startsWith('DEMO_NEG_'));
 
-    if (mode === 'normal') {
+    if (mode !== 'neg-ai') {
       state.balance = 120;
       state.wallet = { paid: 0, reward: 120 };
       state.aiCloudAccount = { ...curAi, paid: 0, reward: 80, manualOutHoldAi: null, manualOutHoldGen: null, transfers: cleanTransfers };
@@ -7013,33 +7055,16 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
       return;
     }
 
-    if (mode === 'neg-general') {
-      state.balance = -16;
-      state.wallet = { paid: -16, reward: 0 };
-      state.aiCloudAccount = { ...curAi, paid: 0, reward: 80, manualOutHoldAi: null, manualOutHoldGen: null, transfers: cleanTransfers };
-      state.ledger = [{ id: 'DEMO_NEG_GEN', label: '生信云分析任务后结算扣费（超额透支）', delta: -136, balance: -16, created: now, orderId: 'ORD-OVER-01', source: 'drawing', category: '平台算力结算' }, ...cleanLedger];
-    } else if (mode === 'neg-ai') {
-      state.balance = 8;
-      state.wallet = { paid: 0, reward: 8 };
-      const negEntry = { id: 'DEMO_NEG_AI', user: 'U1001', time: fmtTime, type: 'AI 调用扣费', amount: -92, before: 80, after: -12, note: '推理模型 R（长上下文超额结算）' };
-      state.aiCloudAccount = { ...curAi, paid: -12, reward: 0, manualOutHoldAi: null, manualOutHoldGen: null, transfers: [negEntry, ...cleanTransfers] };
-      state.ledger = cleanLedger;
-    } else if (mode === 'neg-both') {
-      state.balance = -16;
-      state.wallet = { paid: -16, reward: 0 };
-      const negEntry = { id: 'DEMO_NEG_AI', user: 'U1001', time: fmtTime, type: 'AI 调用扣费', amount: -92, before: 80, after: -12, note: '推理模型 R（长上下文超额结算）' };
-      state.aiCloudAccount = { ...curAi, paid: -12, reward: 0, manualOutHoldAi: null, manualOutHoldGen: null, transfers: [negEntry, ...cleanTransfers] };
-      state.ledger = [{ id: 'DEMO_NEG_GEN', label: '生信云分析任务后结算扣费（超额透支）', delta: -136, balance: -16, created: now, orderId: 'ORD-OVER-01', source: 'drawing', category: '平台算力结算' }, ...cleanLedger];
-    }
+    state.balance = 8;
+    state.wallet = { paid: 0, reward: 8 };
+    const negEntry = { id: 'DEMO_NEG_AI', user: 'U1001', time: fmtTime, type: 'AI 调用扣费', amount: -92, before: 80, after: -12, note: '推理模型 R（长上下文超额结算）' };
+    state.aiCloudAccount = { ...curAi, paid: -12, reward: 0, manualOutHoldAi: null, manualOutHoldGen: null, transfers: [negEntry, ...cleanTransfers] };
+    state.ledger = cleanLedger;
 
     persist();
     window.YunbeiAiAccountHost?.resetDismissedNotifications?.();
     renderAll();
-    if (activeTab === 'recharge') {
-      toast('已切换为负值透支状态（按规则「云贝充值」页不弹提醒，切换到其他页面即可看到右上角欠费提醒）。');
-    } else {
-      toast('已切换为负值透支状态，右上角已弹出欠费充值提醒（切到「云贝充值」页将自动隐藏）。');
-    }
+    toast('已切换为 AI 专用账户负值状态（-12 云贝），右上角已弹出欠费充值提醒。');
   }
 
   function buildPagerHtml(pages, current, attrName) {

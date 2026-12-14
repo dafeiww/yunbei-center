@@ -1442,7 +1442,8 @@ function titleHelp(label,tipText){
  return '<span class="title-help-wrap"><button type="button" class="title-help" aria-label="'+escapeHtml(label)+'">'+icon('help')+'</button><span class="title-help-pop" role="tooltip">'+escapeHtml(tipText)+'</span></span>';
 }
 function userHome(){
- const negGeneral=current.general<0,negAi=current.ai<0;
+ current.general=Math.max(0,Math.round(Number(current.general)||0));
+ const negGeneral=false,negAi=current.ai<0;
  const lowGeneral=negGeneral||current.general<AUTO_MIN_GENERAL_RESERVE,lowAi=negAi||current.ai<LOW_YUNBEI_THRESHOLD;
  const generalCard='<section class="general-wallet ref-general-wallet'+(negGeneral?' is-negative':(lowGeneral?' is-low':''))+'" aria-label="通用云贝"><div class="wallet-art-clip" aria-hidden="true"><div class="general-wallet-art"><span class="yunbei-coin"></span></div></div><div class="general-wallet-body"><div class="wallet-card-head"><div class="general-wallet-heading"><span class="yunbei-coin" aria-hidden="true"></span><h2>通用云贝</h2>'+titleHelp('通用云贝说明','可用于平台其他应用，也可随时划入 AI 专用账户。')+'</div></div>'+
   '<div class="ref-balance"><div class="general-balance-caption">当前可用数量</div><div class="general-balance-line"><div class="general-wallet-value'+(negGeneral?' is-negative':'')+'">'+money(current.general)+'<small>云贝</small></div><button class="general-recharge'+(negGeneral?' is-urgent':'')+'" type="button" aria-label="去充值通用云贝" onclick="openGeneralRecharge()">'+icon('plus')+' 去充值 '+icon('chev')+'</button></div></div></div></section>';
