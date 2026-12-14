@@ -2679,6 +2679,317 @@ tr.is-row-selected td {
   border-color: #fbcfe8 !important;
 }
 
+/* Shop top tabs right-side tools & Recharge/Invoice card header underline tabs */
+.shop-top-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.shop-top-tools {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 6px 0;
+}
+.shop-top-tools[hidden] {
+  display: none !important;
+}
+.yb-card-head-toolbar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 0 20px;
+  min-height: 54px;
+  border-bottom: 1px solid #edf1f5;
+  background: #fff;
+}
+.yb-card-head-toolbar .yb-table-tabs {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 24px;
+  margin: 0;
+  border-bottom: 0;
+}
+.yb-card-head-right {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 9px 0;
+}
+
+/* Subtle reset filter link button (immune to global .btn override) */
+.yb-reset-filter-link {
+  appearance: none;
+  border: 1px solid #d7e3f0;
+  background: #f6faff !important;
+  color: #1677ff !important;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.yb-reset-filter-link:hover {
+  background: #e8f3ff !important;
+  border-color: #9ecaff;
+}
+.yb-reset-filter-link[hidden] {
+  display: none !important;
+}
+
+/* Table in-header search & filter trigger buttons */
+th.yb-th-filterable {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+.yb-th-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent !important;
+  color: inherit !important;
+  font: inherit;
+  font-weight: 600;
+  padding: 4px 7px;
+  margin: -4px -7px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  line-height: 1.35;
+  white-space: nowrap;
+  transition: background .14s, color .14s, border-color .14s;
+}
+.yb-th-btn:hover,
+.yb-th-btn.is-open {
+  background: #eff6ff !important;
+  color: #1890ff !important;
+}
+.yb-th-btn.is-filtered {
+  color: #1890ff !important;
+  background: #eef6ff !important;
+  border-color: #c6e0ff;
+}
+.yb-th-btn .yb-th-ico {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  color: #94a3b8;
+  transition: color .14s;
+}
+.yb-th-btn:hover .yb-th-ico,
+.yb-th-btn.is-open .yb-th-ico,
+.yb-th-btn.is-filtered .yb-th-ico {
+  color: #1890ff;
+}
+.yb-th-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 108px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #1890ff;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.yb-th-chip[hidden] {
+  display: none !important;
+}
+
+/* Floating body-appended column search & filter popover */
+.yb-th-popover {
+  position: fixed;
+  z-index: 260;
+  min-width: 224px;
+  max-width: 296px;
+  background: #fff;
+  border: 1px solid #dbe4ef;
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(15, 29, 46, .14), 0 3px 8px rgba(15, 29, 46, .06);
+  padding: 10px;
+  color: #1e293b;
+}
+.yb-th-popover[hidden] {
+  display: none !important;
+}
+.yb-pop-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.yb-pop-search-ico {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: #94a3b8;
+  pointer-events: none;
+}
+.yb-pop-search-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 28px 0 31px;
+  border: 1px solid #d5e0ec;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #1e293b;
+  background: #f9fbfd;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.yb-pop-search-input:focus {
+  background: #fff;
+  border-color: #1890ff;
+  box-shadow: 0 0 0 3px rgba(24, 144, 255, .14);
+}
+.yb-pop-clear {
+  position: absolute;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: #e2e8f0 !important;
+  color: #475569 !important;
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.yb-pop-clear:hover {
+  background: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+.yb-pop-clear[hidden] {
+  display: none !important;
+}
+.yb-pop-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #eef2f7;
+}
+.yb-pop-btn-reset,
+.yb-pop-btn-ok {
+  appearance: none;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1;
+  transition: background .14s, border-color .14s, color .14s;
+}
+.yb-pop-btn-reset {
+  border: 1px solid #dce4ec;
+  background: #fff !important;
+  color: #526375 !important;
+}
+.yb-pop-btn-reset:hover {
+  border-color: #b7c6d6;
+  background: #f8fafc !important;
+  color: #1e293b !important;
+}
+.yb-pop-btn-ok {
+  border: 1px solid #1890ff;
+  background: #1890ff !important;
+  color: #fff !important;
+}
+.yb-pop-btn-ok:hover {
+  background: #0c7ce6 !important;
+}
+.yb-pop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+.yb-pop-opt {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  background: transparent !important;
+  color: #334155 !important;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background .12s, color .12s;
+}
+.yb-pop-opt:hover {
+  background: #f3f8ff !important;
+  color: #1890ff !important;
+}
+.yb-pop-opt.is-active {
+  background: #eaf4ff !important;
+  color: #1677ff !important;
+  font-weight: 650;
+}
+.yb-pop-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: 0 0 7px;
+}
+.yb-pop-opt-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yb-pop-cnt {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-variant-numeric: tabular-nums;
+}
+.yb-pop-opt.is-active .yb-pop-cnt {
+  background: #d8ebff;
+  color: #1668dc;
+}
+.yb-pop-check {
+  width: 14px;
+  text-align: center;
+  font-size: 12px;
+  color: #1890ff;
+  font-weight: 700;
+  flex: 0 0 14px;
+}
+
 </style>
 <style id="yunbei-operations-range">
 #panel-operations .operations-range-toolbar { align-items: flex-start; flex-wrap: wrap; gap: 10px 18px; }
@@ -2953,8 +3264,7 @@ tr.is-row-selected td {
 </section>
 <section class="page-panel" id="panel-recharge-orders" role="region" aria-labelledby="page-title" hidden>
         <div class="tabs"><button class="tab active" data-invoice-view="recharge-orders">充值订单</button><button class="tab" data-invoice-view="invoices">开票记录</button></div>
-        <div class="shop-records-filter-bar"><div class="shop-records-filter-left"><label class="yb-filter-label">订单状态<select id="recharge-order-status-select" class="yb-filter-select" aria-label="按订单状态筛选"><option value="all">全部订单</option><option value="paid">充值成功</option><option value="failed">充值失败</option></select></label><label class="search"><svg class="icon"><use href="#i-search"></use></svg><input id="recharge-order-search" type="search" placeholder="搜索订单号或金额" aria-label="搜索充值订单"></label></div><div class="invoice-merge-tools"><span class="merge-summary" id="recharge-order-merge-summary">已选 0 笔 · 合计 ¥0.00</span><button class="btn primary" id="recharge-order-merge-btn" type="button">合并开票</button></div></div>
-        <article class="surface list-card"><div class="table-wrap"><table><thead><tr><th style="width:42px"><input type="checkbox" id="select-all-recharge-orders" class="order-check" aria-label="全选可开票订单"></th><th>充值订单 / 订单编号</th><th>充值金额</th><th>实付金额</th><th>到账云贝</th><th>支付方式</th><th>状态</th><th>操作</th></tr></thead><tbody id="recharge-order-rows"></tbody></table></div><div class="invoice-pagination"><span id="recharge-order-total" role="status"></span><nav id="recharge-order-pagination" aria-label="充值订单分页"></nav></div></article>
+        <article class="surface list-card"><div class="yb-card-head-toolbar"><div class="yb-table-tabs" id="recharge-order-status-tabs" role="tablist" aria-label="充值订单状态"><button type="button" class="yb-table-tab active" data-recharge-order-tab="all" role="tab" aria-selected="true">全部订单<span class="yb-tab-cnt" id="ro-cnt-all">0</span></button><button type="button" class="yb-table-tab" data-recharge-order-tab="paid" role="tab" aria-selected="false">充值成功<span class="yb-tab-cnt" id="ro-cnt-paid">0</span></button><button type="button" class="yb-table-tab" data-recharge-order-tab="failed" role="tab" aria-selected="false">充值失败<span class="yb-tab-cnt" id="ro-cnt-failed">0</span></button></div><div class="yb-card-head-right"><button type="button" class="yb-reset-filter-link" id="ro-reset-filters" hidden>重置筛选</button><span class="merge-summary" id="recharge-order-merge-summary">已选 0 笔 · 合计 ¥0.00</span><button class="btn primary" id="recharge-order-merge-btn" type="button">合并开票</button></div></div><div class="table-wrap"><table><thead><tr><th class="yb-check-col"><input type="checkbox" id="select-all-recharge-orders" class="yb-row-check order-check" aria-label="全选可开票订单"></th><th class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="ro-order" aria-haspopup="dialog" aria-expanded="false"><span>订单编号</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="yb-th-chip" data-yb-th-chip="ro-order" hidden></span></button></th><th>充值金额</th><th>实付金额</th><th>到账云贝</th><th>支付方式</th><th class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="ro-status" aria-haspopup="listbox" aria-expanded="false"><span>状态</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16l-6.2 7.2v4.6l-3.6 1.8v-6.4L4 6z"></path></svg><span class="yb-th-chip" data-yb-th-chip="ro-status" hidden></span></button></th><th>操作</th></tr></thead><tbody id="recharge-order-rows"></tbody></table></div><div class="invoice-pagination"><span id="recharge-order-total" role="status"></span><nav id="recharge-order-pagination" aria-label="充值订单分页"></nav></div></article>
       </section>
 <section class="page-panel" id="panel-invite" role="region" aria-labelledby="page-title" hidden>
  <div class="invite-layout"><article class="invite-hero"><div class="invite-intro"><div class="invite-copy"><span class="eyebrow">邀请有礼</span><h2>把好用的绘图工具<br>分享给你的研究伙伴</h2><p>好友通过你的专属链接完成注册，<br>注册成功，你们都能获得云贝。</p></div><svg class="invite-illustration" viewBox="0 0 240 240" width="240" height="240" fill="none" role="img" aria-label="好友相邀，分享工具获得金色云贝">
@@ -3000,6 +3310,11 @@ tr.is-row-selected td {
         <div class="tabs shop-top-tabs" role="tablist" aria-label="兑换商城视图">
           <button type="button" class="tab active" data-user-shop-view="products" aria-selected="true">商城商品</button>
           <button type="button" class="tab" data-user-shop-view="records" aria-selected="false">兑换记录</button>
+          <div class="shop-top-tools" id="user-shop-top-tools" hidden>
+            <button type="button" class="yb-reset-filter-link" id="user-shop-reset-filters" hidden>重置筛选</button>
+            <span class="yb-selected-pill" id="shop-order-selected-pill" hidden><span id="shop-order-selected-text">已勾选 0 笔</span><button type="button" data-shop-clear-select>清空</button></span>
+            <button type="button" class="btn primary" data-shop-orders-export><svg class="icon"><use href="#i-download"></use></svg><span id="shop-orders-export-label">导出记录</span></button>
+          </div>
         </div>
         <div id="shop-products-pane">
           <div class="shop-records-filter-bar">
@@ -3016,20 +3331,10 @@ tr.is-row-selected td {
           <div class="product-grid" id="products"></div>
         </div>
         <div id="shop-exchange-records-card" hidden>
-          <div class="shop-records-filter-bar">
-            <div class="shop-records-filter-left">
-              <label class="yb-filter-label">权益分类<select id="shop-order-cat-select" class="yb-filter-select" aria-label="按权益分类筛选"><option value="all">全部分类</option></select></label>
-              <label class="search"><svg class="icon"><use href="#i-search"></use></svg><input id="shop-order-search" type="search" placeholder="搜索商品名称或订单号" aria-label="搜索我的兑换记录"></label>
-            </div>
-            <div class="shop-records-filter-right">
-              <span class="yb-selected-pill" id="shop-order-selected-pill" hidden><span id="shop-order-selected-text">已勾选 0 笔</span><button type="button" data-shop-clear-select>清空</button></span>
-              <button type="button" class="btn primary" data-shop-orders-export><svg class="icon"><use href="#i-download"></use></svg><span id="shop-orders-export-label">导出记录</span></button>
-            </div>
-          </div>
           <article class="list-card shop-records-card" aria-label="兑换记录">
           <div class="table-wrap">
             <table>
-              <thead><tr><th class="yb-check-col"><input type="checkbox" class="yb-row-check" id="shop-exchange-select-all" aria-label="全选本页兑换记录"></th><th>订单编号</th><th>兑换商品</th><th>权益分类</th><th>兑换单位</th><th>消耗云贝</th><th>兑换时间</th><th>状态</th><th>操作</th></tr></thead>
+              <thead><tr><th class="yb-check-col"><input type="checkbox" class="yb-row-check" id="shop-exchange-select-all" aria-label="全选本页兑换记录"></th><th class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="user-shop-order" aria-haspopup="dialog" aria-expanded="false"><span>订单编号</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="yb-th-chip" data-yb-th-chip="user-shop-order" hidden></span></button></th><th>兑换商品</th><th class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="user-shop-cat" aria-haspopup="listbox" aria-expanded="false"><span>权益分类</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16l-6.2 7.2v4.6l-3.6 1.8v-6.4L4 6z"></path></svg><span class="yb-th-chip" data-yb-th-chip="user-shop-cat" hidden></span></button></th><th>兑换单位</th><th>消耗云贝</th><th>兑换时间</th><th class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="user-shop-status" aria-haspopup="listbox" aria-expanded="false"><span>状态</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16l-6.2 7.2v4.6l-3.6 1.8v-6.4L4 6z"></path></svg><span class="yb-th-chip" data-yb-th-chip="user-shop-status" hidden></span></button></th><th>操作</th></tr></thead>
               <tbody id="shop-exchange-rows"></tbody>
             </table>
           </div>
@@ -3112,6 +3417,11 @@ tr.is-row-selected td {
             <div class="tabs shop-top-tabs" role="tablist" aria-label="商城配置视图">
               <button type="button" class="tab active" data-admin-shop-view="manage" aria-selected="true">商品管理</button>
               <button type="button" class="tab" data-admin-shop-view="records" aria-selected="false">兑换记录</button>
+              <div class="shop-top-tools" id="admin-shop-top-tools" hidden>
+                <button type="button" class="yb-reset-filter-link" id="admin-shop-reset-filters" hidden>重置筛选</button>
+                <span class="yb-selected-pill" id="admin-shop-order-selected-pill" hidden><span id="admin-shop-order-selected-text">已勾选 0 笔</span><button type="button" data-admin-shop-clear-select>清空</button></span>
+                <button type="button" class="btn primary" data-admin-shop-orders-export><svg class="icon"><use href="#i-download"></use></svg><span id="admin-shop-orders-export-label">导出记录</span></button>
+              </div>
             </div>
             <div id="admin-shop-manage-pane">
             <div class="surface-heading" id="admin-product-editor"><div><h3 id="admin-product-form-title" tabindex="-1">新建兑换商品</h3><p id="admin-product-form-desc">填写商品信息并上传封面，保存后在下方表格中管理，确认上架后对用户展示</p></div></div>
@@ -3130,19 +3440,9 @@ tr.is-row-selected td {
             <p class="admin-caption">新增商品默认不上架；点击上架并确认后，商品才会在兑换商城展示。</p>
             </div>
             <div class="admin-shop-records-wrap" id="admin-shop-records-wrap" hidden>
-              <div class="shop-records-filter-bar">
-                <div class="shop-records-filter-left">
-                  <label class="yb-filter-label">权益分类<select id="admin-shop-order-cat-select" class="yb-filter-select" aria-label="商城兑换记录分类筛选"><option value="all">全部分类</option></select></label>
-                  <label class="search"><svg class="icon"><use href="#i-search"></use></svg><input id="admin-shop-order-search" type="search" placeholder="搜索用户、商品名称或订单号" aria-label="搜索商城兑换记录"></label>
-                </div>
-                <div class="shop-records-filter-right">
-                  <span class="yb-selected-pill" id="admin-shop-order-selected-pill" hidden><span id="admin-shop-order-selected-text">已勾选 0 笔</span><button type="button" data-admin-shop-clear-select>清空</button></span>
-                  <button type="button" class="btn primary" data-admin-shop-orders-export><svg class="icon"><use href="#i-download"></use></svg><span id="admin-shop-orders-export-label">导出记录</span></button>
-                </div>
-              </div>
               <div class="table-wrap">
                 <table>
-                  <thead><tr><th class="yb-check-col"><input type="checkbox" class="yb-row-check" id="admin-shop-exchange-select-all" aria-label="全选本页商城兑换记录"></th><th>订单编号</th><th>兑换用户</th><th>兑换商品</th><th>权益分类</th><th>兑换单位</th><th>消耗云贝</th><th>兑换时间</th><th>状态</th><th>操作</th></tr></thead>
+                  <thead><tr><th class="yb-check-col"><input type="checkbox" class="yb-row-check" id="admin-shop-exchange-select-all" aria-label="全选本页商城兑换记录"></th><th class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="admin-shop-order" aria-haspopup="dialog" aria-expanded="false"><span>订单编号</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="yb-th-chip" data-yb-th-chip="admin-shop-order" hidden></span></button></th><th>兑换用户</th><th>兑换商品</th><th class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="admin-shop-cat" aria-haspopup="listbox" aria-expanded="false"><span>权益分类</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16l-6.2 7.2v4.6l-3.6 1.8v-6.4L4 6z"></path></svg><span class="yb-th-chip" data-yb-th-chip="admin-shop-cat" hidden></span></button></th><th>兑换单位</th><th>消耗云贝</th><th>兑换时间</th><th class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="admin-shop-status" aria-haspopup="listbox" aria-expanded="false"><span>状态</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16l-6.2 7.2v4.6l-3.6 1.8v-6.4L4 6z"></path></svg><span class="yb-th-chip" data-yb-th-chip="admin-shop-status" hidden></span></button></th><th>操作</th></tr></thead>
                   <tbody id="admin-shop-exchange-rows"></tbody>
                 </table>
               </div>
@@ -3168,7 +3468,7 @@ tr.is-row-selected td {
             </div>
           </div>
       </section>
-      <section class="page-panel" id="panel-invoices" role="region" aria-labelledby="page-title" hidden><div class="tabs"><button class="tab" data-invoice-view="recharge-orders">充值订单</button><button class="tab active" data-invoice-view="invoices">开票记录</button></div><div class="shop-records-filter-bar"><div class="shop-records-filter-left"><label class="yb-filter-label">开票状态<select id="invoice-status-select" class="yb-filter-select" aria-label="按开票状态筛选"><option value="all">全部订单</option><option value="available">待开票</option><option value="pending">开票中</option><option value="issued">已开票</option></select></label><span hidden><span id="all-invoice-count">0</span><span id="available-invoice-count">0</span><span id="pending-invoice-count">0</span><span id="issued-invoice-count">0</span></span></div><div class="invoice-merge-tools"><span class="invoice-merge-status" id="invoice-merge-status" role="status" aria-atomic="true">已选 0 笔</span><button type="button" class="table-action invoice-apply" id="merge-invoice" aria-describedby="invoice-merge-status" disabled>合并开票</button></div></div><div class="list-card"><label class="select-all-mobile"><input type="checkbox" id="select-all-invoices-mobile">选择本页可开票订单</label><div class="table-wrap"><table><thead><tr><th class="check-cell"><input type="checkbox" id="select-all-invoices" aria-label="选择本页可开票订单"></th><th>充值订单</th><th>实付金额</th><th>可开票金额</th><th>开票状态</th><th>操作</th></tr></thead><tbody id="invoice-rows"></tbody></table></div><div class="invoice-pagination"><span id="invoice-record-total" role="status"></span><nav id="invoice-pagination" aria-label="发票列表分页"></nav></div><div class="invoice-summary"><span>已选 <span id="invoice-selected">0</span> 笔</span><span>合计 <b class="num" id="invoice-total">¥0.00</b></span><button class="btn primary" id="batch-invoice" disabled>申请开票</button></div></div><p class="info-line"><svg class="icon"><use href="#i-info"></use></svg>可开票金额等于充值实付金额，不包含八折减免和赠送云贝。历史示例仅供体验；本页不生成真实税务发票。</p></section>
+      <section class="page-panel" id="panel-invoices" role="region" aria-labelledby="page-title" hidden><div class="tabs"><button class="tab" data-invoice-view="recharge-orders">充值订单</button><button class="tab active" data-invoice-view="invoices">开票记录</button></div><div class="list-card"><div class="yb-card-head-toolbar"><div class="yb-table-tabs" id="invoice-status-tabs" role="tablist" aria-label="开票记录状态"><button type="button" class="yb-table-tab active" data-invoice-status-tab="all" role="tab" aria-selected="true">全部订单<span class="yb-tab-cnt" id="all-invoice-count">0</span></button><button type="button" class="yb-table-tab" data-invoice-status-tab="available" role="tab" aria-selected="false">待开票<span class="yb-tab-cnt" id="available-invoice-count">0</span></button><button type="button" class="yb-table-tab" data-invoice-status-tab="pending" role="tab" aria-selected="false">开票中<span class="yb-tab-cnt" id="pending-invoice-count">0</span></button><button type="button" class="yb-table-tab" data-invoice-status-tab="issued" role="tab" aria-selected="false">已开票<span class="yb-tab-cnt" id="issued-invoice-count">0</span></button></div><div class="yb-card-head-right"><button type="button" class="yb-reset-filter-link" id="inv-reset-filters" hidden>重置筛选</button><span class="invoice-merge-status" id="invoice-merge-status" role="status" aria-atomic="true">已选 0 笔</span><button type="button" class="table-action invoice-apply" id="merge-invoice" aria-describedby="invoice-merge-status" disabled>合并开票</button></div></div><label class="select-all-mobile"><input type="checkbox" id="select-all-invoices-mobile">选择本页可开票订单</label><div class="table-wrap"><table><thead><tr><th class="check-cell yb-check-col"><input type="checkbox" id="select-all-invoices" class="yb-row-check" aria-label="选择本页可开票订单"></th><th class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="inv-order" aria-haspopup="dialog" aria-expanded="false"><span>订单编号</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="yb-th-chip" data-yb-th-chip="inv-order" hidden></span></button></th><th>实付金额</th><th>可开票金额</th><th class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="inv-status" aria-haspopup="listbox" aria-expanded="false"><span>开票状态</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16l-6.2 7.2v4.6l-3.6 1.8v-6.4L4 6z"></path></svg><span class="yb-th-chip" data-yb-th-chip="inv-status" hidden></span></button></th><th>操作</th></tr></thead><tbody id="invoice-rows"></tbody></table></div><div class="invoice-pagination"><span id="invoice-record-total" role="status"></span><nav id="invoice-pagination" aria-label="发票列表分页"></nav></div><div class="invoice-summary"><span>已选 <span id="invoice-selected">0</span> 笔</span><span>合计 <b class="num" id="invoice-total">¥0.00</b></span><button class="btn primary" id="batch-invoice" disabled>申请开票</button></div></div><p class="info-line"><svg class="icon"><use href="#i-info"></use></svg>可开票金额等于充值实付金额，不包含八折减免和赠送云贝。历史示例仅供体验；本页不生成真实税务发票。</p></section>
       
     </div>
   </main>
@@ -4535,12 +4835,14 @@ function prepareState(){
  const buildUserExchangeDemos=()=>{
   const prods=activeSampleProducts();
   const list=[];
-  // 12 records for EVERY product (5 * 12 = 60 records, all status: 'success'; 生信分析 = 12, 实物周边 = 48)
+  const failReasons=['库存不足，未扣减云贝','权益授权校验未通过，未扣减云贝'];
+  // 12 records for EVERY product (5 * 12 = 60 records: 45 兑换成功 + 15 兑换失败; 生信分析 = 12, 实物周边 = 48)
   for(let round=0;round<12;round++){
    for(let pi=0;pi<prods.length;pi++){
     const idx=round*prods.length+pi,p=prods[pi];
+    const isFailed=idx%4===3;
     const created=new Date(Date.now()-(idx*10+2)*3600000).toISOString();
-    list.push({id:'YB202612'+String(1001+idx),kind:'exchange',productId:p.id,name:p.name,category:p.category,unit:p.unit||'件',price:p.price,created,expires:null,status:'success',demo:true});
+    list.push({id:'YB202612'+String(1001+idx),kind:'exchange',productId:p.id,name:p.name,category:p.category,unit:p.unit||'件',price:p.price,created,expires:null,status:isFailed?'failed':'success',failReason:isFailed?failReasons[idx%failReasons.length]:'',demo:true});
    }
   }
   return list;
@@ -4556,7 +4858,7 @@ function prepareState(){
   }
   applyConfig();
   const allowed=new Set((catalog||[]).filter(p=>p&&p.id!=='storage'&&p.id!=='share'&&p.kind!=='storage').map(p=>p.id));
-  state.orders=(state.orders||[]).filter(o=>allowed.has(o.productId)&&o.productId!=='storage'&&o.productId!=='share').map(o=>({...o,status:'success'}));
+  state.orders=(state.orders||[]).filter(o=>allowed.has(o.productId)&&o.productId!=='storage'&&o.productId!=='share').map(o=>({...o,status:o.status==='failed'?'failed':'success'}));
   if(Array.isArray(state.ledger)){
    state.ledger.forEach(r=>{
     if(r.label==='兑换 50 GB 云存储扩容包'){r.label='兑换 科研主题折叠伞';r.category='实物周边';}
@@ -4565,7 +4867,7 @@ function prepareState(){
    });
   }
   state.invoiceExamples=buildUserExchangeDemos();
-  state.redemptionDemoVersion=3;
+  state.redemptionDemoVersion=4;
   persist();
  }
  if(state.ledgerVersion!==3){const rows=[
@@ -4623,9 +4925,9 @@ function prepareState(){
   persist();
  }
  if(!Array.isArray(state.checkins)){state.checkins=[];for(const r of state.ledger){if(r.delta>0&&(r.id?.startsWith('CHECK')||r.label?.includes('签到奖励'))){const day=dateKey(new Date(r.created));if(!state.checkins.some(c=>c.day===day))state.checkins.push({day,reward:r.delta,legacy:true});}}}
- if(!Array.isArray(state.invoiceExamples)||!state.invoiceExamples.length||state.redemptionDemoVersion!==3||state.invoiceExamples.some(o=>o.productId==='storage'||o.name?.includes('50 GB')||o.status!=='success')){
+ if(!Array.isArray(state.invoiceExamples)||!state.invoiceExamples.length||state.redemptionDemoVersion!==4||state.invoiceExamples.some(o=>o.productId==='storage'||o.name?.includes('50 GB')||!['success','failed'].includes(o.status))){
   state.invoiceExamples=buildUserExchangeDemos();
-  state.redemptionDemoVersion=3;
+  state.redemptionDemoVersion=4;
   persist();
  }
  if(state.walletVersion!==2||!state.wallet){state.wallet={paid:0,reward:state.balance};state.walletVersion=2;}
@@ -4789,17 +5091,20 @@ function renderOrders() {
       $('#order-pagination').innerHTML=`<button class="invoice-page-btn" data-order-page="${orderPage-1}" ${orderPage===1?'disabled':''} aria-label="上一页">上一页</button>${Array.from({length:pages},(_,i)=>`<button class="invoice-page-btn ${i+1===orderPage?'current':''}" data-order-page="${i+1}" ${i+1===orderPage?'aria-current="page"':''}>${i+1}</button>`).join('')}<button class="invoice-page-btn" data-order-page="${orderPage+1}" ${orderPage===pages?'disabled':''} aria-label="下一页">下一页</button>`;
     }
 
+let invoiceOrderKeyword='';
 function renderInvoices() {
       const all=invoiceOrders();$('#all-invoice-count').textContent=all.length;
       const invCounts={all:all.length};
       for(const status of ['available','pending','issued']){invCounts[status]=all.filter(o=>getInvoiceState(o)===status).length;$('#'+status+'-invoice-count').textContent=invCounts[status];}
-      const invSel=$('#invoice-status-select');
-      if(invSel){
-        invSel.innerHTML=`<option value="all">全部订单（${invCounts.all}）</option><option value="available">待开票（${invCounts.available}）</option><option value="pending">开票中（${invCounts.pending}）</option><option value="issued">已开票（${invCounts.issued}）</option>`;
-        invSel.value=invoiceFilter;
-      }
+      $$('[data-invoice-status-tab]').forEach(btn=>{
+        const on=btn.dataset.invoiceStatusTab===invoiceFilter;
+        btn.classList.toggle('active',on);
+        btn.setAttribute('aria-selected',String(on));
+      });
+      const invReset=$('#inv-reset-filters');
+      if(invReset)invReset.hidden=(invoiceFilter==='all'&&!invoiceOrderKeyword.trim());
       const items=invoiceItems(),pages=Math.max(1,Math.ceil(items.length/INVOICE_PAGE_SIZE));invoicePage=Math.max(1,Math.min(invoicePage,pages));selectedInvoices=new Set([...selectedInvoices].filter(id=>items.some(o=>o.id===id&&getInvoiceState(o)==='available')));
-      $('#invoice-rows').innerHTML=invoicePageItems().map(o=>{ const status=getInvoiceState(o);return `<tr><td class="check-cell"><input type="checkbox" aria-label="选择 ${esc(o.name)} ${o.id}" data-invoice-check="${o.id}" ${status!=='available'?'disabled':''} ${selectedInvoices.has(o.id)?'checked':''}></td><td class="record-title"><div class="order-name">${esc(o.name)}</div><div class="order-id">${o.id}${o.demo?'<span class="table-demo">历史示例</span>':''}</div></td><td data-label="实付金额" class="num">${money(o.paidCents)}</td><td data-label="可开票金额" class="num" style="color:#5f7b91;font-size:14px">${money(o.invoiceCents)}</td><td data-label="开票状态"><span class="tag ${status==='pending'?'pending':status==='available'?'to-invoice':''}">${{available:'待开票',pending:'开票中',issued:'已开票'}[status]}</span></td><td class="record-actions"><button class="table-action ${status==='available'?'invoice-apply':''}" data-invoice-order="${o.id}">${status==='available'?'申请开票':'查看详情'}</button>${status==='issued'?`<button class="table-action invoice-download" data-download-invoice="${o.id}">${icon('download')}下载 PDF</button>`:''}</td></tr>`;}).join('')||'<tr><td colspan="6" style="text-align:center;padding:48px">暂无此类开票订单</td></tr>';
+      $('#invoice-rows').innerHTML=invoicePageItems().map(o=>{ const status=getInvoiceState(o);const checked=selectedInvoices.has(o.id);return `<tr class="${checked?'is-row-selected':''}"><td class="check-cell yb-check-col"><input type="checkbox" class="yb-row-check" aria-label="选择订单 ${esc(o.id)}" data-invoice-check="${o.id}" ${status!=='available'?'disabled':''} ${checked?'checked':''}></td><td data-label="订单编号" class="shop-order-mono">${esc(o.id)}</td><td data-label="实付金额" class="num">${money(o.paidCents)}</td><td data-label="可开票金额" class="num" style="color:#5f7b91;font-size:14px">${money(o.invoiceCents)}</td><td data-label="开票状态"><span class="tag ${status==='pending'?'pending':status==='available'?'to-invoice':''}">${{available:'待开票',pending:'开票中',issued:'已开票'}[status]}</span></td><td class="record-actions"><button class="table-action ${status==='available'?'invoice-apply':''}" data-invoice-order="${o.id}">${status==='available'?'申请开票':'查看详情'}</button>${status==='issued'?`<button class="table-action invoice-download" data-download-invoice="${o.id}">${icon('download')}下载 PDF</button>`:''}</td></tr>`;}).join('')||'<tr><td colspan="6" style="text-align:center;padding:48px">暂无符合条件的开票订单</td></tr>';
       $('#invoice-record-total').textContent=items.length?`共 ${items.length} 条 · 第 ${(invoicePage-1)*INVOICE_PAGE_SIZE+1}–${Math.min(invoicePage*INVOICE_PAGE_SIZE,items.length)} 条`:'暂无记录';
       $('#invoice-pagination').innerHTML=`<button class="invoice-page-btn" data-invoice-page="${invoicePage-1}" ${invoicePage===1?'disabled':''} aria-label="上一页">上一页</button>${Array.from({length:pages},(_,i)=>`<button class="invoice-page-btn ${i+1===invoicePage?'current':''}" data-invoice-page="${i+1}" ${i+1===invoicePage?'aria-current="page"':''}>${i+1}</button>`).join('')}<button class="invoice-page-btn" data-invoice-page="${invoicePage+1}" ${invoicePage===pages?'disabled':''} aria-label="下一页">下一页</button>`;
       updateInvoiceSelection();
@@ -5473,7 +5778,7 @@ const operationsCurrentUser={id:'current-user',name:'科研探索者（当前账
 
 function operationsExamples(){
  const activeProducts=(typeof shopCatalog==='function'&&shopCatalog().length)?shopCatalog():defaultCatalog();
- if(state.operationsExamples?.version===5&&Array.isArray(state.operationsExamples.exchange)&&state.operationsExamples.exchange.length&&!state.operationsExamples.exchange.some(r=>r.name?.includes('50 GB')||r.status!=='success')){
+ if(state.operationsExamples?.version===6&&Array.isArray(state.operationsExamples.exchange)&&state.operationsExamples.exchange.length&&!state.operationsExamples.exchange.some(r=>r.name?.includes('50 GB')||!['success','failed'].includes(r.status))){
   return state.operationsExamples;
  }
  const plans=defaultRechargePlans();
@@ -5482,11 +5787,13 @@ function operationsExamples(){
   const plan=plans[index%plans.length],user=OPERATIONS_DEMO_USERS[index%OPERATIONS_DEMO_USERS.length];
   return {id:'OPCZ'+String(index+1).padStart(6,'0'),user,created:new Date(Date.now()-(index*18+3)*3600000).toISOString(),paidCents:Math.round(plan.yuan*100*0.8),total:plan.principal+plan.bonus,status:rechargeStatus(index)};
  });
- // 13 records for EVERY active product (5 * 13 = 65 records, all status: 'success'; 生信分析 = 13, 实物周边 = 52)
+ const failReasons=['库存不足，未扣减云贝','权益授权校验未通过，未扣减云贝'];
+ // 13 records for EVERY active product (5 * 13 = 65 records: 49 兑换成功 + 16 兑换失败)
  const exchange=[];
  for(let round=0;round<13;round++){
   for(let pi=0;pi<activeProducts.length;pi++){
    const idx=round*activeProducts.length+pi;
+   const isFailed=idx%4===3;
    const product=activeProducts[pi];
    const user=OPERATIONS_DEMO_USERS[(idx+round)%OPERATIONS_DEMO_USERS.length];
    exchange.push({
@@ -5498,11 +5805,12 @@ function operationsExamples(){
     category:product.category,
     unit:product.unit||'件',
     price:product.price,
-    status:'success'
+    status:isFailed?'failed':'success',
+    failReason:isFailed?failReasons[idx%failReasons.length]:''
    });
   }
  }
- state.operationsExamples={version:5,recharge,exchange};persist();return state.operationsExamples;
+ state.operationsExamples={version:6,recharge,exchange};persist();return state.operationsExamples;
 }
 let operationsAppliedPeriod='30',operationsSavedCustom=null;
 function operationsValidateRange(start,end,currentDay){
@@ -5554,7 +5862,7 @@ function operationsStatusDefinitions(exchangeRows=[]){
 }
 function operationsStatusMeta(row){
  if(operationsView==='recharge')return {label:{paid:'充值成功',pending:'充值中',failed:'充值失败'}[row.status||'paid']||'充值成功',className:{paid:'tag',pending:'tag pending',failed:'tag failed'}[row.status||'paid']||'tag'};
- return {label:'兑换成功',className:'tag'};
+ return row.status==='failed'?{label:'兑换失败',className:'tag failed'}:{label:'兑换成功',className:'tag'};
 }
 function renderOperations(){
  const panel=$('#panel-operations');if(!panel||!isAdmin())return;
@@ -5601,7 +5909,7 @@ function renderOperations(){
  const headers=operationsView==='recharge'?['用户','充值订单','实付金额','到账云贝','充值时间','状态']:['用户','兑换商品','权益分类','兑换单位','消耗云贝','兑换时间','状态'];
  $('#operations-table-head').innerHTML='<tr><th scope="col" class="yb-check-col"><input type="checkbox" class="yb-row-check" id="operations-select-all" aria-label="全选本页运营记录"></th>'+headers.map(label=>`<th scope="col">${label}</th>`).join('')+'</tr>';
  const userCell=row=>`<td><div class="operations-user"><span class="operations-avatar">${esc(row.user.name[0])}</span><div><strong>${esc(row.user.name)}</strong><small>${esc(row.user.account)}</small></div></div></td>`;
- $('#operations-table-body').innerHTML=pageSlice.map(row=>{const status=operationsStatusMeta(row);const checked=opsSel.has(row.id);return `<tr class="${checked?'is-row-selected':''}"><td class="yb-check-col"><input type="checkbox" class="yb-row-check" data-operations-check="${esc(row.id)}" ${checked?'checked':''} aria-label="选择记录 ${esc(row.id)}"></td>${userCell(row)}${operationsView==='recharge'?`<td class="operations-order-id">${esc(row.id)}</td><td class="num operations-money">${money(row.paidCents)}</td><td class="num">${row.status==='paid'?fmt(row.total):'0'}<small class="operations-inline-unit">云贝</small></td>`:`<td class="operations-product"><strong>${esc(row.name)}</strong><small>${esc(row.id)}</small></td><td>${ybCategoryBadgeHtml(row.category)}</td><td>${esc(row.unit||'—')}</td><td class="num operations-money">${fmt(row.price)}<small class="operations-inline-unit">云贝</small></td>`}<td>${displayDate(row.created,true)}</td><td><span class="${status.className}">${status.label}</span></td></tr>`}).join('')||`<tr><td colspan="${headers.length+1}" class="operations-empty">${query?'未找到匹配的记录':'该时间范围内暂无记录'}</td></tr>`;
+ $('#operations-table-body').innerHTML=pageSlice.map(row=>{const status=operationsStatusMeta(row);const checked=opsSel.has(row.id);return `<tr class="${checked?'is-row-selected':''}"><td class="yb-check-col"><input type="checkbox" class="yb-row-check" data-operations-check="${esc(row.id)}" ${checked?'checked':''} aria-label="选择记录 ${esc(row.id)}"></td>${userCell(row)}${operationsView==='recharge'?`<td class="operations-order-id">${esc(row.id)}</td><td class="num operations-money">${money(row.paidCents)}</td><td class="num">${row.status==='paid'?fmt(row.total):'0'}<small class="operations-inline-unit">云贝</small></td>`:`<td class="operations-product"><strong>${esc(row.name)}</strong><small>${esc(row.id)}</small></td><td>${ybCategoryBadgeHtml(row.category)}</td><td>${esc(row.unit||'—')}</td><td class="num operations-money">${row.status==='failed'?'0':fmt(row.price)}<small class="operations-inline-unit">云贝</small></td>`}<td>${displayDate(row.created,true)}</td><td><span class="${status.className}">${status.label}</span></td></tr>`}).join('')||`<tr><td colspan="${headers.length+1}" class="operations-empty">${query?'未找到匹配的记录':'该时间范围内暂无记录'}</td></tr>`;
  const opsAllBox=$('#operations-select-all');
  if(opsAllBox){
   const chkCnt=pageSlice.filter(r=>opsSel.has(r.id)).length;
@@ -5825,8 +6133,10 @@ function confirmExchange(){
 function orderDetails(id){
  const o=exchangeOrders().find(r=>r.id===id);if(!o)return;
  const p=productsById[o.productId]||{unit:o.unit||'件',category:o.category||'商城权益',icon:o.productIcon||'gift'};
- const stText='兑换成功';
- openModal('兑换详情',`<div class="exchange-preview">${icon(p.icon||'gift')}<div><h3>${esc(o.name)}</h3><p>${ybCategoryBadgeHtml(o.category||p.category||'商城权益')} <span style="margin-left:6px">单位：${esc(o.unit||p.unit||'件')} · ${stText}</span></p></div></div><div class="detail-line"><span>兑换订单</span><strong style="font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${esc(o.id)}</strong></div><div class="detail-line"><span>兑换时间</span><strong>${displayDate(o.created,true)}</strong></div><div class="detail-line"><span>消耗云贝</span><strong>${fmt(o.price)} 云贝</strong></div><div class="detail-line"><span>订单状态</span><strong>${stText}</strong></div>${o.funding?`<div class="detail-line"><span>扣减明细</span><strong>奖励 ${fmt(o.funding.reward)} + 充值 ${fmt(o.funding.paid)} 云贝</strong></div>`:''}<p class="payment-demo">权益兑换不重复开票。发票仅支持已支付充值订单，按充值实付金额申请。</p><div class="modal-actions"><button class="btn primary" data-action="close">关闭</button></div>`);
+ const isFailed=o.status==='failed';
+ const stText=isFailed?'兑换失败':'兑换成功';
+ const stCls=isFailed?'tag failed':'tag success';
+ openModal('兑换详情',`<div class="exchange-preview">${icon(p.icon||'gift')}<div><h3>${esc(o.name)}</h3><p>${ybCategoryBadgeHtml(o.category||p.category||'商城权益')} <span style="margin-left:6px">单位：${esc(o.unit||p.unit||'件')} · ${stText}</span></p></div></div><div class="detail-line"><span>兑换订单</span><strong style="font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${esc(o.id)}</strong></div><div class="detail-line"><span>兑换时间</span><strong>${displayDate(o.created,true)}</strong></div><div class="detail-line"><span>消耗云贝</span><strong>${isFailed?'0 云贝（未扣减）':fmt(o.price)+' 云贝'}</strong></div><div class="detail-line"><span>订单状态</span><strong><span class="${stCls}">${stText}</span></strong></div>${isFailed?`<div class="detail-line"><span>失败说明</span><strong>${esc(o.failReason||'兑换校验未通过，未扣减云贝')}</strong></div>`:''}${!isFailed&&o.funding?`<div class="detail-line"><span>扣减明细</span><strong>奖励 ${fmt(o.funding.reward)} + 充值 ${fmt(o.funding.paid)} 云贝</strong></div>`:''}<p class="payment-demo">权益兑换不重复开票。发票仅支持已支付充值订单，按充值实付金额申请。</p><div class="modal-actions"><button class="btn primary" data-action="close">关闭</button></div>`);
 }
 function checkin(){const week=checkinWeek();if(week.checkedIn||week.count>=5){earn();return;}const reward=week.nextReward;state.lastCheckin=today();state.checkins.push({day:today(),reward});addCredit(reward,'checkin',`本周第 ${week.count+1} 次签到奖励`);persist();renderAll();earn(reward);}
 function showRules(){openModal('云贝使用规则',`<div class="rule"><h3>如何获得云贝？</h3><p>充值按 ¥1 = 10 云贝到账；充值享八折，云贝仍按原价发放，可叠加档位赠送。签到一周最多完成 5 次，奖励金额以后台签到配置为准。邀请好友注册不限人数，邀请人得 10 云贝，好友也得 10 云贝。</p></div><div class="rule"><h3>充值与奖励云贝</h3><p>账户分为充值云贝和奖励云贝；签到、充值赠送与邀请所得计入奖励云贝。使用时优先扣减奖励云贝，再扣减充值云贝，已有历史云贝保留在奖励云贝中。</p></div><div class="rule"><h3>只有充值订单可以开票</h3><p>按充值实付金额开票。八折优惠减免与赠送云贝不计入金额；权益兑换、签到与邀请奖励均不支持开票，避免重复申请。</p></div><div class="rule"><h3>使用记录</h3><p>可在“云贝明细”按时间筛选查看收入与支出明细。</p></div><div class="modal-actions"><button class="btn primary" data-action="close">了解了</button></div>`);}
@@ -5943,7 +6253,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',event=>{if(event.target.closest('#invoice-form')&&event.target.id!=='invoice-note')fieldError(event.target.id,'');});
 document.addEventListener('click',e=>{const v=e.target.closest('[data-invoice-view]');if(v){setTab(v.dataset.invoiceView);return;}});
 document.addEventListener('change',event=>{if(event.target.dataset.invoiceCheck){const id=event.target.dataset.invoiceCheck;if(event.target.checked)selectedInvoices.add(id);else selectedInvoices.delete(id);updateInvoiceSelection();}if(['select-all-invoices','select-all-invoices-mobile'].includes(event.target.id)){invoicePageItems().filter(o=>getInvoiceState(o)==='available').forEach(o=>{if(event.target.checked)selectedInvoices.add(o.id);else selectedInvoices.delete(o.id);});renderInvoices();}});
-function invoiceItems(){return invoiceOrders().filter(o=>invoiceFilter==='all'||getInvoiceState(o)===invoiceFilter);}
+function invoiceItems(){const kw=invoiceOrderKeyword.trim().toLowerCase();return invoiceOrders().filter(o=>(invoiceFilter==='all'||getInvoiceState(o)===invoiceFilter)&&(!kw||String(o.id||'').toLowerCase().includes(kw)));}
 function invoicePageItems(){return invoiceItems().slice((invoicePage-1)*10,invoicePage*10);}
 $('#overlay').addEventListener('click',e=>{if(e.target===$('#overlay'))closeModal();});
 document.addEventListener('keydown',event=>{if(!$('#overlay').hidden){if(event.key==='Escape'){closeModal();return;}if(event.key==='Tab'){const focusable=$$('button:not(:disabled),input:not(:disabled),select:not(:disabled),[tabindex="0"]',$('#modal')).filter(e=>e.getClientRects().length),first=focusable[0],last=focusable.at(-1);if(event.shiftKey&&(document.activeElement===first||document.activeElement===$('#modal'))){event.preventDefault();last?.focus();}else if(!event.shiftKey&&(document.activeElement===last||document.activeElement===$('#modal'))){event.preventDefault();first?.focus();}}}else if(event.target.matches('.tabs .tab')&&['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();const tabs=$$('.tabs .tab'),i=tabs.indexOf(event.target),next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(i+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;setTab(tabs[next].dataset.tab);tabs[next].focus();}});
@@ -6155,15 +6465,24 @@ function rechargeOrderEligible(o){return o && o.kind==='recharge' && o.status===
 function updateRechargeOrderMergeSummary(){const list=rechargeOrderRecords().filter(o=>selectedRechargeOrders.has(o.id)&&rechargeOrderEligible(o));const sum=list.reduce((a,o)=>a+(o.invoiceCents||o.paidCents||0),0);const el=$('#recharge-order-merge-summary');if(el)el.textContent=`已选 ${list.length} 笔 · 合计 ${money(sum)}`;}
 function renderRechargeOrders(){
  const body=$('#recharge-order-rows');if(!body)return;
- const all=rechargeOrderRecords();const rows=all.filter(o=>{const ok=rechargeOrderFilter==='all'||o.status===rechargeOrderFilter;const kw=rechargeOrderKeyword.trim();return ok&&(!kw||o.id.toLowerCase().includes(kw.toLowerCase())||money(o.paidCents).includes(kw));});
+ const all=rechargeOrderRecords();
+ const paidCnt=all.filter(o=>(o.status||'paid')==='paid').length;
+ const failCnt=all.filter(o=>o.status==='failed').length;
+ const cAll=$('#ro-cnt-all'),cPaid=$('#ro-cnt-paid'),cFail=$('#ro-cnt-failed');
+ if(cAll)cAll.textContent=all.length;
+ if(cPaid)cPaid.textContent=paidCnt;
+ if(cFail)cFail.textContent=failCnt;
+ $$('[data-recharge-order-tab]').forEach(btn=>{
+  const on=btn.dataset.rechargeOrderTab===rechargeOrderFilter;
+  btn.classList.toggle('active',on);
+  btn.setAttribute('aria-selected',String(on));
+ });
+ const roReset=$('#ro-reset-filters');
+ if(roReset)roReset.hidden=(rechargeOrderFilter==='all'&&!rechargeOrderKeyword.trim());
+ const rows=all.filter(o=>{const st=o.status||'paid';const ok=rechargeOrderFilter==='all'||st===rechargeOrderFilter;const kw=rechargeOrderKeyword.trim().toLowerCase();return ok&&(!kw||String(o.id||'').toLowerCase().includes(kw));});
  const pages=Math.max(1,Math.ceil(rows.length/10));rechargeOrderPage=Math.max(1,Math.min(rechargeOrderPage,pages));
- selectedRechargeOrders.forEach(id=>{const o=rechargeOrderRecords().find(x=>x.id===id);if(!o||!rechargeOrderEligible(o))selectedRechargeOrders.delete(id);});
- body.innerHTML=rows.slice((rechargeOrderPage-1)*10,rechargeOrderPage*10).map(o=>{const status=o.status||'paid';const eligible=rechargeOrderEligible(o);return `<tr class="${status==='failed'?'order-failed':''}"><td data-label="选择">${eligible?`<input type="checkbox" class="order-check" data-order-check="${esc(o.id)}" ${selectedRechargeOrders.has(o.id)?'checked':''} aria-label="选择订单 ${esc(o.id)}">`:''}</td><td class="record-title" data-label="充值订单"><div class="order-name">${esc(o.name)}</div><div class="order-id">${esc(o.id)}${o.demo?'<span class="table-demo">历史示例</span>':''}</div></td><td data-label="充值金额">${money(o.faceCents)}</td><td data-label="实付金额">${money(o.paidCents)}</td><td data-label="到账云贝">${status==='failed'?'0 云贝':fmt((o.principal||0)+(o.bonus||0))+' 云贝'}</td><td data-label="支付方式">${o.paymentMethod==='alipay'?'支付宝':'微信支付'}</td><td data-label="状态"><span class="tag ${status==='failed'?'failed':'success'}">${status==='failed'?(o.failReason||'充值失败'):'充值成功'}</span></td><td data-label="操作">${eligible?`<button class="table-action recharge-invoice-action" data-recharge-invoice="${esc(o.id)}">去开票</button>`:`<button class="table-action" data-recharge-order="${esc(o.id)}">查看详情</button>`}</td></tr>`;}).join('')||'<tr><td colspan="8" style="text-align:center;padding:40px">暂无符合条件的充值订单。</td></tr>';
- const roSel=$('#recharge-order-status-select');
- if(roSel){
-  roSel.innerHTML=`<option value="all">全部订单（${all.length}）</option><option value="paid">充值成功（${all.filter(o=>(o.status||'paid')==='paid').length}）</option><option value="failed">充值失败（${all.filter(o=>o.status==='failed').length}）</option>`;
-  roSel.value=rechargeOrderFilter;
- }
+ selectedRechargeOrders.forEach(id=>{const o=all.find(x=>x.id===id);if(!o||!rechargeOrderEligible(o))selectedRechargeOrders.delete(id);});
+ body.innerHTML=rows.slice((rechargeOrderPage-1)*10,rechargeOrderPage*10).map(o=>{const status=o.status||'paid';const eligible=rechargeOrderEligible(o);const checked=selectedRechargeOrders.has(o.id);return `<tr class="${status==='failed'?'order-failed':''} ${checked?'is-row-selected':''}"><td class="yb-check-col" data-label="选择">${eligible?`<input type="checkbox" class="yb-row-check order-check" data-order-check="${esc(o.id)}" ${checked?'checked':''} aria-label="选择订单 ${esc(o.id)}">`:''}</td><td data-label="订单编号" class="shop-order-mono">${esc(o.id)}</td><td data-label="充值金额">${money(o.faceCents)}</td><td data-label="实付金额">${money(o.paidCents)}</td><td data-label="到账云贝">${status==='failed'?'0 云贝':fmt((o.principal||0)+(o.bonus||0))+' 云贝'}</td><td data-label="支付方式">${o.paymentMethod==='alipay'?'支付宝':'微信支付'}</td><td data-label="状态"><span class="tag ${status==='failed'?'failed':'success'}" ${status==='failed'&&o.failReason?`title="${esc(o.failReason)}"`:''}>${status==='failed'?'充值失败':'充值成功'}</span></td><td data-label="操作">${eligible?`<button class="table-action recharge-invoice-action" data-recharge-invoice="${esc(o.id)}">去开票</button>`:`<button class="table-action" data-recharge-order="${esc(o.id)}">查看详情</button>`}</td></tr>`;}).join('')||'<tr><td colspan="8" style="text-align:center;padding:40px;color:#788a99">暂无符合条件的充值订单</td></tr>';
  const pageEligible=rows.slice((rechargeOrderPage-1)*10,rechargeOrderPage*10).filter(rechargeOrderEligible);
  const roAllBox=$('#select-all-recharge-orders');
  if(roAllBox){
@@ -6176,9 +6495,8 @@ function renderRechargeOrders(){
 }
 function rechargeOrderDetail(id){const o=rechargeOrderRecords().find(x=>x.id===id);if(!o)return;const failed=o.status==='failed';openModal('充值订单详情',`<div class="exchange-preview">${icon(failed?'file':'coin')}<div><h3>${esc(o.name)} · ${failed?'充值失败':'已支付'}</h3><p>${failed?esc(o.failReason||'支付未完成'):'云贝已到账'}</p></div></div><div class="detail-line"><span>充值订单号</span><strong style="font-size:11px">${esc(o.id)}</strong></div><div class="detail-line"><span>充值时间</span><strong>${displayDate(o.created,true)}</strong></div><div class="detail-line"><span>充值原价</span><strong>${money(o.faceCents)}</strong></div>${failed?'<div class="detail-line"><span>实付金额</span><strong>¥0.00</strong></div><div class="detail-line"><span>到账云贝</span><strong>0 云贝</strong></div>':`<div class="detail-line"><span>实付金额</span><strong>${money(o.paidCents)}</strong></div><div class="detail-line"><span>到账云贝</span><strong>${fmt((o.principal||0)+(o.bonus||0))} 云贝</strong></div>`}<div class="detail-line"><span>支付方式</span><strong>${o.paymentMethod==='alipay'?'支付宝':'微信支付'}</strong></div>${failed?'<div class="modal-actions"><button class="btn" data-action="close">关闭</button><button class="btn primary" data-tab="recharge">重新充值</button></div>':`<div class="detail-line"><span>可开票金额</span><strong>${money(o.invoiceCents||o.paidCents)}</strong></div><div class="modal-actions"><button class="btn" data-action="close">关闭</button><button class="btn primary" data-invoice-order="${esc(o.id)}">申请开票</button></div>`}`);
 }
-document.addEventListener('change',e=>{const c=e.target.closest('[data-order-check]');if(c){if(c.checked)selectedRechargeOrders.add(c.dataset.orderCheck);else selectedRechargeOrders.delete(c.dataset.orderCheck);updateRechargeOrderMergeSummary();return;}if(e.target.id==='recharge-order-status-select'){rechargeOrderFilter=e.target.value;rechargeOrderPage=1;selectedRechargeOrders.clear();renderRechargeOrders();return;}if(e.target.id==='select-all-recharge-orders'){const filteredRows=rechargeOrderRecords().filter(o=>{const ok=rechargeOrderFilter==='all'||o.status===rechargeOrderFilter;const kw=rechargeOrderKeyword.trim();return ok&&(!kw||o.id.toLowerCase().includes(kw.toLowerCase())||money(o.paidCents).includes(kw));});filteredRows.slice((rechargeOrderPage-1)*10,rechargeOrderPage*10).forEach(o=>{if(rechargeOrderEligible(o)){if(e.target.checked)selectedRechargeOrders.add(o.id);else selectedRechargeOrders.delete(o.id);}});renderRechargeOrders();}});
-document.addEventListener('click',e=>{const cp=e.target.closest('[data-action="confirm-pay"]');if(cp){confirmPayNow();return;}if(e.target.id==='recharge-order-merge-btn'){const ids=[...selectedRechargeOrders];if(!ids.length){toast('请先勾选可开票的充值订单。');return;}invoiceForm(ids);return;}const f=e.target.closest('[data-recharge-order-status]');if(f){rechargeOrderFilter=f.dataset.rechargeOrderStatus;rechargeOrderPage=1;selectedRechargeOrders.clear();$$('#recharge-order-filters .category').forEach(x=>x.classList.toggle('active',x===f));renderRechargeOrders();return;}const inv=e.target.closest('[data-recharge-invoice]');if(inv){invoiceForm([inv.dataset.rechargeInvoice]);return;}const d=e.target.closest('[data-recharge-order]');if(d){rechargeOrderDetail(d.dataset.rechargeOrder);}});
-document.addEventListener('input',e=>{if(e.target.id==='recharge-order-search'){rechargeOrderKeyword=e.target.value;rechargeOrderPage=1;selectedRechargeOrders.clear();renderRechargeOrders();}});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-order-check]');if(c){if(c.checked)selectedRechargeOrders.add(c.dataset.orderCheck);else selectedRechargeOrders.delete(c.dataset.orderCheck);renderRechargeOrders();return;}if(e.target.id==='select-all-recharge-orders'){const filteredRows=rechargeOrderRecords().filter(o=>{const st=o.status||'paid';const ok=rechargeOrderFilter==='all'||st===rechargeOrderFilter;const kw=rechargeOrderKeyword.trim().toLowerCase();return ok&&(!kw||String(o.id||'').toLowerCase().includes(kw));});filteredRows.slice((rechargeOrderPage-1)*10,rechargeOrderPage*10).forEach(o=>{if(rechargeOrderEligible(o)){if(e.target.checked)selectedRechargeOrders.add(o.id);else selectedRechargeOrders.delete(o.id);}});renderRechargeOrders();}});
+document.addEventListener('click',e=>{const cp=e.target.closest('[data-action="confirm-pay"]');if(cp){confirmPayNow();return;}if(e.target.id==='recharge-order-merge-btn'){const ids=[...selectedRechargeOrders];if(!ids.length){toast('请先勾选可开票的充值订单。');return;}invoiceForm(ids);return;}const roTab=e.target.closest('[data-recharge-order-tab]');if(roTab){rechargeOrderFilter=roTab.dataset.rechargeOrderTab;rechargeOrderPage=1;selectedRechargeOrders.clear();renderRechargeOrders();return;}const invTab=e.target.closest('[data-invoice-status-tab]');if(invTab){invoiceFilter=invTab.dataset.invoiceStatusTab;invoicePage=1;selectedInvoices.clear();renderInvoices();return;}const inv=e.target.closest('[data-recharge-invoice]');if(inv){invoiceForm([inv.dataset.rechargeInvoice]);return;}const d=e.target.closest('[data-recharge-order]');if(d){rechargeOrderDetail(d.dataset.rechargeOrder);}});
 document.addEventListener('click',e=>{const page=e.target.closest('[data-recharge-order-page]');if(page){rechargeOrderPage=Number(page.dataset.rechargeOrderPage);renderRechargeOrders();}});
 const nativeAllOrders=renderAll;renderAll=function(){nativeAllOrders();renderRechargeOrders();};
 
@@ -6428,23 +6746,31 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
 
 
 
-<script src="ai-account-host.js?v=20261214e"></script>
+<script src="ai-account-host.js?v=20261214f"></script>
 <script>
 (() => {
-  let userFilter = 'all', userPage = 1, userPageSize = 10, userShopView = 'products';
-  let adminFilter = 'all', adminPage = 1, adminPageSize = 10, adminShopView = 'manage';
+  let userCatFilter = 'all', userStatusFilter = 'all', userOrderQuery = '';
+  let userPage = 1, userPageSize = 10, userShopView = 'products';
+  let adminCatFilter = 'all', adminStatusFilter = 'all', adminOrderQuery = '';
+  let adminPage = 1, adminPageSize = 10, adminShopView = 'manage';
+
+  const userSelectedIds = new Set();
+  const adminSelectedIds = new Set();
 
   function setUserShopView(view) {
     userShopView = view === 'records' ? 'records' : 'products';
     const prodPane = document.getElementById('shop-products-pane');
     const recPane = document.getElementById('shop-exchange-records-card');
+    const topTools = document.getElementById('user-shop-top-tools');
     if (prodPane) prodPane.hidden = userShopView !== 'products';
     if (recPane) recPane.hidden = userShopView !== 'records';
+    if (topTools) topTools.hidden = userShopView !== 'records';
     document.querySelectorAll('[data-user-shop-view]').forEach(b => {
       const on = b.dataset.userShopView === userShopView;
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', String(on));
     });
+    closeThPopover();
     if (userShopView === 'records') renderUserShopRecords();
   }
 
@@ -6452,13 +6778,16 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     adminShopView = view === 'records' ? 'records' : 'manage';
     const manPane = document.getElementById('admin-shop-manage-pane');
     const recPane = document.getElementById('admin-shop-records-wrap');
+    const topTools = document.getElementById('admin-shop-top-tools');
     if (manPane) manPane.hidden = adminShopView !== 'manage';
     if (recPane) recPane.hidden = adminShopView !== 'records';
+    if (topTools) topTools.hidden = adminShopView !== 'records';
     document.querySelectorAll('[data-admin-shop-view]').forEach(b => {
       const on = b.dataset.adminShopView === adminShopView;
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', String(on));
     });
+    closeThPopover();
     if (adminShopView === 'records') renderAdminShopRecords();
   }
 
@@ -6498,7 +6827,6 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
       state.aiCloudAccount = { ...curAi, paid: 0, reward: 80, manualOutHoldAi: null, manualOutHoldGen: null, transfers: cleanTransfers };
       state.ledger = [{ id: 'DEMO_NEG_GEN', label: '生信云分析任务后结算扣费（超额透支）', delta: -136, balance: -16, created: now, orderId: 'ORD-OVER-01', source: 'drawing', category: '平台算力结算' }, ...cleanLedger];
     } else if (mode === 'neg-ai') {
-      // General = 8 (< 10 reserve, so auto-replenish protects remaining 8 Yunbei), AI = -12
       state.balance = 8;
       state.wallet = { paid: 0, reward: 8 };
       const negEntry = { id: 'DEMO_NEG_AI', user: 'U1001', time: fmtTime, type: 'AI 调用扣费', amount: -92, before: 80, after: -12, note: '推理模型 R（长上下文超额结算）' };
@@ -6545,38 +6873,81 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     return cats;
   }
 
-  const userSelectedIds = new Set();
-  const adminSelectedIds = new Set();
-
-  function renderCategorySelect(selectId, rows, activeCat) {
-    const sel = document.getElementById(selectId);
-    if (!sel) return;
-    const cats = collectShopCategories(rows);
-    const items = [{ key: 'all', label: '全部分类', count: rows.length }, ...cats.map(c => ({
-      key: c,
-      label: c,
-      count: rows.filter(r => (r.category || productsById[r.productId]?.category || '') === c).length
-    }))];
-    sel.innerHTML = items.map(it => `<option value="${esc(it.key)}">${esc(it.label)}（${it.count}）</option>`).join('');
-    sel.value = items.some(it => it.key === activeCat) ? activeCat : 'all';
+  function catDotColor(cat) {
+    const cls = typeof ybCategoryColorClass === 'function' ? ybCategoryColorClass(cat) : '';
+    const map = {
+      'is-cat-bio': '#1668dc',
+      'is-cat-merch': '#c25712',
+      'is-cat-emerald': '#15803d',
+      'is-cat-violet': '#6d28d9',
+      'is-cat-teal': '#0e7490',
+      'is-cat-rose': '#be185d'
+    };
+    return map[cls] || '#64748b';
   }
 
-  function userOrderStatus() {
-    return { key: 'success', text: '兑换成功', cls: 'tag success' };
+  function userAllShopOrders() {
+    return (typeof exchangeOrders === 'function' ? exchangeOrders() : [])
+      .filter(o => o && o.productId !== 'storage' && !String(o.name || '').includes('50 GB'))
+      .map(o => ({ ...o, status: o.status === 'failed' ? 'failed' : 'success' }));
+  }
+
+  function userOrderStatus(o) {
+    return o && o.status === 'failed'
+      ? { key: 'failed', text: '兑换失败', cls: 'tag failed' }
+      : { key: 'success', text: '兑换成功', cls: 'tag success' };
   }
 
   function userFilteredOrders() {
-    const all = (typeof exchangeOrders === 'function' ? exchangeOrders() : []).filter(o => o && o.productId !== 'storage' && !String(o.name || '').includes('50 GB'));
+    const all = userAllShopOrders();
     const cats = collectShopCategories(all);
-    if (userFilter !== 'all' && !cats.includes(userFilter)) userFilter = 'all';
-    renderCategorySelect('shop-order-cat-select', all, userFilter);
-    const q = (document.getElementById('shop-order-search')?.value || '').trim().toLowerCase();
+    if (userCatFilter !== 'all' && !cats.includes(userCatFilter)) userCatFilter = 'all';
+    if (!['all', 'success', 'failed'].includes(userStatusFilter)) userStatusFilter = 'all';
+    const q = userOrderQuery.trim().toLowerCase();
     return all.filter(o => {
       const cat = o.category || productsById[o.productId]?.category || '商城权益';
-      if (userFilter !== 'all' && cat !== userFilter) return false;
-      if (!q) return true;
-      return `${o.id} ${o.name} ${cat}`.toLowerCase().includes(q);
+      const st = o.status === 'failed' ? 'failed' : 'success';
+      if (userCatFilter !== 'all' && cat !== userCatFilter) return false;
+      if (userStatusFilter !== 'all' && st !== userStatusFilter) return false;
+      if (q && !String(o.id || '').toLowerCase().includes(q)) return false;
+      return true;
     });
+  }
+
+  function updateHeaderTriggerUi(popKey, isFiltered, chipText) {
+    const btn = document.querySelector(`[data-yb-th-pop="${popKey}"]`);
+    const chip = document.querySelector(`[data-yb-th-chip="${popKey}"]`);
+    if (btn) btn.classList.toggle('is-filtered', Boolean(isFiltered));
+    if (chip) {
+      chip.hidden = !isFiltered || !chipText;
+      chip.textContent = chipText || '';
+    }
+  }
+
+  function syncAllHeaderTriggers() {
+    updateHeaderTriggerUi('user-shop-order', Boolean(userOrderQuery.trim()), userOrderQuery.trim());
+    updateHeaderTriggerUi('user-shop-cat', userCatFilter !== 'all', userCatFilter !== 'all' ? userCatFilter : '');
+    updateHeaderTriggerUi('user-shop-status', userStatusFilter !== 'all', userStatusFilter === 'success' ? '兑换成功' : (userStatusFilter === 'failed' ? '兑换失败' : ''));
+
+    updateHeaderTriggerUi('admin-shop-order', Boolean(adminOrderQuery.trim()), adminOrderQuery.trim());
+    updateHeaderTriggerUi('admin-shop-cat', adminCatFilter !== 'all', adminCatFilter !== 'all' ? adminCatFilter : '');
+    updateHeaderTriggerUi('admin-shop-status', adminStatusFilter !== 'all', adminStatusFilter === 'success' ? '兑换成功' : (adminStatusFilter === 'failed' ? '兑换失败' : ''));
+
+    const roQ = (typeof rechargeOrderKeyword === 'string' ? rechargeOrderKeyword : '').trim();
+    const roSt = typeof rechargeOrderFilter === 'string' ? rechargeOrderFilter : 'all';
+    updateHeaderTriggerUi('ro-order', Boolean(roQ), roQ);
+    updateHeaderTriggerUi('ro-status', roSt !== 'all', roSt === 'paid' ? '充值成功' : (roSt === 'failed' ? '充值失败' : ''));
+
+    const invQ = (typeof invoiceOrderKeyword === 'string' ? invoiceOrderKeyword : '').trim();
+    const invSt = typeof invoiceFilter === 'string' ? invoiceFilter : 'all';
+    const invMap = { available: '待开票', pending: '开票中', issued: '已开票' };
+    updateHeaderTriggerUi('inv-order', Boolean(invQ), invQ);
+    updateHeaderTriggerUi('inv-status', invSt !== 'all', invMap[invSt] || '');
+
+    const uReset = document.getElementById('user-shop-reset-filters');
+    if (uReset) uReset.hidden = !(userOrderQuery.trim() || userCatFilter !== 'all' || userStatusFilter !== 'all');
+    const aReset = document.getElementById('admin-shop-reset-filters');
+    if (aReset) aReset.hidden = !(adminOrderQuery.trim() || adminCatFilter !== 'all' || adminStatusFilter !== 'all');
   }
 
   function renderUserShopRecords() {
@@ -6593,15 +6964,17 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
       const cat = o.category || p.category || '商城权益';
       const unit = o.unit || p.unit || '件';
       const checked = userSelectedIds.has(o.id);
+      const st = userOrderStatus(o);
+      const costText = st.key === 'failed' ? '0' : `−${fmt(o.price)}`;
       return `<tr class="${checked ? 'is-row-selected' : ''}">
         <td class="yb-check-col" data-label="选择"><input type="checkbox" class="yb-row-check" data-shop-order-check="${esc(o.id)}" ${checked ? 'checked' : ''} aria-label="选择订单 ${esc(o.id)}"></td>
         <td data-label="订单编号" class="shop-order-mono">${esc(o.id)}</td>
         <td data-label="兑换商品" class="record-title"><div class="order-name">${esc(o.name)}</div></td>
         <td data-label="权益分类">${ybCategoryBadgeHtml(cat)}</td>
         <td data-label="兑换单位">${esc(unit)}</td>
-        <td data-label="消耗云贝" class="num" style="color:#475d70;font-weight:600">−${fmt(o.price)}</td>
+        <td data-label="消耗云贝" class="num" style="color:${st.key === 'failed' ? '#94a3b8' : '#475d70'};font-weight:600">${costText}</td>
         <td data-label="兑换时间">${displayDate(o.created, true)}</td>
-        <td data-label="状态"><span class="tag success">兑换成功</span></td>
+        <td data-label="状态"><span class="${st.cls}">${st.text}</span></td>
         <td data-label="操作" class="record-actions"><button type="button" class="table-action" data-order-detail="${esc(o.id)}">查看详情</button></td>
       </tr>`;
     }).join('') || `<tr><td colspan="9" style="text-align:center;padding:38px 16px;color:#788a99">暂无符合条件的兑换记录</td></tr>`;
@@ -6624,6 +6997,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     if (totalEl) totalEl.textContent = pageCaption(items.length, userPage, userPageSize) + (userSelectedIds.size ? ` · 已勾选 ${userSelectedIds.size} 笔` : '');
     const navEl = document.getElementById('shop-exchange-pagination');
     if (navEl) navEl.innerHTML = buildPagerHtml(pages, userPage, 'shop-exchange-page');
+    syncAllHeaderTriggers();
   }
 
   function adminAllShopOrders() {
@@ -6631,7 +7005,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     const currentName = state.profile?.nickname || state.profile?.name || '科研探索者';
     const live = (state.orders || []).filter(o => o && o.productId !== 'storage' && !String(o.name || '').includes('50 GB')).map(o => ({
       ...o,
-      status: 'success',
+      status: o.status === 'failed' ? 'failed' : 'success',
       user: o.user && o.user.name ? o.user : { id: 'U1001', name: currentName },
       category: o.category || productsById[o.productId]?.category || '商品兑换',
       unit: o.unit || productsById[o.productId]?.unit || '件'
@@ -6641,28 +7015,30 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     for (const r of [...live, ...ex]) {
       if (!r || seen.has(r.id)) continue;
       seen.add(r.id);
-      merged.push({ ...r, status: 'success' });
+      merged.push({ ...r, status: r.status === 'failed' ? 'failed' : 'success' });
     }
     return merged.sort((a, b) => Date.parse(b.created) - Date.parse(a.created));
   }
 
-  function adminStatusMeta() {
-    return { text: '兑换成功', cls: 'tag success' };
+  function adminStatusMeta(status) {
+    return status === 'failed'
+      ? { key: 'failed', text: '兑换失败', cls: 'tag failed' }
+      : { key: 'success', text: '兑换成功', cls: 'tag success' };
   }
 
   function adminFilteredOrders() {
     const all = adminAllShopOrders();
     const cats = collectShopCategories(all);
-    if (adminFilter !== 'all' && !cats.includes(adminFilter)) adminFilter = 'all';
-    renderCategorySelect('admin-shop-order-cat-select', all, adminFilter);
-    const q = (document.getElementById('admin-shop-order-search')?.value || '').trim().toLowerCase();
+    if (adminCatFilter !== 'all' && !cats.includes(adminCatFilter)) adminCatFilter = 'all';
+    if (!['all', 'success', 'failed'].includes(adminStatusFilter)) adminStatusFilter = 'all';
+    const q = adminOrderQuery.trim().toLowerCase();
     return all.filter(r => {
       const cat = r.category || '商品兑换';
-      if (adminFilter !== 'all' && cat !== adminFilter) return false;
-      if (!q) return true;
-      const uName = r.user?.name || '';
-      const uId = r.user?.id || '';
-      return `${r.id} ${uName} ${uId} ${r.name} ${cat}`.toLowerCase().includes(q);
+      const st = r.status === 'failed' ? 'failed' : 'success';
+      if (adminCatFilter !== 'all' && cat !== adminCatFilter) return false;
+      if (adminStatusFilter !== 'all' && st !== adminStatusFilter) return false;
+      if (q && !String(r.id || '').toLowerCase().includes(q)) return false;
+      return true;
     });
   }
 
@@ -6680,6 +7056,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
       const uName = r.user?.name || '平台用户';
       const uId = r.user?.id === 'current-user' ? 'U1001' : (r.user?.id || 'U1001');
       const checked = adminSelectedIds.has(r.id);
+      const costText = meta.key === 'failed' ? '0' : fmt(r.price);
       return `<tr class="${checked ? 'is-row-selected' : ''}">
         <td class="yb-check-col" data-label="选择"><input type="checkbox" class="yb-row-check" data-admin-shop-order-check="${esc(r.id)}" ${checked ? 'checked' : ''} aria-label="选择订单 ${esc(r.id)}"></td>
         <td data-label="订单编号" class="shop-order-mono">${esc(r.id)}</td>
@@ -6687,7 +7064,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
         <td data-label="兑换商品" class="record-title"><div class="order-name">${esc(r.name)}</div></td>
         <td data-label="权益分类">${ybCategoryBadgeHtml(r.category || '商品兑换')}</td>
         <td data-label="兑换单位">${esc(r.unit || '份')}</td>
-        <td data-label="消耗云贝" class="num" style="font-weight:600">${fmt(r.price)}</td>
+        <td data-label="消耗云贝" class="num" style="color:${meta.key === 'failed' ? '#94a3b8' : 'inherit'};font-weight:600">${costText}</td>
         <td data-label="兑换时间">${displayDate(r.created, true)}</td>
         <td data-label="状态"><span class="${meta.cls}">${meta.text}</span></td>
         <td data-label="操作" class="record-actions"><button type="button" class="table-action" data-admin-shop-order-detail="${esc(r.id)}">查看详情</button></td>
@@ -6712,12 +7089,14 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     if (totalEl) totalEl.textContent = pageCaption(items.length, adminPage, adminPageSize) + (adminSelectedIds.size ? ` · 已勾选 ${adminSelectedIds.size} 笔` : '');
     const navEl = document.getElementById('admin-shop-exchange-pagination');
     if (navEl) navEl.innerHTML = buildPagerHtml(pages, adminPage, 'admin-shop-exchange-page');
+    syncAllHeaderTriggers();
   }
 
   function openAdminShopOrderDetail(orderId) {
     const r = adminAllShopOrders().find(x => x.id === orderId);
     if (!r) return;
     const meta = adminStatusMeta(r.status);
+    const isFailed = meta.key === 'failed';
     const uName = r.user?.name || '平台用户';
     const uId = r.user?.id === 'current-user' ? 'U1001' : (r.user?.id || 'U1001');
     const yuan = ((Number(r.price) || 0) / 10).toFixed(2);
@@ -6727,12 +7106,279 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
       <div class="detail-line"><span>兑换商品</span><strong>${esc(r.name)}</strong></div>
       <div class="detail-line"><span>权益分类</span><strong>${ybCategoryBadgeHtml(r.category || '商品兑换')}</strong></div>
       <div class="detail-line"><span>兑换单位</span><strong>${esc(r.unit || '份')}</strong></div>
-      <div class="detail-line"><span>消耗云贝</span><strong>${fmt(r.price)} 云贝（折合 ¥${yuan}）</strong></div>
+      <div class="detail-line"><span>消耗云贝</span><strong>${isFailed ? '0 云贝（未扣减）' : `${fmt(r.price)} 云贝（折合 ¥${yuan}）`}</strong></div>
       <div class="detail-line"><span>兑换时间</span><strong>${displayDate(r.created, true)}</strong></div>
       <div class="detail-line"><span>订单状态</span><strong><span class="${meta.cls}">${meta.text}</span></strong></div>
+      ${isFailed ? `<div class="detail-line"><span>失败说明</span><strong>${esc(r.failReason || '兑换校验未通过，未扣减云贝')}</strong></div>` : ''}
       <div class="modal-actions"><button class="btn primary" type="button" data-action="close">关闭</button></div>
     `);
   }
+
+  // Body-appended floating popover for all in-header search & filter triggers
+  const popEl = document.createElement('div');
+  popEl.id = 'yb-th-popover';
+  popEl.className = 'yb-th-popover';
+  popEl.hidden = true;
+  document.body.appendChild(popEl);
+
+  let activePopKey = null;
+  let activeTriggerBtn = null;
+
+  function positionThPopover() {
+    if (!activeTriggerBtn || popEl.hidden) return;
+    const rect = activeTriggerBtn.getBoundingClientRect();
+    const popW = popEl.offsetWidth || 240;
+    const popH = popEl.offsetHeight || 160;
+    let left = rect.left;
+    if (left + popW > window.innerWidth - 12) left = Math.max(12, window.innerWidth - popW - 12);
+    let top = rect.bottom + 6;
+    if (top + popH > window.innerHeight - 12 && rect.top > popH + 16) {
+      top = rect.top - popH - 6;
+    }
+    popEl.style.left = `${Math.round(left)}px`;
+    popEl.style.top = `${Math.round(top)}px`;
+  }
+
+  function closeThPopover() {
+    if (activeTriggerBtn) {
+      activeTriggerBtn.classList.remove('is-open');
+      activeTriggerBtn.setAttribute('aria-expanded', 'false');
+    }
+    activePopKey = null;
+    activeTriggerBtn = null;
+    popEl.hidden = true;
+    popEl.innerHTML = '';
+  }
+
+  function getPopoverConfig(key) {
+    if (key === 'user-shop-order') {
+      return {
+        kind: 'search',
+        placeholder: '输入订单编号搜索',
+        getValue: () => userOrderQuery,
+        setValue: v => { userOrderQuery = v; userPage = 1; userSelectedIds.clear(); renderUserShopRecords(); }
+      };
+    }
+    if (key === 'admin-shop-order') {
+      return {
+        kind: 'search',
+        placeholder: '输入订单编号搜索',
+        getValue: () => adminOrderQuery,
+        setValue: v => { adminOrderQuery = v; adminPage = 1; adminSelectedIds.clear(); renderAdminShopRecords(); }
+      };
+    }
+    if (key === 'ro-order') {
+      return {
+        kind: 'search',
+        placeholder: '输入订单编号搜索',
+        getValue: () => rechargeOrderKeyword,
+        setValue: v => { rechargeOrderKeyword = v; rechargeOrderPage = 1; selectedRechargeOrders.clear(); renderRechargeOrders(); syncAllHeaderTriggers(); }
+      };
+    }
+    if (key === 'inv-order') {
+      return {
+        kind: 'search',
+        placeholder: '输入订单编号搜索',
+        getValue: () => invoiceOrderKeyword,
+        setValue: v => { invoiceOrderKeyword = v; invoicePage = 1; selectedInvoices.clear(); renderInvoices(); syncAllHeaderTriggers(); }
+      };
+    }
+    if (key === 'user-shop-cat') {
+      const all = userAllShopOrders();
+      const cats = collectShopCategories(all);
+      return {
+        kind: 'select',
+        value: userCatFilter,
+        options: [
+          { value: 'all', label: '全部分类', count: all.length, dot: '#94a3b8' },
+          ...cats.map(c => ({
+            value: c,
+            label: c,
+            count: all.filter(o => (o.category || productsById[o.productId]?.category || '') === c).length,
+            dot: catDotColor(c)
+          }))
+        ],
+        onSelect: v => { userCatFilter = v; userPage = 1; userSelectedIds.clear(); renderUserShopRecords(); }
+      };
+    }
+    if (key === 'admin-shop-cat') {
+      const all = adminAllShopOrders();
+      const cats = collectShopCategories(all);
+      return {
+        kind: 'select',
+        value: adminCatFilter,
+        options: [
+          { value: 'all', label: '全部分类', count: all.length, dot: '#94a3b8' },
+          ...cats.map(c => ({
+            value: c,
+            label: c,
+            count: all.filter(r => (r.category || '') === c).length,
+            dot: catDotColor(c)
+          }))
+        ],
+        onSelect: v => { adminCatFilter = v; adminPage = 1; adminSelectedIds.clear(); renderAdminShopRecords(); }
+      };
+    }
+    if (key === 'user-shop-status') {
+      const all = userAllShopOrders();
+      return {
+        kind: 'select',
+        value: userStatusFilter,
+        options: [
+          { value: 'all', label: '全部状态', count: all.length, dot: '#94a3b8' },
+          { value: 'success', label: '兑换成功', count: all.filter(o => o.status !== 'failed').length, dot: '#16a34a' },
+          { value: 'failed', label: '兑换失败', count: all.filter(o => o.status === 'failed').length, dot: '#dc2626' }
+        ],
+        onSelect: v => { userStatusFilter = v; userPage = 1; userSelectedIds.clear(); renderUserShopRecords(); }
+      };
+    }
+    if (key === 'admin-shop-status') {
+      const all = adminAllShopOrders();
+      return {
+        kind: 'select',
+        value: adminStatusFilter,
+        options: [
+          { value: 'all', label: '全部状态', count: all.length, dot: '#94a3b8' },
+          { value: 'success', label: '兑换成功', count: all.filter(r => r.status !== 'failed').length, dot: '#16a34a' },
+          { value: 'failed', label: '兑换失败', count: all.filter(r => r.status === 'failed').length, dot: '#dc2626' }
+        ],
+        onSelect: v => { adminStatusFilter = v; adminPage = 1; adminSelectedIds.clear(); renderAdminShopRecords(); }
+      };
+    }
+    if (key === 'ro-status') {
+      const all = rechargeOrderRecords();
+      return {
+        kind: 'select',
+        value: rechargeOrderFilter,
+        options: [
+          { value: 'all', label: '全部订单', count: all.length, dot: '#94a3b8' },
+          { value: 'paid', label: '充值成功', count: all.filter(o => (o.status || 'paid') === 'paid').length, dot: '#16a34a' },
+          { value: 'failed', label: '充值失败', count: all.filter(o => o.status === 'failed').length, dot: '#dc2626' }
+        ],
+        onSelect: v => { rechargeOrderFilter = v; rechargeOrderPage = 1; selectedRechargeOrders.clear(); renderRechargeOrders(); syncAllHeaderTriggers(); }
+      };
+    }
+    if (key === 'inv-status') {
+      const all = invoiceOrders();
+      return {
+        kind: 'select',
+        value: invoiceFilter,
+        options: [
+          { value: 'all', label: '全部订单', count: all.length, dot: '#94a3b8' },
+          { value: 'available', label: '待开票', count: all.filter(o => getInvoiceState(o) === 'available').length, dot: '#1890ff' },
+          { value: 'pending', label: '开票中', count: all.filter(o => getInvoiceState(o) === 'pending').length, dot: '#d97706' },
+          { value: 'issued', label: '已开票', count: all.filter(o => getInvoiceState(o) === 'issued').length, dot: '#16a34a' }
+        ],
+        onSelect: v => { invoiceFilter = v; invoicePage = 1; selectedInvoices.clear(); renderInvoices(); syncAllHeaderTriggers(); }
+      };
+    }
+    return null;
+  }
+
+  function openThPopover(btn) {
+    const key = btn.dataset.ybThPop;
+    if (activePopKey === key && !popEl.hidden) {
+      closeThPopover();
+      return;
+    }
+    closeThPopover();
+    const cfg = getPopoverConfig(key);
+    if (!cfg) return;
+    activePopKey = key;
+    activeTriggerBtn = btn;
+    btn.classList.add('is-open');
+    btn.setAttribute('aria-expanded', 'true');
+
+    if (cfg.kind === 'search') {
+      const val = cfg.getValue() || '';
+      popEl.innerHTML = `
+        <div class="yb-pop-search-box">
+          <svg class="yb-pop-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input type="text" class="yb-pop-search-input" id="yb-th-pop-input" value="${esc(val)}" placeholder="${esc(cfg.placeholder)}" autocomplete="off">
+          <button type="button" class="yb-pop-clear" id="yb-th-pop-clear" aria-label="清空输入" ${val ? '' : 'hidden'}>×</button>
+        </div>
+        <div class="yb-pop-actions">
+          <button type="button" class="yb-pop-btn-reset" data-yb-pop-reset>重置</button>
+          <button type="button" class="yb-pop-btn-ok" data-yb-pop-confirm>搜索</button>
+        </div>
+      `;
+      popEl.hidden = false;
+      positionThPopover();
+      const inp = document.getElementById('yb-th-pop-input');
+      const clr = document.getElementById('yb-th-pop-clear');
+      if (inp) {
+        inp.focus();
+        inp.setSelectionRange(inp.value.length, inp.value.length);
+        inp.addEventListener('input', () => {
+          if (clr) clr.hidden = !inp.value;
+          cfg.setValue(inp.value);
+        });
+        inp.addEventListener('keydown', ev => {
+          if (ev.key === 'Enter') {
+            ev.preventDefault();
+            cfg.setValue(inp.value);
+            closeThPopover();
+          } else if (ev.key === 'Escape') {
+            ev.preventDefault();
+            closeThPopover();
+          }
+        });
+      }
+      if (clr) {
+        clr.addEventListener('click', ev => {
+          ev.stopPropagation();
+          if (inp) { inp.value = ''; inp.focus(); }
+          clr.hidden = true;
+          cfg.setValue('');
+        });
+      }
+    } else {
+      popEl.innerHTML = `
+        <div class="yb-pop-list" role="listbox">
+          ${cfg.options.map(opt => {
+            const active = opt.value === cfg.value;
+            return `<button type="button" class="yb-pop-opt ${active ? 'is-active' : ''}" data-yb-pop-opt="${esc(opt.value)}" role="option" aria-selected="${active}">
+              <span class="yb-pop-dot" style="background:${opt.dot || '#94a3b8'}"></span>
+              <span class="yb-pop-opt-label">${esc(opt.label)}</span>
+              <span class="yb-pop-cnt">${opt.count}</span>
+              <span class="yb-pop-check">${active ? '✓' : ''}</span>
+            </button>`;
+          }).join('')}
+        </div>
+        ${cfg.value !== 'all' ? `<div class="yb-pop-actions"><button type="button" class="yb-pop-btn-reset" data-yb-pop-reset>重置筛选</button></div>` : ''}
+      `;
+      popEl.hidden = false;
+      positionThPopover();
+    }
+  }
+
+  popEl.addEventListener('click', e => {
+    const optBtn = e.target.closest('[data-yb-pop-opt]');
+    if (optBtn && activePopKey) {
+      const cfg = getPopoverConfig(activePopKey);
+      if (cfg && cfg.onSelect) cfg.onSelect(optBtn.dataset.ybPopOpt);
+      closeThPopover();
+      return;
+    }
+    if (e.target.closest('[data-yb-pop-reset]') && activePopKey) {
+      const cfg = getPopoverConfig(activePopKey);
+      if (cfg) {
+        if (cfg.kind === 'search') cfg.setValue('');
+        else if (cfg.onSelect) cfg.onSelect('all');
+      }
+      closeThPopover();
+      return;
+    }
+    if (e.target.closest('[data-yb-pop-confirm]') && activePopKey) {
+      const cfg = getPopoverConfig(activePopKey);
+      const inp = document.getElementById('yb-th-pop-input');
+      if (cfg && cfg.kind === 'search' && inp) cfg.setValue(inp.value);
+      closeThPopover();
+    }
+  });
+
+  window.addEventListener('resize', () => { if (!popEl.hidden) positionThPopover(); });
+  window.addEventListener('scroll', () => { if (!popEl.hidden) positionThPopover(); }, true);
 
   const prevRenderAll = renderAll;
   renderAll = function(...args) {
@@ -6740,6 +7386,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     renderUserShopRecords();
     renderAdminShopRecords();
     syncDemoSwitcherActive();
+    syncAllHeaderTriggers();
     return res;
   };
   if (typeof renderAdminLists === 'function') {
@@ -6750,8 +7397,66 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
       return res;
     };
   }
+  const prevRenderRechargeOrders = renderRechargeOrders;
+  renderRechargeOrders = function(...args) {
+    const res = prevRenderRechargeOrders(...args);
+    syncAllHeaderTriggers();
+    return res;
+  };
+  const prevRenderInvoices = renderInvoices;
+  renderInvoices = function(...args) {
+    const res = prevRenderInvoices(...args);
+    syncAllHeaderTriggers();
+    return res;
+  };
 
   document.addEventListener('click', e => {
+    const thBtn = e.target.closest('[data-yb-th-pop]');
+    if (thBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      openThPopover(thBtn);
+      return;
+    }
+    if (!popEl.hidden && !popEl.contains(e.target)) {
+      closeThPopover();
+    }
+
+    if (e.target.id === 'user-shop-reset-filters') {
+      userOrderQuery = '';
+      userCatFilter = 'all';
+      userStatusFilter = 'all';
+      userPage = 1;
+      userSelectedIds.clear();
+      renderUserShopRecords();
+      return;
+    }
+    if (e.target.id === 'admin-shop-reset-filters') {
+      adminOrderQuery = '';
+      adminCatFilter = 'all';
+      adminStatusFilter = 'all';
+      adminPage = 1;
+      adminSelectedIds.clear();
+      renderAdminShopRecords();
+      return;
+    }
+    if (e.target.id === 'ro-reset-filters') {
+      rechargeOrderFilter = 'all';
+      rechargeOrderKeyword = '';
+      rechargeOrderPage = 1;
+      selectedRechargeOrders.clear();
+      renderRechargeOrders();
+      return;
+    }
+    if (e.target.id === 'inv-reset-filters') {
+      invoiceFilter = 'all';
+      invoiceOrderKeyword = '';
+      invoicePage = 1;
+      selectedInvoices.clear();
+      renderInvoices();
+      return;
+    }
+
     if (e.target.closest('[data-shop-clear-select]')) {
       userSelectedIds.clear();
       renderUserShopRecords();
@@ -6772,7 +7477,8 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
         ['订单编号', '兑换商品', '权益分类', '兑换单位', '消耗云贝', '兑换时间', '状态'],
         ...rows.map(o => {
           const p = productsById[o.productId] || {};
-          return [o.id, o.name, o.category || p.category || '商城权益', o.unit || p.unit || '件', o.price, displayDate(o.created, true), userOrderStatus(o).text];
+          const st = userOrderStatus(o);
+          return [o.id, o.name, o.category || p.category || '商城权益', o.unit || p.unit || '件', st.key === 'failed' ? 0 : o.price, displayDate(o.created, true), st.text];
         })
       ]);
       return;
@@ -6796,7 +7502,9 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     if (viewRec) {
       closeModal();
       setTab('shop');
-      userFilter = 'all';
+      userCatFilter = 'all';
+      userStatusFilter = 'all';
+      userOrderQuery = '';
       userPage = 1;
       userSelectedIds.clear();
       setUserShopView('records');
@@ -6813,39 +7521,31 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
       const rows = adminSelectedIds.size ? all.filter(r => adminSelectedIds.has(r.id)) : all;
       exportCsv('商城兑换记录.csv', [
         ['订单编号', '用户ID', '兑换用户', '兑换商品', '权益分类', '兑换单位', '消耗云贝', '兑换时间', '状态'],
-        ...rows.map(r => [
-          r.id,
-          r.user?.id === 'current-user' ? 'U1001' : (r.user?.id || 'U1001'),
-          r.user?.name || '平台用户',
-          r.name,
-          r.category || '商品兑换',
-          r.unit || '份',
-          r.price,
-          displayDate(r.created, true),
-          adminStatusMeta(r.status).text
-        ])
+        ...rows.map(r => {
+          const st = adminStatusMeta(r.status);
+          return [
+            r.id,
+            r.user?.id === 'current-user' ? 'U1001' : (r.user?.id || 'U1001'),
+            r.user?.name || '平台用户',
+            r.name,
+            r.category || '商品兑换',
+            r.unit || '份',
+            st.key === 'failed' ? 0 : r.price,
+            displayDate(r.created, true),
+            st.text
+          ];
+        })
       ]);
       return;
     }
   });
 
-  document.addEventListener('input', e => {
-    if (e.target.id === 'shop-order-search') { userPage = 1; userSelectedIds.clear(); renderUserShopRecords(); }
-    else if (e.target.id === 'admin-shop-order-search') { adminPage = 1; adminSelectedIds.clear(); renderAdminShopRecords(); }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !popEl.hidden) closeThPopover();
   });
 
   document.addEventListener('change', e => {
-    if (e.target.id === 'shop-order-cat-select') {
-      userFilter = e.target.value;
-      userPage = 1;
-      userSelectedIds.clear();
-      renderUserShopRecords();
-    } else if (e.target.id === 'admin-shop-order-cat-select') {
-      adminFilter = e.target.value;
-      adminPage = 1;
-      adminSelectedIds.clear();
-      renderAdminShopRecords();
-    } else if (e.target.id === 'shop-exchange-select-all') {
+    if (e.target.id === 'shop-exchange-select-all') {
       const items = userFilteredOrders();
       const slice = items.slice((userPage - 1) * userPageSize, userPage * userPageSize);
       slice.forEach(o => { if (e.target.checked) userSelectedIds.add(o.id); else userSelectedIds.delete(o.id); });
@@ -6873,8 +7573,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
       renderAdminShopRecords();
     }
   });
-})();
-</script>
+})();</script>
 <script>state.role="user";renderAll();setTab(location.hash.slice(1)||"recharge",false);</script>
 </body>
 </html>
