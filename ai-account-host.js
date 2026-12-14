@@ -1,13 +1,19 @@
-/* The AI account exchanges whole Yunbei with the existing demo platform wallet. */
+/* The AI account exchanges Yunbei with the platform general wallet, supporting auto-replenish and overdrafts. */
 (() => {
-  const ASSET_VERSION = '20261212p';
+  const ASSET_VERSION = '20261214a';
   const LOW_AI_THRESHOLD = 50;
-  const defaultAccount = () => ({reward:10000, paid:0, transfers:[], lowRemindEnabled:true});
+  const AUTO_TRANSFER_STEP = 50;
+  const AUTO_MIN_GENERAL_RESERVE = 10;
+  const NEGATIVE_NOTIFY_THRESHOLD = 0;
+
+  const round6 = n => Math.round((Number(n) + Number.EPSILON) * 1000000) / 1000000;
+  const defaultAccount = () => ({reward:10000, paid:0, transfers:[], lowRemindEnabled:true, manualOutHoldAi:null, manualOutHoldGen:null});
   const account = () => state.aiCloudAccount || defaultAccount();
   const blocked = message => ({ok:false,message});
   let returnFromRecharge = false;
   let pendingTransferDir = null;
   let lastObservedRole = null;
+  let isAutoReplenishing = false;
   const mounts = {user:'yb-ai-user-frame',admin:'yb-ai-admin-frame'};
   const currentView = () => isAdmin()
     ? (activeTab==='admin'&&adminView==='token'?'admin':null)
@@ -29,6 +35,16 @@
     return Number(n).toLocaleString('zh-CN', {maximumFractionDigits: 6});
   }
 
+  function normalizeWallet(w) {
+    const total = round6(Number(w?.paid || 0) + Number(w?.reward || 0));
+    if (total < 0) return {paid: total, reward: 0};
+    let paid = round6(Number(w?.paid || 0));
+    let reward = round6(Number(w?.reward || 0));
+    if (reward < 0) { paid = round6(paid + reward); reward = 0; }
+    if (paid < 0) { reward = round6(reward + paid); paid = 0; }
+    return {paid, reward};
+  }
+
   function ensureGlobalNotifyHost() {
     if (notifyHost && notifyHost.isConnected) return notifyHost;
     document.getElementById('yb-global-left-notify')?.remove();
@@ -37,28 +53,28 @@
       const st = document.createElement('style');
       st.id = 'yb-global-right-notify-style';
       st.textContent = `
-        .yb-global-right-notify{position:fixed;top:calc(var(--yb-platform-height,68px) + 12px);right:20px;left:auto;z-index:88;display:flex;flex-direction:column;gap:8px;width:min(372px,calc(100vw - 32px));pointer-events:none;font:12px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+        .yb-global-right-notify{position:fixed;top:calc(var(--yb-platform-height,68px) + 12px);right:20px;left:auto;z-index:88;display:flex;flex-direction:column;gap:8px;width:min(388px,calc(100vw - 32px));pointer-events:none;font:12px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
         .yb-global-right-notify:empty{display:none}
         @keyframes ybGlobalRightIn{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
-        .yb-gn-card{position:relative;overflow:hidden;pointer-events:auto;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;max-height:140px;padding:11px 12px 11px 13px;margin:0;border:1px solid #ead0ae;border-left:3.5px solid #e09143;border-radius:11px;background:linear-gradient(96deg,#fffaf3 0%,#ffffff 62%);color:#5f4631;box-shadow:0 10px 28px rgba(28,38,54,.15),0 2px 6px rgba(198,125,52,.08);animation:ybGlobalRightIn .22s cubic-bezier(.22,1,.36,1);transition:opacity .2s ease,transform .2s ease,max-height .22s ease,padding .22s ease,border-width .22s ease}
+        .yb-gn-card{position:relative;overflow:hidden;pointer-events:auto;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;max-height:140px;padding:11px 12px 11px 13px;margin:0;border:1px solid #f0c2bc;border-left:3.5px solid #d94848;border-radius:11px;background:linear-gradient(96deg,#fff6f5 0%,#ffffff 64%);color:#5c3535;box-shadow:0 10px 28px rgba(28,38,54,.15),0 2px 6px rgba(217,72,72,.09);animation:ybGlobalRightIn .22s cubic-bezier(.22,1,.36,1);transition:opacity .2s ease,transform .2s ease,max-height .22s ease,padding .22s ease,border-width .22s ease}
         .yb-gn-card.is-leaving{opacity:0;max-height:0;padding-top:0;padding-bottom:0;border-top-width:0;border-bottom-width:0;transform:translateX(18px);pointer-events:none}
         .yb-gn-main{display:flex;align-items:flex-start;gap:9px;min-width:0;flex:1}
-        .yb-gn-badge{width:26px;height:26px;margin-top:1px;border-radius:7px;background:linear-gradient(135deg,#fff2e0,#ffe4c4);border:1px solid #f2d3ad;color:#c9671a;display:grid;place-items:center;flex-shrink:0}
+        .yb-gn-badge{width:26px;height:26px;margin-top:1px;border-radius:7px;background:linear-gradient(135deg,#ffecea,#ffd9d5);border:1px solid #f5c2bc;color:#cf3a3a;display:grid;place-items:center;flex-shrink:0}
         .yb-gn-ico{display:inline-block;width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
         .yb-gn-copy{min-width:0}
-        .yb-gn-copy strong{display:block;font-size:13px;font-weight:700;color:#7a3f12;margin:0 0 2px;line-height:1.35}
-        .yb-gn-copy b{font-weight:700;color:#c25c12;font-variant-numeric:tabular-nums}
+        .yb-gn-copy strong{display:block;font-size:13px;font-weight:700;color:#822626;margin:0 0 2px;line-height:1.35}
+        .yb-gn-copy b{font-weight:700;color:#d63c3c;font-variant-numeric:tabular-nums}
         .yb-gn-actions{display:flex;align-items:center;gap:5px;flex-shrink:0;align-self:center}
         .yb-gn-btn{display:inline-flex;align-items:center;gap:3px;cursor:pointer;font:inherit;font-size:12px;font-weight:650;white-space:nowrap;padding:5px 10px;border-radius:7px;border:1px solid #ebc196;background:linear-gradient(135deg,#fff4e5 0%,#ffe3c5 54%,#ffd4ae 100%);color:#994f18;box-shadow:0 2px 6px rgba(224,142,67,.13),inset 0 1px 0 rgba(255,255,255,.75);transition:.15s}
         .yb-gn-btn:hover{background:linear-gradient(135deg,#ffeed9 0%,#ffdcb7 54%,#ffca9e 100%);border-color:#e2b180;color:#874312}
         .yb-gn-btn .yb-gn-ico{width:13px;height:13px}
-        .yb-gn-close{display:inline-grid;place-items:center;width:24px;height:24px;padding:0;border-radius:6px;border:1px solid transparent;background:transparent;color:#9c7a5b;cursor:pointer;transition:.15s}
-        .yb-gn-close:hover{background:#fff1df;border-color:#ebd0b0;color:#7a4316}
+        .yb-gn-close{display:inline-grid;place-items:center;width:24px;height:24px;padding:0;border-radius:6px;border:1px solid transparent;background:transparent;color:#9e6b6b;cursor:pointer;transition:.15s}
+        .yb-gn-close:hover{background:#ffecea;border-color:#f0c4bf;color:#7d2828}
         .yb-gn-close .yb-gn-ico{width:13px;height:13px}
         .yb-gn-card.is-ai{border-color:#bddbfa;border-left:3.5px solid #1880e5;background:linear-gradient(96deg,#f2f8ff 0%,#ffffff 62%);color:#2c4a6b;box-shadow:0 10px 28px rgba(18,42,76,.15),0 2px 6px rgba(21,119,219,.08)}
         .yb-gn-card.is-ai .yb-gn-badge{background:linear-gradient(135deg,#e4f1ff,#d2e8ff);border-color:#b8daf9;color:#1675cc}
         .yb-gn-card.is-ai .yb-gn-copy strong{color:#154b80}
-        .yb-gn-card.is-ai .yb-gn-copy b{color:#156fbe}
+        .yb-gn-card.is-ai .yb-gn-copy b{color:#d63c3c}
         .yb-gn-card.is-ai .yb-gn-btn{background:linear-gradient(135deg,#2291f2 0%,#1577db 100%);border-color:#1474d5;color:#fff;box-shadow:0 2px 6px rgba(21,119,219,.18)}
         .yb-gn-card.is-ai .yb-gn-btn:hover{background:linear-gradient(135deg,#1884e6 0%,#1068c4 100%);border-color:#0f63bb}
         .yb-gn-card.is-ai .yb-gn-close{color:#6689ac}
@@ -78,7 +94,7 @@
         if (!btn) return;
         if (btn.dataset.gnClose) {
           dismissGlobalNotice(btn.dataset.gnClose);
-        } else if (btn.dataset.gnAct === 'general') {
+        } else if (btn.dataset.gnAct === 'recharge') {
           recharge();
         } else if (btn.dataset.gnAct === 'ai') {
           openGlobalTransferIn();
@@ -137,8 +153,8 @@
     if (existing && !existing.classList.contains('is-leaving') && activeGlobalNotices[kind] === valKey) return;
     if (existing) removeGlobalNoticeDom(kind, true);
     const html = kind === 'general'
-      ? `<div class="yb-gn-card is-general" id="yb-gn-general" role="alert"><div class="yb-gn-main"><span class="yb-gn-badge">${NOTIFY_ICONS.alert}</span><div class="yb-gn-copy"><strong>通用云贝余额不足提醒</strong><span>当前仅剩 <b>${fmtYunbei(balance)}</b> 云贝，请及时去充值。</span></div></div><div class="yb-gn-actions"><button type="button" class="yb-gn-btn" data-gn-act="general">去充值 ${NOTIFY_ICONS.chev}</button><button type="button" class="yb-gn-close" data-gn-close="general" aria-label="关闭通用云贝通知" title="手动关闭">${NOTIFY_ICONS.close}</button></div></div>`
-      : `<div class="yb-gn-card is-ai" id="yb-gn-ai" role="alert"><div class="yb-gn-main"><span class="yb-gn-badge">${NOTIFY_ICONS.bell}</span><div class="yb-gn-copy"><strong>AI 专用账户余额不足提醒</strong><span>当前仅剩 <b>${fmtYunbei(balance)}</b> 云贝，请及时去划入。</span></div></div><div class="yb-gn-actions"><button type="button" class="yb-gn-btn" data-gn-act="ai">去划入 ${NOTIFY_ICONS.arrow}</button><button type="button" class="yb-gn-close" data-gn-close="ai" aria-label="关闭 AI 账户通知" title="手动关闭">${NOTIFY_ICONS.close}</button></div></div>`;
+      ? `<div class="yb-gn-card is-general" id="yb-gn-general" role="alert"><div class="yb-gn-main"><span class="yb-gn-badge">${NOTIFY_ICONS.alert}</span><div class="yb-gn-copy"><strong>通用云贝欠费充值提醒</strong><span>当前余额 <b>${fmtYunbei(balance)}</b> 云贝（已低于 0），请及时去充值。</span></div></div><div class="yb-gn-actions"><button type="button" class="yb-gn-btn" data-gn-act="recharge">去充值 ${NOTIFY_ICONS.chev}</button><button type="button" class="yb-gn-close" data-gn-close="general" aria-label="关闭通用云贝充值提醒" title="手动关闭">${NOTIFY_ICONS.close}</button></div></div>`
+      : `<div class="yb-gn-card is-ai" id="yb-gn-ai" role="alert"><div class="yb-gn-main"><span class="yb-gn-badge">${NOTIFY_ICONS.bell}</span><div class="yb-gn-copy"><strong>AI 专用账户欠费充值提醒</strong><span>当前余额 <b>${fmtYunbei(balance)}</b> 云贝（已低于 0），请及时去充值。</span></div></div><div class="yb-gn-actions"><button type="button" class="yb-gn-btn" data-gn-act="recharge">去充值 ${NOTIFY_ICONS.chev}</button><button type="button" class="yb-gn-close" data-gn-close="ai" aria-label="关闭 AI 账户充值提醒" title="手动关闭">${NOTIFY_ICONS.close}</button></div></div>`;
     host.insertAdjacentHTML('beforeend', html);
     activeGlobalNotices[kind] = valKey;
   }
@@ -152,19 +168,20 @@
     lastObservedRole = roleNow;
     const host = ensureGlobalNotifyHost();
     const snap = snapshot();
-    if (isAdmin() || !snap.lowRemindEnabled) {
+    // Suppress recharge notifications in admin mode OR on the 云贝充值 (recharge) page itself
+    if (isAdmin() || activeTab === 'recharge') {
       delete activeGlobalNotices.general;
       delete activeGlobalNotices.ai;
       host.innerHTML = '';
       return;
     }
-    if (snap.general >= LOW_AI_THRESHOLD) {
+    if (snap.general >= NEGATIVE_NOTIFY_THRESHOLD) {
       dismissedGeneralKey = '';
       removeGlobalNoticeDom('general', true);
     } else if (dismissedGeneralKey !== String(snap.general)) {
       upsertGlobalNotice(host, 'general', snap.general);
     }
-    if (snap.ai >= LOW_AI_THRESHOLD) {
+    if (snap.ai >= NEGATIVE_NOTIFY_THRESHOLD) {
       dismissedAiKey = '';
       removeGlobalNoticeDom('ai', true);
     } else if (dismissedAiKey !== String(snap.ai)) {
@@ -177,11 +194,12 @@
     if (!a || a.migratedLowRemindV1) return;
     if (Array.isArray(a.transfers) && a.transfers.length === 1 && a.transfers[0]?.note === '全额划入（AI 分析设置）' && a.transfers[0]?.amount > 0) {
       const amt = a.transfers[0].amount, orderId = a.transfers[0].id;
-      if (usableWallet(state.wallet) && usableWallet(a) && (a.reward + a.paid) >= amt) {
-        const movePaid = Math.min(a.paid, amt), moveReward = amt - movePaid;
-        const wallet = {...state.wallet, paid: state.wallet.paid + movePaid, reward: state.wallet.reward + moveReward};
-        const balance = wallet.paid + wallet.reward;
-        const next = {...a, paid: a.paid - movePaid, reward: a.reward - moveReward, transfers: [], lowRemindEnabled: true, migratedLowRemindV1: true};
+      if (usableWallet(state.wallet) && usableWallet(a) && round6(a.reward + a.paid) >= amt) {
+        const movePaid = Math.min(Math.max(0, a.paid), amt), moveReward = round6(amt - movePaid);
+        const wallet = normalizeWallet({paid: state.wallet.paid + movePaid, reward: state.wallet.reward + moveReward});
+        const balance = round6(wallet.paid + wallet.reward);
+        const nextNorm = normalizeWallet({paid: a.paid - movePaid, reward: a.reward - moveReward});
+        const next = {...a, ...nextNorm, transfers: [], lowRemindEnabled: true, migratedLowRemindV1: true};
         const ledger = Array.isArray(state.ledger) ? state.ledger.filter(r => r.orderId !== orderId) : state.ledger;
         commitAccount({wallet, balance, aiCloudAccount: next, ledger}, false);
         return;
@@ -235,10 +253,15 @@
   }
   function snapshot() {
     const a=account();
-    return {general:state.balance,ai:a.reward+a.paid,lowRemindEnabled:a.lowRemindEnabled!==false,
-      transfers:a.transfers.map(x=>({...x}))};
+    return {general:round6(state.balance),ai:round6(a.reward+a.paid),lowRemindEnabled:a.lowRemindEnabled!==false,
+      autoMinReserve:AUTO_MIN_GENERAL_RESERVE,autoStep:AUTO_TRANSFER_STEP,
+      transfers:(a.transfers||[]).map(x=>({...x}))};
   }
   function sync() {
+    if(!isAdmin()&&!isAutoReplenishing){
+      isAutoReplenishing=true;
+      try{autoReplenish();}finally{isAutoReplenishing=false;}
+    }
     const mode=currentView();
     if(activeDialog&&activeDialog.frame.id!==mounts[mode])closeAiDialog(undefined,false);
     for(const [view,id] of Object.entries(mounts)){
@@ -269,27 +292,33 @@
     return true;
   }
   function usableWallet(wallet){
-    return wallet&&[wallet.paid,wallet.reward,wallet.paid+wallet.reward].every(n=>Number.isSafeInteger(n)&&n>=0);
+    return Boolean(wallet&&[wallet.paid,wallet.reward,wallet.paid+wallet.reward].every(n=>Number.isFinite(n)));
   }
   function transferYunbei(direction,amount,settings={},customNote=''){
     if(!['in','out'].includes(direction)||!Number.isSafeInteger(amount)||amount<=0)return blocked('请输入大于 0 的整数云贝。');
     const a=account(), isIn=direction==='in', source=isIn?state.wallet:a;
-    if(!usableWallet(state.wallet)||!usableWallet(a)||state.wallet.paid+state.wallet.reward!==state.balance)
+    if(!usableWallet(state.wallet)||!usableWallet(a)||round6(state.wallet.paid+state.wallet.reward)!==round6(state.balance))
       return blocked('账户余额异常，请刷新后重试。');
-    const available=source.paid+source.reward;
-    if(amount>available)return blocked(isIn?'通用账户云贝不足，请先充值。':'AI 账户可划出云贝不足。');
-    const reward=Math.min(source.reward,amount),paid=amount-reward,sign=isIn?1:-1;
-    const wallet={...state.wallet,reward:state.wallet.reward-sign*reward,paid:state.wallet.paid-sign*paid};
-    const next={...a,...settings,reward:a.reward+sign*reward,paid:a.paid+sign*paid};
-    const balance=wallet.reward+wallet.paid,ai=next.reward+next.paid;
-    if(![balance,ai].every(n=>Number.isSafeInteger(n)&&n>=0))return blocked('划拨金额超出可用范围。');
+    const available=round6(source.paid+source.reward);
+    if(available<=0||amount>available)return blocked(isIn?'通用账户云贝不足，请先充值。':'AI 账户可划出云贝不足。');
+    const availReward=Math.max(0,source.reward);
+    const reward=Math.min(availReward,amount),paid=round6(amount-reward),sign=isIn?1:-1;
+    const walletNorm=normalizeWallet({reward:state.wallet.reward-sign*reward,paid:state.wallet.paid-sign*paid});
+    const wallet={...state.wallet,...walletNorm};
+    const nextNorm=normalizeWallet({reward:a.reward+sign*reward,paid:a.paid+sign*paid});
+    const balance=round6(wallet.reward+wallet.paid),ai=round6(nextNorm.reward+nextNorm.paid);
+    if((isIn?balance:ai)<0)return blocked('划拨金额超出可用范围。');
+    const holdPatch=isIn
+      ? {manualOutHoldAi:null,manualOutHoldGen:null}
+      : (ai<LOW_AI_THRESHOLD?{manualOutHoldAi:ai,manualOutHoldGen:balance}:{manualOutHoldAi:null,manualOutHoldGen:null});
+    const next={...a,...holdPatch,...settings,...nextNorm};
     const created=nowIso(), id=uid('AI');
     const directionText=customNote||(isIn?'通用账户 → AI 专用账户':'AI 专用账户 → 通用账户');
     const entry={id,user:'U1001',time:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(created)).replace(',',''),
-      type:isIn?'云贝划入':'云贝划出',amount:sign*amount,before:a.reward+a.paid,after:ai,generalBefore:state.balance,generalAfter:balance,note:directionText};
-    next.transfers=[entry,...a.transfers];
-    const ledger=[{id:uid('L'),label:customNote?(isIn?'自动补充 AI 专用账户':'云贝从 AI 专用账户划回'):(isIn?'云贝划入 AI 专用账户':'云贝从 AI 专用账户划回'),delta:-sign*amount,balance,created,orderId:id,source:'ai-transfer',category:'AI 账户划拨'},...state.ledger];
-    if(!commitAccount({wallet,balance,aiCloudAccount:next,ledger},true))
+      type:isIn?'云贝划入':'云贝划出',amount:sign*amount,before:round6(a.reward+a.paid),after:ai,generalBefore:round6(state.balance),generalAfter:balance,note:directionText};
+    next.transfers=[entry,...(a.transfers||[])];
+    const ledger=[{id:uid('L'),label:customNote?(isIn?'自动划入 AI 专用账户':'云贝从 AI 专用账户划回'):(isIn?'云贝划入 AI 专用账户':'云贝从 AI 专用账户划回'),delta:-sign*amount,balance,created,orderId:id,source:'ai-transfer',category:'AI 账户划拨'},...state.ledger];
+    if(!commitAccount({wallet,balance,aiCloudAccount:next,ledger},!isAutoReplenishing))
       return blocked('浏览器未能保存，这笔划拨没有生效。');
     return {ok:true,moved:amount,entry:{...entry}};
   }
@@ -299,27 +328,73 @@
   }
   function autoReplenish() {
     if(isAdmin())return {ok:true,moved:0};
+    let totalMoved=0, guard=0;
+    while(guard++<200){
+      const a=account();
+      if(a.lowRemindEnabled===false)break;
+      if(!usableWallet(state.wallet)||!usableWallet(a)||round6(state.wallet.paid+state.wallet.reward)!==round6(state.balance))return {ok:false,moved:totalMoved};
+      const aiBal=round6(a.reward+a.paid), genBal=round6(state.balance);
+      if(a.manualOutHoldAi!==null&&a.manualOutHoldAi!==undefined&&aiBal===round6(a.manualOutHoldAi)&&genBal===round6(a.manualOutHoldGen))break;
+      // Only auto-transfer 50 Yunbei if AI < 50 AND general retains at least 10 Yunbei after transferring 50
+      if(aiBal>=LOW_AI_THRESHOLD||round6(genBal-AUTO_TRANSFER_STEP)<AUTO_MIN_GENERAL_RESERVE)break;
+      const prevFlag=isAutoReplenishing;
+      isAutoReplenishing=true;
+      let res;
+      try{
+        res=transferYunbei('in',AUTO_TRANSFER_STEP,{lowRemindEnabled:true,migratedLowRemindV1:true,manualOutHoldAi:null,manualOutHoldGen:null},'自动划入（AI 专用账户低于 50 云贝）');
+      }finally{
+        isAutoReplenishing=prevFlag;
+      }
+      if(!res?.ok||!res.moved)break;
+      totalMoved+=res.moved;
+    }
+    return {ok:true,moved:totalMoved};
+  }
+  function deductAiUsage(charge,modelName='通用 Pro'){
+    const cost=round6(Number(charge));
+    if(!Number.isFinite(cost)||cost<=0)return blocked('扣费云贝须大于 0。');
     const a=account();
-    if(a.lowRemindEnabled===false)return {ok:true,moved:0};
-    if(!usableWallet(state.wallet)||!usableWallet(a)||state.wallet.paid+state.wallet.reward!==state.balance)return {ok:false,moved:0};
-    const aiBal=a.reward+a.paid;
-    if(aiBal>=LOW_AI_THRESHOLD||state.balance<=0)return {ok:true,moved:0};
-    const needed=Math.ceil(LOW_AI_THRESHOLD-aiBal);
-    const moveAmt=Math.min(state.balance,needed);
-    if(moveAmt<=0)return {ok:true,moved:0};
-    return transferYunbei('in',moveAmt,{lowRemindEnabled:true,migratedLowRemindV1:true},'自动补充（AI 专用账户低于 50 云贝）');
+    const before=round6(a.reward+a.paid), after=round6(before-cost);
+    const nextNorm=normalizeWallet({paid:a.paid-cost,reward:a.reward});
+    const created=nowIso(), id=uid('AIUSE');
+    const entry={id,user:'U1001',time:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(created)).replace(',',''),
+      type:'AI 调用扣费',amount:-cost,before,after,note:modelName};
+    const next={...a,...nextNorm,manualOutHoldAi:null,manualOutHoldGen:null,transfers:[entry,...(a.transfers||[])]};
+    if(!commitAccount({aiCloudAccount:next},false))return blocked('扣费未能保存。');
+    const auto=autoReplenish();
+    resetDismissedNotifications();
+    try{renderAll();}catch{}
+    return {ok:true,after:snapshot().ai,autoMoved:auto.moved};
+  }
+  function deductGeneralUsage(charge,label='云贝超额消费'){
+    const cost=round6(Number(charge));
+    if(!Number.isFinite(cost)||cost<=0)return blocked('扣费云贝须大于 0。');
+    const nextNorm=normalizeWallet({paid:state.wallet.paid-cost,reward:state.wallet.reward});
+    const wallet={...state.wallet,...nextNorm};
+    const balance=round6(wallet.paid+wallet.reward);
+    const created=nowIso();
+    const ledger=[{id:uid('L'),label,delta:-cost,balance,created,orderId:uid('ORD'),source:'exchange',category:'平台应用消费'},...state.ledger];
+    if(!commitAccount({wallet,balance,spent:round6((state.spent||0)+cost),ledger},false))return blocked('扣费未能保存。');
+    resetDismissedNotifications();
+    try{renderAll();}catch{}
+    return {ok:true,balance};
   }
   function setLowRemind(checked) {
-    if(isAdmin()||typeof checked!=='boolean')return false;
+    if(isAdmin()||typeof checked!=='boolean')return {ok:false,moved:0};
     const a=account();
-    const ok=commitAccount({aiCloudAccount:{...a,lowRemindEnabled:checked,migratedLowRemindV1:true}});
+    const ok=commitAccount({aiCloudAccount:{...a,lowRemindEnabled:checked,manualOutHoldAi:checked?null:a.manualOutHoldAi,manualOutHoldGen:checked?null:a.manualOutHoldGen,migratedLowRemindV1:true}},false);
+    let moved=0;
     if(ok){
+      if(checked){
+        const res=autoReplenish();
+        moved=res?.moved||0;
+      }
       resetDismissedNotifications();
-      syncNotifications();
+      try{renderAll();}catch{syncNotifications();}
     }
-    return ok;
+    return {ok,moved};
   }
-  function ensureAnalysisAllocation(){return true;}
+  function ensureAnalysisAllocation(){return autoReplenish().ok;}
   function recharge(){if(!isAdmin()){returnFromRecharge=true;setTab('recharge');}}
   function resize(frame,height){
     if(!Object.values(mounts).includes(frame?.id)||document.getElementById(frame.id)!==frame||!Number.isFinite(height))return;
@@ -327,7 +402,8 @@
   }
   function scrollFrame(frame){if(Object.values(mounts).includes(frame?.id))frame.scrollIntoView({block:'start'});}
   migrateLegacyAutoSweep();
-  window.YunbeiAiAccountHost=Object.freeze({snapshot,transfer,autoReplenish,setLowRemind,setAnalysis:setLowRemind,ensureAnalysisAllocation,recharge,resize,scrollFrame,openAiDialog,closeAiDialog,syncNotifications,resetDismissedNotifications,consumePendingTransfer});
+  if(!isAdmin())autoReplenish();
+  window.YunbeiAiAccountHost=Object.freeze({snapshot,transfer,autoReplenish,deductAiUsage,deductGeneralUsage,setLowRemind,setAnalysis:checked=>setLowRemind(checked).ok,ensureAnalysisAllocation,recharge,resize,scrollFrame,openAiDialog,closeAiDialog,syncNotifications,resetDismissedNotifications,consumePendingTransfer});
   const originalRender=renderAll;
   renderAll=function(...args){const value=originalRender(...args);sync();return value;};
   const originalTab=setTab;

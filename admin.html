@@ -2307,7 +2307,9 @@ body.is-admin #yunbei-sidebar .module-nav-divider { display: none; }
 <style id="yunbei-ai-account">
 .yb-ai-frame{display:block;width:100%;height:360px;border:0;background:transparent;scroll-margin-top:76px}
 .yb-ai-return{margin:0 0 14px}
-body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not([hidden])) .page-head #page-balance,body:has(#panel-token:not([hidden])) .page-head #page-description{display:none}
+body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not([hidden])) .page-head #page-balance,.page-head #page-description{display:none!important}
+.page-head h1{margin-bottom:0!important}
+.is-negative-balance{color:#d63c3c!important}
 #admin-token{margin:16px 0 0}
 </style>
 <style id="yunbei-operations-range">
@@ -2554,7 +2556,7 @@ body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not(
   </aside>
   <main class="main">
     <div class="content">
-      <div class="page-head"><div><h1 id="page-title" tabindex="-1">云贝总览</h1><p id="page-description">管理你的云贝，开启更多绘图与分析可能。</p></div><div class="page-heading-controls"><div class="role-switcher" role="group" aria-label="项目角色"><span class="role-switcher-label">项目角色</span><div class="role-switcher-options"><button type="button" data-set-role="admin" aria-pressed="false">管理员</button><button type="button" class="active" data-set-role="user" aria-pressed="true">用户</button></div></div><div class="page-head-actions"><button class="page-balance" data-tab="ledger" id="page-balance"><svg class="icon"><use href="#i-coin-nav-orange"></use></svg><span>可用云贝</span><strong class="num" id="page-balance-value">3,000</strong></button><button class="subtle-btn" data-action="rules"><svg class="icon"><use href="#i-help"></use></svg>使用规则</button></div></div></div>
+      <div class="page-head"><div><h1 id="page-title" tabindex="-1">云贝充值</h1><p id="page-description" hidden></p></div><div class="page-heading-controls"><div class="role-switcher" role="group" aria-label="项目角色"><span class="role-switcher-label">项目角色</span><div class="role-switcher-options"><button type="button" data-set-role="admin" aria-pressed="false">管理员</button><button type="button" class="active" data-set-role="user" aria-pressed="true">用户</button></div></div><div class="page-head-actions"><button class="page-balance" data-tab="ledger" id="page-balance"><svg class="icon"><use href="#i-coin-nav-orange"></use></svg><span>可用云贝</span><strong class="num" id="page-balance-value">3,000</strong></button><button class="subtle-btn" data-action="rules"><svg class="icon"><use href="#i-help"></use></svg>使用规则</button></div></div></div>
 <section id="yb-ai-return" class="yb-ai-return" aria-label="返回 AI 额度兑换" hidden>
 <button class="btn" type="button" id="yb-ai-return-link">返回 AI 额度兑换</button>
 </section>
@@ -2656,7 +2658,7 @@ body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not(
 </section>
       <section class="page-panel" id="panel-operations" role="region" aria-labelledby="page-title" hidden>
         <div class="operations-toolbar operations-range-toolbar">
-          <div><span class="admin-role-pill">管理员</span><span class="operations-demo-label">演示数据</span><p>人数按用户去重统计，订单笔数单独展示。</p></div>
+          <div><span class="admin-role-pill">管理员</span><span class="operations-demo-label">演示数据</span></div>
           <section class="operations-range-controls" aria-label="统计范围">
             <label for="operations-period">统计范围<select id="operations-period"><option value="7">最近 7 天</option><option value="30" selected>最近 30 天</option><option value="90">最近 90 天</option><option value="all">全部时间</option><option value="custom">自定义日期</option></select></label>
             <form id="operations-custom-range" class="operations-custom-range" novalidate hidden>
@@ -2677,7 +2679,7 @@ body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not(
         <div class="surface operations-records"><div class="operations-list-toolbar"><div class="operations-toolbar-group"><div class="operations-tabs" role="tablist" aria-label="运营记录类型"><button type="button" role="tab" aria-selected="true" class="active" data-operations-view="recharge">充值记录<span id="operations-recharge-tab-count">0</span></button><button type="button" role="tab" aria-selected="false" data-operations-view="exchange">兑换记录<span id="operations-exchange-tab-count">0</span></button></div><div class="operations-status-tabs" id="operations-status-tabs" role="tablist" aria-label="运营记录状态"></div></div><label class="search"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="operations-search" aria-label="搜索运营记录" placeholder="搜索用户、订单或商品"></label></div><div class="operations-table-wrap"><table class="operations-table" aria-label="运营记录"><thead id="operations-table-head"></thead><tbody id="operations-table-body"></tbody></table></div><div class="invoice-pagination"><span id="operations-total" role="status"></span><nav id="operations-pagination" aria-label="运营记录分页"></nav></div></div>
       </section>
       <section class="page-panel" id="panel-admin" role="region" aria-labelledby="page-title" hidden>
-        <div class="admin-hero"><div><h2>管理配置</h2><p>仅管理员可见。新增商品默认不上架，新增充值档位默认不启用，手动开启后对用户展示。</p></div><span class="admin-role-pill">管理员</span></div>
+        <div class="admin-hero"><div><h2>管理配置</h2></div><span class="admin-role-pill">管理员</span></div>
         <nav class="admin-tabs" aria-label="管理配置页面"><button type="button" class="active" data-admin-view="recharge">充值配置</button><button type="button" data-admin-view="shop">商城配置</button></nav>
 <section id="admin-token" class="growth-section" aria-label="用户 AI 明细" hidden>
 <iframe id="yb-ai-admin-frame" class="yb-ai-frame" title="用户 AI 明细"></iframe>
@@ -4007,7 +4009,7 @@ const $=(s,root=document)=>root.querySelector(s);
 const $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const icon=name=>`<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>Number(n).toLocaleString('en-US');
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:6});
 const money=cents=>`¥${(cents/100).toFixed(2)}`;
 const STORE='gene-cloud-weekly-supply-prototype-v3';
 const CHECKIN_REWARDS=[1,1,1,1,1];
@@ -4157,7 +4159,13 @@ prepareState();
 function checkinWeek(){const start=weekStart(),end=shiftedDay(start,6),rewards=checkinRewards(),days=[...new Map(state.checkins.filter(c=>c.day>=start&&c.day<=end).sort((a,b)=>a.day.localeCompare(b.day)).map(c=>[c.day,c])).values()].slice(0,5),count=Math.min(5,days.length),earned=rewards.slice(0,count).reduce((s,c)=>s+c,0);return {start,end,days,count,earned,nextReward:rewards[count]||0,total:rewards.reduce((s,c)=>s+c,0),checkedIn:state.lastCheckin===today()||days.some(c=>c.day===today())};}
 function addCredit(points,source,label,orderId='—',created=nowIso()){
  if(points<=0)return;
- state.wallet[source==='recharge'?'paid':'reward']+=points;state.balance+=points;state.earned+=points;
+ const r6=v=>Math.round((Number(v)+Number.EPSILON)*1000000)/1000000;
+ state.wallet[source==='recharge'?'paid':'reward']=r6(state.wallet[source==='recharge'?'paid':'reward']+points);
+ const tot=r6(state.wallet.paid+state.wallet.reward);
+ if(tot<0){state.wallet.paid=tot;state.wallet.reward=0;}
+ else{if(state.wallet.reward<0){state.wallet.paid=r6(state.wallet.paid+state.wallet.reward);state.wallet.reward=0;}if(state.wallet.paid<0){state.wallet.reward=r6(state.wallet.reward+state.wallet.paid);state.wallet.paid=0;}}
+ state.balance=tot;state.earned=r6(state.earned+points);
+ if(state.aiCloudAccount){state.aiCloudAccount.manualOutHoldAi=null;state.aiCloudAccount.manualOutHoldGen=null;}
  state.ledger.unshift({id:uid('L'),label,delta:points,balance:state.balance,created,orderId,source});
 }
 function spendPoints(points){
@@ -4270,7 +4278,7 @@ function updateInvoiceSelection(){
     }
 
 function renderOverview(){
-      $('#balance').textContent=fmt(state.balance);$('#page-balance-value').textContent=fmt(state.balance);$('#earned').textContent=fmt(state.earned);$('#spent').textContent=fmt(state.spent);const orderCount=$('#order-count');if(orderCount)orderCount.textContent=exchangeOrders().length;
+      $('#balance').textContent=fmt(state.balance);$('#page-balance-value').textContent=fmt(state.balance);['balance','page-balance-value','ledger-balance'].forEach(id=>document.getElementById(id)?.classList.toggle('is-negative-balance',Number(state.balance)<0));$('#earned').textContent=fmt(state.earned);$('#spent').textContent=fmt(state.spent);const orderCount=$('#order-count');if(orderCount)orderCount.textContent=exchangeOrders().length;
       $('#wallet-paid').textContent=fmt(state.wallet.paid);$('#wallet-reward').textContent=fmt(state.wallet.reward);const week=checkinWeek(),checkedIn=week.checkedIn;$('#wallet-checkin').disabled=false;$('#wallet-checkin').classList.toggle('is-signed',checkedIn);$('#wallet-checkin-label').textContent=checkedIn?'已签到 · 查看进度':'签到领云贝';$('#wallet-checkin-bonus').hidden=checkedIn;$('#wallet-checkin-bonus').textContent='+'+week.nextReward;$('#wallet-checkin').setAttribute('aria-label',checkedIn?'今日已签到，查看本周累计':'每日签到领取 '+week.nextReward+' 云贝');$('#wallet-checkin use').setAttribute('href',checkedIn?'#i-check-circle':'#i-gift');$('#wallet-checkin-hint').textContent='本周 '+week.count+'/5 天 · 已获 '+week.earned+' 云贝';
       $('#ledger-balance').textContent=fmt(state.balance);$('#ledger-earned').textContent=fmt(state.earned);$('#ledger-spent').textContent=fmt(state.spent);
     }
@@ -5115,7 +5123,7 @@ function exportLedgerCsv(){
 }
 function renderLedger(){
  const rows=ledgerItems(),pages=Math.max(1,Math.ceil(rows.length/10));ledgerPage=Math.max(1,Math.min(ledgerPage,pages));$('#ledger-total').textContent=pageCaption(rows.length,ledgerPage);
- $('#ledger-rows').innerHTML=rows.slice((ledgerPage-1)*10,ledgerPage*10).map(r=>`<tr><td class="record-title has-ledger-icon" data-label="变动说明"><div class="ledger-entry"><div class="ledger-coin" aria-hidden="true"><svg class="ledger-coin-icon" aria-hidden="true"><use href="#i-coin"></use></svg></div><div class="order-name">${esc(r.label)}</div></div></td><td data-label="云贝来源"><span class="source-pill">${sourceLabel(r.source)}</span></td><td class="ledger-date" data-label="发生时间"><time datetime="${esc(r.created)}">${displayDate(r.created,true)}</time></td><td data-label="云贝变动" class="num ${r.delta>0?'positive ledger-income':'negative ledger-expense'}">${r.delta>0?'+':''}${fmt(r.delta)}</td><td data-label="变动后余额" class="num">${fmt(r.balance)}</td><td data-label="关联单号"><button type="button" class="table-action ledger-detail-link" data-ledger-detail="${r.id}" aria-label="${r.orderId==='—'?'查看明细：'+esc(r.label):'查看关联单号：'+esc(r.orderId)}"><span>${r.orderId==='—'?'查看详情':esc(r.orderId)}</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button></td></tr>`).join('')||'<tr class="ledger-empty"><td colspan="6"><strong>暂无符合条件的明细</strong><span>试试切换收支类型或云贝来源</span></td></tr>';
+ $('#ledger-rows').innerHTML=rows.slice((ledgerPage-1)*10,ledgerPage*10).map(r=>`<tr><td class="record-title" data-label="变动说明"><div class="order-name">${esc(r.label)}</div></td><td data-label="云贝来源"><span class="source-pill">${sourceLabel(r.source)}</span></td><td class="ledger-date" data-label="发生时间"><time datetime="${esc(r.created)}">${displayDate(r.created,true)}</time></td><td data-label="云贝变动" class="num ${r.delta>0?'positive ledger-income':'negative ledger-expense'}">${r.delta>0?'+':''}${fmt(r.delta)}</td><td data-label="变动后余额" class="num">${fmt(r.balance)}</td><td data-label="关联单号"><button type="button" class="table-action ledger-detail-link" data-ledger-detail="${r.id}" aria-label="${r.orderId==='—'?'查看明细：'+esc(r.label):'查看关联单号：'+esc(r.orderId)}"><span>${r.orderId==='—'?'查看详情':esc(r.orderId)}</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button></td></tr>`).join('')||'<tr class="ledger-empty"><td colspan="6"><strong>暂无符合条件的明细</strong><span>试试切换收支类型或云贝来源</span></td></tr>';
  $('#ledger-pagination').innerHTML=pager(pages,ledgerPage,'ledger-page');
 }
 function ledgerDetails(id){const r=state.ledger.find(row=>row.id===id);if(!r)return;openModal('云贝变动详情',`<div class="exchange-preview">${icon(r.delta<0?'chart':'coin')}<div><h3>${esc(r.label)}</h3><p>${sourceLabel(r.source)}</p></div></div><div class="detail-line"><span>云贝变动</span><strong class="num ${r.delta>0?'positive':'negative'}">${r.delta>0?'+':''}${fmt(r.delta)} 云贝</strong></div><div class="detail-line"><span>发生时间</span><strong>${displayDate(r.created,true)}</strong></div><div class="detail-line"><span>变动后余额</span><strong>${fmt(r.balance)} 云贝</strong></div><div class="detail-line"><span>关联单号</span><strong style="font-size:11px">${esc(r.orderId)}</strong></div>${r.category?`<div class="detail-line"><span>使用去向</span><strong>${esc(r.category)}</strong></div>`:''}<div class="modal-actions"><button class="btn primary" data-action="close">了解了</button></div>`);}
@@ -5188,17 +5196,17 @@ function showRules(){openModal('云贝使用规则',`<div class="rule"><h3>如�
 function invoiceRules(){openModal('充值开票说明',`<div class="rule"><h3>哪些订单可以开票？</h3><p>仅限已支付的充值订单；可单笔申请或合并开票。权益兑换、签到奖励、邀请奖励和充值赠送均不可开票。</p></div><div class="rule"><h3>发票金额怎么算？</h3><p>发票金额等于订单实付金额。例如充值 ¥100，享八折实付 ¥80，即可申请 ¥80 发票；到账 1,000 云贝及 50 赠送云贝不改变开票金额。</p></div><div class="rule"><h3>如何查询和下载？</h3><p>待开票订单填写抬头和邮箱后提交；开票中不可重复提交，已开票可下载 PDF。</p></div><div class="modal-actions"><button class="btn primary" data-action="close">了解了</button></div>`);}
 function renderAll(){refreshShopCategories();renderOverview();renderProducts();renderOrders();renderLedger();renderInvoices();renderRecharge();renderInvites();renderDashboard();renderAdmin();renderRole();renderOperations();}
 const pageInfo={
- recharge:['云贝充值','充值、签到和邀请好友，都在这个模块完成。'],
- profile:['个人中心','查看个人资料和微信绑定状态。'],
- ledger:['云贝明细','查询每一笔收入与支出，清楚掌握账户变动。'],
- dashboard:['云贝看板','按时间查看消耗、充值与奖励，了解绘图与分析投入。'],
- shop:['兑换商城','用云贝兑换科研绘图、SKILL 包与平台高级功能。'],
+ recharge:['云贝充值',''],
+ profile:['个人中心',''],
+ ledger:['云贝明细',''],
+ dashboard:['云贝看板',''],
+ shop:['兑换商城',''],
  'token':['AI 额度兑换',''],
- orders:['我的兑换','查询商品、权益与活动的兑换记录。'],
- 'recharge-orders':['充值订单','查询充值订单，按实付金额单笔或合并开票。'],invite:['邀请好友','分享邀请链接，好友注册成功后双方获得云贝。'],
- invoices:['发票管理','管理充值订单发票，按实付金额申请与下载。'],
- admin:['云贝配置','管理充值档位、商城商品、签到、首充与邀请奖励。'],
- operations:['运营统计','查看平台用户的充值与兑换情况，掌握人数、订单与金额。']
+ orders:['我的兑换',''],
+ 'recharge-orders':['充值订单',''],invite:['云贝任务',''],
+ invoices:['发票管理',''],
+ admin:['云贝配置',''],
+ operations:['运营统计','']
 };
 const HIDDEN_PAGES=['dashboard','orders'];
 const NAV_GROUPS={earn:['recharge','recharge-orders','ledger','invite','dashboard'],spend:['shop','token','invoices','orders']};
@@ -5212,13 +5220,13 @@ function syncSidebarNavigation(tab){
  $$('.sidebar [data-tab], .mobile-module-nav [data-tab]').forEach(el=>{const navView=tab==='admin'?(adminView==='invoices'?'invoices':DEFAULT_ADMIN_VIEW):null;const match=el.dataset.tab===(tab==='invoices'?'recharge-orders':tab)&&!(tab==='admin'&&el.dataset.adminView&&el.dataset.adminView!==navView);el.classList.toggle('active',match);if(match)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
 }
 function renderPageHeading(tab){
- const [title,description]=tab==='admin'&&adminView==='invoices'
-  ? ['发票管理','查看用户提交的单笔与合并开票申请，跟踪开票进度。']
+ const [title]=tab==='admin'&&adminView==='invoices'
+  ? ['发票管理','']
   : tab==='admin'&&adminView==='token'
-    ? ['用户 AI 明细','查看各用户的 AI 消费和云贝划拨状态。']
+    ? ['用户 AI 明细','']
     : pageInfo[tab];
  $('#page-title').textContent=title;
- $('#page-description').textContent=description;
+ const descEl=$('#page-description');if(descEl){descEl.textContent='';descEl.hidden=true;}
  document.title=title+' · 派森诺基因云';
 }
 function setTab(tab,updateHash=true){
@@ -5442,7 +5450,7 @@ function taskCard(id,title,desc,reward,status,doneOverride){
  const rewardText=id==='invite'?esc(String(reward)):'+'+reward;
  const savedIcon=ybTaskCfg().tasks[id]?.icon||'';
  const iconMarkup=savedIcon?`<img class="task-icon-img" src="${esc(savedIcon)}" alt="">`:`<svg class="icon"><use href="#i-${taskIcon(id)}"></use></svg>`;
- return `<article class="yunbei-task-card task-${id} ${done?'done':''}"><div class="yunbei-task-main"><span class="yunbei-task-icon ${id==='wechat'?'wechat':''}" aria-hidden="true">${iconMarkup}</span><div class="yunbei-task-content"><span class="yunbei-task-kind">${(ybTaskCfg().tasks[id]||{}).custom?'自定义任务':(id==='invite'||id==='checkin'?'每日任务':'成长任务')}</span><h4>${esc(title)}</h4><p>${esc(desc)}</p><small>${esc(status)}</small></div></div><div class="yunbei-task-side"><b>${rewardText}</b><span>云贝</span><button class="btn ${unbind?'':'primary'}" type="button" data-supply-task="${unbind?'wechat-unbind':id}" ${done&&!unbind?'disabled':''}>${label}</button></div></article>`;
+ return `<article class="yunbei-task-card task-${id} ${done?'done':''}"><div class="yunbei-task-main"><span class="yunbei-task-icon ${id==='wechat'?'wechat':''}" aria-hidden="true">${iconMarkup}</span><div class="yunbei-task-content"><span class="yunbei-task-kind">${(ybTaskCfg().tasks[id]||{}).custom?'自定义任务':(id==='invite'||id==='checkin'?'每日任务':'成长任务')}</span><h4>${esc(title)}</h4><p>${esc(desc)}</p>${status?`<small>${esc(status)}</small>`:''}</div></div><div class="yunbei-task-side"><b>${rewardText}</b><span>云贝</span><button class="btn ${unbind?'':'primary'}" type="button" data-supply-task="${unbind?'wechat-unbind':id}" ${done&&!unbind?'disabled':''}>${label}</button></div></article>`;
 }
 function renderTaskCenter(){
  const box=$('#panel-invite');if(!box)return;ensureTaskData();const c=ybTaskCfg(),limit=inviteDailyLimit(),count=inviteDailyCount(),records=inviteAllRecords(),link=inviteShareUrl();
@@ -5452,10 +5460,10 @@ function renderTaskCenter(){
   const t=c.tasks[id];
   if(id==='invite')cards.push(taskCard('invite',t.name,t.desc,`${t.inviter}/${t.friend}`,`今日 ${limit===0?'不限':count+'/'+limit} 位 · 已成功 ${records.length} 位`));
   else if(id==='checkin')cards.push(taskCard('checkin',t.name,t.desc,rule().rewards[Math.min(checks().length,4)]||0,state.taskData.checkinDate===day()||done()?`今日已签到 · ${displayDate(nowIso(),true)}`:'今日未签到',state.taskData.checkinDate===day()||done()));
-  else if(id==='profile')cards.push(taskCard('profile',t.name,t.desc,t.reward,taskCompleted('profile')?'资料已完善':'一次性奖励'));
-  else if(id==='wechat')cards.push(taskCard('wechat',t.name,t.desc,t.reward,taskCompleted('wechat')?'微信已绑定':'一次性奖励'));
-  else if(id==='avatar')cards.push(taskCard('avatar',t.name,t.desc,t.reward,taskCompleted('avatar')?'头像已上传':'一次性奖励'));
-  else cards.push(taskCard(id,t.name,t.desc,t.reward||0,taskCompleted(id)?'已完成':'一次性奖励'));
+  else if(id==='profile')cards.push(taskCard('profile',t.name,t.desc,t.reward,taskCompleted('profile')?'资料已完善':''));
+  else if(id==='wechat')cards.push(taskCard('wechat',t.name,t.desc,t.reward,taskCompleted('wechat')?'微信已绑定':''));
+  else if(id==='avatar')cards.push(taskCard('avatar',t.name,t.desc,t.reward,taskCompleted('avatar')?'头像已上传':''));
+  else cards.push(taskCard(id,t.name,t.desc,t.reward||0,taskCompleted(id)?'已完成':''));
  });
  const rows=records.slice(0,10).map(r=>`<tr><td class="record-title"><div class="invite-person"><div><strong>${esc(r.name)}</strong>${r.demo?'<span class="table-demo">历史示例</span>':''}</div></div></td><td data-label="邀请码"><b>${esc(state.inviteCode)}</b></td><td data-label="我的奖励">+${r.reward||c.tasks.invite?.inviter||10} 云贝</td><td data-label="好友奖励">+${r.friendReward||c.tasks.invite?.friend||10} 云贝</td><td data-label="状态"><span class="tag success">${r.status==='rewarded'?'邀请成功':'已完成'}</span></td></tr>`).join('');
  box.innerHTML=`<div class="yunbei-task-grid">${cards.join('')}</div>`;
@@ -5482,7 +5490,7 @@ document.addEventListener('submit',e=>{
  if(e.target.id==='task-avatar-form'){e.preventDefault();if(e.target.reportValidity()){closeModal();completeTask('avatar',ybTaskCfg().avatar.reward,'个人头像已上传');}return;}
 });
 renderInvites=function(){renderTaskCenter();};renderTaskCenter();
-pageInfo.invite[0]='云贝任务';pageInfo.invite[1]='完成每日任务和成长任务，持续获得云贝。';
+pageInfo.invite[0]='云贝任务';pageInfo.invite[1]='';
 
 
 let rechargeOrderFilter='all',rechargeOrderPage=1,rechargeOrderKeyword='';
@@ -5732,7 +5740,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
 
 
 
-<script src="ai-account-host.js?v=20261212p"></script>
+<script src="ai-account-host.js?v=20261214a"></script>
 <script>state.role="admin";adminView=DEFAULT_ADMIN_VIEW;setTab(location.hash.slice(1)||"admin",false);renderAll();</script>
 </body>
 </html>
