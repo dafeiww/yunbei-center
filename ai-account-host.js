@@ -1,6 +1,6 @@
 /* The AI account exchanges Yunbei with the platform general wallet, supporting auto-replenish and overdrafts. */
 (() => {
-  const ASSET_VERSION = '20261214f';
+  const ASSET_VERSION = '20261214g';
   const LOW_AI_THRESHOLD = 50;
   const AUTO_TRANSFER_STEP = 50;
   const AUTO_MIN_GENERAL_RESERVE = 10;

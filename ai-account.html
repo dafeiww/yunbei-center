@@ -1584,9 +1584,7 @@ function openTransfer(direction='in'){
   '<div class="transfer-accounts">'+wallet(source)+'<div class="transfer-arrow">'+icon('arrow')+'</div>'+wallet(target)+'</div>'+
   '<label class="form-label" for="amount">'+action+'数量</label><div class="amount-field"><input id="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="0" aria-describedby="transferError"><span>云贝</span></div>'+
   '<div class="presets">'+presets.map(([n,label])=>'<button type="button" data-dialog-action="amount" data-amount="'+n+'">'+label+'</button>').join('')+'</div>'+
-  '<div class="transfer-feedback" id="transferFeedback" hidden><span id="transferError" aria-live="polite"></span><button id="rechargeHint" type="button" data-dialog-action="recharge" hidden>去充值</button></div>'+
-  '<div class="after-transfer" id="transferAfter" hidden><span>'+action+'后通用账户余额</span><b id="generalAfter"></b><span>'+action+'后 AI 专用账户余额</span><b id="aiAfter"></b></div>'+
-  '<div class="transfer-low-preview" id="transferLowPreview" hidden></div>',
+  '<div class="transfer-feedback" id="transferFeedback" hidden><span id="transferError" aria-live="polite"></span><button id="rechargeHint" type="button" data-dialog-action="recharge" hidden>去充值</button></div>',
   dialogButton('取消','close')+'<button class="btn primary" id="transferConfirm" type="button" data-dialog-action="submit" disabled>确认'+action+'</button>',openerId,isIn?'is-in':'is-out');
 }
 function openGeneralRecharge(){
@@ -1608,23 +1606,9 @@ function showTransferFeedback(error,recharge=false){
  modalElement('amount').setAttribute?.('aria-invalid',String(!!error));
 }
 function updateTransfer(){
- const r=transferValidation(),isIn=transferDirection==='in',delta=isIn?r.v:-r.v;
+ const r=transferValidation();
  showTransferFeedback(r.error,r.recharge);
  modalElement('transferConfirm').disabled=!r.valid;
- modalElement('transferAfter').hidden=!r.valid;
- const lowPreview=modalElement('transferLowPreview');
- if(r.valid){
-  const nextGen=rounded(current.general-delta),nextAi=rounded(current.ai+delta);
-  modalElement('generalAfter').textContent=money(nextGen)+' 云贝';
-  modalElement('aiAfter').textContent=money(nextAi)+' 云贝';
-  if(lowPreview){
-   const warnLowGen=isIn&&nextGen<AUTO_MIN_GENERAL_RESERVE,warnLowAi=!isIn&&lowRemindEnabled&&nextAi<LOW_YUNBEI_THRESHOLD;
-   lowPreview.hidden=!warnLowGen&&!warnLowAi;
-   lowPreview.className='transfer-low-preview'+(warnLowAi?' is-ai':'');
-   if(warnLowGen)lowPreview.innerHTML=icon('info')+'<span>划入后通用云贝将剩 <b>'+money(nextGen)+'</b> 云贝（低于自动划入保留线 10 云贝，本次手动划入可正常提交）。</span>';
-   else if(warnLowAi)lowPreview.innerHTML=icon('info')+'<span>划出后 AI 专用账户将剩 <b>'+money(nextAi)+'</b> 云贝（低于 50 云贝；本次手动划出不会立即自动划回）。</span>';
-  }
- }else if(lowPreview){lowPreview.hidden=true;}
  (modalRoot||document).querySelectorAll('.presets button').forEach(b=>b.classList.toggle('active',Number(b.dataset.amount)===r.v));
 }
 
