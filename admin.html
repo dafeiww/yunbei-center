@@ -2579,13 +2579,12 @@ tr.is-row-selected td {
   }
   #panel-ledger th.yb-check-col,
   #panel-ledger td.yb-check-col { width: 44px !important; text-align: center !important; }
-  #panel-ledger th:nth-child(2) { width: 17% !important; text-align: left !important; }
-  #panel-ledger th:nth-child(3) { width: 22% !important; text-align: left !important; }
-  #panel-ledger th:nth-child(4) { width: 13% !important; text-align: left !important; }
-  #panel-ledger th:nth-child(5) { width: 16% !important; text-align: left !important; }
-  #panel-ledger th:nth-child(6) { width: 11% !important; text-align: left !important; }
-  #panel-ledger th:nth-child(7) { width: 11% !important; text-align: left !important; }
-  #panel-ledger th:nth-child(8) { width: 10% !important; text-align: left !important; }
+  #panel-ledger th:nth-child(2) { width: 19% !important; text-align: left !important; }
+  #panel-ledger th:nth-child(3) { width: 25% !important; text-align: left !important; }
+  #panel-ledger th:nth-child(4) { width: 15% !important; text-align: left !important; }
+  #panel-ledger th:nth-child(5) { width: 17% !important; text-align: left !important; }
+  #panel-ledger th:nth-child(6) { width: 12% !important; text-align: left !important; }
+  #panel-ledger th:nth-child(7) { width: 12% !important; text-align: left !important; }
   #panel-ledger #ledger-rows td:not(.yb-check-col):not([colspan]) { text-align: left !important; }
   #panel-ledger #ledger-rows td:nth-child(3),
   #panel-ledger #ledger-rows td:nth-child(4),
@@ -3513,7 +3512,7 @@ th.yb-th-filterable {
   </div>
  </div>
  <div class="table-wrap"><table aria-label="云贝收支明细"><thead><tr>
-  <th scope="col" class="yb-check-col"><input type="checkbox" class="yb-row-check" id="ledger-select-all" aria-label="全选本页明细"></th><th scope="col" class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="ledger-order" aria-haspopup="dialog" aria-expanded="false"><span>关联单号</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="yb-th-chip" data-yb-th-chip="ledger-order" hidden></span></button></th><th scope="col">变动说明</th><th scope="col">云贝来源</th><th scope="col"><button type="button" class="yb-th-sort-btn" id="ledger-time-sort-btn" data-ledger-time-sort data-sort-dir="desc" title="按发生时间排序"><span>发生时间</span><span class="yb-sort-arrows" aria-hidden="true"><svg class="yb-sort-arr up" viewBox="0 0 10 6"><path d="M5 0 9.5 6H.5z" fill="currentColor"/></svg><svg class="yb-sort-arr down" viewBox="0 0 10 6"><path d="M5 6 .5 0h9z" fill="currentColor"/></svg></span></button></th><th scope="col">云贝变动</th><th scope="col">变动后余额</th><th scope="col">操作</th>
+  <th scope="col" class="yb-check-col"><input type="checkbox" class="yb-row-check" id="ledger-select-all" aria-label="全选本页明细"></th><th scope="col" class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="ledger-order" aria-haspopup="dialog" aria-expanded="false"><span>关联单号</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="yb-th-chip" data-yb-th-chip="ledger-order" hidden></span></button></th><th scope="col">变动说明</th><th scope="col">云贝来源</th><th scope="col"><button type="button" class="yb-th-sort-btn" id="ledger-time-sort-btn" data-ledger-time-sort data-sort-dir="desc" title="按发生时间排序"><span>发生时间</span><span class="yb-sort-arrows" aria-hidden="true"><svg class="yb-sort-arr up" viewBox="0 0 10 6"><path d="M5 0 9.5 6H.5z" fill="currentColor"/></svg><svg class="yb-sort-arr down" viewBox="0 0 10 6"><path d="M5 6 .5 0h9z" fill="currentColor"/></svg></span></button></th><th scope="col">云贝变动</th><th scope="col">变动后余额</th>
  </tr></thead>
 <tbody id="ledger-rows"></tbody></table></div><div class="invoice-pagination"><span id="ledger-total" role="status"></span><nav id="ledger-pagination" aria-label="云贝明细分页"></nav></div></div></section>
       <section class="page-panel" id="panel-token" role="region" aria-labelledby="page-title" hidden>
@@ -6185,9 +6184,17 @@ function ledgerItemsBySource(){
  const kw=ledgerOrderKeyword.trim().toLowerCase();
  return state.ledger.filter(r=>(ledgerSource==='all'||r.source===ledgerSource)&&(!kw||ledgerDisplayOrderNo(r).toLowerCase().includes(kw)));
 }
+function parseLedgerTs(raw){
+ const s=String(raw||'').trim();
+ if(!s)return 0;
+ const direct=Date.parse(s);
+ if(!Number.isNaN(direct))return direct;
+ const norm=s.replace(/^(\d{4})[./](\d{1,2})[./](\d{1,2})/,'$1-$2-$3').replace(' ','T');
+ return Date.parse(norm)||0;
+}
 function ledgerItems(){
  const base=ledgerItemsBySource().filter(r=>ledgerFilter==='all'||(ledgerFilter==='income'?r.delta>0:r.delta<0));
- const indexed=base.map((r,idx)=>({r,idx,ts:Date.parse(String(r.created||'').replaceAll('.','-'))||0}));
+ const indexed=base.map((r,idx)=>({r,idx,ts:parseLedgerTs(r.created)}));
  indexed.sort((a,b)=>ledgerTimeSort==='asc'?(a.ts-b.ts||(b.idx-a.idx)):(b.ts-a.ts||(a.idx-b.idx)));
  return indexed.map(x=>x.r);
 }
@@ -6227,7 +6234,7 @@ function renderLedger(){
  const pages=Math.max(1,Math.ceil(rows.length/10));ledgerPage=Math.max(1,Math.min(ledgerPage,pages));
  const pageSlice=rows.slice((ledgerPage-1)*10,ledgerPage*10);
  $('#ledger-total').textContent=pageCaption(rows.length,ledgerPage)+(selectedLedgerIds.size?` · 已勾选 ${selectedLedgerIds.size} 笔`:'');
- $('#ledger-rows').innerHTML=pageSlice.map(r=>{const checked=selectedLedgerIds.has(r.id),ordNo=ledgerDisplayOrderNo(r);return `<tr class="${checked?'is-row-selected':''}"><td class="yb-check-col" data-label="选择"><input type="checkbox" class="yb-row-check" data-ledger-check="${esc(r.id)}" ${checked?'checked':''} aria-label="选择明细 ${esc(r.label)}"></td><td data-label="关联单号" class="shop-order-mono">${esc(ordNo)}</td><td class="record-title" data-label="变动说明"><div class="order-name">${esc(r.label)}</div></td><td data-label="云贝来源">${ybSourceBadgeHtml(r.source)}</td><td class="ledger-date" data-label="发生时间"><time datetime="${esc(r.created)}">${displayDate(r.created,true)}</time></td><td data-label="云贝变动" class="num ${r.delta>0?'positive ledger-income':'negative ledger-expense'}">${r.delta>0?'+':''}${fmt(r.delta)}</td><td data-label="变动后余额" class="num">${fmt(r.balance)}</td><td data-label="操作" class="record-actions"><button type="button" class="table-action ledger-detail-link" data-ledger-detail="${esc(r.id)}" aria-label="查看明细：${esc(ordNo)}"><span>查看详情</span></button></td></tr>`;}).join('')||'<tr class="ledger-empty"><td colspan="8"><strong>暂无符合条件的明细</strong><span>试试切换收支类型、云贝来源或重置关联单号搜索</span></td></tr>';
+ $('#ledger-rows').innerHTML=pageSlice.map(r=>{const checked=selectedLedgerIds.has(r.id),ordNo=ledgerDisplayOrderNo(r);return `<tr class="${checked?'is-row-selected':''}"><td class="yb-check-col" data-label="选择"><input type="checkbox" class="yb-row-check" data-ledger-check="${esc(r.id)}" ${checked?'checked':''} aria-label="选择明细 ${esc(r.label)}"></td><td data-label="关联单号" class="shop-order-mono">${esc(ordNo)}</td><td class="record-title" data-label="变动说明"><div class="order-name">${esc(r.label)}</div></td><td data-label="云贝来源">${ybSourceBadgeHtml(r.source)}</td><td class="ledger-date" data-label="发生时间"><time datetime="${esc(r.created)}">${displayDate(r.created,true)}</time></td><td data-label="云贝变动" class="num ${r.delta>0?'positive ledger-income':'negative ledger-expense'}">${r.delta>0?'+':''}${fmt(r.delta)}</td><td data-label="变动后余额" class="num">${fmt(r.balance)}</td></tr>`;}).join('')||'<tr class="ledger-empty"><td colspan="7"><strong>暂无符合条件的明细</strong><span>试试切换收支类型、云贝来源或重置关联单号搜索</span></td></tr>';
  const sortBtn=$('#ledger-time-sort-btn');
  if(sortBtn){sortBtn.dataset.sortDir=ledgerTimeSort;sortBtn.classList.toggle('is-sorted',ledgerTimeSort==='asc');}
  const resetBtn=$('#ledger-reset-filters');
