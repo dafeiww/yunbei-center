@@ -1804,7 +1804,37 @@ body.is-admin:not(.admin-recharge-active) .admin-tabs button.active { background
 .task-admin-head h4 { flex:1 !important; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .task-admin-kind { flex-shrink:0; }
 .task-admin-kind.custom { background:#eef4f8; color:#1890ff; }
-.task-card-actions { display:flex; align-items:center; margin-left:6px; }
+.task-card-actions { display:flex; align-items:center; gap:8px; margin-left:6px; flex-shrink:0; }
+.task-card-actions .task-shelf-switch { min-height:30px; padding:3px 9px; border-radius:8px; border:1px solid #dbe5eb; background:#fff; gap:7px; }
+.task-card-actions .task-shelf-switch .switch-track { width:34px; height:20px; }
+.task-card-actions .task-shelf-switch .switch-track i { width:16px; height:16px; }
+.task-card-actions .task-shelf-switch input:checked + .switch-track i { transform:translateX(14px); }
+.task-card-actions .task-shelf-switch em { font-size:12px; font-weight:600; min-width:36px; }
+.task-admin-card.is-shelved { background:#f7f9fb; border-style:dashed; }
+.task-admin-card.is-shelved .task-admin-head h4 { color:#7a8a99; }
+.task-admin-card.is-shelved .task-admin-fields { opacity:.74; }
+.shop-records-card { margin-top:26px; }
+.admin-shop-records-wrap { margin-top:28px; padding-top:24px; border-top:1px solid #e7edf3; }
+.shop-records-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:16px 20px; border-bottom:1px solid #edf1f5; }
+.admin-shop-records-wrap .shop-records-toolbar { padding:0 0 14px; border-bottom:0; }
+.shop-records-head-left { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.shop-records-head-left h3, .shop-records-head-left h4 { margin:0; font-size:16px; font-weight:650; color:#273849; }
+.shop-records-tabs { display:inline-flex; align-items:center; gap:4px; padding:3px; border-radius:9px; background:#f1f5f9; border:1px solid #e2e8f0; }
+.shop-records-tab { border:0; background:transparent; color:#5a6e7f; font-size:12px; font-weight:550; padding:5px 11px; border-radius:7px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:.15s; }
+.shop-records-tab:hover { color:#1890ff; background:rgba(24,144,255,.06); }
+.shop-records-tab.active { background:#1890ff; color:#fff; font-weight:600; box-shadow:0 2px 6px rgba(24,144,255,.22); }
+.shop-records-tab .cnt { font-size:11px; padding:1px 6px; border-radius:999px; background:rgba(15,23,42,.07); color:inherit; font-variant-numeric:tabular-nums; }
+.shop-records-tab.active .cnt { background:rgba(255,255,255,.22); color:#fff; }
+.shop-records-head-right { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.shop-records-head-right .search { min-width:220px; margin:0; }
+.shop-order-mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:#4b6072; white-space:nowrap; }
+.shop-user-cell { display:flex; flex-direction:column; gap:2px; line-height:1.35; }
+.shop-user-cell strong { font-size:13px; color:#2b3d4f; font-weight:600; }
+.shop-user-cell small { font-size:11px; color:#7d8e9d; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.shop-pager-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:13px 20px; border-top:1px solid #edf1f5; font-size:12px; color:#617886; }
+.admin-shop-records-wrap .shop-pager-bar { padding:13px 4px 2px; }
+.shop-pager-right { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.shop-page-size { height:32px; padding:0 8px; border:1px solid #dce4ec; border-radius:7px; background:#fff; color:#486073; font-size:12px; cursor:pointer; }
 .task-admin-icon.no-icon { background:#eef1f4 !important; border-color:#dde3e9 !important; color:#8a97a2 !important; }
 .task-admin-icon.has-icon { background:#fff !important; }
 .task-admin-card.is-creating { border-color:#b9d7ff !important; background:#fbfdff !important; }
@@ -2578,9 +2608,9 @@ body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not(
  <article class="surface"><div class="surface-heading"><div><h3>使用明细</h3><p id="dashboard-detail-caption">与上方统计周期保持一致</p></div><button class="btn" data-action="usage-details">查看全部明细<svg class="icon"><use href="#i-chevron"></use></svg></button></div><div id="dashboard-recent" class="usage-recent"></div></article>
 </section>
 <section class="page-panel" id="panel-recharge" role="region" aria-labelledby="page-title" hidden>
-  <div class="recharge-layout"><div class="wallet recharge-wallet"><div class="wallet-inner"><div class="wallet-label"><svg class="wallet-brand-coin" aria-hidden="true"><use href="#i-coin"></use></svg>我的可用云贝<span class="demo-label">体验账户</span></div><div class="balance-row"><strong class="num" id="balance">3,000</strong><span>云贝</span></div><div class="wallet-breakdown"><span>充值余额<b class="num" id="wallet-paid">0</b></span><span>奖励云贝<b class="num" id="wallet-reward">3,000</b></span></div><div class="wallet-under"><button class="btn primary" id="wallet-checkin" data-action="checkin" aria-label="每日签到领取 5 云贝"><svg class="icon"><use href="#i-gift"></use></svg><span id="wallet-checkin-label">签到领云贝</span><span class="checkin-bonus" id="wallet-checkin-bonus">+5</span></button><button class="wallet-link" data-tab="ledger">查看明细<svg class="icon"><use href="#i-chevron"></use></svg></button></div><div class="wallet-bottom"><span>累计获得<b class="num" id="earned">4,000</b></span><span class="divider"></span><span>累计使用<b class="num" id="spent">1,000</b></span><span class="divider"></span><button class="wallet-week-link" data-action="earn" aria-label="查看本周累计签到"><span id="wallet-checkin-hint">本周签到 0/5 天</span><svg class="icon"><use href="#i-chevron"></use></svg></button></div></div>
+  <div class="recharge-layout"><div class="wallet recharge-wallet"><div class="wallet-inner"><div class="wallet-label"><svg class="wallet-brand-coin" aria-hidden="true"><use href="#i-coin"></use></svg>我的可用云贝<span class="demo-label">体验账户</span></div><div class="balance-row"><strong class="num" id="balance">120</strong><span>云贝</span></div><div class="wallet-breakdown"><span>充值云贝<b class="num" id="wallet-paid">0</b></span><span>奖励云贝<b class="num" id="wallet-reward">120</b></span></div><div class="wallet-under"><button class="btn primary" id="wallet-checkin" data-action="checkin" aria-label="每日签到领取 5 云贝"><svg class="icon"><use href="#i-gift"></use></svg><span id="wallet-checkin-label">签到领云贝</span><span class="checkin-bonus" id="wallet-checkin-bonus">+5</span></button><button class="wallet-link" data-tab="ledger">查看明细<svg class="icon"><use href="#i-chevron"></use></svg></button></div><div class="wallet-bottom"><span>累计获得<b class="num" id="earned">4,000</b></span><span class="divider"></span><span>累计使用<b class="num" id="spent">1,000</b></span><span class="divider"></span><button class="wallet-week-link" data-action="earn" aria-label="查看本周累计签到"><span id="wallet-checkin-hint">本周签到 0/5 天</span><svg class="icon"><use href="#i-chevron"></use></svg></button></div></div>
           
-        </div><article class="surface recharge-plans-surface"><div class="surface-heading"><div><h3>选择充值档位</h3><p id="recharge-activity-note">选择适合你的档位</p></div><span class="plans-offer-tag"><b id="plans-offer-title">首充 8 折</b></span></div><div id="recharge-plans" class="recharge-plans" role="group" aria-label="充值档位"></div><p class="quiet-note">充值成功即时到账，使用时优先扣减奖励余额。</p></article><aside class="surface checkout-summary"><div class="surface-heading"><h3>支付确认</h3><span class="tag" id="checkout-first-tag">充值折扣</span></div><div class="quote-line"><span>充值原价</span><strong id="quote-face">¥100.00</strong></div><div class="quote-line quote-discount"><span>档位优惠</span><strong id="quote-discount">−¥20.00</strong></div><div class="quote-line"><span>云贝</span><strong id="quote-principal">1,000</strong></div><div class="quote-total"><span>合计到账</span><strong class="num" id="quote-total">1,050<small>云贝</small></strong></div><div class="quote-pay"><span>实付金额</span><strong class="num" id="quote-paid">¥80.00</strong></div><div class="payment-qr-panel"><div class="payment-countdown" id="payment-countdown" aria-live="polite">支付倒计时 05:00</div><div class="payment-qr" id="payment-qr"></div><div class="payment-methods" aria-label="支持的支付方式"><span class="payment-method wechat">微信支付</span><span class="payment-method alipay">支付宝</span></div><p class="payment-qr-method" id="payment-method-label">微信 / 支付宝均可扫码支付</p><div class="recharge-submit-group"><button class="btn primary recharge-submit" id="simulate-pay">确认明细</button></div><p class="payment-demo">当前为演示页面，扫码不会扣款。点击"确认明细"核对支付信息并完成到账。</p></div><p class="checkout-invoice"><svg class="icon"><use href="#i-file"></use></svg><span>充值订单可开票，金额按实付计算。<br>权益兑换不另行开票。</span></p></aside></div>
+        </div><article class="surface recharge-plans-surface"><div class="surface-heading"><div><h3>选择充值档位</h3></div><span class="plans-offer-tag"><b id="plans-offer-title">首充 8 折</b></span></div><div id="recharge-plans" class="recharge-plans" role="group" aria-label="充值档位"></div><p class="quiet-note">充值成功即时到账，使用时优先扣减奖励余额。</p></article><aside class="surface checkout-summary"><div class="surface-heading"><h3>支付确认</h3><span class="tag" id="checkout-first-tag">充值折扣</span></div><div class="quote-line"><span>充值原价</span><strong id="quote-face">¥100.00</strong></div><div class="quote-line quote-discount"><span>档位优惠</span><strong id="quote-discount">−¥20.00</strong></div><div class="quote-line"><span>云贝</span><strong id="quote-principal">1,000</strong></div><div class="quote-total"><span>合计到账</span><strong class="num" id="quote-total">1,050<small>云贝</small></strong></div><div class="quote-pay"><span>实付金额</span><strong class="num" id="quote-paid">¥80.00</strong></div><div class="payment-qr-panel"><div class="payment-countdown" id="payment-countdown" aria-live="polite">支付倒计时 05:00</div><div class="payment-qr" id="payment-qr"></div><div class="payment-methods" aria-label="支持的支付方式"><span class="payment-method wechat">微信支付</span><span class="payment-method alipay">支付宝</span></div><p class="payment-qr-method" id="payment-method-label">微信 / 支付宝均可扫码支付</p><div class="recharge-submit-group"><button class="btn primary recharge-submit" id="simulate-pay">确认明细</button></div><p class="payment-demo">当前为演示页面，扫码不会扣款。点击"确认明细"核对支付信息并完成到账。</p></div><p class="checkout-invoice"><svg class="icon"><use href="#i-file"></use></svg><span>充值订单可开票，金额按实付计算。<br>权益兑换不另行开票。</span></p></aside></div>
 
 </section>
 <section class="page-panel" id="panel-recharge-orders" role="region" aria-labelledby="page-title" hidden>
@@ -2630,8 +2660,37 @@ body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not(
 
       <section class="page-panel" id="panel-shop" role="region" aria-labelledby="page-title" hidden>
         <div class="toolbar"><div class="categories" id="categories" aria-label="筛选兑换权益"><button class="category active" data-category="全部权益" aria-pressed="true">全部权益</button><button class="category" data-category="项目分享" aria-pressed="false">项目分享</button></div><label class="search"><svg class="icon"><use href="#i-search"></use></svg><input id="product-search" type="search" placeholder="搜索你需要的权益" aria-label="搜索兑换权益"></label></div>
-        <div class="shop-heading"><h2>精选商品与权益</h2><span id="product-count">为你的绘图与分析提效</span><select class="sort" id="sort-select" aria-label="权益排序"><option value="0">推荐排序</option><option value="1">云贝从低到高</option><option value="2">云贝从高到低</option></select></div>
+        <div class="shop-heading"><h2>精选商品与权益</h2><span id="product-count" hidden></span><select class="sort" id="sort-select" aria-label="权益排序"><option value="0">推荐排序</option><option value="1">云贝从低到高</option><option value="2">云贝从高到低</option></select></div>
         <div class="product-grid" id="products"></div>
+        <article class="list-card shop-records-card" id="shop-exchange-records-card" aria-label="兑换记录">
+          <div class="shop-records-toolbar">
+            <div class="shop-records-head-left">
+              <h3>兑换记录</h3>
+              <div class="shop-records-tabs" role="group" aria-label="兑换状态筛选">
+                <button type="button" class="shop-records-tab active" data-shop-order-filter="all">全部 <span class="cnt" id="shop-cnt-all">0</span></button>
+                <button type="button" class="shop-records-tab" data-shop-order-filter="active">生效中 <span class="cnt" id="shop-cnt-active">0</span></button>
+                <button type="button" class="shop-records-tab" data-shop-order-filter="expired">已到期 <span class="cnt" id="shop-cnt-expired">0</span></button>
+              </div>
+            </div>
+            <div class="shop-records-head-right">
+              <label class="search"><svg class="icon"><use href="#i-search"></use></svg><input id="shop-order-search" type="search" placeholder="搜索商品名称或订单号" aria-label="搜索我的兑换记录"></label>
+              <button type="button" class="btn" data-shop-orders-export><svg class="icon"><use href="#i-download"></use></svg>导出记录</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>订单编号</th><th>兑换商品</th><th>权益分类</th><th>兑换单位</th><th>消耗云贝</th><th>兑换时间</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody id="shop-exchange-rows"></tbody>
+            </table>
+          </div>
+          <div class="shop-pager-bar">
+            <span id="shop-exchange-total" role="status"></span>
+            <div class="shop-pager-right">
+              <select class="shop-page-size" id="shop-exchange-page-size" aria-label="每页显示条数"><option value="5">5 条/页</option><option value="10" selected>10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select>
+              <nav id="shop-exchange-pagination" aria-label="商城兑换记录分页"></nav>
+            </div>
+          </div>
+        </article>
       </section>
       <section class="page-panel" id="panel-orders" role="region" aria-labelledby="page-title" hidden><div class="list-tools"><div class="categories" id="order-filters"><button class="category active" data-order-status="all" aria-pressed="true">全部兑换<span class="order-filter-count" id="all-order-count">30</span></button><button class="category" data-order-status="active" aria-pressed="false">生效中<span class="order-filter-count" id="active-order-count">16</span></button><button class="category" data-order-status="expired" aria-pressed="false">已到期<span class="order-filter-count" id="expired-order-count">14</span></button></div><label class="search"><svg class="icon"><use href="#i-search"></use></svg><input id="order-search" type="search" placeholder="搜索权益名称或订单号" aria-label="搜索兑换记录"></label></div><div class="list-card"><div class="list-head"><h2>我的兑换</h2><small>每一份权益，都有迹可循</small><button class="btn" data-action="export-orders"><svg class="icon"><use href="#i-download"></use></svg>导出记录</button></div><div class="table-wrap"><table><thead><tr><th>兑换权益 / 订单编号</th><th>消耗云贝</th><th>兑换时间</th><th>权益状态</th><th>操作</th></tr></thead><tbody id="order-rows"></tbody></table></div><div class="invoice-pagination"><span id="orders-total" role="status"></span><nav id="order-pagination" aria-label="兑换记录分页"></nav></div></div><p class="info-line"><svg class="icon"><use href="#i-info"></use></svg>兑换成功后权益自动生效，使用优先扣减奖励云贝；只有充值订单可开票，兑换记录不重复开票。</p></section>
       <section class="page-panel" id="panel-ledger" role="region" aria-labelledby="page-title" hidden><div class="records-summary"><div class="record-stat balance-stat"><span>当前可用云贝</span><strong class="num" id="ledger-balance">3,000</strong><svg class="stat-cloud-coin" aria-hidden="true"><use href="#i-coin"></use></svg></div><div class="record-stat earned-stat"><span>累计获得</span><strong class="num positive" id="ledger-earned">4,000</strong><svg class="stat-cloud-coin" aria-hidden="true"><use href="#i-coin"></use></svg></div><div class="record-stat spent-stat"><span>累计使用</span><strong class="num" id="ledger-spent">1,000</strong><svg class="stat-cloud-coin" aria-hidden="true"><use href="#i-coin"></use></svg></div></div><div class="list-card ledger-card">
@@ -2714,6 +2773,36 @@ body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not(
             <div class="admin-list-heading"><h4>商城商品列表</h4><span id="admin-product-count">0 条</span></div>
             <div id="admin-shop-list" class="admin-shop-table-wrap"></div>
             <p class="admin-caption">新增商品默认不上架；点击上架并确认后，商品才会在兑换商城展示。</p>
+            <div class="admin-shop-records-wrap" id="admin-shop-records-wrap">
+              <div class="shop-records-toolbar">
+                <div class="shop-records-head-left">
+                  <h4>兑换记录</h4>
+                  <div class="shop-records-tabs" role="group" aria-label="商城兑换记录状态筛选">
+                    <button type="button" class="shop-records-tab active" data-admin-shop-order-filter="all">全部 <span class="cnt" id="admin-shop-cnt-all">0</span></button>
+                    <button type="button" class="shop-records-tab" data-admin-shop-order-filter="success">兑换成功 <span class="cnt" id="admin-shop-cnt-success">0</span></button>
+                    <button type="button" class="shop-records-tab" data-admin-shop-order-filter="pending">兑换中 <span class="cnt" id="admin-shop-cnt-pending">0</span></button>
+                    <button type="button" class="shop-records-tab" data-admin-shop-order-filter="failed">兑换失败 <span class="cnt" id="admin-shop-cnt-failed">0</span></button>
+                  </div>
+                </div>
+                <div class="shop-records-head-right">
+                  <label class="search"><svg class="icon"><use href="#i-search"></use></svg><input id="admin-shop-order-search" type="search" placeholder="搜索用户、商品名称或订单号" aria-label="搜索商城兑换记录"></label>
+                  <button type="button" class="btn" data-admin-shop-orders-export><svg class="icon"><use href="#i-download"></use></svg>导出记录</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>订单编号</th><th>兑换用户</th><th>兑换商品</th><th>权益分类</th><th>兑换单位</th><th>消耗云贝</th><th>兑换时间</th><th>状态</th><th>操作</th></tr></thead>
+                  <tbody id="admin-shop-exchange-rows"></tbody>
+                </table>
+              </div>
+              <div class="shop-pager-bar">
+                <span id="admin-shop-exchange-total" role="status"></span>
+                <div class="shop-pager-right">
+                  <select class="shop-page-size" id="admin-shop-exchange-page-size" aria-label="每页显示条数"><option value="5">5 条/页</option><option value="10" selected>10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select>
+                  <nav id="admin-shop-exchange-pagination" aria-label="管理端商城兑换记录分页"></nav>
+                </div>
+              </div>
+            </div>
           </article>
           <div class="admin-modal-overlay admin-category-modal-overlay" id="admin-category-modal" hidden>
             <div class="admin-modal admin-modal-sm" role="dialog" aria-modal="true" aria-labelledby="admin-category-modal-title">
@@ -4031,7 +4120,7 @@ let rechargeDiscountPercent=80;
 function syncCatalog(){Object.keys(productsById).forEach(key=>{delete productsById[key];});Object.assign(productsById,Object.fromEntries(catalog.map(p=>[p.id,p])));}
 function applyConfig(){const cfg=state.config||{};const rawPlans=Array.isArray(cfg.rechargePlans)?cfg.rechargePlans:defaultRechargePlans();const plans=rawPlans.map(p=>{const principal=Math.max(0,Math.round((Number(p.yuan)||0)*10));return {...p,principal,bonus:0,discountZhe:Number(p.discountZhe)!==undefined&&p.discountZhe!==''&&Number.isFinite(Number(p.discountZhe))?Math.min(10,Math.max(1,Number(p.discountZhe))):Number(p.discountPercent)!==undefined&&p.discountPercent!==''&&Number.isFinite(Number(p.discountPercent))?(Number(p.discountPercent)>9?Math.min(10,Math.max(1,Math.round(Number(p.discountPercent)/10))):Math.min(10,Math.max(1,Number(p.discountPercent)))):8,enabled:p.enabled!==false};});const shop=(Array.isArray(cfg.catalog)?cfg.catalog:defaultCatalog()).map(p=>({...p,unit:p.unit==='可叠加扩容'?'GB':p.unit==='+5 个分享席位'?'人':p.unit}));const customCategories=Array.isArray(cfg.customCategories)?cfg.customCategories.map(v=>String(v||'').trim()).filter(Boolean):[];state.config={...cfg,rechargePlans:plans,catalog:shop,customCategories};RECHARGE_PLANS.length=0;RECHARGE_PLANS.push(...plans);catalog.length=0;catalog.push(...shop);syncCatalog();}
 
-const seed=()=>({version:1,balance:3000,earned:4000,spent:1000,lastCheckin:'',checkins:[],orders:[
+const seed=()=>({version:1,balance:120,earned:1120,spent:1000,lastCheckin:'',checkins:[],orders:[
  {id:'YB202610190002',kind:'exchange',productId:'storage',name:'50 GB 云存储扩容包',price:400,created:'2026-10-19T09:42:00+08:00',expires:'2027-10-19T09:42:00+08:00'},
  {id:'YB202610190001',kind:'exchange',productId:'share',name:'项目分享 +5 人扩容包',price:500,created:'2026-10-19T09:30:00+08:00',expires:'2026-11-18T09:30:00+08:00'}
 ],ledger:[
@@ -4041,7 +4130,7 @@ const seed=()=>({version:1,balance:3000,earned:4000,spent:1000,lastCheckin:'',ch
 ]});
 const defaultConfig=()=>({discountZhe:8,rechargeBonusRatio:10,rechargePlans:defaultRechargePlans(),catalog:defaultCatalog()});
 let state;
-try{const saved=JSON.parse(localStorage.getItem(STORE));state=saved?.version===1&&Array.isArray(saved.orders)&&Array.isArray(saved.ledger)&&Number.isFinite(saved.balance)&&saved.balance>=0?saved:seed();}catch{state=seed();}
+try{const saved=JSON.parse(localStorage.getItem(STORE));state=saved?.version===1&&Array.isArray(saved.orders)&&Array.isArray(saved.ledger)&&Number.isFinite(saved.balance)?saved:seed();}catch{state=seed();}
 let activeTab='recharge',category='全部权益',sortMode=0,orderStatus='all',orderPage=1,ledgerFilter='all',ledgerSource='all',ledgerPage=1,invoiceFilter='all',invoicePage=1,rechargePage=1;
 const INVOICE_PAGE_SIZE=10,ORDER_PAGE_SIZE=10,LEDGER_PAGE_SIZE=10;
 let selectedInvoices=new Set(),activeExchange=null,invoiceTargets=[],invoiceType='company',previousFocus=null,toastTimer;
@@ -4105,7 +4194,7 @@ function prepareState(){
    {label:'云贝绘图消耗 · 分析图集',delta:-2400,created:'2026-10-22T11:00:00+08:00',orderId:'—',source:'drawing',category:'绘图消耗'},
    {label:'兑换 50 GB 云存储扩容包',delta:-400,created:'2026-10-24T09:42:00+08:00',orderId:'YBSEED06',source:'exchange',category:'存储空间'},
    {label:'兑换 项目分享 +5 人扩容包',delta:-500,created:'2026-10-26T10:30:00+08:00',orderId:'YBSEED07',source:'exchange',category:'项目分享'}
-  ];let balance=3000;state.ledger=rows.map((row,index)=>({...row,id:'LEDSEED'+String(index+1).padStart(3,'0'),balance:balance-=row.delta})).reverse();state.earned=state.ledger.filter(r=>r.delta>0).reduce((s,r)=>s+r.delta,0);state.spent=-state.ledger.filter(r=>r.delta<0).reduce((s,r)=>s+r.delta,0);state.ledgerVersion=3;state.balance=3000;state.wallet={paid:state.wallet?.paid||0,reward:state.balance-(state.wallet?.paid||0)};state.walletVersion=2;}
+  ];let balance=120;state.ledger=rows.map((row,index)=>({...row,id:'LEDSEED'+String(index+1).padStart(3,'0'),balance:balance-=row.delta})).reverse();state.earned=state.ledger.filter(r=>r.delta>0).reduce((s,r)=>s+r.delta,0);state.spent=-state.ledger.filter(r=>r.delta<0).reduce((s,r)=>s+r.delta,0);state.ledgerVersion=3;state.balance=120;state.wallet={paid:0,reward:120};state.walletVersion=2;}
  // Repair the original demonstration balances without resetting account activity.
  if(state.ledgerBalancesVersion!==1&&state.ledger.some(r=>r.id==='LEDSEED001')){
   const rows=[...state.ledger].sort((a,b)=>Date.parse(a.created)-Date.parse(b.created));
@@ -4118,6 +4207,23 @@ function prepareState(){
   state.earned=rows.reduce((sum,r)=>sum+Math.max(0,r.delta),0);
   state.spent=rows.reduce((sum,r)=>sum+Math.max(0,-r.delta),0);
   state.ledgerBalancesVersion=1;
+ }
+ if(state.generalPreset120Version!==1){
+  state.balance=120;
+  state.wallet={paid:0,reward:120};
+  if(Array.isArray(state.ledger)&&state.ledger.length){
+   const asc=[...state.ledger].sort((a,b)=>Date.parse(a.created)-Date.parse(b.created));
+   const leg=asc.find(r=>r.id==='LEDSEED001');
+   const diff=state.balance-asc.reduce((s,r)=>s+r.delta,0);
+   if(leg&&leg.delta+diff>=0)leg.delta+=diff;
+   let run=state.balance-asc.reduce((s,r)=>s+r.delta,0);
+   for(const r of asc){run=Math.round((run+r.delta)*1000000)/1000000;r.balance=run;}
+   state.ledger=asc.reverse();
+   state.earned=asc.reduce((s,r)=>s+Math.max(0,r.delta),0);
+   state.spent=asc.reduce((s,r)=>s+Math.max(0,-r.delta),0);
+  }
+  state.generalPreset120Version=1;
+  persist();
  }
  if(!Array.isArray(state.checkins)){state.checkins=[];for(const r of state.ledger){if(r.delta>0&&(r.id?.startsWith('CHECK')||r.label?.includes('签到奖励'))){const day=dateKey(new Date(r.created));if(!state.checkins.some(c=>c.day===day))state.checkins.push({day,reward:r.delta,legacy:true});}}}
  if(!Array.isArray(state.invoiceExamples)){
@@ -4241,7 +4347,7 @@ function renderProducts() {
       let items=shopCatalog().filter(p=>p.enabled!==false&&(category==='全部权益'||p.category===category)&&(p.name+(p.desc||'')+p.category).toLowerCase().includes($('#product-search').value.trim().toLowerCase()));
       if(sortMode) items=[...items].sort((a,b)=>sortMode===1?a.price-b.price:b.price-a.price);
       $('#sort-select').value=String(sortMode);
-      $('#product-count').textContent=category==='全部权益'&&!$('#product-search').value?'按需兑换商品、权益与活动':`共 ${items.length} 项可兑换商品`;
+      const pcEl=$('#product-count');if(pcEl){pcEl.textContent='';pcEl.hidden=true;}
       $('#products').innerHTML=items.map(p=>{
         const generic=p.kind==='generic';
         return `<article class="product-card"><div class="product-art" style="--art-bg:${({storage:'#edf2f5',share:'#f5eeea'})[p.kind]||'#f4f7f8'};--art-color:${({storage:'#628492',share:'#9f7b63'})[p.kind]||'#8296a2'}"><div class="mobile-art">${icon(p.icon||'gift')}</div><span class="product-badge ${p.id==='charts'?'gold':''}">${esc(p.badge||p.category)}</span>${p.cover?`<img class="product-cover" src="${esc(p.cover)}" alt="${esc(p.name)} 封面">`:visual(p.id)}</div><div class="product-body"><h3>${esc(p.name)}${p.id==='ai'?'<small>AI</small>':''}</h3>${p.desc?`<p class="product-desc">${esc(p.desc)}</p>`:''}<div class="product-meta">${generic?`${icon('gift')}<span>兑换单位：${esc(p.unit)}</span>`:`${icon('clock')}<span>${esc(p.duration||'')}</span><i></i><span>${esc([p.amount,p.unit].filter(Boolean).join(' '))}</span>`}</div><div class="product-footer"><div class="price"><strong class="num">${fmt(p.price)}</strong><span>云贝${generic?' / '+esc(p.unit):''}</span></div><button class="exchange-btn ${state.balance<p.price?'needs-more':''}" data-exchange="${esc(p.id)}" aria-label="${esc(p.name)}，${state.balance<p.price?'还差 '+fmt(p.price-state.balance)+' 云贝，查看获取方式':'兑换需 '+fmt(p.price)+' 云贝'}">${state.balance<p.price?'还差 '+fmt(p.price-state.balance):'立即兑换'}</button></div></div></article>`;
@@ -4279,7 +4385,7 @@ function updateInvoiceSelection(){
 
 function renderOverview(){
       $('#balance').textContent=fmt(state.balance);$('#page-balance-value').textContent=fmt(state.balance);['balance','page-balance-value','ledger-balance'].forEach(id=>document.getElementById(id)?.classList.toggle('is-negative-balance',Number(state.balance)<0));$('#earned').textContent=fmt(state.earned);$('#spent').textContent=fmt(state.spent);const orderCount=$('#order-count');if(orderCount)orderCount.textContent=exchangeOrders().length;
-      $('#wallet-paid').textContent=fmt(state.wallet.paid);$('#wallet-reward').textContent=fmt(state.wallet.reward);const week=checkinWeek(),checkedIn=week.checkedIn;$('#wallet-checkin').disabled=false;$('#wallet-checkin').classList.toggle('is-signed',checkedIn);$('#wallet-checkin-label').textContent=checkedIn?'已签到 · 查看进度':'签到领云贝';$('#wallet-checkin-bonus').hidden=checkedIn;$('#wallet-checkin-bonus').textContent='+'+week.nextReward;$('#wallet-checkin').setAttribute('aria-label',checkedIn?'今日已签到，查看本周累计':'每日签到领取 '+week.nextReward+' 云贝');$('#wallet-checkin use').setAttribute('href',checkedIn?'#i-check-circle':'#i-gift');$('#wallet-checkin-hint').textContent='本周 '+week.count+'/5 天 · 已获 '+week.earned+' 云贝';
+      $('#wallet-paid').textContent=fmt(state.wallet.paid);$('#wallet-reward').textContent=fmt(state.wallet.reward);const checkinTaskOn=(state.config?.yunbeiTasks?.tasks?.checkin?.enabled!==false)&&(state.config?.supplyRules?.checkin?.enabled!==false);const wcBtn=$('#wallet-checkin'),wkLink=document.querySelector('.wallet-week-link');if(wcBtn)wcBtn.hidden=!checkinTaskOn;if(wkLink){wkLink.hidden=!checkinTaskOn;if(wkLink.previousElementSibling?.classList.contains('divider'))wkLink.previousElementSibling.hidden=!checkinTaskOn;}const week=checkinWeek(),checkedIn=week.checkedIn;$('#wallet-checkin').disabled=false;$('#wallet-checkin').classList.toggle('is-signed',checkedIn);$('#wallet-checkin-label').textContent=checkedIn?'已签到 · 查看进度':'签到领云贝';$('#wallet-checkin-bonus').hidden=checkedIn;$('#wallet-checkin-bonus').textContent='+'+week.nextReward;$('#wallet-checkin').setAttribute('aria-label',checkedIn?'今日已签到，查看本周累计':'每日签到领取 '+week.nextReward+' 云贝');$('#wallet-checkin use').setAttribute('href',checkedIn?'#i-check-circle':'#i-gift');$('#wallet-checkin-hint').textContent='本周 '+week.count+'/5 天 · 已获 '+week.earned+' 云贝';
       $('#ledger-balance').textContent=fmt(state.balance);$('#ledger-earned').textContent=fmt(state.earned);$('#ledger-spent').textContent=fmt(state.spent);
     }
 
@@ -5184,7 +5290,7 @@ function confirmExchange(){
  }
  if(state.balance<purchase.total){showError('当前云贝不足，请先充值。');return;}$('#confirm-exchange').disabled=true;activeExchange=null;const created=nowIso(),newOrders=[];
  for(const id of purchase.ids){const p=productsById[id],latest=state.orders.filter(o=>o.productId===id&&isActive(o)&&p.kind==='duration').reduce((max,o)=>Math.max(max,Date.parse(o.expires)),Date.parse(created)),orderId=uid('YB'),funding=spendPoints(p.price);if(!funding){showError('余额状态已变化，请刷新后重试。');return;}const order={id:orderId,kind:'exchange',productId:id,name:p.name,price:p.price,created,expires:p.kind==='generic'?null:addDays(latest,p.days),unit:p.unit,category:p.category,productIcon:p.icon,funding};state.orders.unshift(order);state.ledger.unshift({id:uid('L'),label:'兑换'+p.name,delta:-p.price,balance:state.balance,created,orderId,source:'exchange',category:p.category,funding});newOrders.push(order);}
- orderStatus='all';orderPage=1;$('#order-search').value='';$$('[data-order-status]').forEach(b=>b.classList.toggle('active',b.dataset.orderStatus==='all'));persist();renderAll();openModal('兑换完成',`<div class="success-icon">${icon('check')}</div><h3 class="success-title">兑换成功，权益已到账</h3><p class="success-desc">${newOrders.map(o=>esc(o.name)).join(' + ')}<br>已使用 ${fmt(purchase.total)} 云贝，剩余 ${fmt(state.balance)} 云贝。</p><div class="modal-links"><button class="btn" data-action="continue-shopping">继续兑换</button><button class="btn" data-tab="recharge">去充值</button><button class="btn" data-tab="invite">邀请好友</button></div><p class="payment-demo">本次为云贝权益兑换，不产生可开票订单。需要发票请在“发票管理”选择充值订单。</p>`);
+ orderStatus='all';orderPage=1;$('#order-search').value='';$$('[data-order-status]').forEach(b=>b.classList.toggle('active',b.dataset.orderStatus==='all'));persist();renderAll();openModal('兑换完成',`<div class="success-icon">${icon('check')}</div><h3 class="success-title">兑换成功，权益已到账</h3><p class="success-desc">${newOrders.map(o=>esc(o.name)).join(' + ')}<br>已使用 ${fmt(purchase.total)} 云贝，剩余 ${fmt(state.balance)} 云贝。</p><div class="modal-links"><button class="btn primary" type="button" data-shop-view-records>查看兑换记录</button><button class="btn" data-action="continue-shopping">继续兑换</button><button class="btn" data-tab="recharge">去充值</button></div><p class="payment-demo">本次为云贝权益兑换，不产生可开票订单。需要发票请在“发票管理”选择充值订单。</p>`);
 }
 function orderDetails(id){
  const o=exchangeOrders().find(r=>r.id===id);if(!o)return;
@@ -5192,7 +5298,7 @@ function orderDetails(id){
  openModal('兑换详情',`<div class="exchange-preview">${icon(p.icon||'gift')}<div><h3>${esc(o.name)}</h3><p>${esc(p.unit)} · ${!o.expires?'已兑换':isActive(o)?'生效中':'已到期'}</p></div></div><div class="detail-line"><span>兑换订单</span><strong style="font-size:11px">${esc(o.id)}</strong></div><div class="detail-line"><span>兑换时间</span><strong>${displayDate(o.created,true)}</strong></div>${o.expires?`<div class="detail-line"><span>权益到期</span><strong>${displayDate(o.expires,true)}</strong></div>`:''}<div class="detail-line"><span>消耗云贝</span><strong>${fmt(o.price)} 云贝</strong></div>${o.funding?`<div class="detail-line"><span>扣减明细</span><strong>奖励 ${fmt(o.funding.reward)} + 充值 ${fmt(o.funding.paid)} 云贝</strong></div>`:''}<p class="payment-demo">权益兑换不重复开票。发票仅支持已支付充值订单，按充值实付金额申请。</p><div class="modal-actions"><button class="btn primary" data-action="close">关闭</button></div>`);
 }
 function checkin(){const week=checkinWeek();if(week.checkedIn||week.count>=5){earn();return;}const reward=week.nextReward;state.lastCheckin=today();state.checkins.push({day:today(),reward});addCredit(reward,'checkin',`本周第 ${week.count+1} 次签到奖励`);persist();renderAll();earn(reward);}
-function showRules(){openModal('云贝使用规则',`<div class="rule"><h3>如何获得云贝？</h3><p>充值按 ¥1 = 10 云贝到账；充值享八折，云贝仍按原价发放，可叠加档位赠送。签到一周最多完成 5 次，奖励金额以后台签到配置为准。邀请好友注册不限人数，邀请人得 10 云贝，好友也得 10 云贝。</p></div><div class="rule"><h3>充值与奖励余额</h3><p>余额分为充值余额和奖励余额；签到、充值赠送与邀请所得计入奖励余额。使用时优先扣减奖励云贝，再扣减充值余额，已有历史余额保留在奖励余额中。</p></div><div class="rule"><h3>只有充值订单可以开票</h3><p>按充值实付金额开票。八折优惠减免与赠送云贝不计入金额；权益兑换、签到与邀请奖励均不支持开票，避免重复申请。</p></div><div class="rule"><h3>使用记录</h3><p>可在“云贝明细”按时间筛选查看收入与支出明细。</p></div><div class="modal-actions"><button class="btn primary" data-action="close">了解了</button></div>`);}
+function showRules(){openModal('云贝使用规则',`<div class="rule"><h3>如何获得云贝？</h3><p>充值按 ¥1 = 10 云贝到账；充值享八折，云贝仍按原价发放，可叠加档位赠送。签到一周最多完成 5 次，奖励金额以后台签到配置为准。邀请好友注册不限人数，邀请人得 10 云贝，好友也得 10 云贝。</p></div><div class="rule"><h3>充值与奖励云贝</h3><p>账户分为充值云贝和奖励云贝；签到、充值赠送与邀请所得计入奖励云贝。使用时优先扣减奖励云贝，再扣减充值云贝，已有历史云贝保留在奖励云贝中。</p></div><div class="rule"><h3>只有充值订单可以开票</h3><p>按充值实付金额开票。八折优惠减免与赠送云贝不计入金额；权益兑换、签到与邀请奖励均不支持开票，避免重复申请。</p></div><div class="rule"><h3>使用记录</h3><p>可在“云贝明细”按时间筛选查看收入与支出明细。</p></div><div class="modal-actions"><button class="btn primary" data-action="close">了解了</button></div>`);}
 function invoiceRules(){openModal('充值开票说明',`<div class="rule"><h3>哪些订单可以开票？</h3><p>仅限已支付的充值订单；可单笔申请或合并开票。权益兑换、签到奖励、邀请奖励和充值赠送均不可开票。</p></div><div class="rule"><h3>发票金额怎么算？</h3><p>发票金额等于订单实付金额。例如充值 ¥100，享八折实付 ¥80，即可申请 ¥80 发票；到账 1,000 云贝及 50 赠送云贝不改变开票金额。</p></div><div class="rule"><h3>如何查询和下载？</h3><p>待开票订单填写抬头和邮箱后提交；开票中不可重复提交，已开票可下载 PDF。</p></div><div class="modal-actions"><button class="btn primary" data-action="close">了解了</button></div>`);}
 function renderAll(){refreshShopCategories();renderOverview();renderProducts();renderOrders();renderLedger();renderInvoices();renderRecharge();renderInvites();renderDashboard();renderAdmin();renderRole();renderOperations();}
 const pageInfo={
@@ -5425,22 +5531,28 @@ function ybTaskCfg(){
   profile:{name:'完善个人中心',desc:'补充职称、单位和研究方向。',reward:3},
   checkin:{name:'签到得云贝',desc:'每周任选 5 天，按后台配置奖励。',reward:1},
   wechat:{name:'绑定微信',desc:'绑定后可同步消息和快捷登录。',reward:3},
-  avatar:{name:'上传个人图像',desc:'上传头像，让协作更亲切。',reward:1}
+  avatar:{name:'上传头像',desc:'上传头像，让协作更亲切。',reward:1}
  }};
+ const defIds=['invite','profile','checkin','wechat','avatar'];
  if(!state.config.yunbeiTasks)state.config.yunbeiTasks=clone(d);
  const c=state.config.yunbeiTasks;
  if(!c.tasks)c.tasks=clone(d.tasks);
- const deleted=new Set(Array.isArray(c.deletedTasks)?c.deletedTasks:[]);
- const legacy={invite:c.invite,profile:c.profile,checkin:c.checkin,wechat:c.wechat,avatar:c.avatar};Object.keys(d.tasks).forEach(id=>{if(deleted.has(id))return;if(!c.tasks[id])c.tasks[id]={...d.tasks[id],...(legacy[id]||{})};});
+ const legacyDel=new Set(Array.isArray(c.deletedTasks)?c.deletedTasks:[]);
+ if(Array.isArray(c.deletedTasks)&&c.deletedTasks.length)c.deletedTasks=c.deletedTasks.filter(id=>!defIds.includes(id));
+ const legacy={invite:c.invite,profile:c.profile,checkin:c.checkin,wechat:c.wechat,avatar:c.avatar};
+ defIds.forEach(id=>{if(!c.tasks[id])c.tasks[id]={...d.tasks[id],...(legacy[id]||{}),enabled:legacyDel.has(id)?false:true};});
  const tasks={};
- Object.keys(d.tasks).forEach(id=>{if(deleted.has(id))return;tasks[id]={...d.tasks[id],...(c.tasks[id]||{})};if(id==='profile'&&tasks[id].desc==='补充昵称、研究方向和所在单位。')tasks[id].desc='补充职称、单位和研究方向。'; if(!c.tasks[id])c.tasks[id]=tasks[id];});
- Object.keys(c.tasks||{}).forEach(id=>{if(!tasks[id])tasks[id]={...(c.tasks[id]||{}),custom:true};});
+ defIds.forEach(id=>{const m={...d.tasks[id],...(c.tasks[id]||{})};m.enabled=legacyDel.has(id)?false:(m.enabled!==false);delete m.custom;if(id==='profile'&&m.desc==='补充昵称、研究方向和所在单位。')m.desc='补充职称、单位和研究方向。';if(id==='avatar'&&m.name==='上传个人图像')m.name='上传头像';tasks[id]=m;c.tasks[id]=m;});
+ Object.keys(c.tasks||{}).forEach(id=>{if(!tasks[id]){const ct={...(c.tasks[id]||{}),custom:true,enabled:c.tasks[id]?.enabled!==false};tasks[id]=ct;c.tasks[id]=ct;}});
+ if(state.config?.supplyRules?.checkin)state.config.supplyRules.checkin.enabled=tasks.checkin.enabled!==false;
  return {...d,...c,tasks};
 }
+const DEFAULT_YUNBEI_TASK_IDS=['invite','profile','checkin','wechat','avatar'];
+function isDefaultYunbeiTask(id){return DEFAULT_YUNBEI_TASK_IDS.includes(id);}
 function ensureTaskData(){if(!state.taskData)state.taskData={completed:[],checkinDate:'',invite:{date:'',count:0}};if(!Array.isArray(state.taskData.completed))state.taskData.completed=[];if(state.taskData.invite?.date!==day())state.taskData.invite={date:day(),count:0};}
 function taskCompleted(id){ensureTaskData();return state.taskData.completed.includes(id);}
 function inviteDailyCount(){ensureTaskData();return state.taskData.invite.count;}
-function inviteDailyLimit(){return Math.max(0,Number(ybTaskCfg().invite.daily)||0);}
+function inviteDailyLimit(){const c=ybTaskCfg();return Math.max(0,Number(c.tasks?.invite?.daily??c.invite?.daily)||0);}
 function inviteAllRecords(){return [...(state.invites||[]),...(state.inviteExamples||[])].sort((a,b)=>Date.parse(b.created)-Date.parse(a.created));}
 function taskIcon(id){return {invite:'users',profile:'user',checkin:'coin',wechat:'wechat',avatar:'image'}[id]||'gift';}
 function taskCard(id,title,desc,reward,status,doneOverride){
@@ -5456,7 +5568,7 @@ function renderTaskCenter(){
  const box=$('#panel-invite');if(!box)return;ensureTaskData();const c=ybTaskCfg(),limit=inviteDailyLimit(),count=inviteDailyCount(),records=inviteAllRecords(),link=inviteShareUrl();
  const canInvite=limit===0||count<limit;
  const cards=[];
- ['invite','profile','checkin','wechat','avatar',...Object.keys(c.tasks||{})].filter((id,i,arr)=>c.tasks[id]&&arr.indexOf(id)===i).forEach(id=>{
+ [...DEFAULT_YUNBEI_TASK_IDS,...Object.keys(c.tasks||{})].filter((id,i,arr)=>c.tasks[id]&&c.tasks[id].enabled!==false&&arr.indexOf(id)===i).forEach(id=>{
   const t=c.tasks[id];
   if(id==='invite')cards.push(taskCard('invite',t.name,t.desc,`${t.inviter}/${t.friend}`,`今日 ${limit===0?'不限':count+'/'+limit} 位 · 已成功 ${records.length} 位`));
   else if(id==='checkin')cards.push(taskCard('checkin',t.name,t.desc,rule().rewards[Math.min(checks().length,4)]||0,state.taskData.checkinDate===day()||done()?`今日已签到 · ${displayDate(nowIso(),true)}`:'今日未签到',state.taskData.checkinDate===day()||done()));
@@ -5466,16 +5578,17 @@ function renderTaskCenter(){
   else cards.push(taskCard(id,t.name,t.desc,t.reward||0,taskCompleted(id)?'已完成':''));
  });
  const rows=records.slice(0,10).map(r=>`<tr><td class="record-title"><div class="invite-person"><div><strong>${esc(r.name)}</strong>${r.demo?'<span class="table-demo">历史示例</span>':''}</div></div></td><td data-label="邀请码"><b>${esc(state.inviteCode)}</b></td><td data-label="我的奖励">+${r.reward||c.tasks.invite?.inviter||10} 云贝</td><td data-label="好友奖励">+${r.friendReward||c.tasks.invite?.friend||10} 云贝</td><td data-label="状态"><span class="tag success">${r.status==='rewarded'?'邀请成功':'已完成'}</span></td></tr>`).join('');
- box.innerHTML=`<div class="yunbei-task-grid">${cards.join('')}</div>`;
+ box.innerHTML=cards.length?`<div class="yunbei-task-grid">${cards.join('')}</div>`:`<div class="surface" style="padding:36px 24px;text-align:center;color:#6c7d8c"><strong style="display:block;font-size:15px;color:#3d4f60;margin-bottom:4px">暂无上架中的云贝任务</strong><span style="font-size:12px">管理员上架任务后将在此展示</span></div>`;
 }
 function completeTask(id,reward,label){ensureTaskData();if(state.taskData.completed.includes(id))return;state.taskData.completed.push(id);addCredit(reward,'task',label);log('当前用户','任务奖励','云贝',reward);persist();renderAll();toast(label+'，'+reward+' 云贝已到账。');}
-function taskCheckin(){ensureTaskData();if(state.taskData.checkinDate===day()||done())return toast('今天已完成签到任务。');state.taskData.checkinDate=day();sign();put();}
+function taskCheckin(){if(ybTaskCfg().tasks?.checkin?.enabled===false)return toast('该任务已下架。');ensureTaskData();if(state.taskData.checkinDate===day()||done())return toast('今天已完成签到任务。');state.taskData.checkinDate=day();sign();put();}
 function openTaskModal(id){
- const c=ybTaskCfg();
+ const c=ybTaskCfg(),t=c.tasks?.[id];if(!t||t.enabled===false){toast('该任务已下架。');return;}
  if(id==='invite'){const records=inviteAllRecords(),rows=records.slice(0,10).map(r=>`<tr><td><div class="invite-person"><div><strong>${esc(r.name)}</strong>${r.demo?'<span class="table-demo">示例</span>':''}</div></div></td><td>${displayDate(r.created)}</td><td class="num">+${r.reward||c.tasks.invite.inviter}</td><td class="num">+${r.friendReward||c.tasks.invite.friend}</td><td><span class="tag success">邀请成功</span></td></tr>`).join('');openModal('邀请好友得云贝',`<div class="invite-modal-top"><div class="invite-modal-field"><span>邀请链接（已包含邀请码）</span><input readonly value="${esc(inviteShareUrl())}" onclick="this.select()"></div><button class="btn primary" type="button" data-action="copy-invite-link">复制邀请链接</button></div><div class="invite-modal-summary"><span>今日已邀请 ${inviteDailyCount()}/${inviteDailyLimit()||'不限'} 位</span><span>累计邀请 ${records.length} 位</span><span>链接内邀请码自动识别 · 仅未注册新账号有效</span></div><div class="invite-modal-list"><table><thead><tr><th>平台用户名</th><th>邀请时间</th><th>我的奖励</th><th>好友奖励</th><th>状态</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="empty-state">还没有邀请记录，复制链接邀请好友吧。</td></tr>'}</tbody></table></div>`);return;}
  if(id==='profile'){openModal('完善个人中心',`<form id="task-profile-form"><div class="field"><label for="task-name">职称</label><input id="task-name" required maxlength="40" placeholder="暂未设置职位"></div><div class="field"><label for="task-org">单位</label><input id="task-org" required maxlength="60" placeholder="暂未设置单位"></div><div class="field"><label for="task-field">研究方向</label><input id="task-field" required maxlength="60" placeholder="暂未设置研究方向"></div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="submit">保存并领奖</button></div></form>`);return;}
  if(id==='wechat'){openModal('绑定微信',`<div class="wechat-bind-modal"><div class="wechat-bind-qr">${qrSvg('https://genescloud.cn/wechat-bind?code='+esc(state.inviteCode||'DEMO'),190)}</div><div class="wechat-bind-tip">请使用微信扫描二维码完成绑定</div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="button" data-action="wechat-bind-confirm">我已扫码绑定</button></div></div>`);return;}
- if(id==='avatar'){openModal('上传个人图像',`<form id="task-avatar-form"><div class="field"><label for="task-avatar">选择头像</label><input id="task-avatar" type="file" accept="image/*" required></div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="submit">上传并领奖</button></div></form>`);return;}
+ if(id==='avatar'){openModal(t.name||'上传头像',`<form id="task-avatar-form"><div class="field"><label for="task-avatar">选择头像</label><input id="task-avatar" type="file" accept="image/*" required></div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="submit">上传并领奖</button></div></form>`);return;}
+ completeTask(id,Number(t.reward)||0,(t.name||'云贝任务')+'已完成');
 }
 function taskInviteSubmit(){
  const name=$('#task-friend-name')?.value.trim(),account=$('#task-friend-key')?.value.trim().toLowerCase(),fail=message=>{const el=$('#modal-error');if(el){el.hidden=false;el.textContent=message;}};
@@ -5485,9 +5598,9 @@ function taskInviteSubmit(){
 document.addEventListener('click',e=>{const wb=e.target.closest('[data-action="wechat-bind-confirm"]');if(wb){closeModal();completeTask('wechat',(ybTaskCfg().tasks.wechat?.reward??0),'微信绑定成功');return;}const b=e.target.closest('[data-supply-task]');if(!b||b.disabled)return;e.preventDefault();const id=b.dataset.supplyTask;if(id==='wechat-unbind'){setTab('profile');return;}if(id==='checkin')return taskCheckin();openTaskModal(id);});
 document.addEventListener('submit',e=>{
  if(e.target.id==='task-invite-form'){e.preventDefault();taskInviteSubmit();return;}
- if(e.target.id==='task-profile-form'){e.preventDefault();if(e.target.reportValidity()){closeModal();completeTask('profile',ybTaskCfg().profile.reward,'个人中心已完善');}return;}
+ if(e.target.id==='task-profile-form'){e.preventDefault();if(e.target.reportValidity()){closeModal();completeTask('profile',(ybTaskCfg().tasks.profile?.reward??3),'个人中心已完善');}return;}
  if(e.target.id==='task-wechat-form'){e.preventDefault();if(e.target.reportValidity()){closeModal();completeTask('wechat',(ybTaskCfg().tasks.wechat?.reward??0),'微信绑定成功');}return;}
- if(e.target.id==='task-avatar-form'){e.preventDefault();if(e.target.reportValidity()){closeModal();completeTask('avatar',ybTaskCfg().avatar.reward,'个人头像已上传');}return;}
+ if(e.target.id==='task-avatar-form'){e.preventDefault();if(e.target.reportValidity()){closeModal();completeTask('avatar',(ybTaskCfg().tasks.avatar?.reward??1),'个人头像已上传');}return;}
 });
 renderInvites=function(){renderTaskCenter();};renderTaskCenter();
 pageInfo.invite[0]='云贝任务';pageInfo.invite[1]='';
@@ -5629,46 +5742,35 @@ document.addEventListener('submit',e=>{
  renderTaskAdmin();
 rechargeActivities();applyRechargeActivity(activeRechargeActivity());renderRechargeActivities();renderTaskAdmin();
 Object.keys(drafts).forEach(renderPreview);syncAdminView();renderAdminLists();if(location.pathname.endsWith('admin.html')||location.pathname.includes('云贝科研补给-管理员原型.html'))activeTab='admin';setTab(activeTab,false);renderAll();
-function taskCfg(){
- const d={activityName:'科研云贝任务活动',enabled:true,tasks:{
-  invite:{name:'邀请好友得云贝',desc:'只有未注册基因云的新账号有效，双方注册成功即得云贝。',link:'https://www.genescloud.cn/home',daily:3,inviter:10,friend:10},
-  profile:{name:'完善个人中心',desc:'补充职称、单位和研究方向。',reward:3},
-  checkin:{name:'签到得云贝',desc:'本周任选 5 天，领取对应次数奖励。',reward:1},
-  wechat:{name:'绑定微信',desc:'绑定后可同步消息和快捷登录。',reward:3},
-  avatar:{name:'上传个人图像',desc:'上传头像，让协作更亲切。',reward:1}
- }};
- if(!state.config.yunbeiTasks)state.config.yunbeiTasks={...d,tasks:{...d.tasks}};
- const c=state.config.yunbeiTasks;
- if(!c.tasks)c.tasks={...d.tasks};
- const deleted=new Set(Array.isArray(c.deletedTasks)?c.deletedTasks:[]);
- const legacy={invite:c.invite,profile:c.profile,checkin:c.checkin,wechat:c.wechat,avatar:c.avatar};
- Object.keys(d.tasks).forEach(id=>{if(deleted.has(id))return;if(!c.tasks[id])c.tasks[id]={...d.tasks[id],...(legacy[id]||{})};});
- const tasks={};Object.keys(d.tasks).forEach(id=>{if(deleted.has(id))return;tasks[id]={...d.tasks[id],...(c.tasks[id]||{})};if(id==='profile'&&tasks[id].desc==='补充昵称、研究方向和所在单位。')tasks[id].desc='补充职称、单位和研究方向。';});
- Object.keys(c.tasks||{}).forEach(id=>{if(!tasks[id])tasks[id]={...(c.tasks[id]||{}),custom:true};});
- return {...d,...c,tasks};
-}
+function taskCfg(){ return ybTaskCfg(); }
 function defaultRechargeActivity(){return {id:'act-default',name:'科研云贝充值活动',enabled:true,discount:8,tiers:[]};}
-$('#panel-admin').insertAdjacentHTML('beforeend',`<section id="admin-supply-tasks" class="growth-section" hidden><article class="surface growth-form" id="supply-task-config">${formHeader('云贝任务配置','每个任务独立配置名称和奖励，保存后同步用户端。')}<div class="growth-info-line"><span>任务状态</span><strong>任务中心</strong><span>邀请好友页面已合并到云贝任务</span></div><div class="task-admin-toolbar"><div><strong>任务列表</strong><span>任务均可删除，保存后同步用户端</span></div><button class="btn primary" type="button" data-task-create>添加云贝任务</button></div><div class="task-admin-grid" id="task-admin-cards"></div></article></section>`);
+$('#panel-admin').insertAdjacentHTML('beforeend',`<section id="admin-supply-tasks" class="growth-section" hidden><article class="surface growth-form" id="supply-task-config">${formHeader('云贝任务配置','每个任务独立配置名称和奖励，保存后同步用户端。')}<div class="growth-info-line"><span>任务状态</span><strong>任务中心</strong><span>邀请好友页面已合并到云贝任务</span></div><div class="task-admin-toolbar"><div><strong>任务列表</strong><span>默认任务仅支持上架或下架，新增任务支持上下架与删除</span></div><button class="btn primary" type="button" data-task-create>添加云贝任务</button></div><div class="task-admin-grid" id="task-admin-cards"></div></article></section>`);
 renderTaskAdmin();
 function taskIcon(id){return {invite:'users',profile:'user',checkin:'coin',wechat:'wechat',avatar:'image'}[id]||'gift';}
 function taskAdminCard(id,c){
  const isNew=id==='__new__';
- const task=isNew?{name:'',desc:'',reward:1,icon:window.__newTaskIcon||''}:c.tasks[id];
+ const isDefault=!isNew&&isDefaultYunbeiTask(id);
+ const task=isNew?{name:'',desc:'',reward:1,icon:window.__newTaskIcon||'',enabled:true,custom:true}:c.tasks[id];
+ const enabled=isNew?true:(task?.enabled!==false);
  const savedIcon=task?.icon||'';
  const icon=`<span class="task-admin-icon ${id==='wechat'?'wechat':''} ${savedIcon?'has-icon':'no-icon'}" aria-hidden="true">${savedIcon?`<img class="task-icon-img" src="${A.escape(savedIcon)}" alt="">`:`<svg class="icon"><use href="#i-${taskIcon(id)}"></use></svg>`}</span><input class="task-icon-file" data-task-icon-file="${A.escape(id)}" type="file" accept="image/*" hidden><div class="task-icon-actions"><button class="table-action" type="button" data-task-icon-upload="${A.escape(id)}">${savedIcon?'更换图标':'上传图标'}</button></div>`;
- const footer=(id,save)=>`<div class="growth-form-footer"><span id="growth-dirty-task-${id}">配置已保存</span><button class="btn primary" type="submit">${save}</button></div>`;
+ const footer=(id,save)=>`<div class="growth-form-footer"><span id="growth-dirty-task-${id}">${isNew?'填写后保存即可上架':(enabled?'配置已保存 · 上架中':'当前已下架（用户端隐藏）')}</span><button class="btn primary" type="submit">${save}</button></div>`;
  const field=(name,label,value,small='',attrs='')=>`<label><span>${label}</span><input name="${name}" type="text" maxlength="80" value="${A.escape(value||'')}" required ${attrs}><small>${small}</small></label>`;
- const linkField=(name,label,value,small='')=>`<label class="task-admin-link-field"><span>${label}</span><input name="${name}" type="url" maxlength="300" value="${A.escape(value||'')}" required placeholder="https://www.genescloud.cn/home"><small>${small}</small></label>`;
+ const linkField=(name,label,value,small='')=>`<label class="task-admin-link-field"><span>${label}</span><input name="${name}" type="url" maxlength="300" value="${A.escape(value||'')}" required><small>${small}</small></label>`;
  const number=(name,label,value,small='',attrs='')=>`<label><span>${label}</span><input name="${name}" type="number" min="0" max="100000" step="1" value="${Number(value||0)}" required ${attrs}><small>${small}</small></label>`;
- const actions=isNew?'':`<div class="task-card-actions"><button class="table-action danger" type="button" data-task-delete="${A.escape(id)}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>删除任务</button></div>`;
- if(id==='invite')return `<form class="task-admin-card" data-task-form="invite"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4><span class="task-admin-kind">每日任务</span>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${linkField('link','专属邀请链接基础地址',task.link,'系统自动追加 inviteCode')}${number('daily','每日邀请人数',task.daily,'0 表示不限')}${number('inviter','邀请人奖励',task.inviter,'云贝')}${number('friend','被邀请人奖励',task.friend,'云贝')}</div>${footer('invite','保存邀请任务')}</form>`;
- if(id==='checkin')return `<form class="task-admin-card" data-task-form="checkin"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4><span class="task-admin-kind">每日任务</span>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${[0,1,2,3,4].map(n=>number(`reward-${n}`,`第 ${n+1} 次`,state.config.supplyRules?.checkin?.rewards?.[n]??1,'云贝')).join('')}</div>${footer('checkin','保存签到任务')}</form>`;
- const meta=isNew?'自定义任务':(task.custom?'自定义任务':({profile:'成长任务',wechat:'成长任务',avatar:'成长任务'}[id]||'成长任务'));
- return `<form class="task-admin-card ${isNew?'is-creating':''}" data-task-form="${A.escape(id)}" ${isNew?'hidden':''}><div class="task-admin-head">${icon}<h4>${A.escape(task.name||'新建云贝任务')}</h4><span class="task-admin-kind">${meta}</span>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${number('reward','获得云贝',task.reward,'云贝')}</div>${footer(id,isNew?'保存任务':'保存任务')}</form>`;
+ const shelfSwitch=`<label class="admin-switch task-shelf-switch" title="${enabled?'点击下架任务':'点击上架任务'}"><input type="checkbox" aria-label="${enabled?'下架':'上架'} ${A.escape(task?.name||'云贝任务')}" data-task-enable="${A.escape(id)}" ${enabled?'checked':''}><span class="switch-track"><i></i></span><em>${enabled?'已上架':'已下架'}</em></label>`;
+ const deleteBtn=isDefault?'':`<button class="table-action danger" type="button" data-task-delete="${A.escape(id)}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>删除任务</button>`;
+ const actions=isNew?`<div class="task-card-actions"><button class="table-action" type="button" data-task-create-cancel>取消</button></div>`:`<div class="task-card-actions">${shelfSwitch}${deleteBtn}</div>`;
+ const shelvedClass=(!isNew&&!enabled)?' is-shelved':'';
+ if(id==='invite')return `<form class="task-admin-card${shelvedClass}" data-task-form="invite"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4><span class="task-admin-kind">每日任务</span>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${linkField('link','专属邀请链接基础地址',task.link,'系统自动追加 inviteCode')}${number('daily','每日邀请人数',task.daily,'0 表示不限')}${number('inviter','邀请人奖励',task.inviter,'云贝')}${number('friend','被邀请人奖励',task.friend,'云贝')}</div>${footer('invite','保存邀请任务')}</form>`;
+ if(id==='checkin')return `<form class="task-admin-card${shelvedClass}" data-task-form="checkin"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4><span class="task-admin-kind">每日任务</span>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${[0,1,2,3,4].map(n=>number(`reward-${n}`,`第 ${n+1} 次`,state.config.supplyRules?.checkin?.rewards?.[n]??1,'云贝')).join('')}</div>${footer('checkin','保存签到任务')}</form>`;
+ const meta=isNew?'自定义任务':(isDefault?'成长任务':'自定义任务');
+ const kindClass=(!isDefault)?' custom':'';
+ return `<form class="task-admin-card ${isNew?'is-creating':''}${shelvedClass}" data-task-form="${A.escape(id)}" ${isNew?'hidden':''}><div class="task-admin-head">${icon}<h4>${A.escape(task.name||'新建云贝任务')}</h4><span class="task-admin-kind${kindClass}">${meta}</span>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${number('reward','获得云贝',task.reward,'云贝')}</div>${footer(id,'保存任务')}</form>`;
 }
 function renderTaskAdmin(){
  const box=$('#task-admin-cards'),c=taskCfg(),form=$('#supply-task-config');if(!box||!form)return;
- const ids=Object.keys(c.tasks||{});
+ const ids=[...DEFAULT_YUNBEI_TASK_IDS,...Object.keys(c.tasks||{})].filter((id,i,arr)=>c.tasks[id]&&arr.indexOf(id)===i);
  box.innerHTML=ids.map(id=>taskAdminCard(id,c)).join('');
  if(!box.querySelector('[data-task-form="__new__"]'))box.insertAdjacentHTML('afterbegin',taskAdminCard('__new__',c));
  box.querySelector('[data-task-form="__new__"]').hidden=window.__newTaskOpen!==true;
@@ -5684,14 +5786,18 @@ function hideTaskCreateForm(){
 document.addEventListener('click',e=>{
  const createBtn=e.target.closest('[data-task-create]');
  if(createBtn){if(!isAdmin())return;window.__newTaskOpen=true;renderTaskAdmin();document.querySelector('[data-task-form="__new__"] [name=name]')?.focus();return;}
+ const cancelBtn=e.target.closest('[data-task-create-cancel]');
+ if(cancelBtn){if(!isAdmin())return;hideTaskCreateForm();return;}
  const delTask=e.target.closest('[data-task-delete]');
- if(delTask){if(!isAdmin())return;const id=delTask.dataset.taskDelete,t=state.config.yunbeiTasks?.tasks?.[id];if(!t)return;const name=t.name||'云贝任务';delete state.config.yunbeiTasks.tasks[id];if(['invite','profile','checkin','wechat','avatar'].includes(id)){if(!Array.isArray(state.config.yunbeiTasks.deletedTasks))state.config.yunbeiTasks.deletedTasks=[];if(!state.config.yunbeiTasks.deletedTasks.includes(id))state.config.yunbeiTasks.deletedTasks.push(id);}persist();renderTaskAdmin();renderAll();toast(name+'已删除。');return;}
+ if(delTask){if(!isAdmin())return;const id=delTask.dataset.taskDelete;if(isDefaultYunbeiTask(id)){toast('默认任务不可删除，仅支持上架或下架。');return;}const t=state.config.yunbeiTasks?.tasks?.[id];if(!t)return;const name=t.name||'云贝任务';delete state.config.yunbeiTasks.tasks[id];persist();renderTaskAdmin();renderAll();toast(name+'已删除。');return;}
  const up=e.target.closest('[data-task-icon-upload]');
  if(up){const input=up.closest('.task-admin-card')?.querySelector('.task-icon-file');if(input){input.value='';input.click();}return;}
  const del=e.target.closest('[data-task-icon-remove]');
  if(del){const id=del.dataset.taskIconRemove;if(state.config.yunbeiTasks?.tasks?.[id])state.config.yunbeiTasks.tasks[id].icon='';persist();renderTaskAdmin();renderAll();toast('任务图标已删除。');return;}
 });
 document.addEventListener('change',e=>{
+ const shelfToggle=e.target.closest('[data-task-enable]');
+ if(shelfToggle){if(!isAdmin())return;const id=shelfToggle.dataset.taskEnable,enabled=Boolean(shelfToggle.checked),current=taskCfg().tasks?.[id];if(!current)return;if(!state.config.yunbeiTasks.tasks)state.config.yunbeiTasks.tasks={};state.config.yunbeiTasks.tasks[id]={...current,enabled};if(id==='checkin'){if(!state.config.supplyRules?.checkin)state.config.supplyRules.checkin={enabled,rewards:[1,1,1,1,1],unlockAt:5,perk:'volcano'};state.config.supplyRules.checkin.enabled=enabled;if(A?.data?.weekRules){const wk=weekStart(A.day());A.data.weekRules[wk]={...(A.data.weekRules[wk]||{rewards:state.config.supplyRules.checkin.rewards,unlockAt:5,perk:'volcano'}),enabled};}}persist();renderTaskAdmin();renderAll();toast(`${current.name||'云贝任务'}已${enabled?'上架':'下架'}，用户端已同步。`);return;}
  const input=e.target.closest('[data-task-icon-file]');if(!input||!input.files?.[0])return;
  const id=input.dataset.taskIconFile,file=input.files[0];
  if(file.size>1024*300){toast('图标请选择 300KB 以内的图片。');input.value='';return;}
@@ -5700,7 +5806,7 @@ document.addEventListener('change',e=>{
  reader.readAsDataURL(file);
 });
 document.addEventListener('submit',e=>{
- if(e.target.matches('[data-task-form]')){e.preventDefault();if(!isAdmin())return;if(!e.target.reportValidity())return;setSaveFeedback(e.target,'saved');const form=e.target,id=form.dataset.taskForm,d=new FormData(form),num=n=>Math.max(0,Math.round(Number(d.get(n))||0));const name=String(d.get('name')||'').trim()||'云贝任务';const desc=String(d.get('desc')||'').trim()||'完成任务获得云贝。';if(!state.config.yunbeiTasks.tasks)state.config.yunbeiTasks.tasks={};if(id==='__new__'){const newId=uid('TASK');state.config.yunbeiTasks.tasks[newId]={name,desc,reward:Number(d.get('reward'))||0,icon:window.__newTaskIcon||'',custom:true};try{persist();renderTaskAdmin();renderAll();setSaveFeedback(form,'saved');hideTaskCreateForm();toast(name+'已添加并同步用户端。');}catch(err){setSaveFeedback(form,'error');throw err;}return;}state.config.yunbeiTasks.tasks[id]={...(state.config.yunbeiTasks.tasks[id]||{}),name,desc};if(id==='invite')state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],link:String(d.get('link')||'https://www.genescloud.cn/home').trim()||'https://www.genescloud.cn/home'};if(id==='invite'){state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],daily:num('daily'),inviter:num('inviter'),friend:num('friend')};}else if(id==='checkin'){const rewards=[0,1,2,3,4].map(n=>num('reward-'+n));state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],rewards};if(!state.config.supplyRules?.checkin)state.config.supplyRules.checkin={enabled:true,rewards,unlockAt:5,perk:'volcano'};state.config.supplyRules.checkin.rewards=rewards;A.data.weekRules[weekStart(A.day())]={...(A.data.weekRules[weekStart(A.day())]||{enabled:state.config.supplyRules.checkin.enabled??true,perk:'volcano',unlockAt:5}),rewards};}else{state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],reward:num('reward')};}
+ if(e.target.matches('[data-task-form]')){e.preventDefault();if(!isAdmin())return;if(!e.target.reportValidity())return;setSaveFeedback(e.target,'saved');const form=e.target,id=form.dataset.taskForm,d=new FormData(form),num=n=>Math.max(0,Math.round(Number(d.get(n))||0));const name=String(d.get('name')||'').trim()||'云贝任务';const desc=String(d.get('desc')||'').trim()||'完成任务获得云贝。';if(!state.config.yunbeiTasks.tasks)state.config.yunbeiTasks.tasks={};if(id==='__new__'){const newId=uid('TASK');state.config.yunbeiTasks.tasks[newId]={name,desc,reward:Number(d.get('reward'))||0,icon:window.__newTaskIcon||'',custom:true,enabled:true};try{persist();renderTaskAdmin();renderAll();setSaveFeedback(form,'saved');hideTaskCreateForm();toast(name+'已添加并上架。');}catch(err){setSaveFeedback(form,'error');throw err;}return;}const prevEnabled=state.config.yunbeiTasks.tasks[id]?.enabled!==false;state.config.yunbeiTasks.tasks[id]={...(state.config.yunbeiTasks.tasks[id]||{}),name,desc,enabled:prevEnabled};if(id==='invite')state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],link:String(d.get('link')||'https://www.genescloud.cn/home').trim()||'https://www.genescloud.cn/home'};if(id==='invite'){state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],daily:num('daily'),inviter:num('inviter'),friend:num('friend')};}else if(id==='checkin'){const rewards=[0,1,2,3,4].map(n=>num('reward-'+n));state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],rewards};if(!state.config.supplyRules?.checkin)state.config.supplyRules.checkin={enabled:true,rewards,unlockAt:5,perk:'volcano'};state.config.supplyRules.checkin.rewards=rewards;A.data.weekRules[weekStart(A.day())]={...(A.data.weekRules[weekStart(A.day())]||{enabled:state.config.supplyRules.checkin.enabled??true,perk:'volcano',unlockAt:5}),rewards};}else{state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],reward:num('reward')};}
  try{persist();renderTaskAdmin();renderAll();setSaveFeedback(form,'saved');toast(name+'已保存并同步用户端。');}catch(err){setSaveFeedback(form,'error');throw err;}return;}
 });
 window.addEventListener('storage',()=>{applyConfig();applyRechargeActivity(activeRechargeActivity());renderAll();});
@@ -5741,6 +5847,267 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
 
 
 <script src="ai-account-host.js?v=20261214a"></script>
+<script>
+(() => {
+  let userFilter = 'all', userPage = 1, userPageSize = 10;
+  let adminFilter = 'all', adminPage = 1, adminPageSize = 10;
+
+  function buildPagerHtml(pages, current, attrName) {
+    const btns = [];
+    btns.push(`<button type="button" class="invoice-page-btn" data-${attrName}="${current - 1}" ${current <= 1 ? 'disabled' : ''} aria-label="上一页">上一页</button>`);
+    for (let i = 1; i <= pages; i++) {
+      if (pages <= 7 || i === 1 || i === pages || Math.abs(i - current) <= 1) {
+        btns.push(`<button type="button" class="invoice-page-btn ${i === current ? 'current' : ''}" data-${attrName}="${i}" ${i === current ? 'aria-current="page"' : ''}>${i}</button>`);
+      } else if (btns[btns.length - 1] !== '<span style="padding:0 4px;color:#94a3b8">•••</span>') {
+        btns.push('<span style="padding:0 4px;color:#94a3b8">•••</span>');
+      }
+    }
+    btns.push(`<button type="button" class="invoice-page-btn" data-${attrName}="${current + 1}" ${current >= pages ? 'disabled' : ''} aria-label="下一页">下一页</button>`);
+    return btns.join('');
+  }
+
+  function userFilteredOrders() {
+    const all = typeof exchangeOrders === 'function' ? exchangeOrders() : [];
+    const q = (document.getElementById('shop-order-search')?.value || '').trim().toLowerCase();
+    const cAll = document.getElementById('shop-cnt-all');
+    const cAct = document.getElementById('shop-cnt-active');
+    const cExp = document.getElementById('shop-cnt-expired');
+    if (cAll) cAll.textContent = all.length;
+    if (cAct) cAct.textContent = all.filter(o => isActive(o)).length;
+    if (cExp) cExp.textContent = all.filter(o => !isActive(o)).length;
+    return all.filter(o => {
+      if (userFilter === 'active' && !isActive(o)) return false;
+      if (userFilter === 'expired' && isActive(o)) return false;
+      if (!q) return true;
+      const cat = o.category || productsById[o.productId]?.category || '商城权益';
+      return `${o.id} ${o.name} ${cat}`.toLowerCase().includes(q);
+    });
+  }
+
+  function renderUserShopRecords() {
+    const tbody = document.getElementById('shop-exchange-rows');
+    if (!tbody) return;
+    const items = userFilteredOrders();
+    const pages = Math.max(1, Math.ceil(items.length / userPageSize));
+    userPage = Math.max(1, Math.min(userPage, pages));
+    document.querySelectorAll('[data-shop-order-filter]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.shopOrderFilter === userFilter);
+    });
+    const slice = items.slice((userPage - 1) * userPageSize, userPage * userPageSize);
+    tbody.innerHTML = slice.map(o => {
+      const p = productsById[o.productId] || {};
+      const cat = o.category || p.category || '商城权益';
+      const unit = o.unit || p.unit || '份';
+      const active = isActive(o);
+      const statusText = !o.expires ? '已兑换' : (active ? '生效中' : '已到期');
+      const statusCls = !o.expires ? 'tag success' : (active ? 'tag success' : 'tag pending');
+      return `<tr>
+        <td data-label="订单编号" class="shop-order-mono">${esc(o.id)}</td>
+        <td data-label="兑换商品" class="record-title"><div class="order-name">${esc(o.name)}</div></td>
+        <td data-label="权益分类"><span class="source-pill">${esc(cat)}</span></td>
+        <td data-label="兑换单位">${esc(unit)}</td>
+        <td data-label="消耗云贝" class="num" style="color:#475d70;font-weight:600">−${fmt(o.price)}</td>
+        <td data-label="兑换时间">${displayDate(o.created, true)}</td>
+        <td data-label="状态"><span class="${statusCls}">${statusText}</span></td>
+        <td data-label="操作" class="record-actions"><button type="button" class="table-action" data-order-detail="${esc(o.id)}">查看详情</button></td>
+      </tr>`;
+    }).join('') || `<tr><td colspan="8" style="text-align:center;padding:38px 16px;color:#788a99">暂无符合条件的兑换记录</td></tr>`;
+
+    const totalEl = document.getElementById('shop-exchange-total');
+    if (totalEl) totalEl.textContent = pageCaption(items.length, userPage, userPageSize);
+    const navEl = document.getElementById('shop-exchange-pagination');
+    if (navEl) navEl.innerHTML = buildPagerHtml(pages, userPage, 'shop-exchange-page');
+  }
+
+  function adminAllShopOrders() {
+    const ex = typeof operationsExamples === 'function' ? (operationsExamples().exchange || []) : [];
+    const currentName = state.profile?.nickname || state.profile?.name || '科研探索者';
+    const live = (state.orders || []).map(o => ({
+      ...o,
+      status: o.status || 'success',
+      user: o.user && o.user.name ? o.user : { id: 'U1001', name: currentName },
+      category: o.category || productsById[o.productId]?.category || '商品兑换',
+      unit: o.unit || productsById[o.productId]?.unit || '份'
+    }));
+    const seen = new Set();
+    const merged = [];
+    for (const r of [...live, ...ex]) {
+      if (!r || seen.has(r.id)) continue;
+      seen.add(r.id);
+      merged.push(r);
+    }
+    return merged.sort((a, b) => Date.parse(b.created) - Date.parse(a.created));
+  }
+
+  function adminStatusMeta(status) {
+    const s = status || 'success';
+    if (s === 'pending') return { text: '兑换中', cls: 'tag pending' };
+    if (s === 'failed') return { text: '兑换失败', cls: 'tag failed' };
+    return { text: '兑换成功', cls: 'tag success' };
+  }
+
+  function adminFilteredOrders() {
+    const all = adminAllShopOrders();
+    const q = (document.getElementById('admin-shop-order-search')?.value || '').trim().toLowerCase();
+    const cAll = document.getElementById('admin-shop-cnt-all');
+    const cSuc = document.getElementById('admin-shop-cnt-success');
+    const cPen = document.getElementById('admin-shop-cnt-pending');
+    const cFai = document.getElementById('admin-shop-cnt-failed');
+    if (cAll) cAll.textContent = all.length;
+    if (cSuc) cSuc.textContent = all.filter(r => (r.status || 'success') === 'success').length;
+    if (cPen) cPen.textContent = all.filter(r => r.status === 'pending').length;
+    if (cFai) cFai.textContent = all.filter(r => r.status === 'failed').length;
+    return all.filter(r => {
+      const st = r.status || 'success';
+      if (adminFilter !== 'all' && st !== adminFilter) return false;
+      if (!q) return true;
+      const uName = r.user?.name || '';
+      const uId = r.user?.id || '';
+      return `${r.id} ${uName} ${uId} ${r.name} ${r.category || ''}`.toLowerCase().includes(q);
+    });
+  }
+
+  function renderAdminShopRecords() {
+    const tbody = document.getElementById('admin-shop-exchange-rows');
+    if (!tbody) return;
+    const items = adminFilteredOrders();
+    const pages = Math.max(1, Math.ceil(items.length / adminPageSize));
+    adminPage = Math.max(1, Math.min(adminPage, pages));
+    document.querySelectorAll('[data-admin-shop-order-filter]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.adminShopOrderFilter === adminFilter);
+    });
+    const slice = items.slice((adminPage - 1) * adminPageSize, adminPage * adminPageSize);
+    tbody.innerHTML = slice.map(r => {
+      const meta = adminStatusMeta(r.status);
+      const uName = r.user?.name || '平台用户';
+      const uId = r.user?.id === 'current-user' ? 'U1001' : (r.user?.id || 'U1001');
+      return `<tr>
+        <td data-label="订单编号" class="shop-order-mono">${esc(r.id)}</td>
+        <td data-label="兑换用户"><div class="shop-user-cell"><strong>${esc(uName)}</strong><small>${esc(uId)}</small></div></td>
+        <td data-label="兑换商品" class="record-title"><div class="order-name">${esc(r.name)}</div></td>
+        <td data-label="权益分类"><span class="source-pill">${esc(r.category || '商品兑换')}</span></td>
+        <td data-label="兑换单位">${esc(r.unit || '份')}</td>
+        <td data-label="消耗云贝" class="num" style="font-weight:600">${fmt(r.price)}</td>
+        <td data-label="兑换时间">${displayDate(r.created, true)}</td>
+        <td data-label="状态"><span class="${meta.cls}">${meta.text}</span></td>
+        <td data-label="操作" class="record-actions"><button type="button" class="table-action" data-admin-shop-order-detail="${esc(r.id)}">查看详情</button></td>
+      </tr>`;
+    }).join('') || `<tr><td colspan="9" style="text-align:center;padding:38px 16px;color:#788a99">暂无符合条件的商城兑换记录</td></tr>`;
+
+    const totalEl = document.getElementById('admin-shop-exchange-total');
+    if (totalEl) totalEl.textContent = pageCaption(items.length, adminPage, adminPageSize);
+    const navEl = document.getElementById('admin-shop-exchange-pagination');
+    if (navEl) navEl.innerHTML = buildPagerHtml(pages, adminPage, 'admin-shop-exchange-page');
+  }
+
+  function openAdminShopOrderDetail(orderId) {
+    const r = adminAllShopOrders().find(x => x.id === orderId);
+    if (!r) return;
+    const meta = adminStatusMeta(r.status);
+    const uName = r.user?.name || '平台用户';
+    const uId = r.user?.id === 'current-user' ? 'U1001' : (r.user?.id || 'U1001');
+    const yuan = ((Number(r.price) || 0) / 10).toFixed(2);
+    openModal('兑换记录详情', `
+      <div class="detail-line"><span>订单编号</span><strong class="shop-order-mono">${esc(r.id)}</strong></div>
+      <div class="detail-line"><span>兑换用户</span><strong>${esc(uName)}（${esc(uId)}）</strong></div>
+      <div class="detail-line"><span>兑换商品</span><strong>${esc(r.name)}</strong></div>
+      <div class="detail-line"><span>权益分类</span><strong>${esc(r.category || '商品兑换')}</strong></div>
+      <div class="detail-line"><span>兑换单位</span><strong>${esc(r.unit || '份')}</strong></div>
+      <div class="detail-line"><span>消耗云贝</span><strong>${fmt(r.price)} 云贝（折合 ¥${yuan}）</strong></div>
+      <div class="detail-line"><span>兑换时间</span><strong>${displayDate(r.created, true)}</strong></div>
+      <div class="detail-line"><span>订单状态</span><strong><span class="${meta.cls}">${meta.text}</span></strong></div>
+      <div class="modal-actions"><button class="btn primary" type="button" data-action="close">关闭</button></div>
+    `);
+  }
+
+  const prevRenderAll = renderAll;
+  renderAll = function(...args) {
+    const res = prevRenderAll(...args);
+    renderUserShopRecords();
+    renderAdminShopRecords();
+    return res;
+  };
+  if (typeof renderAdminLists === 'function') {
+    const prevAdminLists = renderAdminLists;
+    renderAdminLists = function(...args) {
+      const res = prevAdminLists(...args);
+      renderAdminShopRecords();
+      return res;
+    };
+  }
+
+  document.addEventListener('click', e => {
+    const uf = e.target.closest('[data-shop-order-filter]');
+    if (uf) { userFilter = uf.dataset.shopOrderFilter; userPage = 1; renderUserShopRecords(); return; }
+    const up = e.target.closest('[data-shop-exchange-page]');
+    if (up && !up.disabled) { userPage = Number(up.dataset.shopExchangePage) || 1; renderUserShopRecords(); return; }
+    const uExp = e.target.closest('[data-shop-orders-export]');
+    if (uExp) {
+      const rows = userFilteredOrders();
+      exportCsv('我的兑换记录.csv', [
+        ['订单编号', '兑换商品', '权益分类', '兑换单位', '消耗云贝', '兑换时间', '状态'],
+        ...rows.map(o => {
+          const p = productsById[o.productId] || {};
+          return [o.id, o.name, o.category || p.category || '商城权益', o.unit || p.unit || '份', o.price, displayDate(o.created, true), !o.expires ? '已兑换' : (isActive(o) ? '生效中' : '已到期')];
+        })
+      ]);
+      return;
+    }
+    const viewRec = e.target.closest('[data-shop-view-records]');
+    if (viewRec) {
+      closeModal();
+      setTab('shop');
+      userFilter = 'all';
+      userPage = 1;
+      renderUserShopRecords();
+      document.getElementById('shop-exchange-records-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const af = e.target.closest('[data-admin-shop-order-filter]');
+    if (af) { adminFilter = af.dataset.adminShopOrderFilter; adminPage = 1; renderAdminShopRecords(); return; }
+    const ap = e.target.closest('[data-admin-shop-exchange-page]');
+    if (ap && !ap.disabled) { adminPage = Number(ap.dataset.adminShopExchangePage) || 1; renderAdminShopRecords(); return; }
+    const aDet = e.target.closest('[data-admin-shop-order-detail]');
+    if (aDet) { openAdminShopOrderDetail(aDet.dataset.adminShopOrderDetail); return; }
+    const aExp = e.target.closest('[data-admin-shop-orders-export]');
+    if (aExp) {
+      const rows = adminFilteredOrders();
+      exportCsv('商城兑换记录.csv', [
+        ['订单编号', '用户ID', '兑换用户', '兑换商品', '权益分类', '兑换单位', '消耗云贝', '兑换时间', '状态'],
+        ...rows.map(r => [
+          r.id,
+          r.user?.id === 'current-user' ? 'U1001' : (r.user?.id || 'U1001'),
+          r.user?.name || '平台用户',
+          r.name,
+          r.category || '商品兑换',
+          r.unit || '份',
+          r.price,
+          displayDate(r.created, true),
+          adminStatusMeta(r.status).text
+        ])
+      ]);
+      return;
+    }
+  });
+
+  document.addEventListener('input', e => {
+    if (e.target.id === 'shop-order-search') { userPage = 1; renderUserShopRecords(); }
+    else if (e.target.id === 'admin-shop-order-search') { adminPage = 1; renderAdminShopRecords(); }
+  });
+
+  document.addEventListener('change', e => {
+    if (e.target.id === 'shop-exchange-page-size') {
+      userPageSize = Math.max(1, Number(e.target.value) || 10);
+      userPage = 1;
+      renderUserShopRecords();
+    } else if (e.target.id === 'admin-shop-exchange-page-size') {
+      adminPageSize = Math.max(1, Number(e.target.value) || 10);
+      adminPage = 1;
+      renderAdminShopRecords();
+    }
+  });
+})();
+</script>
 <script>state.role="user";renderAll();setTab(location.hash.slice(1)||"recharge",false);</script>
 </body>
 </html>
