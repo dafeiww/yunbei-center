@@ -2679,12 +2679,46 @@ tr.is-row-selected td {
   border-color: #fbcfe8 !important;
 }
 
+/* Unified comfortable spacing across ALL page & table Tabs */
+#yunbei-sidebar + .main .tabs,
+#yunbei-sidebar + .main :is(#panel-recharge-orders, #panel-invoices) .tabs,
+#yunbei-sidebar + .main :is(#panel-shop, #admin-shop-panel) .shop-top-tabs {
+  column-gap: 32px !important;
+  row-gap: 8px !important;
+}
+.yb-table-tabs,
+.yb-card-head-toolbar .yb-table-tabs,
+#panel-ledger #ledger-filters,
+#admin-invoices .yb-table-tabs,
+#panel-operations .operations-tabs {
+  gap: 32px !important;
+}
+.yb-table-tab,
+#panel-operations .operations-tabs > button,
+#yunbei-sidebar + .main .tabs .tab {
+  gap: 8px;
+}
+#panel-admin .admin-tabs {
+  gap: 10px !important;
+  padding: 5px !important;
+}
+@media (max-width: 640px) {
+  #yunbei-sidebar + .main .tabs,
+  .yb-table-tabs,
+  .yb-card-head-toolbar .yb-table-tabs,
+  #panel-ledger #ledger-filters,
+  #admin-invoices .yb-table-tabs,
+  #panel-operations .operations-tabs {
+    column-gap: 22px !important;
+  }
+}
+
 /* Shop top tabs right-side tools & Recharge/Invoice card header underline tabs */
 .shop-top-tabs {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 8px 32px;
 }
 .shop-top-tools {
   margin-left: auto;
@@ -6746,7 +6780,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
 
 
 
-<script src="ai-account-host.js?v=20261214g"></script>
+<script src="ai-account-host.js?v=20261214h"></script>
 <script>
 (() => {
   let userCatFilter = 'all', userStatusFilter = 'all', userOrderQuery = '';
