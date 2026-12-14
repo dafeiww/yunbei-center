@@ -5671,8 +5671,8 @@ window.YunbeiSupply={data:s,config:cfg,defaults,definitions,clone,escape:(value)
  const clearSaveFeedback=form=>{clearTimeout(saveFeedback[form.dataset.growthForm||form.id]);delete saveFeedback[form.dataset.growthForm||form.id];};
  const setSaveFeedback=(form,state)=>{const button=form.querySelector('button[type="submit"]');const status=form.id==='supply-discount-form'?form.querySelector('.growth-form-footer span'):$('#growth-dirty-'+form.dataset.growthForm);if(!button)return;if(state==='error'){button.disabled=false;button.classList.remove('save-success');button.classList.add('save-error');button.textContent='保存失败';if(status){status.textContent='请检查填写内容后重试';status.classList.remove('is-saved');status.classList.add('is-dirty');}}else{button.disabled=false;button.classList.remove('save-error');button.classList.add('save-success');button.textContent='已保存 ✓';if(status){status.textContent='保存成功，已立即生效';status.classList.remove('is-dirty');status.classList.add('is-saved');}}const id=form.dataset.growthForm||form.id;clearTimeout(saveFeedback[id]);saveFeedback[id]=setTimeout(()=>{button.classList.remove('save-success','save-error');button.textContent='保存并生效';if(status&&status.classList.contains('is-saved')){status.textContent='配置已保存';status.classList.remove('is-saved');}},1800);};
  const preview=key=>`<aside class="growth-preview"><div class="growth-preview-heading"><span>用户端实时预览</span><small>根据左侧草稿变化</small></div><div id="growth-preview-${key}"></div><div class="growth-preview-note">${key==='checkin'?'新规则用于尚未开始的签到周；本周已有签到的用户沿用本周规则。':key==='recharge'?'保存后新发生的首充使用新规则；已开启的三周补给保持原有权益。':'保存后创建的新邀请使用新规则；已注册的受邀好友按原规则完成。'}</div></aside>`;
- $('.admin-hero h2').textContent='云贝配置';
- $('.admin-hero p').textContent='按模块管理充值、签到和商城配置；保存后按页面说明的范围生效。';
+ if($('.admin-hero h2'))$('.admin-hero h2').textContent='云贝配置';
+ if($('.admin-hero p')){$('.admin-hero p').textContent='';$('.admin-hero p').hidden=true;}
  const adminTabs=$('.admin-tabs');
  adminTabs.innerHTML=adminModules.map(([id,name])=>`<button type="button" data-admin-view="${id}">${name}</button>`).join('');
  adminTabs.hidden=false;
