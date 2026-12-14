@@ -1813,8 +1813,15 @@ body.is-admin:not(.admin-recharge-active) .admin-tabs button.active { background
 .task-admin-card.is-shelved { background:#f7f9fb; border-style:dashed; }
 .task-admin-card.is-shelved .task-admin-head h4 { color:#7a8a99; }
 .task-admin-card.is-shelved .task-admin-fields { opacity:.74; }
-.shop-records-card { margin-top:26px; }
-.admin-shop-records-wrap { margin-top:28px; padding-top:24px; border-top:1px solid #e7edf3; }
+.shop-records-card { margin-top:0; }
+.admin-shop-records-wrap { margin-top:0; padding-top:4px; border-top:0; }
+#yunbei-sidebar + .main :is(#panel-shop, #admin-shop-panel) .shop-top-tabs { display:flex; gap:24px; margin:0 0 18px; padding-top:0; position:static; background:transparent; border-bottom:1px solid var(--yb-line, #e2e8f0); }
+#yunbei-sidebar + .main :is(#panel-shop, #admin-shop-panel) .shop-top-tabs .tab { color:var(--yb-muted, #64748b); min-height:42px; font-size:14px; font-weight:600; padding:8px 2px 11px; border:0; background:none; cursor:pointer; position:relative; }
+#yunbei-sidebar + .main :is(#panel-shop, #admin-shop-panel) .shop-top-tabs .tab:hover { color:#1890ff; }
+#yunbei-sidebar + .main :is(#panel-shop, #admin-shop-panel) .shop-top-tabs .tab.active { color:#1890ff; }
+#yunbei-sidebar + .main :is(#panel-shop, #admin-shop-panel) .shop-top-tabs .tab.active::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; border-radius:2px; background:#1890ff; }
+body.is-admin #yb-balance-demo-switcher { display:none !important; }
+#yb-balance-demo-switcher .role-switcher-options button.is-neg-demo.active { color:#cf3434 !important; border-color:#f2c3be !important; background:#fff6f5 !important; }
 .shop-records-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:16px 20px; border-bottom:1px solid #edf1f5; }
 .admin-shop-records-wrap .shop-records-toolbar { padding:0 0 14px; border-bottom:0; }
 .shop-records-head-left { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
@@ -2586,7 +2593,7 @@ body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not(
   </aside>
   <main class="main">
     <div class="content">
-      <div class="page-head"><div><h1 id="page-title" tabindex="-1">云贝充值</h1><p id="page-description" hidden></p></div><div class="page-heading-controls"><div class="role-switcher" role="group" aria-label="项目角色"><span class="role-switcher-label">项目角色</span><div class="role-switcher-options"><button type="button" data-set-role="admin" aria-pressed="false">管理员</button><button type="button" class="active" data-set-role="user" aria-pressed="true">用户</button></div></div><div class="page-head-actions"><button class="page-balance" data-tab="ledger" id="page-balance"><svg class="icon"><use href="#i-coin-nav-orange"></use></svg><span>可用云贝</span><strong class="num" id="page-balance-value">3,000</strong></button><button class="subtle-btn" data-action="rules"><svg class="icon"><use href="#i-help"></use></svg>使用规则</button></div></div></div>
+      <div class="page-head"><div><h1 id="page-title" tabindex="-1">云贝充值</h1><p id="page-description" hidden></p></div><div class="page-heading-controls"><div class="role-switcher" id="yb-balance-demo-switcher" role="group" aria-label="余额状态演示"><span class="role-switcher-label">余额演示</span><div class="role-switcher-options"><button type="button" class="active" data-yb-demo-state="normal" title="通用云贝 120 / AI 账户 80">正常 120</button><button type="button" class="is-neg-demo" data-yb-demo-state="neg-general" title="模拟通用云贝超支为负值 (-15.6)">通用负值</button><button type="button" class="is-neg-demo" data-yb-demo-state="neg-ai" title="模拟 AI 账户超支为负值 (-12.8)">AI 负值</button><button type="button" class="is-neg-demo" data-yb-demo-state="neg-both" title="模拟通用与 AI 账户同时为负值">双负值</button></div></div><div class="role-switcher" role="group" aria-label="项目角色"><span class="role-switcher-label">项目角色</span><div class="role-switcher-options"><button type="button" data-set-role="admin" aria-pressed="false">管理员</button><button type="button" class="active" data-set-role="user" aria-pressed="true">用户</button></div></div><div class="page-head-actions"><button class="page-balance" data-tab="ledger" id="page-balance"><svg class="icon"><use href="#i-coin-nav-orange"></use></svg><span>可用云贝</span><strong class="num" id="page-balance-value">3,000</strong></button><button class="subtle-btn" data-action="rules"><svg class="icon"><use href="#i-help"></use></svg>使用规则</button></div></div></div>
 <section id="yb-ai-return" class="yb-ai-return" aria-label="返回 AI 额度兑换" hidden>
 <button class="btn" type="button" id="yb-ai-return-link">返回 AI 额度兑换</button>
 </section>
@@ -2659,10 +2666,16 @@ body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not(
 </section>
 
       <section class="page-panel" id="panel-shop" role="region" aria-labelledby="page-title" hidden>
-        <div class="toolbar"><div class="categories" id="categories" aria-label="筛选兑换权益"><button class="category active" data-category="全部权益" aria-pressed="true">全部权益</button><button class="category" data-category="项目分享" aria-pressed="false">项目分享</button></div><label class="search"><svg class="icon"><use href="#i-search"></use></svg><input id="product-search" type="search" placeholder="搜索你需要的权益" aria-label="搜索兑换权益"></label></div>
-        <div class="shop-heading"><h2>精选商品与权益</h2><span id="product-count" hidden></span><select class="sort" id="sort-select" aria-label="权益排序"><option value="0">推荐排序</option><option value="1">云贝从低到高</option><option value="2">云贝从高到低</option></select></div>
-        <div class="product-grid" id="products"></div>
-        <article class="list-card shop-records-card" id="shop-exchange-records-card" aria-label="兑换记录">
+        <div class="tabs shop-top-tabs" role="tablist" aria-label="兑换商城视图">
+          <button type="button" class="tab active" data-user-shop-view="products" aria-selected="true">商城商品</button>
+          <button type="button" class="tab" data-user-shop-view="records" aria-selected="false">兑换记录</button>
+        </div>
+        <div id="shop-products-pane">
+          <div class="toolbar"><div class="categories" id="categories" aria-label="筛选兑换权益"><button class="category active" data-category="全部权益" aria-pressed="true">全部权益</button><button class="category" data-category="项目分享" aria-pressed="false">项目分享</button></div><label class="search"><svg class="icon"><use href="#i-search"></use></svg><input id="product-search" type="search" placeholder="搜索你需要的权益" aria-label="搜索兑换权益"></label></div>
+          <div class="shop-heading"><h2>精选商品与权益</h2><span id="product-count" hidden></span><select class="sort" id="sort-select" aria-label="权益排序"><option value="0">推荐排序</option><option value="1">云贝从低到高</option><option value="2">云贝从高到低</option></select></div>
+          <div class="product-grid" id="products"></div>
+        </div>
+        <article class="list-card shop-records-card" id="shop-exchange-records-card" aria-label="兑换记录" hidden>
           <div class="shop-records-toolbar">
             <div class="shop-records-head-left">
               <h3>兑换记录</h3>
@@ -2759,6 +2772,11 @@ body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not(
             <p class="admin-caption">最多可添加 6 个充值档位；新增档位默认不启用，确认启用后在云贝充值显示。</p>
           </article>
           <article class="surface admin-config-card" id="admin-shop-panel" hidden>
+            <div class="tabs shop-top-tabs" role="tablist" aria-label="商城配置视图">
+              <button type="button" class="tab active" data-admin-shop-view="manage" aria-selected="true">商品管理</button>
+              <button type="button" class="tab" data-admin-shop-view="records" aria-selected="false">兑换记录</button>
+            </div>
+            <div id="admin-shop-manage-pane">
             <div class="surface-heading" id="admin-product-editor"><div><h3 id="admin-product-form-title" tabindex="-1">新建兑换商品</h3><p id="admin-product-form-desc">填写商品信息并上传封面，保存后在下方表格中管理，确认上架后对用户展示</p></div></div>
             <form id="admin-product-form" class="admin-add-form" novalidate>
               <label class="admin-line-field product-name-field"><span class="admin-line-label">商品名称</span><span class="admin-line-input wide"><input id="product-name" type="text" maxlength="60" placeholder="如：科研分析体验券、活动礼品包" required></span><small>作为商城卡片的商品标题</small></label>
@@ -2773,7 +2791,8 @@ body:has(#panel-token:not([hidden]),#panel-admin:not([hidden]) #admin-token:not(
             <div class="admin-list-heading"><h4>商城商品列表</h4><span id="admin-product-count">0 条</span></div>
             <div id="admin-shop-list" class="admin-shop-table-wrap"></div>
             <p class="admin-caption">新增商品默认不上架；点击上架并确认后，商品才会在兑换商城展示。</p>
-            <div class="admin-shop-records-wrap" id="admin-shop-records-wrap">
+            </div>
+            <div class="admin-shop-records-wrap" id="admin-shop-records-wrap" hidden>
               <div class="shop-records-toolbar">
                 <div class="shop-records-head-left">
                   <h4>兑换记录</h4>
@@ -4384,7 +4403,7 @@ function updateInvoiceSelection(){
     }
 
 function renderOverview(){
-      $('#balance').textContent=fmt(state.balance);$('#page-balance-value').textContent=fmt(state.balance);['balance','page-balance-value','ledger-balance'].forEach(id=>document.getElementById(id)?.classList.toggle('is-negative-balance',Number(state.balance)<0));$('#earned').textContent=fmt(state.earned);$('#spent').textContent=fmt(state.spent);const orderCount=$('#order-count');if(orderCount)orderCount.textContent=exchangeOrders().length;
+      $('#balance').textContent=fmt(state.balance);$('#page-balance-value').textContent=fmt(state.balance);['balance','page-balance-value','ledger-balance'].forEach(id=>document.getElementById(id)?.classList.toggle('is-negative-balance',Number(state.balance)<0));document.getElementById('wallet-paid')?.classList.toggle('is-negative-balance',Number(state.wallet?.paid)<0);$('#earned').textContent=fmt(state.earned);$('#spent').textContent=fmt(state.spent);const orderCount=$('#order-count');if(orderCount)orderCount.textContent=exchangeOrders().length;
       $('#wallet-paid').textContent=fmt(state.wallet.paid);$('#wallet-reward').textContent=fmt(state.wallet.reward);const checkinTaskOn=(state.config?.yunbeiTasks?.tasks?.checkin?.enabled!==false)&&(state.config?.supplyRules?.checkin?.enabled!==false);const wcBtn=$('#wallet-checkin'),wkLink=document.querySelector('.wallet-week-link');if(wcBtn)wcBtn.hidden=!checkinTaskOn;if(wkLink){wkLink.hidden=!checkinTaskOn;if(wkLink.previousElementSibling?.classList.contains('divider'))wkLink.previousElementSibling.hidden=!checkinTaskOn;}const week=checkinWeek(),checkedIn=week.checkedIn;$('#wallet-checkin').disabled=false;$('#wallet-checkin').classList.toggle('is-signed',checkedIn);$('#wallet-checkin-label').textContent=checkedIn?'已签到 · 查看进度':'签到领云贝';$('#wallet-checkin-bonus').hidden=checkedIn;$('#wallet-checkin-bonus').textContent='+'+week.nextReward;$('#wallet-checkin').setAttribute('aria-label',checkedIn?'今日已签到，查看本周累计':'每日签到领取 '+week.nextReward+' 云贝');$('#wallet-checkin use').setAttribute('href',checkedIn?'#i-check-circle':'#i-gift');$('#wallet-checkin-hint').textContent='本周 '+week.count+'/5 天 · 已获 '+week.earned+' 云贝';
       $('#ledger-balance').textContent=fmt(state.balance);$('#ledger-earned').textContent=fmt(state.earned);$('#ledger-spent').textContent=fmt(state.spent);
     }
@@ -5549,6 +5568,7 @@ function ybTaskCfg(){
 }
 const DEFAULT_YUNBEI_TASK_IDS=['invite','profile','checkin','wechat','avatar'];
 function isDefaultYunbeiTask(id){return DEFAULT_YUNBEI_TASK_IDS.includes(id);}
+window.ybTaskCfg=ybTaskCfg;window.DEFAULT_YUNBEI_TASK_IDS=DEFAULT_YUNBEI_TASK_IDS;window.isDefaultYunbeiTask=isDefaultYunbeiTask;
 function ensureTaskData(){if(!state.taskData)state.taskData={completed:[],checkinDate:'',invite:{date:'',count:0}};if(!Array.isArray(state.taskData.completed))state.taskData.completed=[];if(state.taskData.invite?.date!==day())state.taskData.invite={date:day(),count:0};}
 function taskCompleted(id){ensureTaskData();return state.taskData.completed.includes(id);}
 function inviteDailyCount(){ensureTaskData();return state.taskData.invite.count;}
@@ -5849,8 +5869,96 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
 <script src="ai-account-host.js?v=20261214b"></script>
 <script>
 (() => {
-  let userFilter = 'all', userPage = 1, userPageSize = 10;
-  let adminFilter = 'all', adminPage = 1, adminPageSize = 10;
+  let userFilter = 'all', userPage = 1, userPageSize = 10, userShopView = 'products';
+  let adminFilter = 'all', adminPage = 1, adminPageSize = 10, adminShopView = 'manage';
+
+  function setUserShopView(view) {
+    userShopView = view === 'records' ? 'records' : 'products';
+    const prodPane = document.getElementById('shop-products-pane');
+    const recPane = document.getElementById('shop-exchange-records-card');
+    if (prodPane) prodPane.hidden = userShopView !== 'products';
+    if (recPane) recPane.hidden = userShopView !== 'records';
+    document.querySelectorAll('[data-user-shop-view]').forEach(b => {
+      const on = b.dataset.userShopView === userShopView;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    if (userShopView === 'records') renderUserShopRecords();
+  }
+
+  function setAdminShopView(view) {
+    adminShopView = view === 'records' ? 'records' : 'manage';
+    const manPane = document.getElementById('admin-shop-manage-pane');
+    const recPane = document.getElementById('admin-shop-records-wrap');
+    if (manPane) manPane.hidden = adminShopView !== 'manage';
+    if (recPane) recPane.hidden = adminShopView !== 'records';
+    document.querySelectorAll('[data-admin-shop-view]').forEach(b => {
+      const on = b.dataset.adminShopView === adminShopView;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    if (adminShopView === 'records') renderAdminShopRecords();
+  }
+
+  function syncDemoSwitcherActive() {
+    const host = window.YunbeiAiAccountHost;
+    const snap = host ? host.snapshot() : { general: state.balance, ai: (state.aiCloudAccount?.paid || 0) + (state.aiCloudAccount?.reward || 0) };
+    const negGen = snap.general < 0, negAi = snap.ai < 0;
+    const mode = (negGen && negAi) ? 'neg-both' : (negGen ? 'neg-general' : (negAi ? 'neg-ai' : 'normal'));
+    document.querySelectorAll('[data-yb-demo-state]').forEach(b => {
+      b.classList.toggle('active', b.dataset.ybDemoState === mode);
+    });
+  }
+
+  function applyDemoBalanceState(mode) {
+    if (isAdmin()) return;
+    const now = nowIso();
+    const fmtTime = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(now)).replace(',', '');
+    const curAi = state.aiCloudAccount || { reward: 80, paid: 0, transfers: [], lowRemindEnabled: true, migratedLowRemindV1: true };
+    const cleanTransfers = (curAi.transfers || []).filter(t => !String(t.id || '').startsWith('DEMO_NEG_'));
+    const cleanLedger = (state.ledger || []).filter(r => !String(r.id || '').startsWith('DEMO_NEG_'));
+
+    if (mode === 'normal') {
+      state.balance = 120;
+      state.wallet = { paid: 0, reward: 120 };
+      state.aiCloudAccount = { ...curAi, paid: 0, reward: 80, manualOutHoldAi: null, manualOutHoldGen: null, transfers: cleanTransfers };
+      state.ledger = cleanLedger;
+      persist();
+      window.YunbeiAiAccountHost?.resetDismissedNotifications?.();
+      renderAll();
+      toast('已恢复默认演示余额：通用云贝 120，AI 专用账户 80。');
+      return;
+    }
+
+    if (mode === 'neg-general') {
+      state.balance = -15.6;
+      state.wallet = { paid: -15.6, reward: 0 };
+      state.aiCloudAccount = { ...curAi, paid: 0, reward: 80, manualOutHoldAi: null, manualOutHoldGen: null, transfers: cleanTransfers };
+      state.ledger = [{ id: 'DEMO_NEG_GEN', label: '生信云分析任务后结算扣费（超额透支）', delta: -135.6, balance: -15.6, created: now, orderId: 'ORD-OVER-01', source: 'drawing', category: '平台算力结算' }, ...cleanLedger];
+    } else if (mode === 'neg-ai') {
+      // General = 8 (< 10 reserve, so auto-replenish protects remaining 8 Yunbei), AI = -12.8
+      state.balance = 8;
+      state.wallet = { paid: 0, reward: 8 };
+      const negEntry = { id: 'DEMO_NEG_AI', user: 'U1001', time: fmtTime, type: 'AI 调用扣费', amount: -92.8, before: 80, after: -12.8, note: '推理模型 R（长上下文超额结算）' };
+      state.aiCloudAccount = { ...curAi, paid: -12.8, reward: 0, manualOutHoldAi: null, manualOutHoldGen: null, transfers: [negEntry, ...cleanTransfers] };
+      state.ledger = cleanLedger;
+    } else if (mode === 'neg-both') {
+      state.balance = -15.6;
+      state.wallet = { paid: -15.6, reward: 0 };
+      const negEntry = { id: 'DEMO_NEG_AI', user: 'U1001', time: fmtTime, type: 'AI 调用扣费', amount: -92.8, before: 80, after: -12.8, note: '推理模型 R（长上下文超额结算）' };
+      state.aiCloudAccount = { ...curAi, paid: -12.8, reward: 0, manualOutHoldAi: null, manualOutHoldGen: null, transfers: [negEntry, ...cleanTransfers] };
+      state.ledger = [{ id: 'DEMO_NEG_GEN', label: '生信云分析任务后结算扣费（超额透支）', delta: -135.6, balance: -15.6, created: now, orderId: 'ORD-OVER-01', source: 'drawing', category: '平台算力结算' }, ...cleanLedger];
+    }
+
+    persist();
+    window.YunbeiAiAccountHost?.resetDismissedNotifications?.();
+    renderAll();
+    if (activeTab === 'recharge') {
+      toast('已切换为负值透支状态（按规则「云贝充值」页不弹提醒，切换到其他页面即可看到右上角欠费提醒）。');
+    } else {
+      toast('已切换为负值透支状态，右上角已弹出欠费充值提醒（切到「云贝充值」页将自动隐藏）。');
+    }
+  }
 
   function buildPagerHtml(pages, current, attrName) {
     const btns = [];
@@ -6025,6 +6133,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     const res = prevRenderAll(...args);
     renderUserShopRecords();
     renderAdminShopRecords();
+    syncDemoSwitcherActive();
     return res;
   };
   if (typeof renderAdminLists === 'function') {
@@ -6053,14 +6162,29 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
       ]);
       return;
     }
+    const uViewBtn = e.target.closest('[data-user-shop-view]');
+    if (uViewBtn) {
+      setUserShopView(uViewBtn.dataset.userShopView);
+      return;
+    }
+    const aViewBtn = e.target.closest('[data-admin-shop-view]');
+    if (aViewBtn) {
+      setAdminShopView(aViewBtn.dataset.adminShopView);
+      return;
+    }
+    const demoBtn = e.target.closest('[data-yb-demo-state]');
+    if (demoBtn) {
+      applyDemoBalanceState(demoBtn.dataset.ybDemoState);
+      return;
+    }
     const viewRec = e.target.closest('[data-shop-view-records]');
     if (viewRec) {
       closeModal();
       setTab('shop');
       userFilter = 'all';
       userPage = 1;
+      setUserShopView('records');
       renderUserShopRecords();
-      document.getElementById('shop-exchange-records-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
     const af = e.target.closest('[data-admin-shop-order-filter]');
