@@ -1474,13 +1474,13 @@ textarea:focus-visible {
 .yunbei-task-icon{display:grid;place-items:center;flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:linear-gradient(140deg,#fff2de,#ffe0b6);border:1px solid #f3d4a8;color:#b55f1d;box-shadow:0 6px 14px #c8702212}
 .yunbei-task-icon .icon{width:22px;height:22px}
 .yunbei-task-content{min-width:0}
-.yunbei-task-card .yunbei-task-kind{display:inline-flex;font-size:10px;color:#a85b23;background:#fff4e5;padding:4px 8px;border-radius:99px}
-.yunbei-task-card h4{margin:10px 0 8px;font-size:16px;color:#3b4a57;line-height:1.4}
-.yunbei-task-card p{margin:0;color:#788a97;line-height:1.7}
-.yunbei-task-card small{display:block;margin-top:10px;color:#98a5b0;line-height:1.5}
-.yunbei-task-card .yunbei-task-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:2px}
-.yunbei-task-card b{font-size:22px;color:#c1641f;line-height:1.2}
-.yunbei-task-card .yunbei-task-side span{font-size:11px;color:#98a5b0}
+.yunbei-task-card .yunbei-task-kind{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;line-height:1.35;letter-spacing:.2px;color:#a85b23;background:#fff4e5;border:1px solid transparent;padding:4px 11px;border-radius:999px}
+.yunbei-task-card h4{margin:10px 0 7px;font-size:17px;font-weight:650;color:#273849;line-height:1.4}
+.yunbei-task-card p{margin:0;font-size:14px;color:#5c6f80;line-height:1.65}
+.yunbei-task-card small{display:block;margin-top:9px;font-size:12px;color:#8595a4;line-height:1.5}
+.yunbei-task-card .yunbei-task-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:3px}
+.yunbei-task-card b{font-size:23px;color:#c1641f;line-height:1.2}
+.yunbei-task-card .yunbei-task-side span{font-size:12px;color:#8595a4}
 .yunbei-task-card .btn{margin-top:12px;min-width:92px}
 .yunbei-task-card.done{background:#fbfcfd;border-color:#e6edf2;opacity:.72}
 .modal:has(.invite-modal-top){width:min(1040px,100%)}
@@ -1589,9 +1589,9 @@ body .sidebar .module-nav-parent[aria-expanded="true"] + .module-subnav{max-heig
 .activity-discount-badge strong{font-size:16px;color:#c2410c!important;font-weight:800!important;letter-spacing:.2px}
 
 /* Yunbei task colors */
-.yunbei-task-card{background:#fff}
-.yunbei-task-card .yunbei-task-icon{border-color:color-mix(in srgb,var(--task-color) 22%,white);background:color-mix(in srgb,var(--task-color) 8%,white);color:var(--task-color)}
-.yunbei-task-card .yunbei-task-kind{color:var(--task-color);background:color-mix(in srgb,var(--task-color) 10%,white)}
+.yunbei-task-card{--task-color:#1890ff;background:#fff}
+.yunbei-task-card .yunbei-task-icon{border-color:color-mix(in srgb,var(--task-color) 24%,white);background:color-mix(in srgb,var(--task-color) 9%,white);color:var(--task-color)}
+.yunbei-task-card .yunbei-task-kind{color:var(--task-color);background:color-mix(in srgb,var(--task-color) 12%,white);border-color:color-mix(in srgb,var(--task-color) 24%,white)}
 .yunbei-task-card b{color:var(--task-color)}
 .yunbei-task-card.task-invite{--task-color:#a25717}
 .yunbei-task-card.task-profile{--task-color:#1663d0}
@@ -1722,9 +1722,9 @@ body:not(.recharge-tab-active) .table-action:not(:disabled):not([data-task-icon-
 .task-admin-icon{display:grid;place-items:center;flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:linear-gradient(140deg,#fff2de,#ffe0b6);border:1px solid #f3d4a8;color:#b55f1d}
 .task-admin-icon.wechat{background:#eaf8ee;border-color:#b7e7c5;color:#07c160}
 .task-admin-icon .icon{width:19px;height:19px}
-.task-admin-kind{font-size:10px;background:#f0f4f8;color:#6d7c88;border-radius:5px;padding:5px 8px;white-space:nowrap}.task-admin-head h4{font-size:14px;color:#3d4b58;margin:0}
+.task-admin-kind{font-size:12.5px;font-weight:600;background:#eef3f8;border:1px solid #dce6f0;color:#4f6477;border-radius:999px;padding:4px 11px;white-space:nowrap;line-height:1.35}.task-admin-head h4{font-size:14px;color:#3d4b58;margin:0}
 .task-admin-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.task-admin-fields label{display:flex;flex-direction:column;gap:8px;min-width:0}.task-admin-fields span{font-size:11px;color:#677684}.task-admin-fields input{width:100%;min-height:42px;padding:9px 12px;border:1px solid #dce3e9;border-radius:6px;font-size:12px;background:#fff;color:#576775}
-.task-admin-fields small{font-size:10px;color:#a1a9b1}.task-admin-link-field{grid-column:1/-1}.task-admin-link-field input{font-family:ui-monospace,SFMono-Regular,monospace;font-size:11px}.task-admin-desc{margin:0;font-size:10px;color:#94a0aa}
+.task-admin-fields small{font-size:12px;color:#8695a3}.task-admin-link-field{grid-column:1/-1}.task-admin-link-field input{font-family:ui-monospace,SFMono-Regular,monospace;font-size:11px}.task-admin-desc{margin:0;font-size:10px;color:#94a0aa}
 @media(max-width:1000px){.task-admin-grid{grid-template-columns:1fr}.task-admin-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.task-admin-grid{margin-top:18px}.task-admin-card{padding:17px}.task-admin-fields{grid-template-columns:1fr}.task-admin-head{align-items:flex-start;flex-direction:column;gap:8px}}
 
@@ -1799,11 +1799,11 @@ body.is-admin:not(.admin-recharge-active) .admin-tabs button.active { background
 .task-admin-toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; margin:18px 0 16px; }
 .task-admin-toolbar>div { display:flex; align-items:center; gap:10px; }
 .task-admin-toolbar strong { font-size:14px; color:#3d4b58; }
-.task-admin-toolbar span { font-size:11px; color:#8a99a3; }
+.task-admin-toolbar span { font-size:12px; color:#80909e; }
 .task-admin-head { align-items:center; gap:10px !important; }
 .task-admin-head h4 { flex:1 !important; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .task-admin-kind { flex-shrink:0; }
-.task-admin-kind.custom { background:#eef4f8; color:#1890ff; }
+.task-admin-kind.custom { background:#edf6ff; border-color:#c7e2ff; color:#1890ff; }
 .task-card-actions { display:flex; align-items:center; gap:8px; margin-left:6px; flex-shrink:0; }
 .task-card-actions .task-shelf-switch { min-height:30px; padding:3px 9px; border-radius:8px; border:1px solid #dbe5eb; background:#fff; gap:7px; }
 .task-card-actions .task-shelf-switch .switch-track { width:34px; height:20px; }
