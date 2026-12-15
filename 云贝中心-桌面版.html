@@ -726,7 +726,8 @@ tbody tr:hover { background: #fcfcfd; }
 .invoice-page-btn.current { background: #fff4e9; color: #b15a23; border-color: #e9c7a8; }
 .invoice-page-btn:disabled { color: #bcc2cb; background: #fafbfc; border-color: #edf0f3; }
 .records-summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin-bottom: 25px; }
-#panel-ledger .record-stat { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 23px 108px 23px 24px; box-shadow: none; }
+#panel-ledger .record-stat { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; box-shadow: none; }
+#panel-ledger .stat-cloud-coin, #panel-ledger .ledger-coin { display: none !important; }
 #panel-ledger .stat-cloud-coin { position: absolute; top: 50%; right: 24px; width: 66px; height: 60px; transform: translateY(-50%); object-fit: contain; pointer-events: none; filter: drop-shadow(0 4px 4px #a56b2c12); }
 #panel-ledger .balance-stat { background: #fff4e7; border-color: #f0ddc5; }
 #panel-ledger .earned-stat { background: #eef4fc; border-color: #dce6f4; }
@@ -2623,6 +2624,203 @@ tr.is-row-selected td {
   td.yb-check-col { text-align: left !important; padding-left: 0 !important; grid-column: 1 / -1; }
 }
 
+/* Refined 云贝充值 page & orange 通用账户 wallet card + disabled 去开票 styling */
+#panel-recharge .recharge-layout {
+  gap: 18px 20px;
+  align-items: start;
+}
+#panel-recharge .recharge-wallet {
+  position: relative;
+  min-height: 0 !important;
+  padding: 24px 28px !important;
+  border-radius: 14px !important;
+  border: 1px solid #f2cfa9 !important;
+  background: linear-gradient(115deg, #fff8ef 0%, #ffecd6 56%, #ffe2c2 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82), 0 6px 18px rgba(186, 112, 42, .06) !important;
+  overflow: hidden;
+}
+#panel-recharge .recharge-wallet::after {
+  content: '';
+  position: absolute;
+  right: -36px;
+  top: -42px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .52) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+  display: block !important;
+}
+#panel-recharge .recharge-wallet .wallet-inner {
+  position: relative;
+  z-index: 1;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 28px;
+}
+#panel-recharge .wallet-main-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+#panel-recharge .recharge-wallet .wallet-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #2b2118;
+}
+#panel-recharge .wallet-account-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2b2118;
+  letter-spacing: -.1px;
+}
+#panel-recharge .recharge-wallet .wallet-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  padding: 2px 9px;
+  min-height: 24px !important;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 128, 66, .28);
+  background: rgba(255, 255, 255, .62);
+  color: #8b4c1c;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .15s, border-color .15s;
+}
+#panel-recharge .recharge-wallet .wallet-link:hover {
+  background: rgba(255, 255, 255, .92);
+  border-color: rgba(196, 128, 66, .5);
+}
+#panel-recharge .wallet-balance-caption {
+  margin-top: 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #8c5d34;
+}
+#panel-recharge .recharge-wallet .balance-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 2px 0 0 !important;
+}
+#panel-recharge .recharge-wallet .balance-row strong {
+  font-size: 42px !important;
+  line-height: 1.15 !important;
+  font-weight: 750 !important;
+  color: #241a12 !important;
+  letter-spacing: -.8px;
+}
+#panel-recharge .recharge-wallet .balance-row > span {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #7c4f29;
+}
+#panel-recharge .recharge-wallet .wallet-breakdown {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px !important;
+  margin-top: 12px !important;
+}
+#panel-recharge .wallet-sub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .64);
+  border: 1px solid rgba(218, 158, 102, .32);
+  font-size: 12px;
+  color: #7e522d;
+}
+#panel-recharge .wallet-sub-pill b {
+  font-size: 13px;
+  font-weight: 700;
+  color: #3d2410;
+  margin-left: 2px;
+}
+#panel-recharge .recharge-wallet .wallet-under {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  flex-shrink: 0;
+}
+#panel-recharge .recharge-wallet #wallet-checkin {
+  min-height: 40px !important;
+  padding: 8px 16px !important;
+  border-radius: 9px !important;
+  border: 1px solid #d99b63 !important;
+  background: rgba(255, 253, 249, .92) !important;
+  color: #8c4114 !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+  box-shadow: 0 2px 6px rgba(173, 98, 32, .08) !important;
+}
+#panel-recharge .recharge-wallet #wallet-checkin:hover {
+  background: #ffffff !important;
+  border-color: #c88347 !important;
+}
+#panel-recharge .recharge-wallet .wallet-week-link {
+  margin: 0 !important;
+  padding: 2px 4px;
+  min-height: 24px !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  color: #84532b !important;
+}
+#panel-recharge .recharge-wallet .wallet-week-link:hover {
+  color: #5c3414 !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#panel-recharge .recharge-plans-surface {
+  border-radius: 14px;
+}
+#panel-recharge .recharge-plans {
+  padding: 0 24px 24px !important;
+}
+#panel-recharge .checkout-summary {
+  border-radius: 14px;
+  padding-bottom: 24px !important;
+}
+@media (max-width: 720px) {
+  #panel-recharge .recharge-wallet {
+    padding: 20px !important;
+  }
+  #panel-recharge .recharge-wallet .wallet-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  #panel-recharge .recharge-wallet .wallet-under {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-top: 12px;
+    border-top: 1px solid rgba(197, 139, 84, .2);
+  }
+}
+#panel-recharge-orders .recharge-invoice-action:disabled,
+#panel-recharge-orders .recharge-invoice-action.is-disabled {
+  color: #b0bac5 !important;
+  background: #f3f5f8 !important;
+  border: 1px solid #e3e8ee !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  opacity: 1 !important;
+  transform: none !important;
+  text-decoration: none !important;
+}
+
 /* Unified left-alignment across all data tables on all pages */
 table th:not(.yb-check-col):not(.check-cell),
 table td:not(.yb-check-col):not(.check-cell):not(.operations-empty):not(.admin-table-empty):not([colspan]) {
@@ -3405,10 +3603,48 @@ th.yb-th-filterable {
  <article class="surface"><div class="surface-heading"><div><h3>使用明细</h3><p id="dashboard-detail-caption">与上方统计周期保持一致</p></div><button class="btn" data-action="usage-details">查看全部明细<svg class="icon"><use href="#i-chevron"></use></svg></button></div><div id="dashboard-recent" class="usage-recent"></div></article>
 </section>
 <section class="page-panel" id="panel-recharge" role="region" aria-labelledby="page-title" hidden>
-  <div class="recharge-layout"><div class="wallet recharge-wallet"><div class="wallet-inner"><div class="wallet-label"><svg class="wallet-brand-coin" aria-hidden="true"><use href="#i-coin"></use></svg>我的可用云贝<span class="demo-label">体验账户</span></div><div class="balance-row"><strong class="num" id="balance">120</strong><span>云贝</span></div><div class="wallet-breakdown"><span>充值云贝<b class="num" id="wallet-paid">0</b></span><span>奖励云贝<b class="num" id="wallet-reward">120</b></span></div><div class="wallet-under"><button class="btn primary" id="wallet-checkin" data-action="checkin" aria-label="每日签到领取 5 云贝"><svg class="icon"><use href="#i-gift"></use></svg><span id="wallet-checkin-label">签到领云贝</span><span class="checkin-bonus" id="wallet-checkin-bonus">+5</span></button><button class="wallet-link" data-tab="ledger">查看明细<svg class="icon"><use href="#i-chevron"></use></svg></button></div><div class="wallet-bottom"><span>累计获得<b class="num" id="earned">4,000</b></span><span class="divider"></span><span>累计使用<b class="num" id="spent">1,000</b></span><span class="divider"></span><button class="wallet-week-link" data-action="earn" aria-label="查看本周累计签到"><span id="wallet-checkin-hint">本周签到 0/5 天</span><svg class="icon"><use href="#i-chevron"></use></svg></button></div></div>
-          
-        </div><article class="surface recharge-plans-surface"><div class="surface-heading"><div><h3>选择充值档位</h3></div><span class="plans-offer-tag"><b id="plans-offer-title">首充 8 折</b></span></div><div id="recharge-plans" class="recharge-plans" role="group" aria-label="充值档位"></div><p class="quiet-note">充值成功即时到账，使用时优先扣减奖励余额。</p></article><aside class="surface checkout-summary"><div class="surface-heading"><h3>支付确认</h3><span class="tag" id="checkout-first-tag">充值折扣</span></div><div class="quote-line"><span>充值原价</span><strong id="quote-face">¥100.00</strong></div><div class="quote-line quote-discount"><span>档位优惠</span><strong id="quote-discount">−¥20.00</strong></div><div class="quote-line"><span>云贝</span><strong id="quote-principal">1,000</strong></div><div class="quote-total"><span>合计到账</span><strong class="num" id="quote-total">1,050<small>云贝</small></strong></div><div class="quote-pay"><span>实付金额</span><strong class="num" id="quote-paid">¥80.00</strong></div><div class="payment-qr-panel"><div class="payment-countdown" id="payment-countdown" aria-live="polite">支付倒计时 05:00</div><div class="payment-qr" id="payment-qr"></div><div class="payment-methods" aria-label="支持的支付方式"><span class="payment-method wechat">微信支付</span><span class="payment-method alipay">支付宝</span></div><p class="payment-qr-method" id="payment-method-label">微信 / 支付宝均可扫码支付</p><div class="recharge-submit-group"><button class="btn primary recharge-submit" id="simulate-pay">确认明细</button></div><p class="payment-demo">当前为演示页面，扫码不会扣款。点击"确认明细"核对支付信息并完成到账。</p></div><p class="checkout-invoice"><svg class="icon"><use href="#i-file"></use></svg><span>充值订单可开票，金额按实付计算。<br>权益兑换不另行开票。</span></p></aside></div>
-
+  <div class="recharge-layout">
+    <div class="wallet recharge-wallet">
+      <div class="wallet-inner">
+        <div class="wallet-main-col">
+          <div class="wallet-label">
+            <svg class="wallet-brand-coin" aria-hidden="true"><use href="#i-coin"></use></svg>
+            <span class="wallet-account-title">通用账户</span>
+            <button type="button" class="wallet-link" data-tab="ledger">收支明细<svg class="icon"><use href="#i-chevron"></use></svg></button>
+          </div>
+          <div class="wallet-balance-caption">当前可用余额</div>
+          <div class="balance-row"><strong class="num" id="balance">120</strong><span>云贝</span></div>
+          <div class="wallet-breakdown">
+            <span class="wallet-sub-pill">充值云贝<b class="num" id="wallet-paid">0</b></span>
+            <span class="wallet-sub-pill">奖励云贝<b class="num" id="wallet-reward">120</b></span>
+          </div>
+        </div>
+        <div class="wallet-under">
+          <button class="btn primary" id="wallet-checkin" data-action="checkin" aria-label="每日签到领取 5 云贝"><svg class="icon"><use href="#i-gift"></use></svg><span id="wallet-checkin-label">签到领云贝</span><span class="checkin-bonus" id="wallet-checkin-bonus">+5</span></button>
+          <button type="button" class="wallet-week-link" data-action="earn" aria-label="查看本周累计签到"><span id="wallet-checkin-hint">本周 0/5 天 · 已获 0 云贝</span><svg class="icon"><use href="#i-chevron"></use></svg></button>
+        </div>
+      </div>
+    </div>
+    <article class="surface recharge-plans-surface">
+      <div class="surface-heading"><div><h3>选择充值档位</h3></div><span class="plans-offer-tag"><b id="plans-offer-title">首充 8 折</b></span></div>
+      <div id="recharge-plans" class="recharge-plans" role="group" aria-label="充值档位"></div>
+    </article>
+    <aside class="surface checkout-summary">
+      <div class="surface-heading"><h3>支付确认</h3><span class="tag" id="checkout-first-tag">充值折扣</span></div>
+      <div class="quote-line"><span>充值原价</span><strong id="quote-face">¥100.00</strong></div>
+      <div class="quote-line quote-discount"><span>档位优惠</span><strong id="quote-discount">−¥20.00</strong></div>
+      <div class="quote-line"><span>云贝</span><strong id="quote-principal">1,000</strong></div>
+      <div class="quote-total"><span>合计到账</span><strong class="num" id="quote-total">1,050<small>云贝</small></strong></div>
+      <div class="quote-pay"><span>实付金额</span><strong class="num" id="quote-paid">¥80.00</strong></div>
+      <div class="payment-qr-panel">
+        <div class="payment-countdown" id="payment-countdown" aria-live="polite">支付倒计时 05:00</div>
+        <div class="payment-qr" id="payment-qr"></div>
+        <div class="payment-methods" aria-label="支持的支付方式"><span class="payment-method wechat">微信支付</span><span class="payment-method alipay">支付宝</span></div>
+        <p class="payment-qr-method" id="payment-method-label">微信 / 支付宝均可扫码支付</p>
+        <div class="recharge-submit-group"><button class="btn primary recharge-submit" id="simulate-pay">确认明细</button></div>
+      </div>
+    </aside>
+  </div>
 </section>
 <section class="page-panel" id="panel-recharge-orders" role="region" aria-labelledby="page-title" hidden>
         <div class="tabs"><button class="tab active" data-invoice-view="recharge-orders">充值订单</button><button class="tab" data-invoice-view="invoices">开票记录</button></div>
@@ -3497,7 +3733,7 @@ th.yb-th-filterable {
         </div>
       </section>
       <section class="page-panel" id="panel-orders" role="region" aria-labelledby="page-title" hidden><div class="list-tools"><div class="categories" id="order-filters"><button class="category active" data-order-status="all" aria-pressed="true">全部兑换<span class="order-filter-count" id="all-order-count">30</span></button><button class="category" data-order-status="active" aria-pressed="false">生效中<span class="order-filter-count" id="active-order-count">16</span></button><button class="category" data-order-status="expired" aria-pressed="false">已到期<span class="order-filter-count" id="expired-order-count">14</span></button></div><label class="search"><svg class="icon"><use href="#i-search"></use></svg><input id="order-search" type="search" placeholder="搜索权益名称或订单号" aria-label="搜索兑换记录"></label></div><div class="list-card"><div class="list-head"><h2>我的兑换</h2><small>每一份权益，都有迹可循</small><button class="btn" data-action="export-orders"><svg class="icon"><use href="#i-download"></use></svg>导出记录</button></div><div class="table-wrap"><table><thead><tr><th>兑换权益 / 订单编号</th><th>消耗云贝</th><th>兑换时间</th><th>权益状态</th><th>操作</th></tr></thead><tbody id="order-rows"></tbody></table></div><div class="invoice-pagination"><span id="orders-total" role="status"></span><nav id="order-pagination" aria-label="兑换记录分页"></nav></div></div><p class="info-line"><svg class="icon"><use href="#i-info"></use></svg>兑换成功后权益自动生效，使用优先扣减奖励云贝；只有充值订单可开票，兑换记录不重复开票。</p></section>
-      <section class="page-panel" id="panel-ledger" role="region" aria-labelledby="page-title" hidden><div class="records-summary"><div class="record-stat balance-stat"><span>当前可用云贝</span><strong class="num" id="ledger-balance">3,000</strong><svg class="stat-cloud-coin" aria-hidden="true"><use href="#i-coin"></use></svg></div><div class="record-stat earned-stat"><span>累计获得</span><strong class="num positive" id="ledger-earned">4,000</strong><svg class="stat-cloud-coin" aria-hidden="true"><use href="#i-coin"></use></svg></div><div class="record-stat spent-stat"><span>累计使用</span><strong class="num" id="ledger-spent">1,000</strong><svg class="stat-cloud-coin" aria-hidden="true"><use href="#i-coin"></use></svg></div></div><div class="list-card ledger-card">
+      <section class="page-panel" id="panel-ledger" role="region" aria-labelledby="page-title" hidden><div class="records-summary"><div class="record-stat balance-stat"><span>当前可用云贝</span><strong class="num" id="ledger-balance">3,000</strong></div><div class="record-stat earned-stat"><span>累计获得</span><strong class="num positive" id="ledger-earned">4,000</strong></div><div class="record-stat spent-stat"><span>累计使用</span><strong class="num" id="ledger-spent">1,000</strong></div></div><div class="list-card ledger-card">
  <div class="list-tools ledger-toolbar">
   <div class="ledger-toolbar-main">
    <div class="yb-table-tabs" id="ledger-filters" role="tablist" aria-label="按收支类型切换">
@@ -5105,16 +5341,21 @@ function prepareState(){
  for(const o of exchangeOrders())o.kind='exchange';
  for(const r of state.ledger){if(!r.source)r.source=r.delta<0?'exchange':r.label?.includes('签到')?'checkin':'legacy';if(r.delta<0&&!r.category)r.category=productsById[orderById(r.orderId)?.productId]?.category||'其他权益';}
  if(Array.isArray(state.rechargeExamples)){for(const o of state.rechargeExamples){if(o.demo&&o.status==='paid'&&Number.isFinite(o.faceCents)){o.first=true;o.paidCents=Math.round(o.faceCents*80/100);o.invoiceCents=o.paidCents;if(o.invoice?.status)o.invoice.totalCents=o.paidCents;}}}
- if(!Array.isArray(state.rechargeExamples)||state.rechargeExamples.length===0){
-  state.rechargeExamples=[];
-  for(let i=0;i<30;i++){
-   const plan=RECHARGE_PLANS[i%6],created=addDays(nowIso(),-(5+i*2));
-   const faceCents=plan.yuan*100,paidCents=faceCents*((Number(plan.discountZhe)||8)/10);
-   const o={id:'DEMOCZ'+String(i+1).padStart(6,'0'),kind:'recharge',status:'paid',name:`充值 ${plan.yuan} 元`,faceCents,paidCents,invoiceCents:paidCents,principal:Number(plan.principal)||plan.yuan*10,bonus:Math.max(0,Math.round(Number(plan.bonus)||0)),first:true,created,demo:true,paymentMethod:i%2?'alipay':'wechat',invoice:null};
-   const status=i<10?'available':i<20?'pending':'issued';
-   if(status!=='available')o.invoice={id:'DEMOCZFP'+(i+1),type:i%3?'company':'personal',title:i%3?'云图科研实验室（示例）':'科研用户（示例）',taxId:'91310101DEMO00001A',email:'research@example.com',note:'充值历史示例',status,created:addDays(created,1),orderIds:[o.id],totalCents:paidCents,...(status==='issued'?{number:'DEMOCZ2026'+String(i+1).padStart(6,'0'),issuedAt:addDays(created,3)}:{})};
-   state.rechargeExamples.push(o);
-  }
+ if(state.rechargeDemo10x10Version!==1||!Array.isArray(state.rechargeExamples)||state.rechargeExamples.length!==10||!Array.isArray(state.rechargeFailures)||state.rechargeFailures.length!==10){
+  const paidAmounts=[100,50,30,200,100,500,50,300,100,30];
+  const failSpecs=[[100,'支付超时'],[50,'用户取消支付'],[200,'二维码已过期'],[30,'支付超时'],[300,'用户取消支付'],[100,'支付超时'],[500,'用户取消支付'],[50,'二维码已过期'],[100,'支付超时'],[30,'用户取消支付']];
+  state.recharges=[];
+  state.rechargeExamples=paidAmounts.map((yuan,i)=>{
+   const created=addDays(nowIso(),-(1+i*2)),faceCents=yuan*100,paidCents=Math.round(faceCents*0.8);
+   const invStatus=i<6?'available':(i<8?'pending':'issued');
+   const id='CZ202612'+String(i+1).padStart(4,'0');
+   const invoice=invStatus==='available'?null:{id:'DEMOCZFP'+String(i+1).padStart(2,'0'),type:i%2?'personal':'company',title:i%2?'科研用户（示例）':'派森诺生物科研课题组',taxId:'91310101DEMO00001A',email:'research@example.com',note:'充值开票记录',status:invStatus,created:addDays(created,1),orderIds:[id],totalCents:paidCents,...(invStatus==='issued'?{number:'FP202612'+String(i+1).padStart(6,'0'),issuedAt:addDays(created,2)}:{})};
+   return {id,kind:'recharge',status:'paid',name:`充值 ${yuan} 元`,faceCents,paidCents,invoiceCents:paidCents,principal:yuan*10,bonus:0,first:true,created,demo:true,paymentMethod:i%2?'alipay':'wechat',invoice};
+  });
+  state.rechargeFailures=failSpecs.map(([yuan,failReason],i)=>({
+   id:'CZFAIL202612'+String(i+1).padStart(2,'0'),kind:'recharge',status:'failed',name:`充值 ${yuan} 元`,faceCents:yuan*100,paidCents:0,invoiceCents:0,principal:0,bonus:0,created:addDays(nowIso(),-(i*2+1)),paymentMethod:i%2?'wechat':'alipay',failReason,demo:true
+  }));
+  state.rechargeDemo10x10Version=1;
  }
  if(state.integerYunbeiVersion!==1||!Number.isInteger(state.balance)||(Array.isArray(state.ledger)&&state.ledger.some(r=>!Number.isInteger(r.delta)||!Number.isInteger(r.balance)))){
   const ri=v=>Math.round(Number(v)||0)||0;
@@ -5279,7 +5520,7 @@ function updateInvoiceSelection(){
     }
 
 function renderOverview(){
-      $('#balance').textContent=fmt(state.balance);$('#page-balance-value').textContent=fmt(state.balance);['balance','page-balance-value','ledger-balance'].forEach(id=>document.getElementById(id)?.classList.toggle('is-negative-balance',Number(state.balance)<0));document.getElementById('wallet-paid')?.classList.toggle('is-negative-balance',Number(state.wallet?.paid)<0);$('#earned').textContent=fmt(state.earned);$('#spent').textContent=fmt(state.spent);const orderCount=$('#order-count');if(orderCount)orderCount.textContent=exchangeOrders().length;
+      $('#balance').textContent=fmt(state.balance);$('#page-balance-value').textContent=fmt(state.balance);['balance','page-balance-value','ledger-balance'].forEach(id=>document.getElementById(id)?.classList.toggle('is-negative-balance',Number(state.balance)<0));document.getElementById('wallet-paid')?.classList.toggle('is-negative-balance',Number(state.wallet?.paid)<0);if($('#earned'))$('#earned').textContent=fmt(state.earned);if($('#spent'))$('#spent').textContent=fmt(state.spent);const orderCount=$('#order-count');if(orderCount)orderCount.textContent=exchangeOrders().length;
       $('#wallet-paid').textContent=fmt(state.wallet.paid);$('#wallet-reward').textContent=fmt(state.wallet.reward);const checkinTaskOn=(state.config?.yunbeiTasks?.tasks?.checkin?.enabled!==false)&&(state.config?.supplyRules?.checkin?.enabled!==false);const wcBtn=$('#wallet-checkin'),wkLink=document.querySelector('.wallet-week-link');if(wcBtn)wcBtn.hidden=!checkinTaskOn;if(wkLink){wkLink.hidden=!checkinTaskOn;if(wkLink.previousElementSibling?.classList.contains('divider'))wkLink.previousElementSibling.hidden=!checkinTaskOn;}const week=checkinWeek(),checkedIn=week.checkedIn;$('#wallet-checkin').disabled=false;$('#wallet-checkin').classList.toggle('is-signed',checkedIn);$('#wallet-checkin-label').textContent=checkedIn?'已签到 · 查看进度':'签到领云贝';$('#wallet-checkin-bonus').hidden=checkedIn;$('#wallet-checkin-bonus').textContent='+'+week.nextReward;$('#wallet-checkin').setAttribute('aria-label',checkedIn?'今日已签到，查看本周累计':'每日签到领取 '+week.nextReward+' 云贝');$('#wallet-checkin use').setAttribute('href',checkedIn?'#i-check-circle':'#i-gift');$('#wallet-checkin-hint').textContent='本周 '+week.count+'/5 天 · 已获 '+week.earned+' 云贝';
       $('#ledger-balance').textContent=fmt(state.balance);$('#ledger-earned').textContent=fmt(state.earned);$('#ledger-spent').textContent=fmt(state.spent);
     }
@@ -6560,7 +6801,7 @@ cfg().recharge.weeks=(Array.isArray(cfg().recharge.weeks)&&cfg().recharge.weeks.
 function confirmPayNow(){const quote=pendingRecharge||rechargeQuote();if(!quote)return;$('#simulate-pay').disabled=true;const order=completeRecharge(quote);if(!order){showError('充值优惠状态已变化，请刷新后重新确认订单。');return;}rechargePage=1;pendingRecharge=null;if(typeof clearPaymentTimer==='function')clearPaymentTimer();closeModal();renderAll();toast(`充值成功，${fmt(order.total)} 云贝已到账，实付 ${money(order.paidCents)}`);setTab('recharge-orders');}
 function ybTaskCfg(){
  const d={activityName:'科研云贝任务活动',enabled:true,tasks:{
-  invite:{name:'邀请好友得云贝',desc:'只有未注册基因云的新账号有效，双方注册成功即得云贝。',link:'https://www.genescloud.cn/home',daily:3,inviter:10,friend:10},
+  invite:{name:'邀请好友得云贝',desc:'仅对未注册基因云的新用户有效，对方注册成功即可获得云贝',link:'https://www.genescloud.cn/home',daily:3,inviter:10,friend:10},
   profile:{name:'完善个人中心',desc:'补充职称、单位和研究方向。',reward:3},
   checkin:{name:'签到得云贝',desc:'每周任选 5 天，按后台配置奖励。',reward:1},
   wechat:{name:'绑定微信',desc:'绑定后可同步消息和快捷登录。',reward:3},
@@ -6575,7 +6816,7 @@ function ybTaskCfg(){
  const legacy={invite:c.invite,profile:c.profile,checkin:c.checkin,wechat:c.wechat,avatar:c.avatar};
  defIds.forEach(id=>{if(!c.tasks[id])c.tasks[id]={...d.tasks[id],...(legacy[id]||{}),enabled:legacyDel.has(id)?false:true};});
  const tasks={};
- defIds.forEach(id=>{const m={...d.tasks[id],...(c.tasks[id]||{})};m.enabled=legacyDel.has(id)?false:(m.enabled!==false);delete m.custom;if(id==='profile'&&m.desc==='补充昵称、研究方向和所在单位。')m.desc='补充职称、单位和研究方向。';if(id==='avatar'&&m.name==='上传个人图像')m.name='上传头像';tasks[id]=m;c.tasks[id]=m;});
+ defIds.forEach(id=>{const m={...d.tasks[id],...(c.tasks[id]||{})};m.enabled=legacyDel.has(id)?false:(m.enabled!==false);delete m.custom;if(id==='invite'&&m.desc==='只有未注册基因云的新账号有效，双方注册成功即得云贝。')m.desc='仅对未注册基因云的新用户有效，对方注册成功即可获得云贝';if(id==='profile'&&m.desc==='补充昵称、研究方向和所在单位。')m.desc='补充职称、单位和研究方向。';if(id==='avatar'&&m.name==='上传个人图像')m.name='上传头像';tasks[id]=m;c.tasks[id]=m;});
  Object.keys(c.tasks||{}).forEach(id=>{if(!tasks[id]){const ct={...(c.tasks[id]||{}),custom:true,enabled:c.tasks[id]?.enabled!==false};tasks[id]=ct;c.tasks[id]=ct;}});
  if(state.config?.supplyRules?.checkin)state.config.supplyRules.checkin.enabled=tasks.checkin.enabled!==false;
  return {...d,...c,tasks};
@@ -6605,7 +6846,7 @@ function renderTaskCenter(){
  [...DEFAULT_YUNBEI_TASK_IDS,...Object.keys(c.tasks||{})].filter((id,i,arr)=>c.tasks[id]&&c.tasks[id].enabled!==false&&arr.indexOf(id)===i).forEach(id=>{
   const t=c.tasks[id];
   if(id==='invite')cards.push(taskCard('invite',t.name,t.desc,`${t.inviter}/${t.friend}`,`今日 ${limit===0?'不限':count+'/'+limit} 位 · 已成功 ${records.length} 位`));
-  else if(id==='checkin')cards.push(taskCard('checkin',t.name,t.desc,rule().rewards[Math.min(checks().length,4)]||0,state.taskData.checkinDate===day()||done()?`今日已签到 · ${displayDate(nowIso(),true)}`:'今日未签到',state.taskData.checkinDate===day()||done()));
+  else if(id==='checkin'){const signedToday=state.taskData.checkinDate===day()||done();cards.push(taskCard('checkin',t.name,t.desc,rule().rewards[Math.min(checks().length,4)]||0,signedToday?`今日已签到 · ${displayDate(nowIso(),true)}`:'',signedToday));}
   else if(id==='profile')cards.push(taskCard('profile',t.name,t.desc,t.reward,taskCompleted('profile')?'资料已完善':''));
   else if(id==='wechat')cards.push(taskCard('wechat',t.name,t.desc,t.reward,taskCompleted('wechat')?'微信已绑定':''));
   else if(id==='avatar')cards.push(taskCard('avatar',t.name,t.desc,t.reward,taskCompleted('avatar')?'头像已上传':''));
@@ -6641,7 +6882,7 @@ pageInfo.invite[0]='云贝任务';pageInfo.invite[1]='';
 
 
 let rechargeOrderFilter='all',rechargeOrderPage=1,rechargeOrderKeyword='';
-function rechargeOrderRecords(){if(!Array.isArray(state.rechargeFailures))state.rechargeFailures=[{id:'CZFAIL20261001',kind:'recharge',name:'充值 100 元',faceCents:10000,paidCents:0,principal:0,bonus:0,created:addDays(nowIso(),-5),paymentMethod:'wechat',status:'failed',failReason:'支付超时',demo:true},{id:'CZFAIL20261002',kind:'recharge',name:'充值 50 元',faceCents:5000,paidCents:0,principal:0,bonus:0,created:addDays(nowIso(),-2),paymentMethod:'alipay',status:'failed',failReason:'用户取消支付',demo:true}];return [...(state.recharges||[]),...(state.rechargeExamples||[]),...(state.rechargeFailures||[])].sort((a,b)=>Date.parse(b.created)-Date.parse(a.created));}
+function rechargeOrderRecords(){if(!Array.isArray(state.rechargeFailures))state.rechargeFailures=[];return [...(state.recharges||[]),...(state.rechargeExamples||[]),...(state.rechargeFailures||[])].sort((a,b)=>Date.parse(b.created)-Date.parse(a.created));}
 const selectedRechargeOrders=new Set();
 function rechargeOrderEligible(o){return o && o.kind==='recharge' && o.status==='paid' && (o.invoice?o.invoice.status==='available':true);}
 function updateRechargeOrderMergeSummary(){const list=rechargeOrderRecords().filter(o=>selectedRechargeOrders.has(o.id)&&rechargeOrderEligible(o));const sum=list.reduce((a,o)=>a+(o.invoiceCents||o.paidCents||0),0);const el=$('#recharge-order-merge-summary');if(el)el.textContent=`已选 ${list.length} 笔 · 合计 ${money(sum)}`;}
@@ -6664,7 +6905,7 @@ function renderRechargeOrders(){
  const rows=all.filter(o=>{const st=o.status||'paid';const ok=rechargeOrderFilter==='all'||st===rechargeOrderFilter;const kw=rechargeOrderKeyword.trim().toLowerCase();return ok&&(!kw||String(o.id||'').toLowerCase().includes(kw));});
  const pages=Math.max(1,Math.ceil(rows.length/10));rechargeOrderPage=Math.max(1,Math.min(rechargeOrderPage,pages));
  selectedRechargeOrders.forEach(id=>{const o=all.find(x=>x.id===id);if(!o||!rechargeOrderEligible(o))selectedRechargeOrders.delete(id);});
- body.innerHTML=rows.slice((rechargeOrderPage-1)*10,rechargeOrderPage*10).map(o=>{const status=o.status||'paid';const eligible=rechargeOrderEligible(o);const checked=selectedRechargeOrders.has(o.id);return `<tr class="${status==='failed'?'order-failed':''} ${checked?'is-row-selected':''}"><td class="yb-check-col" data-label="选择">${eligible?`<input type="checkbox" class="yb-row-check order-check" data-order-check="${esc(o.id)}" ${checked?'checked':''} aria-label="选择订单 ${esc(o.id)}">`:''}</td><td data-label="订单编号" class="shop-order-mono">${esc(o.id)}</td><td data-label="充值金额">${money(o.faceCents)}</td><td data-label="实付金额">${money(o.paidCents)}</td><td data-label="到账云贝">${status==='failed'?'0 云贝':fmt((o.principal||0)+(o.bonus||0))+' 云贝'}</td><td data-label="支付方式">${o.paymentMethod==='alipay'?'支付宝':'微信支付'}</td><td data-label="状态"><span class="tag ${status==='failed'?'failed':'success'}" ${status==='failed'&&o.failReason?`title="${esc(o.failReason)}"`:''}>${status==='failed'?'充值失败':'充值成功'}</span></td><td data-label="操作">${eligible?`<button class="table-action recharge-invoice-action" data-recharge-invoice="${esc(o.id)}">去开票</button>`:`<button class="table-action" data-recharge-order="${esc(o.id)}">查看详情</button>`}</td></tr>`;}).join('')||'<tr><td colspan="8" style="text-align:center;padding:40px;color:#788a99">暂无符合条件的充值订单</td></tr>';
+ body.innerHTML=rows.slice((rechargeOrderPage-1)*10,rechargeOrderPage*10).map(o=>{const status=o.status||'paid';const isFailed=status==='failed';const eligible=rechargeOrderEligible(o);const checked=selectedRechargeOrders.has(o.id);return `<tr class="${isFailed?'order-failed':''} ${checked?'is-row-selected':''}"><td class="yb-check-col" data-label="选择"><input type="checkbox" class="yb-row-check order-check" ${eligible?`data-order-check="${esc(o.id)}" ${checked?'checked':''}`:'disabled'} aria-label="选择订单 ${esc(o.id)}"></td><td data-label="订单编号" class="shop-order-mono">${esc(o.id)}</td><td data-label="充值金额">${money(o.faceCents)}</td><td data-label="实付金额">${money(o.paidCents)}</td><td data-label="到账云贝">${isFailed?'0 云贝':fmt((o.principal||0)+(o.bonus||0))+' 云贝'}</td><td data-label="支付方式">${o.paymentMethod==='alipay'?'支付宝':'微信支付'}</td><td data-label="状态"><span class="tag ${isFailed?'failed':'success'}" ${isFailed&&o.failReason?`title="${esc(o.failReason)}"`:''}>${isFailed?'充值失败':'充值成功'}</span></td><td data-label="操作">${isFailed?`<button type="button" class="table-action recharge-invoice-action is-disabled" disabled aria-disabled="true" title="充值失败订单不支持开票">去开票</button>`:`<button type="button" class="table-action recharge-invoice-action" data-recharge-invoice="${esc(o.id)}">去开票</button>`}</td></tr>`;}).join('')||'<tr><td colspan="8" style="text-align:center;padding:40px;color:#788a99">暂无符合条件的充值订单</td></tr>';
  const pageEligible=rows.slice((rechargeOrderPage-1)*10,rechargeOrderPage*10).filter(rechargeOrderEligible);
  const roAllBox=$('#select-all-recharge-orders');
  if(roAllBox){
@@ -6679,7 +6920,7 @@ function renderRechargeOrders(){
 function rechargeOrderDetail(id){const o=rechargeOrderRecords().find(x=>x.id===id);if(!o)return;const failed=o.status==='failed';openModal('充值订单详情',`<div class="exchange-preview">${icon(failed?'file':'coin')}<div><h3>${esc(o.name)} · ${failed?'充值失败':'已支付'}</h3><p>${failed?esc(o.failReason||'支付未完成'):'云贝已到账'}</p></div></div><div class="detail-line"><span>充值订单号</span><strong style="font-size:11px">${esc(o.id)}</strong></div><div class="detail-line"><span>充值时间</span><strong>${displayDate(o.created,true)}</strong></div><div class="detail-line"><span>充值原价</span><strong>${money(o.faceCents)}</strong></div>${failed?'<div class="detail-line"><span>实付金额</span><strong>¥0.00</strong></div><div class="detail-line"><span>到账云贝</span><strong>0 云贝</strong></div>':`<div class="detail-line"><span>实付金额</span><strong>${money(o.paidCents)}</strong></div><div class="detail-line"><span>到账云贝</span><strong>${fmt((o.principal||0)+(o.bonus||0))} 云贝</strong></div>`}<div class="detail-line"><span>支付方式</span><strong>${o.paymentMethod==='alipay'?'支付宝':'微信支付'}</strong></div>${failed?'<div class="modal-actions"><button class="btn" data-action="close">关闭</button><button class="btn primary" data-tab="recharge">重新充值</button></div>':`<div class="detail-line"><span>可开票金额</span><strong>${money(o.invoiceCents||o.paidCents)}</strong></div><div class="modal-actions"><button class="btn" data-action="close">关闭</button><button class="btn primary" data-invoice-order="${esc(o.id)}">申请开票</button></div>`}`);
 }
 document.addEventListener('change',e=>{const c=e.target.closest('[data-order-check]');if(c){if(c.checked)selectedRechargeOrders.add(c.dataset.orderCheck);else selectedRechargeOrders.delete(c.dataset.orderCheck);renderRechargeOrders();return;}if(e.target.id==='select-all-recharge-orders'){const filteredRows=rechargeOrderRecords().filter(o=>{const st=o.status||'paid';const ok=rechargeOrderFilter==='all'||st===rechargeOrderFilter;const kw=rechargeOrderKeyword.trim().toLowerCase();return ok&&(!kw||String(o.id||'').toLowerCase().includes(kw));});filteredRows.slice((rechargeOrderPage-1)*10,rechargeOrderPage*10).forEach(o=>{if(rechargeOrderEligible(o)){if(e.target.checked)selectedRechargeOrders.add(o.id);else selectedRechargeOrders.delete(o.id);}});renderRechargeOrders();}});
-document.addEventListener('click',e=>{const cp=e.target.closest('[data-action="confirm-pay"]');if(cp){confirmPayNow();return;}if(e.target.id==='recharge-order-merge-btn'){const ids=[...selectedRechargeOrders];if(!ids.length){toast('请先勾选可开票的充值订单。');return;}invoiceForm(ids);return;}const roTab=e.target.closest('[data-recharge-order-tab]');if(roTab){rechargeOrderFilter=roTab.dataset.rechargeOrderTab;rechargeOrderPage=1;selectedRechargeOrders.clear();renderRechargeOrders();return;}const invTab=e.target.closest('[data-invoice-status-tab]');if(invTab){invoiceFilter=invTab.dataset.invoiceStatusTab;invoicePage=1;selectedInvoices.clear();renderInvoices();return;}const inv=e.target.closest('[data-recharge-invoice]');if(inv){invoiceForm([inv.dataset.rechargeInvoice]);return;}const d=e.target.closest('[data-recharge-order]');if(d){rechargeOrderDetail(d.dataset.rechargeOrder);}});
+document.addEventListener('click',e=>{const cp=e.target.closest('[data-action="confirm-pay"]');if(cp){confirmPayNow();return;}if(e.target.id==='recharge-order-merge-btn'){const ids=[...selectedRechargeOrders];if(!ids.length){toast('请先勾选可开票的充值订单。');return;}invoiceForm(ids);return;}const roTab=e.target.closest('[data-recharge-order-tab]');if(roTab){rechargeOrderFilter=roTab.dataset.rechargeOrderTab;rechargeOrderPage=1;selectedRechargeOrders.clear();renderRechargeOrders();return;}const invTab=e.target.closest('[data-invoice-status-tab]');if(invTab){invoiceFilter=invTab.dataset.invoiceStatusTab;invoicePage=1;selectedInvoices.clear();renderInvoices();return;}const inv=e.target.closest('[data-recharge-invoice]');if(inv){const id=inv.dataset.rechargeInvoice,ord=orderById(id);if(ord&&getInvoiceState(ord)!=='available'){setTab('invoices');invoiceDetails(id);}else{invoiceForm([id]);}return;}const d=e.target.closest('[data-recharge-order]');if(d){rechargeOrderDetail(d.dataset.rechargeOrder);}});
 document.addEventListener('click',e=>{const page=e.target.closest('[data-recharge-order-page]');if(page){rechargeOrderPage=Number(page.dataset.rechargeOrderPage);renderRechargeOrders();}});
 const nativeAllOrders=renderAll;renderAll=function(){nativeAllOrders();renderRechargeOrders();};
 window.YunbeiRechargeOrders={
@@ -6940,7 +7181,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
 
 
 
-<script src="ai-account-host.js?v=20261214l"></script>
+<script src="ai-account-host.js?v=20261215a"></script>
 <script>
 (() => {
   let userCatFilter = 'all', userStatusFilter = 'all', userOrderQuery = '';

@@ -1145,7 +1145,7 @@ function manualTotalsBar(calcItems,pendingCount,isDirty,onRecalc,onClose){
  return '<div class="transfer-totals-bar" role="status" aria-label="所选订单云贝合计"><div class="transfer-totals-group"><span class="transfer-totals-scope">已合计 '+t.count+' 笔订单</span>'+pills.join('')+'</div><div class="transfer-totals-right">'+updateBtn+'<button type="button" class="totals-action-btn" onclick="'+onClose+'">收起</button></div></div>';
 }
 function autoReplenishNeed(){
- if(current.ai>=LOW_YUNBEI_THRESHOLD||rounded(current.general-AUTO_TRANSFER_STEP)<AUTO_MIN_GENERAL_RESERVE)return 0;
+ if(current.ai>=LOW_YUNBEI_THRESHOLD||rounded(current.general)<=60)return 0;
  return AUTO_TRANSFER_STEP;
 }
 function runAutoReplenish(showToast=false){
@@ -1161,7 +1161,7 @@ function runAutoReplenish(showToast=false){
  }
  if(localManualOutHoldAi!==null&&rounded(current.ai)===rounded(localManualOutHoldAi)&&rounded(current.general)===rounded(localManualOutHoldGen))return 0;
  let totalMoved=0,guard=0;
- while(guard++<200&&current.ai<LOW_YUNBEI_THRESHOLD&&rounded(current.general-AUTO_TRANSFER_STEP)>=AUTO_MIN_GENERAL_RESERVE){
+ while(guard++<200&&current.ai<LOW_YUNBEI_THRESHOLD&&rounded(current.general)>60){
   const entry={...localTransfer('in',AUTO_TRANSFER_STEP),note:'自动划入（AI 专用账户低于 50 云贝）'};
   if(!saveLocalAccount([...recordedTransfers,entry],lowRemindEnabled))break;
   applyLocalTransfer(entry);
@@ -1445,8 +1445,8 @@ function userHome(){
  current.general=Math.max(0,Math.round(Number(current.general)||0));
  const negGeneral=false,negAi=current.ai<0;
  const lowGeneral=negGeneral||current.general<AUTO_MIN_GENERAL_RESERVE,lowAi=negAi||current.ai<LOW_YUNBEI_THRESHOLD;
- const generalCard='<section class="general-wallet ref-general-wallet'+(negGeneral?' is-negative':(lowGeneral?' is-low':''))+'" aria-label="通用云贝"><div class="wallet-art-clip" aria-hidden="true"><div class="general-wallet-art"><span class="yunbei-coin"></span></div></div><div class="general-wallet-body"><div class="wallet-card-head"><div class="general-wallet-heading"><span class="yunbei-coin" aria-hidden="true"></span><h2>通用云贝</h2>'+titleHelp('通用云贝说明','可用于平台其他应用，也可随时划入 AI 专用账户。')+'</div></div>'+
-  '<div class="ref-balance"><div class="general-balance-caption">当前可用数量</div><div class="general-balance-line"><div class="general-wallet-value'+(negGeneral?' is-negative':'')+'">'+money(current.general)+'<small>云贝</small></div><button class="general-recharge'+(negGeneral?' is-urgent':'')+'" type="button" aria-label="去充值通用云贝" onclick="openGeneralRecharge()">'+icon('plus')+' 去充值 '+icon('chev')+'</button></div></div></div></section>';
+ const generalCard='<section class="general-wallet ref-general-wallet'+(negGeneral?' is-negative':(lowGeneral?' is-low':''))+'" aria-label="通用账户"><div class="wallet-art-clip" aria-hidden="true"><div class="general-wallet-art"><span class="yunbei-coin"></span></div></div><div class="general-wallet-body"><div class="wallet-card-head"><div class="general-wallet-heading"><span class="yunbei-coin" aria-hidden="true"></span><h2>通用账户</h2>'+titleHelp('通用账户说明','可用于平台其他应用，也可随时划入 AI 专用账户。')+'</div></div>'+
+  '<div class="ref-balance"><div class="general-balance-caption">当前可用余额</div><div class="general-balance-line"><div class="general-wallet-value'+(negGeneral?' is-negative':'')+'">'+money(current.general)+'<small>云贝</small></div><button class="general-recharge'+(negGeneral?' is-urgent':'')+'" type="button" aria-label="去充值通用账户" onclick="openGeneralRecharge()">'+icon('plus')+' 去充值 '+icon('chev')+'</button></div></div></div></section>';
  const bridge='<div class="transfer-bridge" role="group" aria-label="账户云贝划拨">'+
   '<button class="transfer-bridge-btn is-in" type="button" id="ai-transfer-in" aria-label="从通用云贝划入 AI 专用账户" onclick="openTransfer(\'in\')"><span>划入</span>'+icon('arrow')+'</button>'+
   '<button class="transfer-bridge-btn is-out" type="button" id="ai-transfer-out" aria-label="从 AI 专用账户划出到通用云贝" onclick="openTransfer(\'out\')" '+(current.ai<=0?'disabled':'')+'><span class="ico-reverse">'+icon('arrow')+'</span><span>划出</span></button>'+
@@ -1459,7 +1459,7 @@ function userHome(){
  '<section class="card ref-home-records home-records" id="homeRecords" aria-label="账户流水">'+homeRecords()+'</section>';
 }
 function lowRemindTip(){
- return 'AI 账户低于 50 云贝时，通用账户自动划入 50 云贝（通用至少保留 10 云贝）。';
+ return 'AI 账户低于 50 云贝时，通用账户自动划入 50 云贝（通用账户需大于60云贝）。';
 }
 
 function setLowRemind(checked){

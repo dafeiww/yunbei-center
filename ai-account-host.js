@@ -1,6 +1,6 @@
 /* The AI account exchanges Yunbei with the platform general wallet, supporting auto-replenish and overdrafts. */
 (() => {
-  const ASSET_VERSION = '20261214l';
+  const ASSET_VERSION = '20261215a';
   const LOW_AI_THRESHOLD = 50;
   const AUTO_TRANSFER_STEP = 50;
   const AUTO_MIN_GENERAL_RESERVE = 10;
@@ -332,7 +332,7 @@
       const aiBal=round6(a.reward+a.paid), genBal=round6(state.balance);
       if(a.manualOutHoldAi!==null&&a.manualOutHoldAi!==undefined&&aiBal===round6(a.manualOutHoldAi)&&genBal===round6(a.manualOutHoldGen))break;
       // Only auto-transfer 50 Yunbei if AI < 50 AND general retains at least 10 Yunbei after transferring 50
-      if(aiBal>=LOW_AI_THRESHOLD||round6(genBal-AUTO_TRANSFER_STEP)<AUTO_MIN_GENERAL_RESERVE)break;
+      if(aiBal>=LOW_AI_THRESHOLD||round6(genBal)<=60)break;
       const prevFlag=isAutoReplenishing;
       isAutoReplenishing=true;
       let res;
