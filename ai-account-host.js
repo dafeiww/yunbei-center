@@ -1,6 +1,6 @@
 /* The AI account exchanges Yunbei with the platform general wallet, supporting auto-replenish and overdrafts. */
 (() => {
-  const ASSET_VERSION = '20261215a';
+  const ASSET_VERSION = '20261215b';
   const LOW_AI_THRESHOLD = 50;
   const AUTO_TRANSFER_STEP = 50;
   const AUTO_MIN_GENERAL_RESERVE = 10;
@@ -346,7 +346,7 @@
     }
     return {ok:true,moved:totalMoved};
   }
-  function deductAiUsage(charge,modelName='通用 Pro'){
+  function deductAiUsage(charge,modelName='PAI 对话 · glm-5.3-flash'){
     const cost=round6(Number(charge));
     if(!Number.isFinite(cost)||cost<=0)return blocked('扣费云贝须大于 0。');
     const a=account();

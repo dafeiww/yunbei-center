@@ -514,6 +514,10 @@ body.user-theme .tag.blue{background:#eaf5ff;color:#2384ce}
 .ref-ai-wallet .ai-balance-caption{color:#58758e;margin-bottom:4px}
 .ref-ai-wallet .ai-balance-display{font-size:clamp(36px,3.9vw,48px);line-height:1.08;color:#157bd6;overflow-wrap:anywhere;white-space:normal}
 .ref-ai-wallet .ai-balance-display small{font-size:14px;color:#56718c;white-space:nowrap}
+.ai-balance-line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ref-ai-wallet .ai-open-pai{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;gap:5px;min-height:38px;padding:8px 15px;border:1px solid #b8d8f8;border-radius:9px;background:linear-gradient(135deg,#f5faff 0%,#e7f3ff 58%,#dceeff 100%);color:#1366ba;font-size:13px;font-weight:650;text-decoration:none;box-shadow:0 2px 6px rgba(21,123,214,.08),inset 0 1px 0 rgba(255,255,255,.85);transition:background .15s,border-color .15s,color .15s}
+.ref-ai-wallet .ai-open-pai:hover{background:linear-gradient(135deg,#ebf5ff 0%,#daecff 55%,#cbe4ff 100%);border-color:#94c4f4;color:#0d549e}
+.ref-ai-wallet .ai-open-pai .ico{width:14px;height:14px}
 .wallet-inline-low{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 9px;border-radius:6px;background:#eaf4ff;border:1px solid #c3def9;color:#1a62ab;font-size:11.5px;line-height:1.4;width:fit-content;max-width:100%}
 .wallet-inline-low .ico{width:14px;height:14px;flex-shrink:0;color:#1775d1}
 
@@ -833,43 +837,49 @@ const paths={
 function icon(name){return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+(paths[name]||'')+'</svg>'}
 document.getElementById('logo').innerHTML='<span class="yunbei-coin" aria-hidden="true"></span>';
 const navs={user:[['account','AI 额度兑换','wallet'],['ledger','账户流水','ledger']],admin:[['usage','用户 AI 明细','usage']]};
+const PAI_STUDIO_URL='https://dafeiww.github.io/pai-zhiyan/#studio';
 const people=[
- {id:'U1001',name:'林一',dept:'产品研发部',general:120,ai:10000,in:10154,out:100,spend:54},
- {id:'U1002',name:'周悦',dept:'市场运营部',general:290,ai:43,in:200,out:100,spend:57},
- {id:'U1003',name:'陈晨',dept:'技术研发部',general:15,ai:-13,in:110,out:50,spend:73},
- {id:'U1004',name:'王宁',dept:'产品研发部',general:890,ai:217,in:400,out:150,spend:33},
- {id:'U1005',name:'赵可',dept:'设计中心',general:80,ai:5,in:50,out:20,spend:25},
+ {id:'U1001',name:'林一',dept:'生信与生物研发',general:120,ai:80,in:265,out:70,spend:115},
+ {id:'U1002',name:'周悦',dept:'产品与运营',general:290,ai:43,in:200,out:100,spend:57},
+ {id:'U1003',name:'陈晨',dept:'生信与生物研发',general:15,ai:-13,in:110,out:50,spend:73},
+ {id:'U1004',name:'王宁',dept:'生信与生物研发',general:890,ai:217,in:400,out:150,spend:33},
+ {id:'U1005',name:'赵可',dept:'产品与运营',general:80,ai:5,in:50,out:20,spend:25},
  {id:'U1006',name:'陆远',dept:'生信分析部',general:510,ai:290,in:500,out:210,spend:0},
  {id:'U1007',name:'许嘉',dept:'科研服务部',general:470,ai:150,in:300,out:150,spend:0},
  {id:'U1008',name:'沈楠',dept:'数据平台部',general:280,ai:260,in:360,out:100,spend:0}
 ];
 const models=[
- {id:'general-pro',name:'通用 Pro',mark:'P',style:'',desc:'通用 · 均衡型'},
- {id:'general-lite',name:'通用 Lite',mark:'L',style:'green',desc:'通用 · 轻量型'},
- {id:'reasoning-r',name:'深度推理 R',mark:'R',style:'violet',desc:'推理 · 高复杂度'}
+ {id:'glm-5.3-flash',name:'glm-5.3-flash',mark:'G',style:'green',desc:'PAI 对话 · 快速问答与文献摘要'},
+ {id:'deepseek-r1-bio',name:'deepseek-r1-bio',mark:'R',style:'violet',desc:'PAI 对话 · 生信推理与统计分析'},
+ {id:'qwen-max-research',name:'qwen-max-research',mark:'Q',style:'',desc:'PAI 对话 · 长文研读与科研写作'}
 ];
-// 示例用量及实际结算云贝（全部按整数云贝结算展示）。
+// 同步自 PAI 对话（PAI 智研 · 研序）真实科研项目、会话与模型 Token 结算流水（按整数云贝结算展示）。
 const usage=[
- {id:'AI-20261210-018',user:'U1001',time:'2026-12-10 14:25',model:'general-pro',input:1200000,output:300000,charge:8,before:10008,after:10000},
- {id:'AI-20261209-012',user:'U1001',time:'2026-12-09 16:42',model:'reasoning-r',input:600000,output:200000,charge:8,before:10016,after:10008},
- {id:'AI-20261208-006',user:'U1001',time:'2026-12-08 09:18',model:'general-lite',input:3000000,output:1200000,charge:5,before:10021,after:10016},
- {id:'AI-20261207-015',user:'U1001',time:'2026-12-07 19:05',model:'general-pro',input:1650000,output:420000,charge:11,before:10032,after:10021},
- {id:'AI-20261206-011',user:'U1001',time:'2026-12-06 11:20',model:'reasoning-r',input:780000,output:260000,charge:10,before:10042,after:10032},
- {id:'AI-20261205-009',user:'U1001',time:'2026-12-05 15:40',model:'general-lite',input:2400000,output:900000,charge:5,before:10047,after:10042},
- {id:'AI-20261204-004',user:'U1001',time:'2026-12-04 10:12',model:'general-pro',input:980000,output:240000,charge:7,before:10054,after:10047},
- {id:'AI-20261206-020',user:'U1002',time:'2026-12-06 15:10',model:'general-pro',input:9000000,output:1775000,charge:57,before:160,after:103},
- {id:'AI-20261207-020',user:'U1003',time:'2026-12-07 12:30',model:'reasoning-r',input:6050000,output:1820000,charge:73,before:60,after:-13},
- {id:'AI-20261208-025',user:'U1004',time:'2026-12-08 15:10',model:'general-pro',input:5000000,output:1100000,charge:33,before:320,after:287},
- {id:'AI-20261209-028',user:'U1005',time:'2026-12-09 11:20',model:'general-lite',input:10000000,output:7300000,charge:25,before:30,after:5}
+ {id:'PAI-20261212-018',user:'U1001',time:'2026-12-12 16:40',model:'glm-5.3-flash',depth:'高',project:'审稿意见拆解成修改清单',session:'审稿意见拆解成修改清单',space:'问答区',input:21400,output:7688,reasoning:3200,tokens:32288,charge:12,before:92,after:80},
+ {id:'PAI-20261212-015',user:'U1001',time:'2026-12-12 14:15',model:'deepseek-r1-bio',depth:'高',project:'审稿意见拆解成修改清单',session:'亚组敏感性与 FDR 批量重算',space:'分析空间',input:14200,output:5890,reasoning:4100,tokens:24190,charge:11,before:103,after:92},
+ {id:'PAI-20261211-012',user:'U1001',time:'2026-12-11 19:20',model:'glm-5.3-flash',depth:'中',project:'审稿意见拆解成修改清单',session:'Fig3B 差异箱线图矢量重绘项目',space:'分析空间',input:7600,output:3240,reasoning:1000,tokens:11840,charge:5,before:108,after:103},
+ {id:'PAI-20261211-009',user:'U1001',time:'2026-12-11 11:05',model:'glm-5.3-flash',depth:'中',project:'CRISPR-Cas9 敲除载体 sgRNA 设计与脱靶评估',session:'STAT3 外显子区脱靶评分拉取',space:'问答区',input:12800,output:4900,reasoning:1500,tokens:19200,charge:7,before:115,after:108},
+ {id:'PAI-20261210-016',user:'U1001',time:'2026-12-10 17:30',model:'deepseek-r1-bio',depth:'高',project:'dengys-多组学联合分析-test-2026-1207',session:'TCA 循环与糖酵解双组学通路富集',space:'分析空间',input:22500,output:9700,reasoning:6200,tokens:38400,charge:15,before:130,after:115},
+ {id:'PAI-20261209-011',user:'U1001',time:'2026-12-09 15:18',model:'deepseek-r1-bio',depth:'高',project:'单细胞 RNA-seq 细胞亚群注释与 Marker 基因排查',session:'T 细胞耗竭亚群 Marker 特异性核查',space:'问答区',input:48200,output:21600,reasoning:12800,tokens:82600,charge:31,before:161,after:130},
+ {id:'PAI-20261207-008',user:'U1001',time:'2026-12-07 16:42',model:'qwen-max-research',depth:'中',project:'Q4 华东区销售数据复盘与渠道归因汇报',session:'高校与临床渠道 ROI 拆解',space:'问答区',input:21800,output:9800,reasoning:2600,tokens:34200,charge:14,before:175,after:161},
+ {id:'PAI-20261205-004',user:'U1001',time:'2026-12-05 10:25',model:'qwen-max-research',depth:'低',project:'客户端 2.0 核心需求文档梳理与评审纪要',session:'工作台交互评审纪要整理',space:'问答区',input:20400,output:8600,reasoning:800,tokens:29800,charge:12,before:187,after:175},
+ {id:'PAI-20261204-002',user:'U1001',time:'2026-12-04 09:50',model:'glm-5.3-flash',depth:'高',project:'审稿意见拆解成修改清单',session:'审稿意见初筛与稿件段落定位',space:'问答区',input:12600,output:4920,reasoning:1900,tokens:19420,charge:8,before:195,after:187},
+ {id:'PAI-20261206-020',user:'U1002',time:'2026-12-06 15:10',model:'qwen-max-research',depth:'高',project:'Q4 华东区销售数据复盘与渠道归因汇报',session:'转化医学双渠道签约归因长文汇总',space:'问答区',input:86400,output:31200,reasoning:9800,tokens:127400,charge:57,before:160,after:103},
+ {id:'PAI-20261207-020',user:'U1003',time:'2026-12-07 12:30',model:'deepseek-r1-bio',depth:'高',project:'单细胞 RNA-seq 细胞亚群注释与 Marker 基因排查',session:'Seurat V5 肿瘤微环境 T/NK 亚群重聚类（超额结算）',space:'分析空间',input:118500,output:42600,reasoning:24300,tokens:185400,charge:73,before:60,after:-13},
+ {id:'PAI-20261208-025',user:'U1004',time:'2026-12-08 15:10',model:'deepseek-r1-bio',depth:'中',project:'dengys-多组学联合分析-test-2026-1207',session:'代谢组差异丰度矩阵与箱线图脚本调试',space:'分析空间',input:52400,output:19800,reasoning:8600,tokens:80800,charge:33,before:320,after:287},
+ {id:'PAI-20261209-028',user:'U1005',time:'2026-12-09 11:20',model:'glm-5.3-flash',depth:'中',project:'客户端 2.0 核心需求文档梳理与评审纪要',session:'双层工作区读写隔离验收用例生成',space:'问答区',input:46200,output:18400,reasoning:3900,tokens:68500,charge:25,before:30,after:5}
 ];
+function formatPaiUsageNote(x){
+ const mName=models.find(m=>m.id===x.model)?.name||x.model;
+ return 'PAI 对话 · '+(x.session||x.project||mName)+'（'+mName+'）';
+}
 const ledger=[
- ...usage.map(x=>({id:x.id,user:x.user,time:x.time,type:'AI 调用扣费',amount:-x.charge,before:x.before,after:x.after,note:models.find(m=>m.id===x.model).name})),
- {id:'TR-20261201-001',user:'U1001',time:'2026-12-01 10:20',type:'云贝划入',amount:9854,before:0,after:9854,generalBefore:10634,generalAfter:780,note:'通用账户 → AI 专用账户'},
- {id:'TR-20261201-009',user:'U1001',time:'2026-12-01 14:20',type:'云贝划出',amount:-30,before:9854,after:9824,generalBefore:780,generalAfter:810,note:'AI 专用账户 → 通用账户'},
- {id:'TR-20261202-001',user:'U1001',time:'2026-12-02 09:45',type:'云贝划入',amount:200,before:9824,after:10024,generalBefore:810,generalAfter:610,note:'通用账户 → AI 专用账户'},
- {id:'TR-20261202-002',user:'U1001',time:'2026-12-02 15:10',type:'云贝划出',amount:-50,before:10024,after:9974,generalBefore:610,generalAfter:660,note:'AI 专用账户 → 通用账户'},
- {id:'TR-20261203-001',user:'U1001',time:'2026-12-03 11:30',type:'云贝划入',amount:100,before:9974,after:10074,generalBefore:660,generalAfter:560,note:'通用账户 → AI 专用账户'},
- {id:'TR-20261203-002',user:'U1001',time:'2026-12-03 16:30',type:'云贝划出',amount:-20,before:10074,after:10054,generalBefore:560,generalAfter:580,note:'AI 专用账户 → 通用账户'},
+ ...usage.map(x=>({id:x.id,user:x.user,time:x.time,type:'AI 调用扣费',amount:-x.charge,before:x.before,after:x.after,model:x.model,depth:x.depth,project:x.project,session:x.session,space:x.space,input:x.input,output:x.output,reasoning:x.reasoning,tokens:x.tokens,note:formatPaiUsageNote(x)})),
+ {id:'TR-20261201-001',user:'U1001',time:'2026-12-01 10:20',type:'云贝划入',amount:165,before:0,after:165,generalBefore:385,generalAfter:220,note:'通用账户 → AI 专用账户'},
+ {id:'TR-20261202-001',user:'U1001',time:'2026-12-02 09:45',type:'云贝划入',amount:50,before:165,after:215,generalBefore:220,generalAfter:170,note:'通用账户 → AI 专用账户'},
+ {id:'TR-20261202-002',user:'U1001',time:'2026-12-02 15:10',type:'云贝划出',amount:-50,before:215,after:165,generalBefore:170,generalAfter:220,note:'AI 专用账户 → 通用账户'},
+ {id:'TR-20261203-001',user:'U1001',time:'2026-12-03 11:30',type:'云贝划入',amount:50,before:165,after:215,generalBefore:220,generalAfter:170,note:'自动划入（AI 账户低于 50 云贝）'},
+ {id:'TR-20261203-002',user:'U1001',time:'2026-12-03 16:30',type:'云贝划出',amount:-20,before:215,after:195,generalBefore:170,generalAfter:190,note:'AI 专用账户 → 通用账户'},
  {id:'TR-20261201-002',user:'U1002',time:'2026-12-01 10:24',type:'云贝划入',amount:200,before:0,after:200,generalBefore:390,generalAfter:190,note:'通用账户 → AI 专用账户'},
  {id:'TR-20261204-002',user:'U1002',time:'2026-12-04 11:15',type:'云贝划出',amount:-40,before:200,after:160,generalBefore:190,generalAfter:230,note:'AI 专用账户 → 通用账户'},
  {id:'TR-20261209-004',user:'U1002',time:'2026-12-09 17:05',type:'云贝划出',amount:-60,before:103,after:43,generalBefore:230,generalAfter:290,note:'AI 专用账户 → 通用账户'},
@@ -1009,7 +1019,7 @@ function adminSelectPageInput(pageItems){
 }
 function adminDetailTable(allItems){
  const {pageItems}=adminPageSlice(allItems);
- const detailColTitle=filter.type==='in'||filter.type==='out'?'划拨方向':filter.type==='spend'?'调用模型':'模型 / 划拨方向';
+ const detailColTitle=filter.type==='in'||filter.type==='out'?'划拨方向':filter.type==='spend'?'PAI 对话会话 / 模型':'PAI 对话会话 / 划拨方向';
  const headers=[[adminSelectPageInput(pageItems),'admin-select-cell'],[serialHeaderBtnHtml('admin',adminSerialQuery),'yb-th-interactive'],['用户'],['业务类型'],[detailColTitle],['AI 账户变动','num'],['状态','table-status'],[adminSortButton(),'yb-th-interactive','aria-sort="'+adminTimeOrder+'"'],['操作','table-op']];
  const widths=[4,16,11,10,16,12,8,16,7];
  const table=recordTable(headers,widths,pageItems,x=>{
@@ -1451,8 +1461,8 @@ function userHome(){
   '<button class="transfer-bridge-btn is-in" type="button" id="ai-transfer-in" aria-label="从通用云贝划入 AI 专用账户" onclick="openTransfer(\'in\')"><span>划入</span>'+icon('arrow')+'</button>'+
   '<button class="transfer-bridge-btn is-out" type="button" id="ai-transfer-out" aria-label="从 AI 专用账户划出到通用云贝" onclick="openTransfer(\'out\')" '+(current.ai<=0?'disabled':'')+'><span class="ico-reverse">'+icon('arrow')+'</span><span>划出</span></button>'+
   '</div>';
- const aiCard='<section class="ai-wallet ref-ai-wallet'+(negAi?' is-negative':(lowAi?' is-low':''))+'" aria-label="AI 专用账户"><div class="wallet-art-clip" aria-hidden="true"><div class="ai-watermark">'+aiCoin()+'</div></div><div class="ref-wallet-main"><div class="wallet-card-head"><div class="ai-wallet-title">'+aiCoin()+'<h2>AI 专用账户</h2>'+titleHelp('AI 专用账户说明','AI 服务按实际用量扣费，超额消费将显示负值；未消费的云贝可划回通用账户。')+'</div></div>'+
-  '<div class="ref-balance"><div class="ai-balance-caption">当前可用余额</div><div class="ai-balance-display'+(negAi?' is-negative':'')+'">'+money(current.ai)+'<small>云贝</small></div></div></div></section>';
+ const aiCard='<section class="ai-wallet ref-ai-wallet'+(negAi?' is-negative':(lowAi?' is-low':''))+'" aria-label="AI 专用账户"><div class="wallet-art-clip" aria-hidden="true"><div class="ai-watermark">'+aiCoin()+'</div></div><div class="ref-wallet-main"><div class="wallet-card-head"><div class="ai-wallet-title">'+aiCoin()+'<h2>AI 专用账户</h2>'+titleHelp('AI 专用账户说明','专用于 PAI 对话（glm-5.3-flash / deepseek-r1-bio / qwen-max-research）按实际 Token 用量结算扣费，单轮超额消费将显示负值；未消费的云贝可随时划回通用账户。')+'</div></div>'+
+  '<div class="ref-balance"><div class="ai-balance-caption">当前可用余额</div><div class="ai-balance-line"><div class="ai-balance-display'+(negAi?' is-negative':'')+'">'+money(current.ai)+'<small>云贝</small></div><a class="ai-open-pai" href="'+PAI_STUDIO_URL+'" target="_blank" rel="noopener" aria-label="前往 PAI 对话工作台">前往 PAI 对话 '+icon('chev')+'</a></div></div></div></section>';
  return '<div class="page-head account-page-intro ref-account-intro"><div><h1>AI 额度兑换</h1></div></div>'+
  '<div class="ref-wallets-row">'+generalCard+bridge+aiCard+'</div>'+
  '<section class="card analysis-card ref-analysis-card"><div class="analysis-card-main"><span class="analysis-card-symbol">'+icon('transfer')+'</span><div><h2>AI 账户自动划入</h2><p id="lowRemindTip">'+lowRemindTip()+'</p></div></div><label id="lowRemindLabel" class="analysis-switch '+(lowRemindEnabled?'is-enabled':'')+'" title="'+(lowRemindEnabled?'点击关闭自动划入':'点击开启自动划入')+'"><input type="checkbox" role="switch" id="lowRemindOption" '+(lowRemindEnabled?'checked':'')+' aria-label="AI 账户自动划入开关" aria-describedby="lowRemindTip" onchange="setLowRemind(this.checked)"><span id="lowRemindState" class="switch-label">'+(lowRemindEnabled?'已开启':'已关闭')+'</span><span class="switch-track" aria-hidden="true"><i></i></span></label></section>'+
@@ -1709,8 +1719,39 @@ function submitTransfer(){const r=transferValidation();if(!r.valid)return;
 }
 
 function openUsage(id){
- const x=usage.find(v=>v.id===id);if(!x)return;const m=model(x.model);
- modal('AI 消费详情','','<div class="dialog-rows"><span>交易流水号</span><b class="dialog-serial">'+escapeHtml(x.id)+'</b><span>交易时间</span><b>'+escapeHtml(x.time)+'</b>'+(role==='admin'?'<span>用户</span><b>'+person(x.user).name+'</b>':'')+'<span>使用模型</span><b>'+m.name+'</b>'+(role==='user'?'<span>输入 Token</span><b>'+number(x.input)+'</b><span>输出 Token</span><b>'+number(x.output)+'</b>':'')+'<span class="total">实际扣费</span><b class="total">'+money(x.charge)+' 云贝</b><span>扣费前 AI 余额</span><b>'+money(x.before)+' 云贝</b><span>扣费后 AI 余额</span><b'+(x.after<0?' class="neg-val"':'')+'>'+money(x.after)+' 云贝</b><span>结算状态</span><b>'+tag('已结算','green')+'</b></div>',doneButton())
+ let x=usage.find(v=>v.id===id);
+ if(!x){
+  const l=ledger.find(v=>v.id===id&&v.type==='AI 调用扣费');
+  if(!l)return;
+  x={id:l.id,user:l.user||current.id,time:l.time,model:l.model||'deepseek-r1-bio',depth:l.depth||'高',project:l.project||'单细胞 RNA-seq 细胞亚群注释与 Marker 基因排查',session:l.session||l.note||'PAI 对话分析任务',space:l.space||'分析空间',input:l.input||126400,output:l.output||38200,reasoning:l.reasoning||24600,tokens:l.tokens||189200,charge:Math.abs(l.amount||0),before:l.before||0,after:l.after||0};
+ }
+ const m=model(x.model)||{name:x.model||'glm-5.3-flash'};
+ const totalTok=x.tokens||((Number(x.input)||0)+(Number(x.output)||0)+(Number(x.reasoning)||0));
+ const projRow=x.project?'<span>所属科研项目</span><b>'+escapeHtml(x.project)+'</b>':'';
+ const sessRow=x.session?'<span>关联会话</span><b>'+escapeHtml(x.session)+(x.space?'（'+escapeHtml(x.space)+'）':'')+'</b>':'';
+ const modelLabel=escapeHtml(m.name)+(x.depth?' · 思考深度 '+escapeHtml(x.depth):'');
+ const reasonRow=x.reasoning?'<span>思考过程 Token</span><b>'+number(x.reasoning)+'</b>':'';
+ modal('PAI 对话 · AI 消费详情','',
+  '<div class="dialog-rows">'+
+  '<span>交易流水号</span><b class="dialog-serial">'+escapeHtml(x.id)+'</b>'+
+  '<span>交易时间</span><b>'+escapeHtml(x.time)+'</b>'+
+  (role==='admin'?'<span>所属用户</span><b>'+escapeHtml(person(x.user)?.name||x.user)+'（'+escapeHtml(x.user)+'）</b>':'')+
+  '<span>消费应用</span><b>PAI 对话（PAI 智研 · 研序）</b>'+
+  projRow+
+  sessRow+
+  '<span>推理模型</span><b>'+modelLabel+'</b>'+
+  '<span>输入 Token</span><b>'+number(x.input||0)+'</b>'+
+  '<span>输出 Token</span><b>'+number(x.output||0)+'</b>'+
+  reasonRow+
+  '<span>累计消耗 Token</span><b>'+number(totalTok)+'</b>'+
+  '<span>扣减账户</span><b>AI 专用账户</b>'+
+  '<span class="total">实际扣费</span><b class="total">'+money(x.charge)+' 云贝</b>'+
+  '<span>扣费前 AI 余额</span><b>'+money(x.before)+' 云贝</b>'+
+  '<span>扣费后 AI 余额</span><b'+(x.after<0?' class="neg-val"':'')+'>'+money(x.after)+' 云贝</b>'+
+  '<span>结算状态</span><b>'+tag('已结算','green')+'</b>'+
+  '</div>',
+  '<a class="btn" href="'+PAI_STUDIO_URL+'" target="_blank" rel="noopener" style="text-decoration:none">打开 PAI 对话</a>'+doneButton()
+ );
 }
 
 function openLedger(id){
