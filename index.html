@@ -4152,6 +4152,132 @@ th.yb-th-filterable {
   font-size: 12px;
   color: #64748b;
 }
+#admin-category-modal .admin-modal {
+  width: min(500px, calc(100vw - 32px)) !important;
+  max-width: 500px !important;
+}
+.cat-mgr-add-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cat-mgr-add-row input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #d9e3e9;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #334155;
+  background: #fff;
+}
+.cat-mgr-add-row input:focus {
+  border-color: #1890ff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(24, 144, 255, .12);
+}
+.cat-mgr-section-label {
+  margin: 16px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cat-mgr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 310px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.cat-mgr-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 9px 12px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cat-mgr-item-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cat-mgr-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.cat-mgr-count {
+  font-size: 11px;
+  color: #64748b;
+}
+.cat-mgr-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.cat-mgr-actions .table-action {
+  min-height: 28px !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  border-radius: 6px !important;
+}
+.cat-mgr-actions .table-action.shop-edit {
+  background: #fff !important;
+  border: 1px solid #91caff !important;
+  color: #1677ff !important;
+}
+.cat-mgr-actions .table-action.danger {
+  background: #fff !important;
+  border: 1px solid #ffccc7 !important;
+  color: #ff4d4f !important;
+}
+.cat-mgr-actions .table-action:disabled {
+  opacity: .45 !important;
+  cursor: not-allowed !important;
+}
+.cat-mgr-edit-row,
+.cat-mgr-migrate-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cat-mgr-edit-row input,
+.cat-mgr-migrate-box select {
+  flex: 1;
+  min-width: 140px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 12px;
+  background: #fff;
+  color: #334155;
+}
+.cat-mgr-migrate-tip {
+  width: 100%;
+  font-size: 12px;
+  color: #b45309;
+  line-height: 1.45;
+}
+.cat-mgr-migrate-box {
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+}
+
 
 
 #admin-product-form-title:focus-visible {
@@ -4490,7 +4616,7 @@ th.yb-th-filterable {
             <div class="surface-heading" id="admin-product-editor"><div><h3 id="admin-product-form-title" tabindex="-1">新建兑换商品</h3><p id="admin-product-form-desc">填写商品信息并上传封面，保存后在下方表格中管理，确认上架后对用户展示</p></div></div>
             <form id="admin-product-form" class="admin-add-form" novalidate>
               <label class="admin-line-field product-name-field"><span class="admin-line-label">商品名称</span><span class="admin-line-input wide"><input id="product-name" type="text" maxlength="60" placeholder="如：科研分析体验券、活动礼品包" required></span><small>作为商城卡片的商品标题</small></label>
-              <label class="admin-line-field"><span class="admin-line-label">权益分类</span><span class="admin-line-input admin-category-input"><select id="product-category"><option value="项目分享">项目分享</option></select><button type="button" class="btn" id="admin-category-add"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>新增分类</button></span><small>选择已有分类，或点击“新增分类”创建分类</small></label>
+              <label class="admin-line-field"><span class="admin-line-label">权益分类</span><span class="admin-line-input admin-category-input"><select id="product-category"><option value="项目分享">项目分享</option></select><button type="button" class="btn" id="admin-category-add"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"></path></svg>分类管理</button></span><small>选择已有分类，或点击“新增分类”创建分类</small></label>
               <div class="admin-line-field product-unit-field"><label class="admin-line-label" for="product-unit">兑换单位（选填）</label><div class="unit-select" id="product-unit-select"><div class="admin-line-input"><input id="product-unit" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="product-unit-options" aria-describedby="product-unit-help" maxlength="20" value="" placeholder="可不填，支持搜索或输入" autocomplete="off"><button type="button" class="unit-toggle" aria-label="展开兑换单位选项" tabindex="-1"><svg class="icon"><use href="#i-chevron"></use></svg></button></div><div class="unit-options" id="product-unit-options" role="listbox" aria-label="兑换单位" hidden></div></div><small id="product-unit-help">选填。支持搜索常用单位，也可直接输入自定义单位</small></div>
               <label class="admin-line-field"><span class="admin-line-label">所需云贝</span><span class="admin-line-input"><input id="product-price" type="number" min="1" step="1" placeholder="请输入云贝数量" required><i>云贝</i></span><small>每兑换一个所选单位需要支付的云贝</small></label>
               <div class="admin-line-field"><span class="admin-line-label">对应金额</span><span class="admin-line-input"><input id="product-money" type="text" value="0.00" readonly aria-live="polite"><i>元</i></span><small>按 10 云贝 = ¥1 自动换算</small></div>
@@ -4520,13 +4646,17 @@ th.yb-th-filterable {
           </article>
           <div class="admin-modal-overlay admin-category-modal-overlay" id="admin-category-modal" hidden>
             <div class="admin-modal admin-modal-sm" role="dialog" aria-modal="true" aria-labelledby="admin-category-modal-title">
-              <div class="modal-top"><h2 id="admin-category-modal-title">新增分类</h2><button type="button" class="close-btn" data-admin-close-category-modal aria-label="关闭新增分类弹窗"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+              <div class="modal-top"><h2 id="admin-category-modal-title">权益分类管理</h2><button type="button" class="close-btn" data-admin-close-category-modal aria-label="关闭分类管理弹窗"><svg class="icon"><use href="#i-close"></use></svg></button></div>
               <div class="modal-content">
                 <form id="admin-category-form" novalidate>
-                  <label class="admin-line-field"><span class="admin-line-label">分类名称</span><span class="admin-line-input"><input id="admin-category-name" type="text" maxlength="20" placeholder="请输入分类名称" required></span><small>保存后会显示在权益分类选择框中</small></label>
-                  <p class="admin-form-alert" id="admin-category-alert" hidden></p>
-                  <div class="admin-submit-row"><button class="btn primary" type="submit">确认新增</button></div>
+                  <div class="cat-mgr-add-row">
+                    <input id="admin-category-name" type="text" maxlength="20" placeholder="输入新分类名称（回车或点击右侧新增）" aria-label="新分类名称" required>
+                    <button class="btn primary" type="submit">+ 新增分类</button>
+                  </div>
+                  <p class="admin-form-alert" id="admin-category-alert" hidden style="margin-top:8px"></p>
                 </form>
+                <div class="cat-mgr-section-label"><span>已有分类标签</span><span id="admin-category-total-count"></span></div>
+                <div class="cat-mgr-list" id="admin-category-list"></div>
               </div>
             </div>
           </div>
@@ -6689,11 +6819,92 @@ function syncAdminView(){
  if(shop)shop.hidden=adminView!=='shop';
 }
 
+let catMgrEditing='',catMgrDeleting='';
+function getAdminCategories(){
+ const deleted=new Set(Array.isArray(state.config.deletedCategories)?state.config.deletedCategories:[]);
+ const names=[];
+ for(const p of shopCatalog()){const name=(p.category||'').trim();if(name&&!isPausedStorageCategory(name)&&!names.includes(name))names.push(name);}
+ for(const rawName of (state.config.customCategories||[])){const name=String(rawName||'').trim();if(name&&!isPausedStorageCategory(name)&&!deleted.has(name)&&!names.includes(name))names.push(name);}
+ if(!deleted.has('项目分享')&&!names.includes('项目分享'))names.push('项目分享');
+ if(!names.length)names.push('通用权益');
+ return names;
+}
+window.getAdminCategories=getAdminCategories;
+function countCategoryProducts(catName){
+ return state.config.catalog.filter(p=>!isPausedStorageProduct(p)&&String(p.category||'').trim()===catName).length;
+}
+function renderAdminCategoryList(){
+ const listEl=$('#admin-category-list'),cntEl=$('#admin-category-total-count');
+ if(!listEl)return;
+ const cats=getAdminCategories();
+ if(cntEl)cntEl.textContent='共 '+cats.length+' 个';
+ listEl.innerHTML=cats.map(cat=>{
+  const prodCnt=countCategoryProducts(cat);
+  const isEdit=catMgrEditing===cat;
+  const isDel=catMgrDeleting===cat;
+  const otherCats=cats.filter(c=>c!==cat);
+  if(isEdit){
+   return `<div class="cat-mgr-item"><div class="cat-mgr-edit-row"><input type="text" data-cat-edit-input="${esc(cat)}" maxlength="20" value="${esc(cat)}" aria-label="编辑分类名称"><button type="button" class="btn primary" style="min-height:32px;padding:4px 12px;font-size:12px" data-cat-save-edit="${esc(cat)}">保存</button><button type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12px" data-cat-cancel-op>取消</button></div></div>`;
+  }
+  const migrateHtml=(isDel&&prodCnt>0)?`<div class="cat-mgr-migrate-box"><span class="cat-mgr-migrate-tip">该分类下关联了 <b>${prodCnt}</b> 件商品，请选择迁移的目标分类后再删除：</span><select data-cat-migrate-target="${esc(cat)}">${otherCats.map(oc=>`<option value="${esc(oc)}">${esc(oc)}</option>`).join('')}</select><button type="button" class="btn primary" style="min-height:30px;padding:4px 11px;font-size:12px" data-cat-confirm-migrate="${esc(cat)}">迁移并删除</button><button type="button" class="btn" style="min-height:30px;padding:4px 10px;font-size:12px" data-cat-cancel-op>取消</button></div>`:'';
+  return `<div class="cat-mgr-item"><div class="cat-mgr-item-main"><div class="cat-mgr-info">${ybCategoryBadgeHtml(cat)}<span class="cat-mgr-count">${prodCnt} 件商品</span></div><div class="cat-mgr-actions"><button type="button" class="table-action shop-edit" data-cat-start-edit="${esc(cat)}">编辑</button><button type="button" class="table-action danger" data-cat-delete="${esc(cat)}" ${cats.length<=1?'disabled title="至少需保留 1 个权益分类"':''}>删除</button></div></div>${migrateHtml}</div>`;
+ }).join('');
+ if(catMgrEditing){
+  const inp=listEl.querySelector('[data-cat-edit-input]');
+  if(inp){inp.focus();inp.select();}
+ }
+}
+function renameAdminCategory(oldName,newName){
+ const next=String(newName||'').trim();
+ if(!next){showAdminAlert('admin-category-alert','分类名称不能为空。');return;}
+ if(isPausedStorageCategory(next)){showAdminAlert('admin-category-alert','该分类暂不开放。');return;}
+ const cats=getAdminCategories();
+ if(next!==oldName&&cats.includes(next)){showAdminAlert('admin-category-alert','该分类名称已存在，请换一个名称。');return;}
+ showAdminAlert('admin-category-alert','');
+ if(next!==oldName){
+  if(!Array.isArray(state.config.deletedCategories))state.config.deletedCategories=[];
+  if(oldName==='项目分享'&&!state.config.deletedCategories.includes('项目分享'))state.config.deletedCategories.push('项目分享');
+  state.config.deletedCategories=state.config.deletedCategories.filter(c=>c!==next);
+  const custom=Array.isArray(state.config.customCategories)?[...state.config.customCategories]:[];
+  const replaced=custom.map(c=>String(c||'').trim()===oldName?next:c);
+  if(!replaced.includes(next))replaced.push(next);
+  state.config.customCategories=[...new Set(replaced.filter(Boolean))];
+  state.config.catalog.forEach(p=>{if(p&&String(p.category||'').trim()===oldName)p.category=next;});
+  [state.orders,state.invoiceExamples,state.ledger].forEach(arr=>{if(Array.isArray(arr))arr.forEach(r=>{if(r&&String(r.category||'').trim()===oldName)r.category=next;});});
+  if(category===oldName)category=next;
+  const curSel=$('#product-category')?.value;
+  persist();applyConfig();refreshProductCategoryOptions(curSel===oldName?next:curSel);refreshShopCategories();renderAdmin();renderAll();
+  toast('分类已修改为“'+next+'”，关联商品已同步更新。');
+ }
+ catMgrEditing='';catMgrDeleting='';renderAdminCategoryList();
+}
+function deleteAdminCategory(catName,migrateTarget=''){
+ const cats=getAdminCategories();
+ if(cats.length<=1){showAdminAlert('admin-category-alert','至少需保留 1 个权益分类。');return;}
+ const prodCnt=countCategoryProducts(catName);
+ if(prodCnt>0&&!migrateTarget){
+  catMgrEditing='';catMgrDeleting=catName;showAdminAlert('admin-category-alert','');renderAdminCategoryList();return;
+ }
+ if(prodCnt>0&&migrateTarget){
+  state.config.catalog.forEach(p=>{if(p&&!isPausedStorageProduct(p)&&String(p.category||'').trim()===catName)p.category=migrateTarget;});
+ }
+ if(!Array.isArray(state.config.deletedCategories))state.config.deletedCategories=[];
+ if(!state.config.deletedCategories.includes(catName))state.config.deletedCategories.push(catName);
+ state.config.customCategories=(state.config.customCategories||[]).filter(c=>String(c||'').trim()!==catName);
+ if(category===catName)category='全部权益';
+ const curSel=$('#product-category')?.value;
+ const fallbackSel=curSel===catName?(migrateTarget||getAdminCategories()[0]):curSel;
+ catMgrEditing='';catMgrDeleting='';showAdminAlert('admin-category-alert','');
+ persist();applyConfig();refreshProductCategoryOptions(fallbackSel);refreshShopCategories();renderAdmin();renderAll();renderAdminCategoryList();
+ toast(prodCnt>0?('已将 '+prodCnt+' 件商品迁移至“'+migrateTarget+'”并删除分类“'+catName+'”。'):('分类“'+catName+'”已删除。'));
+}
 function openAdminCategoryModal(){
  const modal=$('#admin-category-modal'),input=$('#admin-category-name');
  if(!modal)return;
+ catMgrEditing='';catMgrDeleting='';
  if(input)input.value='';
  showAdminAlert('admin-category-alert','');
+ renderAdminCategoryList();
  closeProductUnitMenu();modal.hidden=false;document.body.classList.add('admin-modal-open');
  input?.focus();
 }
@@ -6789,10 +7000,7 @@ function resetAdminPlanForm(){
 function refreshProductCategoryOptions(selected){
  const select=$('#product-category');
  if(!select)return;
- const names=[];
- for(const p of shopCatalog()){const name=(p.category||'').trim();if(name&&!names.includes(name))names.push(name);}
- for(const rawName of (state.config.customCategories||[])){const name=String(rawName||'').trim();if(name&&!isPausedStorageCategory(name)&&!names.includes(name))names.push(name);}
- if(!names.includes('项目分享'))names.push('项目分享');
+ const names=getAdminCategories();
  select.innerHTML=names.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
  if(names.includes(selected))select.value=selected;else select.value=names[0];
 }
@@ -6887,13 +7095,17 @@ function showAdminAlert(id,message){const el=$('#'+id);if(!el)return;el.textCont
 document.addEventListener('submit',event=>{
  if(event.target.id==='admin-category-form'){
   event.preventDefault();
-  const name=$('#admin-category-name')?.value.trim()||'';
+  const inp=$('#admin-category-name'),name=inp?.value.trim()||'';
   if(!name){showAdminAlert('admin-category-alert','请输入分类名称。');return;}
   if(isPausedStorageCategory(name)){showAdminAlert('admin-category-alert','该分类暂不开放。');return;}
-  const all=[...(state.config.customCategories||[]),...shopCatalog().map(p=>p.category),'项目分享'];
+  const all=getAdminCategories();
   if(all.includes(name)){showAdminAlert('admin-category-alert','该分类已存在。');return;}
+  if(Array.isArray(state.config.deletedCategories))state.config.deletedCategories=state.config.deletedCategories.filter(c=>c!==name);
   state.config.customCategories=[...(state.config.customCategories||[]),name];
-  persist();applyConfig();refreshProductCategoryOptions(name);renderAdmin();renderAll();closeAdminCategoryModal();toast('分类已新增。');
+  showAdminAlert('admin-category-alert','');
+  if(inp)inp.value='';
+  catMgrEditing='';catMgrDeleting='';
+  persist();applyConfig();refreshProductCategoryOptions(name);refreshShopCategories();renderAdmin();renderAll();renderAdminCategoryList();toast('分类“'+name+'”已新增并选中。');
   return;
  }
  if(event.target.id==='admin-plan-form'){
@@ -6953,6 +7165,15 @@ document.addEventListener('click',event=>{
  if(event.target.closest('.unit-toggle')){const open=!$('#product-unit-options').hidden;$('#product-unit').focus();if(open)closeProductUnitMenu();else renderProductUnitOptions();return;}
  if(!event.target.closest('#product-unit-select'))closeProductUnitMenu();
  if(event.target.closest('#admin-category-add')){openAdminCategoryModal();return;}
+ const catEditBtn=event.target.closest('[data-cat-start-edit]');
+ if(catEditBtn){catMgrDeleting='';catMgrEditing=catEditBtn.dataset.catStartEdit;showAdminAlert('admin-category-alert','');renderAdminCategoryList();return;}
+ const catSaveBtn=event.target.closest('[data-cat-save-edit]');
+ if(catSaveBtn){const oldN=catSaveBtn.dataset.catSaveEdit;const inp=$('#admin-category-list')?.querySelector('[data-cat-edit-input]');renameAdminCategory(oldN,inp?.value||'');return;}
+ const catDelBtn=event.target.closest('[data-cat-delete]');
+ if(catDelBtn&&!catDelBtn.disabled){deleteAdminCategory(catDelBtn.dataset.catDelete);return;}
+ const catMigBtn=event.target.closest('[data-cat-confirm-migrate]');
+ if(catMigBtn){const oldN=catMigBtn.dataset.catConfirmMigrate;const sel=$('#admin-category-list')?.querySelector('[data-cat-migrate-target]');deleteAdminCategory(oldN,sel?.value||'');return;}
+ if(event.target.closest('[data-cat-cancel-op]')){catMgrEditing='';catMgrDeleting='';showAdminAlert('admin-category-alert','');renderAdminCategoryList();return;}
  if(event.target.closest('[data-admin-close-category-modal]')){closeAdminCategoryModal();return;}
  if(event.target.id==='admin-category-modal'){closeAdminCategoryModal();return;}
  if(event.target.closest('#admin-shop-cover-button')){$('#admin-shop-cover')?.click();return;}
@@ -7038,7 +7259,8 @@ $('#product-unit')?.addEventListener('keydown',event=>{
 $('#product-unit-options')?.addEventListener('mousedown',event=>event.preventDefault());
 document.addEventListener('keydown',event=>{
  const overlay=$('#admin-category-modal');if(!overlay||overlay.hidden)return;
- if(event.key==='Escape'){event.preventDefault();closeAdminCategoryModal();return;}
+ if(event.key==='Enter'&&event.target.matches('[data-cat-edit-input]')){event.preventDefault();renameAdminCategory(event.target.dataset.catEditInput,event.target.value);return;}
+ if(event.key==='Escape'){event.preventDefault();if(catMgrEditing||catMgrDeleting){catMgrEditing='';catMgrDeleting='';renderAdminCategoryList();return;}closeAdminCategoryModal();return;}
  if(event.key==='Tab'){
   const focusable=$$('button:not(:disabled),input:not(:disabled)',overlay).filter(el=>el.getClientRects().length),first=focusable[0],last=focusable.at(-1);
   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
@@ -8308,7 +8530,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
   function collectShopCategories(rows) {
     const cats = [];
     const add = c => { const v = String(c || '').trim(); if (v && !cats.includes(v)) cats.push(v); };
-    ['生信分析', '实物周边'].forEach(add);
+    if (typeof getAdminCategories === 'function') getAdminCategories().forEach(add);
     (typeof shopCatalog === 'function' ? shopCatalog() : defaultCatalog()).forEach(p => add(p.category));
     rows.forEach(r => add(r.category || productsById[r.productId]?.category));
     return cats;
