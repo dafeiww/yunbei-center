@@ -4298,6 +4298,427 @@ th.yb-th-filterable {
   max-width: 100%;
   white-space: normal;
 }
+
+/* === 2026-12-16 UI Refinements: Category Modal Outline Buttons, Admin Task Badges, Profile Form & Modern Shop Filter === */
+html body #admin-category-modal input:focus,
+html body #admin-category-modal input:focus-visible {
+  outline: none !important;
+  border-color: #1890ff !important;
+  box-shadow: 0 0 0 3px rgba(24, 144, 255, .12) !important;
+}
+html body #admin-category-modal .cat-mgr-item {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  transition: border-color .15s ease, box-shadow .15s ease !important;
+}
+html body #admin-category-modal .cat-mgr-item:hover {
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .04) !important;
+}
+html body #admin-category-modal .cat-mgr-item.is-editing {
+  border-color: #91caff !important;
+  background: #f8fbff !important;
+}
+html body #admin-category-modal button.cat-outline-btn,
+html body #panel-profile button.cat-outline-btn {
+  appearance: none !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 12px !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease !important;
+}
+html body #admin-category-modal button.cat-outline-btn.cat-edit-btn {
+  border: 1px solid #91caff !important;
+  color: #1677ff !important;
+}
+html body #admin-category-modal button.cat-outline-btn.cat-edit-btn:hover {
+  background: #eff6ff !important;
+  border-color: #1890ff !important;
+  color: #0958d9 !important;
+}
+html body #admin-category-modal button.cat-outline-btn.cat-del-btn:not(.is-locked):not(:disabled),
+html body #panel-profile button.cat-outline-btn.cat-del-btn {
+  border: 1px solid #ffa39e !important;
+  color: #dc2626 !important;
+}
+html body #admin-category-modal button.cat-outline-btn.cat-del-btn:not(.is-locked):not(:disabled):hover,
+html body #panel-profile button.cat-outline-btn.cat-del-btn:hover {
+  background: #fff1f0 !important;
+  border-color: #ff4d4f !important;
+  color: #cf1322 !important;
+}
+html body #admin-category-modal button.cat-outline-btn.cat-del-btn.is-locked,
+html body #admin-category-modal button.cat-outline-btn.cat-del-btn:disabled {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+  cursor: not-allowed !important;
+}
+html body #admin-category-modal button.cat-outline-btn.cat-save-btn {
+  height: 32px !important;
+  min-height: 32px !important;
+  border: 1px solid #1890ff !important;
+  color: #1677ff !important;
+  background: #eff6ff !important;
+  font-weight: 600 !important;
+}
+html body #admin-category-modal button.cat-outline-btn.cat-save-btn:hover {
+  background: #dbeafe !important;
+  border-color: #0958d9 !important;
+}
+html body #admin-category-modal button.cat-outline-btn.cat-cancel-btn {
+  height: 32px !important;
+  min-height: 32px !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #475569 !important;
+}
+html body #admin-category-modal button.cat-outline-btn.cat-cancel-btn:hover {
+  background: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+}
+
+/* Admin Task Header Corner Badges (Restored & Semantic Colored) */
+.task-admin-head .task-admin-kind {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  line-height: 1.35;
+  flex-shrink: 0;
+}
+.task-admin-head .task-admin-kind.kind-invite {
+  color: #a25717;
+  background: #fff4e5;
+  border: 1px solid #f5d5b0;
+}
+.task-admin-head .task-admin-kind.kind-profile {
+  color: #1663d0;
+  background: #edf5ff;
+  border: 1px solid #c6ddff;
+}
+.task-admin-head .task-admin-kind.kind-wechat {
+  color: #07a854;
+  background: #eaf8ee;
+  border: 1px solid #b7e7c5;
+}
+.task-admin-head .task-admin-kind.kind-avatar {
+  color: #7c5cbf;
+  background: #f4f0fc;
+  border: 1px solid #dcd0f4;
+}
+.task-admin-head .task-admin-kind.custom {
+  color: #1890ff;
+  background: #edf6ff;
+  border: 1px solid #c7e2ff;
+}
+
+/* Editable Personal Center (#panel-profile) */
+.yunbei-profile-form {
+  padding: 6px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.yunbei-profile-form .detail-line {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+.yunbei-profile-form .detail-line label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+}
+.yunbei-profile-form input,
+.yunbei-profile-form select {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #dbe3ec;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #1e293b;
+  background: #ffffff;
+  width: 100%;
+}
+.yunbei-profile-form input:focus,
+.yunbei-profile-form select:focus {
+  outline: none;
+  border-color: #1890ff;
+  box-shadow: 0 0 0 3px rgba(24, 144, 255, .12);
+}
+.yunbei-profile-form .profile-static-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+}
+.yunbei-profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16px;
+}
+
+/* Modern Designed Filter Bar & Custom Dropdowns in User 兑换商城 (#panel-shop) */
+#panel-shop .yb-shop-modern-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+#panel-shop .yb-shop-modern-toolbar .shop-records-filter-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#panel-shop .yb-dd {
+  position: relative;
+  display: inline-flex;
+}
+html body #panel-shop button.yb-dd-trigger {
+  appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 12px 0 13px !important;
+  border-radius: 10px !important;
+  border: 1px solid #dbe4ee !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #1e293b !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .03) !important;
+  cursor: pointer !important;
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease !important;
+}
+html body #panel-shop button.yb-dd-trigger:hover {
+  border-color: #91caff !important;
+  background: #fcfdff !important;
+}
+html body #panel-shop .yb-dd.is-open button.yb-dd-trigger,
+html body #panel-shop button.yb-dd-trigger:focus-visible {
+  outline: none !important;
+  border-color: #1890ff !important;
+  box-shadow: 0 0 0 3px rgba(24, 144, 255, .12) !important;
+}
+#panel-shop .yb-dd-prefix {
+  font-size: 12.5px;
+  color: #64748b;
+  font-weight: 500;
+}
+#panel-shop .yb-dd-sep {
+  width: 1px;
+  height: 14px;
+  background: #e2e8f0;
+}
+#panel-shop .yb-dd-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}
+#panel-shop .yb-dd-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1677ff;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#panel-shop .yb-dd-arrow {
+  width: 15px;
+  height: 15px;
+  color: #64748b;
+  margin-left: 2px;
+  transition: transform .18s ease, color .18s ease;
+}
+#panel-shop .yb-dd.is-open .yb-dd-arrow {
+  transform: rotate(180deg);
+  color: #1890ff;
+}
+#panel-shop .yb-dd-sort-ico {
+  width: 15px;
+  height: 15px;
+  color: #64748b;
+}
+#panel-shop .yb-dd-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: #94a3b8;
+}
+#panel-shop .yb-dd-dot.is-all {
+  background: linear-gradient(135deg, #1890ff 0%, #36cfc9 100%);
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, .15);
+}
+#panel-shop .yb-dd-dot.cat-blue { background: #1890ff; }
+#panel-shop .yb-dd-dot.cat-amber { background: #e07a22; }
+#panel-shop .yb-dd-dot.cat-purple { background: #7c3aed; }
+#panel-shop .yb-dd-dot.cat-emerald { background: #10b981; }
+#panel-shop .yb-dd-dot.cat-cyan { background: #06b6d4; }
+#panel-shop .yb-dd-dot.cat-rose { background: #f43f5e; }
+
+#panel-shop .yb-dd-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  z-index: 65;
+  min-width: 224px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 14px 32px -6px rgba(15, 23, 42, .14), 0 4px 12px -2px rgba(15, 23, 42, .06);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#panel-shop .yb-dd-menu[hidden] {
+  display: none !important;
+}
+#panel-shop .yb-dd-menu.yb-dd-menu-right {
+  left: auto;
+  right: 0;
+  min-width: 176px;
+}
+html body #panel-shop button.yb-dd-opt {
+  appearance: none !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  min-height: 36px !important;
+  padding: 7px 10px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #334155 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  transition: background-color .13s ease, color .13s ease !important;
+}
+html body #panel-shop button.yb-dd-opt:hover {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+html body #panel-shop button.yb-dd-opt.is-active {
+  background: #eff6ff !important;
+  color: #1677ff !important;
+  font-weight: 600 !important;
+}
+#panel-shop .yb-dd-opt-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+#panel-shop .yb-dd-opt-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#panel-shop .yb-dd-opt-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+#panel-shop .yb-dd-opt-cnt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#panel-shop button.yb-dd-opt.is-active .yb-dd-opt-cnt {
+  background: #dbeafe;
+  color: #1677ff;
+}
+#panel-shop .yb-dd-check {
+  width: 15px;
+  height: 15px;
+  color: #1890ff;
+  opacity: 0;
+  transform: scale(.85);
+  transition: opacity .13s ease, transform .13s ease;
+}
+#panel-shop button.yb-dd-opt.is-active .yb-dd-check {
+  opacity: 1;
+  transform: scale(1);
+}
+#panel-shop .yb-shop-search {
+  height: 38px !important;
+  min-height: 38px !important;
+  width: 248px;
+  padding: 0 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid #dbe4ee !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .03) !important;
+  transition: border-color .16s ease, box-shadow .16s ease !important;
+}
+#panel-shop .yb-shop-search:hover {
+  border-color: #91caff !important;
+}
+#panel-shop .yb-shop-search:focus-within {
+  border-color: #1890ff !important;
+  box-shadow: 0 0 0 3px rgba(24, 144, 255, .12) !important;
+}
+#panel-shop .yb-shop-search input {
+  font-size: 13px !important;
+  color: #1e293b !important;
+}
+#panel-shop .yb-shop-search input:focus,
+#panel-shop .yb-shop-search input:focus-visible {
+  outline: none !important;
+}
+
 </style>
 </head>
 <body>
@@ -4386,15 +4807,16 @@ th.yb-th-filterable {
       <section class="page-panel" id="panel-profile" role="region" aria-labelledby="page-title" hidden>
         <article class="surface yunbei-profile-card">
           <div class="surface-heading"><h2>个人资料</h2></div>
-          <dl class="yunbei-profile-details">
-            <div class="detail-line"><dt>用户名</dt><dd>科研探索者</dd></div>
-            <div class="detail-line"><dt>真实姓名</dt><dd id="profile-realname-val">暂未填写</dd></div>
-            <div class="detail-line"><dt>所属单位</dt><dd id="profile-org-val">暂未填写</dd></div>
-            <div class="detail-line"><dt>院系 / 课题组</dt><dd id="profile-dept-val">暂未填写</dd></div>
-            <div class="detail-line"><dt>职称 / 身份</dt><dd id="profile-title-val">暂未填写</dd></div>
-            <div class="detail-line"><dt>研究方向</dt><dd id="profile-field-val">暂未填写</dd></div>
-            <div class="detail-line"><dt>账号绑定 · 微信</dt><dd id="profile-wechat-status"></dd></div>
-          </dl>
+          <form id="panel-profile-form" class="yunbei-profile-form">
+            <div class="detail-line"><label>用户名</label><div class="profile-static-val">科研探索者</div></div>
+            <div class="detail-line"><label for="pf-realname">真实姓名</label><input id="pf-realname" name="realname" type="text" maxlength="30" placeholder="请输入真实姓名"></div>
+            <div class="detail-line"><label for="pf-org">所属单位 *</label><input id="pf-org" name="org" type="text" required maxlength="60" placeholder="如：复旦大学、中科院分子细胞卓越中心"></div>
+            <div class="detail-line"><label for="pf-dept">院系 / 课题组</label><input id="pf-dept" name="dept" type="text" maxlength="60" placeholder="如：生命科学学院 / 课题组"></div>
+            <div class="detail-line"><label for="pf-title">职称 / 身份 *</label><select id="pf-title" name="title" required><option value="">请选择职称或身份</option><option value="教授 / 研究员">教授 / 研究员</option><option value="副教授 / 副研究员">副教授 / 副研究员</option><option value="讲师 / 助理研究员">讲师 / 助理研究员</option><option value="博士后">博士后</option><option value="博士研究生">博士研究生</option><option value="硕士研究生">硕士研究生</option><option value="本科生">本科生</option><option value="医院临床 / 检验医师">医院临床 / 检验医师</option><option value="企业研发人员">企业研发人员</option><option value="其他">其他</option></select></div>
+            <div class="detail-line"><label for="pf-field">研究方向 *</label><input id="pf-field" name="field" type="text" required maxlength="60" placeholder="如：单细胞转录组、宏基因组、空间代谢组"></div>
+            <div class="detail-line"><label>账号绑定 · 微信</label><div id="profile-wechat-status" class="profile-static-val"></div></div>
+            <div class="yunbei-profile-actions"><button type="submit" class="btn primary">保存个人资料</button></div>
+          </form>
         </article>
       </section>
       <section class="page-panel" id="panel-dashboard" role="region" aria-labelledby="page-title" hidden>
@@ -4506,15 +4928,38 @@ th.yb-th-filterable {
           </div>
         </div>
         <div id="shop-products-pane">
-          <div class="shop-records-filter-bar">
+          <div class="shop-records-filter-bar yb-shop-modern-toolbar">
             <div class="shop-records-filter-left">
-              <label class="yb-filter-label">权益分类<select id="shop-product-cat-select" class="yb-filter-select" aria-label="筛选兑换权益"><option value="全部权益">全部权益</option></select></label>
+              <div class="yb-dd" id="yb-shop-cat-dd">
+                <button type="button" class="yb-dd-trigger" id="yb-shop-cat-trigger" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="yb-dd-prefix">权益分类</span>
+                  <span class="yb-dd-sep" aria-hidden="true"></span>
+                  <span class="yb-dd-dot is-all" id="yb-shop-cat-dot" aria-hidden="true"></span>
+                  <span class="yb-dd-val" id="yb-shop-cat-label">全部权益</span>
+                  <span class="yb-dd-badge" id="yb-shop-cat-cnt">0</span>
+                  <svg class="yb-dd-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.75 10 12.25l4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="yb-dd-menu" id="yb-shop-cat-menu" role="listbox" aria-label="筛选权益分类" hidden></div>
+                <select id="shop-product-cat-select" class="yb-filter-select" aria-label="筛选兑换权益" hidden><option value="全部权益">全部权益</option></select>
+              </div>
               <div class="categories" id="categories" hidden></div>
-              <label class="search"><svg class="icon"><use href="#i-search"></use></svg><input id="product-search" type="search" placeholder="搜索商品或权益名称" aria-label="搜索兑换权益"></label>
+              <label class="search yb-shop-search"><svg class="icon"><use href="#i-search"></use></svg><input id="product-search" type="search" placeholder="搜索商品或权益名称" aria-label="搜索兑换权益"></label>
             </div>
             <div class="shop-records-filter-right">
               <span id="product-count" hidden></span>
-              <select class="yb-filter-select" id="sort-select" aria-label="权益排序"><option value="0">推荐排序</option><option value="1">云贝从低到高</option><option value="2">云贝从高到低</option></select>
+              <div class="yb-dd yb-dd-sort" id="yb-shop-sort-dd">
+                <button type="button" class="yb-dd-trigger" id="yb-shop-sort-trigger" aria-haspopup="listbox" aria-expanded="false">
+                  <svg class="yb-dd-sort-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6h13M6 10h8M8.5 14h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  <span class="yb-dd-val" id="yb-shop-sort-label">推荐排序</span>
+                  <svg class="yb-dd-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.75 10 12.25l4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="yb-dd-menu yb-dd-menu-right" id="yb-shop-sort-menu" role="listbox" aria-label="权益排序" hidden>
+                  <button type="button" class="yb-dd-opt is-active" role="option" aria-selected="true" data-yb-sort-opt="0"><span class="yb-dd-opt-main"><span class="yb-dd-opt-text">推荐排序</span></span><svg class="yb-dd-check" viewBox="0 0 20 20" fill="none"><path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <button type="button" class="yb-dd-opt" role="option" aria-selected="false" data-yb-sort-opt="1"><span class="yb-dd-opt-main"><span class="yb-dd-opt-text">云贝从低到高</span></span><svg class="yb-dd-check" viewBox="0 0 20 20" fill="none"><path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <button type="button" class="yb-dd-opt" role="option" aria-selected="false" data-yb-sort-opt="2"><span class="yb-dd-opt-main"><span class="yb-dd-opt-text">云贝从高到低</span></span><svg class="yb-dd-check" viewBox="0 0 20 20" fill="none"><path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
+                <select class="yb-filter-select" id="sort-select" aria-label="权益排序" hidden><option value="0">推荐排序</option><option value="1">云贝从低到高</option><option value="2">云贝从高到低</option></select>
+              </div>
             </div>
           </div>
           <div class="product-grid" id="products"></div>
@@ -4617,7 +5062,7 @@ th.yb-th-filterable {
             <div class="surface-heading" id="admin-product-editor"><div><h3 id="admin-product-form-title" tabindex="-1">新建兑换商品</h3><p id="admin-product-form-desc">填写商品信息并上传封面，保存后在下方表格中管理，确认上架后对用户展示</p></div></div>
             <form id="admin-product-form" class="admin-add-form" novalidate>
               <label class="admin-line-field product-name-field"><span class="admin-line-label">商品名称</span><span class="admin-line-input wide"><input id="product-name" type="text" maxlength="60" placeholder="如：科研分析体验券、活动礼品包" required></span><small>作为商城卡片的商品标题</small></label>
-              <label class="admin-line-field"><span class="admin-line-label">权益分类</span><span class="admin-line-input admin-category-input"><select id="product-category"><option value="项目分享">项目分享</option></select><button type="button" class="btn" id="admin-category-add"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"></path></svg>分类管理</button></span><small>选择已有分类，或点击“新增分类”创建分类</small></label>
+              <label class="admin-line-field"><span class="admin-line-label">权益分类</span><span class="admin-line-input admin-category-input"><select id="product-category"><option value="生信分析">生信分析</option></select><button type="button" class="btn" id="admin-category-add"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"></path></svg>分类管理</button></span><small>选择已有分类，或点击“新增分类”创建分类</small></label>
               <div class="admin-line-field product-unit-field"><label class="admin-line-label" for="product-unit">兑换单位（选填）</label><div class="unit-select" id="product-unit-select"><div class="admin-line-input"><input id="product-unit" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="product-unit-options" aria-describedby="product-unit-help" maxlength="20" value="" placeholder="可不填，支持搜索或输入" autocomplete="off"><button type="button" class="unit-toggle" aria-label="展开兑换单位选项" tabindex="-1"><svg class="icon"><use href="#i-chevron"></use></svg></button></div><div class="unit-options" id="product-unit-options" role="listbox" aria-label="兑换单位" hidden></div></div><small id="product-unit-help">选填。支持搜索常用单位，也可直接输入自定义单位</small></div>
               <label class="admin-line-field"><span class="admin-line-label">所需云贝</span><span class="admin-line-input"><input id="product-price" type="number" min="1" step="1" placeholder="请输入云贝数量" required><i>云贝</i></span><small>每兑换一个所选单位需要支付的云贝</small></label>
               <div class="admin-line-field"><span class="admin-line-label">对应金额</span><span class="admin-line-input"><input id="product-money" type="text" value="0.00" readonly aria-live="polite"><i>元</i></span><small>按 10 云贝 = ¥1 自动换算</small></div>
@@ -6326,10 +6771,23 @@ function refreshShopCategories(){
  if(!names.includes(category))category='全部权益';
  box.innerHTML=`<button class="category ${category==='全部权益'?'active':''}" data-category="全部权益" aria-pressed="${category==='全部权益'}">全部权益</button>`+names.map(name=>`<button class="category ${category===name?'active':''}" data-category="${esc(name)}" aria-pressed="${category===name}">${esc(name)}</button>`).join('');
  const sel=$('#shop-product-cat-select');
+ const activeProducts=shopCatalog().filter(p=>p.enabled!==false);
+ const activeCat=names.includes(category)?category:'全部权益';
  if(sel){
-  const activeProducts=shopCatalog().filter(p=>p.enabled!==false);
   sel.innerHTML=`<option value="全部权益">全部权益（${activeProducts.length}）</option>`+names.map(name=>`<option value="${esc(name)}">${esc(name)}（${activeProducts.filter(p=>p.category===name).length}）</option>`).join('');
-  sel.value=names.includes(category)?category:'全部权益';
+  sel.value=activeCat;
+ }
+ const menu=$('#yb-shop-cat-menu'),lbl=$('#yb-shop-cat-label'),cnt=$('#yb-shop-cat-cnt'),dot=$('#yb-shop-cat-dot');
+ if(menu){
+  const items=[{val:'全部权益',name:'全部权益',count:activeProducts.length,color:'is-all'},...names.map(name=>({val:name,name,count:activeProducts.filter(p=>p.category===name).length,color:ybCategoryColorClass(name)}))];
+  const cur=items.find(it=>it.val===activeCat)||items[0];
+  if(lbl)lbl.textContent=cur.name;
+  if(cnt)cnt.textContent=String(cur.count);
+  if(dot)dot.className='yb-dd-dot '+cur.color;
+  menu.innerHTML=items.map(it=>{
+   const on=it.val===activeCat;
+   return `<button type="button" class="yb-dd-opt${on?' is-active':''}" role="option" aria-selected="${on}" data-yb-cat-opt="${esc(it.val)}"><span class="yb-dd-opt-main"><span class="yb-dd-dot ${it.color}" aria-hidden="true"></span><span class="yb-dd-opt-text">${esc(it.name)}</span></span><span class="yb-dd-opt-right"><span class="yb-dd-opt-cnt">${it.count}</span><svg class="yb-dd-check" viewBox="0 0 20 20" fill="none"><path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`;
+  }).join('');
  }
 }
 function renderProducts() {
@@ -6822,11 +7280,11 @@ function syncAdminView(){
 
 let catMgrEditing='',catMgrDeleting='';
 function getAdminCategories(){
+ if(Array.isArray(state.config.customCategories)){const usedByProd=shopCatalog().some(p=>String(p.category||'').trim()==='项目分享');if(!usedByProd)state.config.customCategories=state.config.customCategories.filter(c=>String(c||'').trim()!=='项目分享');}
  const deleted=new Set(Array.isArray(state.config.deletedCategories)?state.config.deletedCategories:[]);
  const names=[];
  for(const p of shopCatalog()){const name=(p.category||'').trim();if(name&&!isPausedStorageCategory(name)&&!names.includes(name))names.push(name);}
  for(const rawName of (state.config.customCategories||[])){const name=String(rawName||'').trim();if(name&&!isPausedStorageCategory(name)&&!deleted.has(name)&&!names.includes(name))names.push(name);}
- if(!deleted.has('项目分享')&&!names.includes('项目分享'))names.push('项目分享');
  if(!names.length)names.push('通用权益');
  return names;
 }
@@ -6843,10 +7301,11 @@ function renderAdminCategoryList(){
   const prodCnt=countCategoryProducts(cat);
   const isEdit=catMgrEditing===cat;
   if(isEdit){
-   return `<div class="cat-mgr-item"><div class="cat-mgr-edit-row"><input type="text" data-cat-edit-input="${esc(cat)}" maxlength="20" value="${esc(cat)}" aria-label="编辑分类名称"><button type="button" class="btn primary" style="min-height:32px;padding:4px 12px;font-size:12px" data-cat-save-edit="${esc(cat)}">保存</button><button type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12px" data-cat-cancel-op>取消</button></div></div>`;
+   return `<div class="cat-mgr-item is-editing"><div class="cat-mgr-edit-row"><input type="text" data-cat-edit-input="${esc(cat)}" maxlength="20" value="${esc(cat)}" aria-label="编辑分类名称"><button type="button" class="cat-outline-btn cat-save-btn" data-cat-save-edit="${esc(cat)}">保存</button><button type="button" class="cat-outline-btn cat-cancel-btn" data-cat-cancel-op>取消</button></div></div>`;
   }
+  const locked=cats.length<=1||prodCnt>0;
   const delTitle=cats.length<=1?'至少需保留 1 个权益分类':(prodCnt>0?`该分类下仍有 ${prodCnt} 件商品，请先逐条修改或删除对应商品`:'删除该空分类');
-  return `<div class="cat-mgr-item"><div class="cat-mgr-item-main"><div class="cat-mgr-info">${ybCategoryBadgeHtml(cat)}<span class="cat-mgr-count">${prodCnt>0?`已关联 ${prodCnt} 件商品`:'0 件商品（可删除）'}</span></div><div class="cat-mgr-actions"><button type="button" class="table-action shop-edit" data-cat-start-edit="${esc(cat)}">编辑</button><button type="button" class="table-action danger" data-cat-delete="${esc(cat)}" ${cats.length<=1?'disabled':''} data-has-products="${prodCnt>0?'1':'0'}" title="${esc(delTitle)}">删除</button></div></div></div>`;
+  return `<div class="cat-mgr-item"><div class="cat-mgr-item-main"><div class="cat-mgr-info">${ybCategoryBadgeHtml(cat)}<span class="cat-mgr-count">${prodCnt>0?`已关联 ${prodCnt} 件商品`:'0 件商品（可删除）'}</span></div><div class="cat-mgr-actions"><button type="button" class="cat-outline-btn cat-edit-btn" data-cat-start-edit="${esc(cat)}">编辑</button><button type="button" class="cat-outline-btn cat-del-btn${locked?' is-locked':''}" data-cat-delete="${esc(cat)}" ${cats.length<=1?'disabled':''} data-has-products="${prodCnt>0?'1':'0'}" title="${esc(delTitle)}">删除</button></div></div></div>`;
  }).join('');
  if(catMgrEditing){
   const inp=listEl.querySelector('[data-cat-edit-input]');
@@ -7003,7 +7462,7 @@ function refreshProductCategoryOptions(selected){
 }
 
 function readAdminProductForm(){
- const category=$('#product-category')?.value||'项目分享';
+ const category=$('#product-category')?.value||(getAdminCategories()[0]||'生信分析');
  return {
   name:$('#product-name')?.value.trim()||'',
   category,
@@ -7040,7 +7499,7 @@ function restoreAdminProductCreateDraft(fallbackCategory){
  showAdminAlert('admin-product-alert',draft?.alert||'');
 }
 
-function resetAdminProductForm(category='项目分享'){
+function resetAdminProductForm(category=(getAdminCategories()[0]||'生信分析')){
  $('#admin-product-form')?.classList.remove('is-editing');
  const coverLabel=$('#admin-shop-cover-button-label'), fileInput=$('#admin-shop-cover');
  if(coverLabel)coverLabel.textContent='上传封面';
@@ -7178,7 +7637,7 @@ document.addEventListener('click',event=>{
  if(editProduct){startEditAdminProduct(editProduct.dataset.adminEditProduct);return;}
  if(event.target.closest('#admin-product-cancel')){
   const id=editingAdminProductId;
-  const category=state.config.catalog.find(item=>item.id===id)?.category||'项目分享';
+  const category=state.config.catalog.find(item=>item.id===id)?.category||(getAdminCategories()[0]||'生信分析');
   restoreAdminProductCreateDraft(category);
   if(id){
    focusAdminProductRow(id);
@@ -7760,7 +8219,51 @@ document.addEventListener('submit',event=>{
  if(event.target.id==='invite-demo-form'){event.preventDefault();const result=registerInvitedFriend($('#invite-friend-key').value,$('#invite-friend-name').value);if(result.error){showError(result.error);return;}closeModal();renderAll();toast('双方奖励已到账：邀请人 +10 云贝，好友 +10 云贝。');}
 });
 $('#product-search').addEventListener('input',renderProducts);$('#order-search').addEventListener('input',()=>{orderPage=1;renderOrders();});$('#sort-select').addEventListener('change',e=>{sortMode=Number(e.target.value);renderProducts();});$('#ledger-source-filter').addEventListener('change',e=>{ledgerSource=e.target.value;ledgerPage=1;selectedLedgerIds.clear();renderLedger();});
-$('#shop-product-cat-select')?.addEventListener('change',e=>{category=e.target.value;renderProducts();});
+$('#shop-product-cat-select')?.addEventListener('change',e=>{category=e.target.value;refreshShopCategories();renderProducts();});
+function closeYbShopDropdowns(except){
+ $$('#panel-shop .yb-dd.is-open').forEach(dd=>{
+  if(dd===except)return;
+  dd.classList.remove('is-open');
+  dd.querySelector('.yb-dd-trigger')?.setAttribute('aria-expanded','false');
+  const m=dd.querySelector('.yb-dd-menu');if(m)m.hidden=true;
+ });
+}
+document.addEventListener('click',e=>{
+ const trig=e.target.closest('#panel-shop .yb-dd-trigger');
+ if(trig){
+  e.preventDefault();
+  const dd=trig.closest('.yb-dd'),m=dd?.querySelector('.yb-dd-menu');
+  if(!dd||!m)return;
+  const open=!dd.classList.contains('is-open');
+  closeYbShopDropdowns(dd);
+  dd.classList.toggle('is-open',open);
+  trig.setAttribute('aria-expanded',String(open));
+  m.hidden=!open;
+  return;
+ }
+ const catOpt=e.target.closest('[data-yb-cat-opt]');
+ if(catOpt){
+  category=catOpt.dataset.ybCatOpt||'全部权益';
+  const sel=$('#shop-product-cat-select');if(sel)sel.value=category;
+  closeYbShopDropdowns();
+  refreshShopCategories();
+  renderProducts();
+  return;
+ }
+ const sortOpt=e.target.closest('[data-yb-sort-opt]');
+ if(sortOpt){
+  const v=Number(sortOpt.dataset.ybSortOpt)||0;
+  sortMode=v;
+  const sel=$('#sort-select');if(sel)sel.value=String(v);
+  const lbl=$('#yb-shop-sort-label');if(lbl)lbl.textContent=sortOpt.querySelector('.yb-dd-opt-text')?.textContent||'推荐排序';
+  $$('#yb-shop-sort-menu .yb-dd-opt').forEach(b=>{const on=b===sortOpt;b.classList.toggle('is-active',on);b.setAttribute('aria-selected',String(on));});
+  closeYbShopDropdowns();
+  renderProducts();
+  return;
+ }
+ if(!e.target.closest('#panel-shop .yb-dd'))closeYbShopDropdowns();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeYbShopDropdowns();});
 $('#invoice-status-select')?.addEventListener('change',e=>{invoiceFilter=e.target.value;invoicePage=1;selectedInvoices.clear();renderInvoices();});
 document.addEventListener('change',e=>{
  if(e.target.id==='ledger-select-all'){
@@ -7808,6 +8311,7 @@ document.addEventListener('click',event=>{const cloudParent=event.target.closest
 
 (() => {
  const initial={checks:[],perks:[],friends:[],usage:[],pass:null,offset:0};
+ if(state.taskUndoneReset!=='2026-12-16-all-tasks-undone-v2'&&state.supply){state.supply.checks=[];}
  const s=state.supply=Object.assign(initial,state.supply||{});
  const day=()=>dateKey(new Date(Date.now()+s.offset*86400000));
  const start=()=>weekStart(day());
@@ -7899,7 +8403,7 @@ function confirmPayNow(){const quote=pendingRecharge||rechargeQuote();if(!quote)
 function ybTaskCfg(){
  const d={activityName:'科研云贝任务活动',enabled:true,tasks:{
   invite:{name:'邀请好友得云贝',desc:'仅对未注册基因云的新用户有效，对方注册成功即可获得云贝',link:'https://www.genescloud.cn/home',daily:3,inviter:10,friend:10},
-  profile:{name:'完善个人中心',desc:'补充姓名、单位、院系/课题组、职称与研究方向。',reward:3,requiredFields:['realname','org','dept','title','field']},
+  profile:{name:'完善个人中心',desc:'前往个人中心补充职称、单位与研究方向。',reward:3},
   checkin:{name:'签到得云贝',desc:'每周任选 5 天，按后台配置奖励。',reward:1},
   wechat:{name:'绑定微信',desc:'绑定后可同步消息和快捷登录。',reward:3},
   avatar:{name:'上传头像',desc:'上传头像，让协作更亲切。',reward:1}
@@ -7925,7 +8429,31 @@ const PROFILE_FIELD_DEFS=[['realname','真实姓名'],['org','所属单位'],['d
 window.PROFILE_FIELD_DEFS=PROFILE_FIELD_DEFS;
 function getProfileReqFields(t){const arr=Array.isArray(t?.requiredFields)&&t.requiredFields.length?t.requiredFields:['realname','org','dept','title','field'];return arr.filter(k=>PROFILE_FIELD_DEFS.some(d=>d[0]===k));}
 window.getProfileReqFields=getProfileReqFields;
-function ensureTaskData(){if(!state.taskData)state.taskData={completed:[],rewarded:[],dailyDone:{},checkinDate:'',invite:{date:'',count:0}};if(!Array.isArray(state.taskData.completed))state.taskData.completed=[];if(!Array.isArray(state.taskData.rewarded))state.taskData.rewarded=[...state.taskData.completed];if(!state.taskData.dailyDone||typeof state.taskData.dailyDone!=='object')state.taskData.dailyDone={};if(state.taskData.invite?.date!==day())state.taskData.invite={date:day(),count:0};}
+function syncProfileFormUI(){
+ const pf=state.userProfile||{},f=$('#panel-profile-form');
+ if(f){['realname','org','dept','title','field'].forEach(k=>{const el=f.elements[k];if(el)el.value=pf[k]||'';});}
+ const pw=$('#profile-wechat-status');
+ if(pw){
+  const bound=Array.isArray(state.taskData?.completed)&&state.taskData.completed.includes('wechat');
+  pw.innerHTML=bound?'<span style="color:#16a34a;font-weight:600">已绑定</span> <button type="button" class="cat-outline-btn cat-del-btn" style="margin-left:8px;height:26px;padding:0 10px;font-size:12px" data-action="wechat-do-unbind">解除绑定</button>':'<span style="color:#94a3b8">未绑定</span>';
+ }
+}
+window.syncProfileFormUI=syncProfileFormUI;
+const YB_TASK_UNDONE_RESET='2026-12-16-all-tasks-undone-v2';
+function ensureTaskData(){
+ if(state.taskUndoneReset!==YB_TASK_UNDONE_RESET){
+  state.taskData={completed:[],rewarded:[],dailyDone:{},checkinDate:'',invite:{date:day(),count:0}};
+  state.userProfile={};
+  if(state.supply)state.supply.checks=[];
+  state.taskUndoneReset=YB_TASK_UNDONE_RESET;
+  try{persist();}catch{}
+ }
+ if(!state.taskData)state.taskData={completed:[],rewarded:[],dailyDone:{},checkinDate:'',invite:{date:'',count:0}};
+ if(!Array.isArray(state.taskData.completed))state.taskData.completed=[];
+ if(!Array.isArray(state.taskData.rewarded))state.taskData.rewarded=[...state.taskData.completed];
+ if(!state.taskData.dailyDone||typeof state.taskData.dailyDone!=='object')state.taskData.dailyDone={};
+ if(state.taskData.invite?.date!==day())state.taskData.invite={date:day(),count:0};
+}
 function taskCompleted(id){ensureTaskData();const t=ybTaskCfg().tasks?.[id];if(t?.custom&&t?.freq==='daily')return state.taskData.dailyDone[id]===day();return state.taskData.completed.includes(id);}
 function inviteDailyCount(){ensureTaskData();return state.taskData.invite.count;}
 function inviteDailyLimit(){const c=ybTaskCfg();return Math.max(0,Number(c.tasks?.invite?.daily??c.invite?.daily)||0);}
@@ -7944,7 +8472,7 @@ function taskCard(id,title,desc,reward,status,doneOverride){
  return `<article class="yunbei-task-card task-${id} ${done?'done':''}"><div class="yunbei-task-main"><span class="yunbei-task-icon ${id==='wechat'?'wechat':''}" aria-hidden="true">${iconMarkup}</span><div class="yunbei-task-content"><span class="yunbei-task-kind">${esc(getTaskTag(id,ybTaskCfg().tasks[id]))}</span><h4>${esc(title)}</h4><p>${esc(desc)}</p>${status?`<small>${esc(status)}</small>`:''}</div></div><div class="yunbei-task-side"><b>${rewardText}</b><span>云贝</span><button class="btn ${unbind?'':'primary'}" type="button" data-supply-task="${unbind?'wechat-unbind':esc(id)}" ${done&&!unbind?'disabled':''}>${label}</button></div></article>`;
 }
 function renderTaskCenter(){
- const box=$('#panel-invite');if(!box)return;ensureTaskData();const c=ybTaskCfg(),limit=inviteDailyLimit(),count=inviteDailyCount(),records=inviteAllRecords(),link=inviteShareUrl();
+ ensureTaskData();syncProfileFormUI();const box=$('#panel-invite');if(!box)return;const c=ybTaskCfg(),limit=inviteDailyLimit(),count=inviteDailyCount(),records=inviteAllRecords(),link=inviteShareUrl();
  const canInvite=limit===0||count<limit;
  const cards=[];
  [...DEFAULT_YUNBEI_TASK_IDS,...Object.keys(c.tasks||{})].filter((id,i,arr)=>c.tasks[id]&&c.tasks[id].enabled!==false&&(id!=='checkin'||state.config?.supplyRules?.checkin?.enabled!==false)&&arr.indexOf(id)===i).forEach(id=>{
@@ -7982,17 +8510,8 @@ function openTaskModal(id){
  const c=ybTaskCfg(),t=c.tasks?.[id];if(!t||t.enabled===false){toast('该任务已下架。');return;}
  if(id==='invite'){const records=inviteAllRecords(),rows=records.slice(0,10).map(r=>`<tr><td><div class="invite-person"><div><strong>${esc(r.name)}</strong>${r.demo?'<span class="table-demo">示例</span>':''}</div></div></td><td>${displayDate(r.created)}</td><td class="num">+${r.reward||c.tasks.invite.inviter}</td><td class="num">+${r.friendReward||c.tasks.invite.friend}</td><td><span class="tag success">邀请成功</span></td></tr>`).join('');openModal('邀请好友得云贝',`<div class="invite-modal-top"><div class="invite-modal-field"><span>邀请链接（已包含邀请码）</span><input readonly value="${esc(inviteShareUrl())}" onclick="this.select()"></div><button class="btn primary" type="button" data-action="copy-invite-link">复制邀请链接</button></div><div class="invite-modal-summary"><span>今日已邀请 ${inviteDailyCount()}/${inviteDailyLimit()||'不限'} 位</span><span>累计邀请 ${records.length} 位</span><span>链接内邀请码自动识别 · 仅未注册新账号有效</span></div><div class="invite-modal-list"><table><thead><tr><th>平台用户名</th><th>邀请时间</th><th>我的奖励</th><th>好友奖励</th><th>状态</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="empty-state">还没有邀请记录，复制链接邀请好友吧。</td></tr>'}</tbody></table></div>`);return;}
  if(id==='profile'){
-  const reqKeys=getProfileReqFields(t),pf=state.userProfile||{};
-  const fieldHtml=reqKeys.map(k=>{
-   if(k==='realname')return `<div class="field"><label for="task-realname">真实姓名 *</label><input id="task-realname" name="realname" required maxlength="30" value="${esc(pf.realname||'')}" placeholder="请输入真实姓名"></div>`;
-   if(k==='org')return `<div class="field"><label for="task-org">所属单位 *</label><input id="task-org" name="org" required maxlength="60" value="${esc(pf.org||'')}" placeholder="如：复旦大学、中国科学院分子细胞科学卓越创新中心"></div>`;
-   if(k==='dept')return `<div class="field"><label for="task-dept">院系 / 课题组 *</label><input id="task-dept" name="dept" required maxlength="60" value="${esc(pf.dept||'')}" placeholder="如：生命科学学院 / 张三课题组"></div>`;
-   if(k==='title')return `<div class="field"><label for="task-name">职称 / 身份 *</label><select id="task-name" name="title" required><option value="">请选择职称或身份</option>${['教授 / 研究员','副教授 / 副研究员','讲师 / 助理研究员','博士后','博士研究生','硕士研究生','本科生','医院临床 / 检验医师','企业研发人员','其他'].map(opt=>`<option value="${esc(opt)}" ${pf.title===opt?'selected':''}>${esc(opt)}</option>`).join('')}</select></div>`;
-   if(k==='field')return `<div class="field"><label for="task-field">研究方向 *</label><input id="task-field" name="field" required maxlength="60" value="${esc(pf.field||'')}" placeholder="如：单细胞转录组、宏基因组、空间代谢组"></div>`;
-   if(k==='email')return `<div class="field"><label for="task-email">联系邮箱 *</label><input id="task-email" name="email" type="email" required maxlength="80" value="${esc(pf.email||'')}" placeholder="请输入常用科研邮箱"></div>`;
-   return '';
-  }).join('');
-  openModal(t.name||'完善个人中心',`<form id="task-profile-form">${fieldHtml}<div class="modal-once-rule">每账号仅首次完善资料发放奖励，后续修改不重复奖励。</div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="submit">保存并领奖</button></div></form>`);
+  syncProfileFormUI();
+  setTab('profile');
   return;
  }
  if(id==='wechat'){openModal(t.name||'绑定微信',`<div class="wechat-bind-modal"><div class="wechat-bind-qr">${qrSvg(inviteShareUrl()+'&bind=wechat',190)}</div><div class="wechat-bind-tip">请使用微信扫描二维码完成绑定</div><div class="modal-once-rule" style="text-align:left">每账号仅首次绑定微信发放奖励，解绑后重新绑定不重复奖励。</div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="button" data-action="wechat-bind-confirm">我已扫码绑定</button></div></div>`);return;}
@@ -8009,7 +8528,7 @@ function taskInviteSubmit(){
 document.addEventListener('click',e=>{const ub=e.target.closest('[data-action="wechat-do-unbind"]');if(ub){ensureTaskData();state.taskData.completed=state.taskData.completed.filter(x=>x!=='wechat');persist();renderAll();const pw=$('#profile-wechat-status');if(pw)pw.textContent='未绑定';toast('已解除微信绑定（重新绑定将不再重复发放首次云贝奖励）。');return;}const wb=e.target.closest('[data-action="wechat-bind-confirm"]');if(wb){closeModal();completeTask('wechat',(ybTaskCfg().tasks.wechat?.reward??3),'微信绑定成功');return;}const b=e.target.closest('[data-supply-task]');if(!b||b.disabled)return;e.preventDefault();const id=b.dataset.supplyTask;if(id==='wechat-unbind'){setTab('profile');return;}if(id==='checkin')return taskCheckin();openTaskModal(id);});
 document.addEventListener('submit',e=>{
  if(e.target.id==='task-invite-form'){e.preventDefault();taskInviteSubmit();return;}
- if(e.target.id==='task-profile-form'){e.preventDefault();if(e.target.reportValidity()){const fd=new FormData(e.target);state.userProfile={...(state.userProfile||{}),...Object.fromEntries(fd.entries())};closeModal();completeTask('profile',(ybTaskCfg().tasks.profile?.reward??3),'个人中心已完善');}return;}
+ if(e.target.id==='panel-profile-form'||e.target.id==='task-profile-form'){e.preventDefault();if(e.target.reportValidity()){const fd=new FormData(e.target);state.userProfile={...(state.userProfile||{}),...Object.fromEntries(fd.entries())};if(!$('#overlay').hidden)closeModal();completeTask('profile',(ybTaskCfg().tasks.profile?.reward??3),'个人中心已完善');syncProfileFormUI();}return;}
  if(e.target.id==='task-wechat-form'){e.preventDefault();if(e.target.reportValidity()){closeModal();completeTask('wechat',(ybTaskCfg().tasks.wechat?.reward??3),'微信绑定成功');}return;}
  if(e.target.id==='task-avatar-form'){e.preventDefault();if(e.target.reportValidity()){closeModal();completeTask('avatar',(ybTaskCfg().tasks.avatar?.reward??1),'个人头像已上传');}return;}
 });
@@ -8210,14 +8729,13 @@ function taskAdminCard(id,c){
  const shelvedClass=(!isNew&&!enabled)?' is-shelved':'';
  const defTag=isNew?'自定义任务':defaultTaskTag(id,task);
  const tagVal=isNew?String(task?.tag||'自定义任务'):getTaskTag(id,task);
+ const kindClass=(!isDefault)?' custom':` kind-${A.escape(id)}`;
+ const kindBadge=`<span class="task-admin-kind${kindClass}" data-task-head-badge>${A.escape(tagVal||defTag)}</span>`;
  const tagField=`<label><span>任务标签</span><input name="tag" type="text" maxlength="16" list="yb-task-tag-presets" data-task-tag-field="${A.escape(id)}" data-default-tag="${A.escape(defTag)}" placeholder="${A.escape(defTag)}" value="${A.escape(tagVal)}" required></label>`;
- if(id==='invite')return `<form class="task-admin-card${shelvedClass}" data-task-form="invite"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${tagField}${number('daily','每日邀请人数',task.daily,'0 表示不限')}${linkField('link','专属邀请链接基础地址',task.link,'',true)}${number('inviter','邀请人奖励',task.inviter,'云贝')}${number('friend','被邀请人奖励',task.friend,'云贝')}</div>${footer('invite','保存邀请任务')}</form>`;
- if(id==='checkin')return `<form class="task-admin-card${shelvedClass}" data-task-form="checkin"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${tagField}${[0,1,2,3,4].map(n=>number(`reward-${n}`,`第 ${n+1} 次`,state.config.supplyRules?.checkin?.rewards?.[n]??1,'云贝')).join('')}</div>${footer('checkin','保存签到任务')}</form>`;
- const onceRuleMap={profile:'每账号仅首次完善资料发放，后续修改不重复奖励',wechat:'每账号仅首次绑定微信发放，解绑后重新绑定不重复奖励',avatar:'支持 JPG/PNG/WEBP（≤ 2MB），每账号仅首次上传发放，更换头像不重复奖励'};
- const onceRuleHtml=onceRuleMap[id]?`<div class="task-rule-note"><strong>发放规则</strong><span>${onceRuleMap[id]}</span></div>`:'';
- const profileFieldsHtml=id==='profile'?`<div class="task-profile-fields-box"><span>完善资料必填项（勾选后同步用户端填写弹窗）</span><div class="task-profile-chips">${PROFILE_FIELD_DEFS.map(([k,lbl])=>`<label class="task-profile-chip"><input type="checkbox" name="reqField" value="${k}" ${getProfileReqFields(task).includes(k)?'checked':''}><span>${lbl}</span></label>`).join('')}</div></div>`:'';
+ if(id==='invite')return `<form class="task-admin-card${shelvedClass}" data-task-form="invite"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4>${kindBadge}${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${tagField}${number('daily','每日邀请人数',task.daily,'0 表示不限')}${linkField('link','专属邀请链接基础地址',task.link,'',true)}${number('inviter','邀请人奖励',task.inviter,'云贝')}${number('friend','被邀请人奖励',task.friend,'云贝')}</div>${footer('invite','保存邀请任务')}</form>`;
+ if(id==='checkin')return `<form class="task-admin-card${shelvedClass}" data-task-form="checkin"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4>${kindBadge}${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${tagField}${[0,1,2,3,4].map(n=>number(`reward-${n}`,`第 ${n+1} 次`,state.config.supplyRules?.checkin?.rewards?.[n]??1,'云贝')).join('')}</div>${footer('checkin','保存签到任务')}</form>`;
  const customExtraHtml=isDefault?'':`<label class="task-admin-link-field"><span>任务链接</span><input name="link" type="text" maxlength="300" value="${A.escape(task?.link||'')}" placeholder="请输入点击“去完成”跳转的目标页面链接" required></label>`;
- return `<form class="task-admin-card ${isNew?'is-creating':''}${shelvedClass}" data-task-form="${A.escape(id)}" ${isNew?'hidden':''}><div class="task-admin-head">${icon}<h4>${A.escape(task.name||'新建云贝任务')}</h4>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${tagField}${number('reward','获得云贝',task.reward,'云贝')}${profileFieldsHtml}${customExtraHtml}${onceRuleHtml}</div>${footer(id,'保存任务')}</form>`;
+ return `<form class="task-admin-card ${isNew?'is-creating':''}${shelvedClass}" data-task-form="${A.escape(id)}" ${isNew?'hidden':''}><div class="task-admin-head">${icon}<h4>${A.escape(task.name||'新建云贝任务')}</h4>${kindBadge}${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${tagField}${number('reward','获得云贝',task.reward,'云贝')}${customExtraHtml}</div>${footer(id,'保存任务')}</form>`;
 }
 function renderTaskAdmin(){
  const box=$('#task-admin-cards'),c=taskCfg(),form=$('#supply-task-config');if(!box||!form)return;
@@ -8256,6 +8774,11 @@ document.addEventListener('change',e=>{
  reader.onload=()=>{const dataUrl=String(reader.result||'');if(id==='__new__'){window.__newTaskIcon=dataUrl;renderTaskAdmin();input.value='';return;}if(!state.config.yunbeiTasks?.tasks?.[id])state.config.yunbeiTasks.tasks[id]={};state.config.yunbeiTasks.tasks[id].icon=dataUrl;try{persist();renderTaskAdmin();renderAll();toast('任务图标已更新。');}catch(err){toast('图标过大，保存失败，请换一张小图。');input.value='';}};
  reader.readAsDataURL(file);
 });
+document.addEventListener('input',e=>{
+ if(!e.target.matches('[data-task-tag-field]'))return;
+ const form=e.target.closest('[data-task-form]');const b=form?.querySelector('[data-task-head-badge]');
+ if(b)b.textContent=String(e.target.value||'').trim()||(e.target.dataset.defaultTag||'自定义任务');
+});
 document.addEventListener('focusout',e=>{
  if(!e.target.matches('[data-task-tag-field]'))return;
  const form=e.target.closest('[data-task-form]');if(!form)return;
@@ -8275,7 +8798,7 @@ document.addEventListener('focusout',e=>{
  }
 });
 document.addEventListener('submit',e=>{
- if(e.target.matches('[data-task-form]')){e.preventDefault();if(!isAdmin())return;if(!e.target.reportValidity())return;setSaveFeedback(e.target,'saved');const form=e.target,id=form.dataset.taskForm,d=new FormData(form),num=n=>Math.max(0,Math.round(Number(d.get(n))||0));const name=String(d.get('name')||'').trim()||'云贝任务';const desc=String(d.get('desc')||'').trim()||'完成任务获得云贝。';const tag=String(d.get('tag')||'').trim()||(id==='__new__'?'自定义任务':defaultTaskTag(id,state.config?.yunbeiTasks?.tasks?.[id]));if(!state.config.yunbeiTasks.tasks)state.config.yunbeiTasks.tasks={};if(id==='__new__'){const newId=uid('TASK');const customLink=String(d.get('link')||'').trim();const freq=d.get('freq')==='daily'?'daily':'once';state.config.yunbeiTasks.tasks[newId]={name,desc,tag,reward:num('reward'),freq,link:customLink,icon:window.__newTaskIcon||'',custom:true,enabled:true};try{persist();renderTaskAdmin();renderAll();setSaveFeedback(form,'saved');hideTaskCreateForm();toast(name+'已添加并上架。');}catch(err){setSaveFeedback(form,'error');throw err;}return;}const prevEnabled=state.config.yunbeiTasks.tasks[id]?.enabled!==false;state.config.yunbeiTasks.tasks[id]={...(state.config.yunbeiTasks.tasks[id]||{}),name,desc,tag,enabled:prevEnabled};if(id==='invite')state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],link:String(d.get('link')||'https://www.genescloud.cn/home').trim()||'https://www.genescloud.cn/home'};if(id==='invite'){state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],daily:num('daily'),inviter:num('inviter'),friend:num('friend')};}else if(id==='checkin'){const rewards=[0,1,2,3,4].map(n=>num('reward-'+n));state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],rewards};if(!state.config.supplyRules?.checkin)state.config.supplyRules.checkin={enabled:true,rewards,unlockAt:5,perk:'volcano'};state.config.supplyRules.checkin.rewards=rewards;A.data.weekRules[weekStart(A.day())]={...(A.data.weekRules[weekStart(A.day())]||{enabled:state.config.supplyRules.checkin.enabled??true,perk:'volcano',unlockAt:5}),rewards};}else{const extra={};if(id==='profile'){const picked=d.getAll('reqField').filter(Boolean);if(!picked.length){toast('请至少勾选 1 项完善资料必填项。');return;}extra.requiredFields=picked;}if(!isDefaultYunbeiTask(id)){extra.link=String(d.get('link')||'').trim();extra.freq=d.get('freq')==='daily'?'daily':'once';}state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],reward:num('reward'),...extra};}
+ if(e.target.matches('[data-task-form]')){e.preventDefault();if(!isAdmin())return;if(!e.target.reportValidity())return;setSaveFeedback(e.target,'saved');const form=e.target,id=form.dataset.taskForm,d=new FormData(form),num=n=>Math.max(0,Math.round(Number(d.get(n))||0));const name=String(d.get('name')||'').trim()||'云贝任务';const desc=String(d.get('desc')||'').trim()||'完成任务获得云贝。';const tag=String(d.get('tag')||'').trim()||(id==='__new__'?'自定义任务':defaultTaskTag(id,state.config?.yunbeiTasks?.tasks?.[id]));if(!state.config.yunbeiTasks.tasks)state.config.yunbeiTasks.tasks={};if(id==='__new__'){const newId=uid('TASK');const customLink=String(d.get('link')||'').trim();const freq=d.get('freq')==='daily'?'daily':'once';state.config.yunbeiTasks.tasks[newId]={name,desc,tag,reward:num('reward'),freq,link:customLink,icon:window.__newTaskIcon||'',custom:true,enabled:true};try{persist();renderTaskAdmin();renderAll();setSaveFeedback(form,'saved');hideTaskCreateForm();toast(name+'已添加并上架。');}catch(err){setSaveFeedback(form,'error');throw err;}return;}const prevEnabled=state.config.yunbeiTasks.tasks[id]?.enabled!==false;state.config.yunbeiTasks.tasks[id]={...(state.config.yunbeiTasks.tasks[id]||{}),name,desc,tag,enabled:prevEnabled};if(id==='invite')state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],link:String(d.get('link')||'https://www.genescloud.cn/home').trim()||'https://www.genescloud.cn/home'};if(id==='invite'){state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],daily:num('daily'),inviter:num('inviter'),friend:num('friend')};}else if(id==='checkin'){const rewards=[0,1,2,3,4].map(n=>num('reward-'+n));state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],rewards};if(!state.config.supplyRules?.checkin)state.config.supplyRules.checkin={enabled:true,rewards,unlockAt:5,perk:'volcano'};state.config.supplyRules.checkin.rewards=rewards;A.data.weekRules[weekStart(A.day())]={...(A.data.weekRules[weekStart(A.day())]||{enabled:state.config.supplyRules.checkin.enabled??true,perk:'volcano',unlockAt:5}),rewards};}else{const extra={};if(!isDefaultYunbeiTask(id)){extra.link=String(d.get('link')||'').trim();extra.freq=d.get('freq')==='daily'?'daily':'once';}state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],reward:num('reward'),...extra};}
  try{persist();renderTaskAdmin();renderAll();setSaveFeedback(form,'saved');toast(name+'已保存并同步用户端。');}catch(err){setSaveFeedback(form,'error');throw err;}return;}
 });
 window.addEventListener('storage',()=>{applyConfig();applyRechargeActivity(activeRechargeActivity());renderAll();});
