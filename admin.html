@@ -4719,6 +4719,97 @@ html body #panel-shop button.yb-dd-opt.is-active {
   outline: none !important;
 }
 
+
+/* Direct Inline Category Segmented Pills in User 兑换商城 (#panel-shop) */
+#panel-shop .yb-shop-modern-toolbar .shop-records-filter-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#panel-shop #categories.yb-shop-cat-pills {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  padding: 3px !important;
+  border-radius: 10px !important;
+  background: #eaf0f6 !important;
+  border: 1px solid #dde6f0 !important;
+}
+html body #panel-shop #categories.yb-shop-cat-pills button.yb-cat-pill {
+  appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 7px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #475569 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease !important;
+}
+html body #panel-shop #categories.yb-shop-cat-pills button.yb-cat-pill:hover:not(.active) {
+  background: rgba(255, 255, 255, .62) !important;
+  color: #0f172a !important;
+}
+html body #panel-shop #categories.yb-shop-cat-pills button.yb-cat-pill.active {
+  background: #ffffff !important;
+  border-color: rgba(24, 144, 255, .18) !important;
+  color: #1677ff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .08) !important;
+}
+#panel-shop #categories.yb-shop-cat-pills .yb-cat-pill-cnt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, .2);
+  color: #526376;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#panel-shop #categories.yb-shop-cat-pills button.yb-cat-pill.active .yb-cat-pill-cnt {
+  background: #eff6ff;
+  color: #1677ff;
+}
+#panel-shop .yb-shop-search {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+#panel-shop .yb-shop-search .icon {
+  position: static !important;
+  width: 15px !important;
+  height: 15px !important;
+  color: #94a3b8 !important;
+  flex-shrink: 0 !important;
+}
+#panel-shop .yb-shop-search input {
+  width: 100% !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
 </style>
 </head>
 <body>
@@ -4930,22 +5021,11 @@ html body #panel-shop button.yb-dd-opt.is-active {
         <div id="shop-products-pane">
           <div class="shop-records-filter-bar yb-shop-modern-toolbar">
             <div class="shop-records-filter-left">
-              <div class="yb-dd" id="yb-shop-cat-dd">
-                <button type="button" class="yb-dd-trigger" id="yb-shop-cat-trigger" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="yb-dd-prefix">权益分类</span>
-                  <span class="yb-dd-sep" aria-hidden="true"></span>
-                  <span class="yb-dd-dot is-all" id="yb-shop-cat-dot" aria-hidden="true"></span>
-                  <span class="yb-dd-val" id="yb-shop-cat-label">全部权益</span>
-                  <span class="yb-dd-badge" id="yb-shop-cat-cnt">0</span>
-                  <svg class="yb-dd-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.75 10 12.25l4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-                <div class="yb-dd-menu" id="yb-shop-cat-menu" role="listbox" aria-label="筛选权益分类" hidden></div>
-                <select id="shop-product-cat-select" class="yb-filter-select" aria-label="筛选兑换权益" hidden><option value="全部权益">全部权益</option></select>
-              </div>
-              <div class="categories" id="categories" hidden></div>
-              <label class="search yb-shop-search"><svg class="icon"><use href="#i-search"></use></svg><input id="product-search" type="search" placeholder="搜索商品或权益名称" aria-label="搜索兑换权益"></label>
+              <div class="categories yb-shop-cat-pills" id="categories" role="tablist" aria-label="权益分类筛选"></div>
+              <select id="shop-product-cat-select" class="yb-filter-select" aria-label="筛选兑换权益" hidden><option value="全部权益">全部权益</option></select>
             </div>
             <div class="shop-records-filter-right">
+              <label class="search yb-shop-search"><svg class="icon"><use href="#i-search"></use></svg><input id="product-search" type="search" placeholder="搜索商品或权益名称" aria-label="搜索兑换权益"></label>
               <span id="product-count" hidden></span>
               <div class="yb-dd yb-dd-sort" id="yb-shop-sort-dd">
                 <button type="button" class="yb-dd-trigger" id="yb-shop-sort-trigger" aria-haspopup="listbox" aria-expanded="false">
@@ -6768,28 +6848,20 @@ function shopCatalog(){return catalog.filter(p=>!isPausedStorageProduct(p));}
 
 function refreshShopCategories(){
  const box=$('#categories');if(!box)return;
- const names=[];
- for(const p of shopCatalog()){if(p.enabled===false)continue;const name=(p.category||'').trim();if(name&&!names.includes(name))names.push(name);}
- if(!names.includes(category))category='全部权益';
- box.innerHTML=`<button class="category ${category==='全部权益'?'active':''}" data-category="全部权益" aria-pressed="${category==='全部权益'}">全部权益</button>`+names.map(name=>`<button class="category ${category===name?'active':''}" data-category="${esc(name)}" aria-pressed="${category===name}">${esc(name)}</button>`).join('');
- const sel=$('#shop-product-cat-select');
  const activeProducts=shopCatalog().filter(p=>p.enabled!==false);
- const activeCat=names.includes(category)?category:'全部权益';
+ const names=[];
+ for(const p of activeProducts){const name=(p.category||'').trim();if(name&&!names.includes(name))names.push(name);}
+ if(!names.includes(category))category='全部权益';
+ const items=[{val:'全部权益',name:'全部权益',count:activeProducts.length,color:'is-all'},...names.map(name=>({val:name,name,count:activeProducts.filter(p=>p.category===name).length,color:ybCategoryColorClass(name)}))];
+ box.hidden=false;
+ box.innerHTML=items.map(it=>{
+  const on=category===it.val;
+  return `<button type="button" class="yb-cat-pill${on?' active':''}" data-category="${esc(it.val)}" role="tab" aria-selected="${on}" aria-pressed="${on}"><span class="yb-dd-dot ${it.color}" aria-hidden="true"></span><span class="yb-cat-pill-name">${esc(it.name)}</span><span class="yb-cat-pill-cnt">${it.count}</span></button>`;
+ }).join('');
+ const sel=$('#shop-product-cat-select');
  if(sel){
   sel.innerHTML=`<option value="全部权益">全部权益（${activeProducts.length}）</option>`+names.map(name=>`<option value="${esc(name)}">${esc(name)}（${activeProducts.filter(p=>p.category===name).length}）</option>`).join('');
-  sel.value=activeCat;
- }
- const menu=$('#yb-shop-cat-menu'),lbl=$('#yb-shop-cat-label'),cnt=$('#yb-shop-cat-cnt'),dot=$('#yb-shop-cat-dot');
- if(menu){
-  const items=[{val:'全部权益',name:'全部权益',count:activeProducts.length,color:'is-all'},...names.map(name=>({val:name,name,count:activeProducts.filter(p=>p.category===name).length,color:ybCategoryColorClass(name)}))];
-  const cur=items.find(it=>it.val===activeCat)||items[0];
-  if(lbl)lbl.textContent=cur.name;
-  if(cnt)cnt.textContent=String(cur.count);
-  if(dot)dot.className='yb-dd-dot '+cur.color;
-  menu.innerHTML=items.map(it=>{
-   const on=it.val===activeCat;
-   return `<button type="button" class="yb-dd-opt${on?' is-active':''}" role="option" aria-selected="${on}" data-yb-cat-opt="${esc(it.val)}"><span class="yb-dd-opt-main"><span class="yb-dd-dot ${it.color}" aria-hidden="true"></span><span class="yb-dd-opt-text">${esc(it.name)}</span></span><span class="yb-dd-opt-right"><span class="yb-dd-opt-cnt">${it.count}</span><svg class="yb-dd-check" viewBox="0 0 20 20" fill="none"><path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`;
-  }).join('');
+  sel.value=category;
  }
 }
 function renderProducts() {
@@ -8202,7 +8274,7 @@ document.addEventListener('click',event=>{
  if(b.dataset.invitePage){invitePage=Number(b.dataset.invitePage);renderInvites();return;}
  if(b.dataset.ledgerPage){ledgerPage=Number(b.dataset.ledgerPage);renderLedger();return;}
  if(b.dataset.exchange){exchange([b.dataset.exchange]);return;}
- if(b.dataset.category){category=b.dataset.category;$$('[data-category]').forEach(e=>{e.classList.toggle('active',e===b);e.setAttribute('aria-pressed',String(e===b));});renderProducts();return;}
+ if(b.dataset.category){category=b.dataset.category;$$('[data-category]').forEach(e=>{const on=e===b;e.classList.toggle('active',on);e.setAttribute('aria-pressed',String(on));e.setAttribute('aria-selected',String(on));});const sel=$('#shop-product-cat-select');if(sel)sel.value=category;renderProducts();return;}
  if(b.dataset.orderStatus){orderStatus=b.dataset.orderStatus;orderPage=1;$$('[data-order-status]').forEach(e=>e.classList.toggle('active',e===b));renderOrders();return;}
  if(b.dataset.orderPage){orderPage=Number(b.dataset.orderPage);renderOrders();return;}
  if(b.dataset.ledgerFilter){ledgerFilter=b.dataset.ledgerFilter;ledgerPage=1;selectedLedgerIds.clear();renderLedger();return;}
