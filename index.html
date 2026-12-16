@@ -2871,9 +2871,10 @@ tr.is-row-selected td {
 #panel-recharge-orders tbody tr.is-row-selected td {
   background: #eff6ff !important;
 }
-#panel-recharge-orders .ro-order-id {
-  color: #1e293b !important;
-  font-weight: 600 !important;
+#panel-recharge-orders .ro-order-id,
+#panel-recharge-orders tbody tr.order-failed .ro-order-id {
+  color: #334155 !important;
+  font-weight: 500 !important;
   font-size: 12.5px !important;
   letter-spacing: -.1px;
 }
@@ -2936,10 +2937,6 @@ tr.is-row-selected td {
 /* Failed rows recede subtly so invoiceable paid rows stand out clearly */
 #panel-recharge-orders tbody tr.order-failed td {
   background: #fcfdfe;
-}
-#panel-recharge-orders tbody tr.order-failed .ro-order-id {
-  color: #64748b !important;
-  font-weight: 500 !important;
 }
 #panel-recharge-orders tbody tr.order-failed .ro-face-amount,
 #panel-recharge-orders tbody tr.order-failed .ro-paid-amount,
