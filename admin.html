@@ -1805,6 +1805,17 @@ body.is-admin:not(.admin-recharge-active) .admin-tabs button.active { background
 .task-admin-head h4 { flex:1 !important; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .task-admin-kind { flex-shrink:0; }
 .task-admin-kind.custom { background:#edf6ff; border-color:#c7e2ff; color:#1890ff; }
+.task-admin-kind.is-editable { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-style:dashed; cursor:text; transition:border-color .15s,background .15s,box-shadow .15s; }
+.task-admin-kind.is-editable:hover { border-style:solid; border-color:#69b1ff; background:#fff; color:#1677ff; }
+.task-admin-kind.is-editable:focus-within { border-style:solid; border-color:#1890ff; background:#fff; color:#1677ff; box-shadow:0 0 0 3px rgba(24,144,255,.14); }
+.task-admin-kind .task-kind-grid { display:inline-grid; align-items:center; vertical-align:middle; }
+.task-admin-kind .task-kind-sizer,
+.task-admin-kind .task-admin-kind-input { grid-area:1/1; font:inherit; font-size:12.5px; font-weight:600; line-height:1.35; letter-spacing:.2px; padding:0; margin:0; }
+.task-admin-kind .task-kind-sizer { visibility:hidden; white-space:pre; min-width:3.2em; pointer-events:none; }
+.task-admin-kind .task-admin-kind-input { width:100%; min-width:0; border:0 !important; outline:0 !important; box-shadow:none !important; background:transparent !important; color:inherit !important; min-height:0 !important; height:auto !important; }
+.task-admin-kind .task-kind-edit-ico { width:12px; height:12px; flex-shrink:0; opacity:.72; pointer-events:none; }
+.task-admin-kind.is-editable:hover .task-kind-edit-ico,
+.task-admin-kind.is-editable:focus-within .task-kind-edit-ico { opacity:1; }
 .task-card-actions { display:flex; align-items:center; gap:8px; margin-left:6px; flex-shrink:0; }
 .task-card-actions .task-shelf-switch { min-height:30px; padding:3px 9px; border-radius:8px; border:1px solid #dbe5eb; background:#fff; gap:7px; }
 .task-card-actions .task-shelf-switch .switch-track { width:34px; height:20px; }
@@ -6901,6 +6912,9 @@ function inviteDailyCount(){ensureTaskData();return state.taskData.invite.count;
 function inviteDailyLimit(){const c=ybTaskCfg();return Math.max(0,Number(c.tasks?.invite?.daily??c.invite?.daily)||0);}
 function inviteAllRecords(){return [...(state.invites||[]),...(state.inviteExamples||[])].sort((a,b)=>Date.parse(b.created)-Date.parse(a.created));}
 function taskIcon(id){return {invite:'users',profile:'user',checkin:'coin',wechat:'wechat',avatar:'image'}[id]||'gift';}
+function defaultTaskTag(id,t){return (id==='invite'||id==='checkin')?'每日任务':(isDefaultYunbeiTask(id)&&!t?.custom?'成长任务':'自定义任务');}
+function getTaskTag(id,t){const raw=String(t?.tag||'').trim();return raw||defaultTaskTag(id,t);}
+window.defaultTaskTag=defaultTaskTag;window.getTaskTag=getTaskTag;
 function taskCard(id,title,desc,reward,status,doneOverride){
  const done=id==='invite'?false:(doneOverride??taskCompleted(id));
  const unbind=id==='wechat'&&done;
@@ -6908,7 +6922,7 @@ function taskCard(id,title,desc,reward,status,doneOverride){
  const rewardText=id==='invite'?esc(String(reward)):'+'+reward;
  const savedIcon=ybTaskCfg().tasks[id]?.icon||'';
  const iconMarkup=savedIcon?`<img class="task-icon-img" src="${esc(savedIcon)}" alt="">`:`<svg class="icon"><use href="#i-${taskIcon(id)}"></use></svg>`;
- return `<article class="yunbei-task-card task-${id} ${done?'done':''}"><div class="yunbei-task-main"><span class="yunbei-task-icon ${id==='wechat'?'wechat':''}" aria-hidden="true">${iconMarkup}</span><div class="yunbei-task-content"><span class="yunbei-task-kind">${(ybTaskCfg().tasks[id]||{}).custom?'自定义任务':(id==='invite'||id==='checkin'?'每日任务':'成长任务')}</span><h4>${esc(title)}</h4><p>${esc(desc)}</p>${status?`<small>${esc(status)}</small>`:''}</div></div><div class="yunbei-task-side"><b>${rewardText}</b><span>云贝</span><button class="btn ${unbind?'':'primary'}" type="button" data-supply-task="${unbind?'wechat-unbind':id}" ${done&&!unbind?'disabled':''}>${label}</button></div></article>`;
+ return `<article class="yunbei-task-card task-${id} ${done?'done':''}"><div class="yunbei-task-main"><span class="yunbei-task-icon ${id==='wechat'?'wechat':''}" aria-hidden="true">${iconMarkup}</span><div class="yunbei-task-content"><span class="yunbei-task-kind">${esc(getTaskTag(id,ybTaskCfg().tasks[id]))}</span><h4>${esc(title)}</h4><p>${esc(desc)}</p>${status?`<small>${esc(status)}</small>`:''}</div></div><div class="yunbei-task-side"><b>${rewardText}</b><span>云贝</span><button class="btn ${unbind?'':'primary'}" type="button" data-supply-task="${unbind?'wechat-unbind':id}" ${done&&!unbind?'disabled':''}>${label}</button></div></article>`;
 }
 function renderTaskCenter(){
  const box=$('#panel-invite');if(!box)return;ensureTaskData();const c=ybTaskCfg(),limit=inviteDailyLimit(),count=inviteDailyCount(),records=inviteAllRecords(),link=inviteShareUrl();
@@ -7123,7 +7137,7 @@ rechargeActivities();applyRechargeActivity(activeRechargeActivity());renderRecha
 Object.keys(drafts).forEach(renderPreview);syncAdminView();renderAdminLists();if(location.pathname.endsWith('admin.html')||location.pathname.includes('云贝科研补给-管理员原型.html'))activeTab='admin';setTab(activeTab,false);renderAll();
 function taskCfg(){ return ybTaskCfg(); }
 function defaultRechargeActivity(){return {id:'act-default',name:'科研云贝充值活动',enabled:true,discount:8,tiers:[]};}
-$('#panel-admin').insertAdjacentHTML('beforeend',`<section id="admin-supply-tasks" class="growth-section" hidden><article class="surface growth-form" id="supply-task-config">${formHeader('云贝任务配置','每个任务独立配置名称和奖励，保存后同步用户端。')}<div class="growth-info-line"><span>任务状态</span><strong>任务中心</strong><span>邀请好友页面已合并到云贝任务</span></div><div class="task-admin-toolbar"><div><strong>任务列表</strong><span>默认任务仅支持上架或下架，新增任务支持上下架与删除</span></div><button class="btn primary" type="button" data-task-create>添加云贝任务</button></div><div class="task-admin-grid" id="task-admin-cards"></div></article></section>`);
+$('#panel-admin').insertAdjacentHTML('beforeend',`<section id="admin-supply-tasks" class="growth-section" hidden><article class="surface growth-form" id="supply-task-config">${formHeader('云贝任务配置','每个任务独立配置名称和奖励，保存后同步用户端。')}<div class="growth-info-line"><span>任务状态</span><strong>任务中心</strong><span>邀请好友页面已合并到云贝任务</span></div><div class="task-admin-toolbar"><div><strong>任务列表</strong><span>默认任务仅支持上架或下架，新增任务支持上下架与删除</span></div><button class="btn primary" type="button" data-task-create>添加云贝任务</button></div><div class="task-admin-grid" id="task-admin-cards"></div><datalist id="yb-task-tag-presets"><option value="每日任务"></option><option value="成长任务"></option><option value="新手任务"></option><option value="AI 体验"></option><option value="限时活动"></option><option value="自定义任务"></option></datalist></article></section>`);
 renderTaskAdmin();
 function taskIcon(id){return {invite:'users',profile:'user',checkin:'coin',wechat:'wechat',avatar:'image'}[id]||'gift';}
 function taskAdminCard(id,c){
@@ -7141,11 +7155,14 @@ function taskAdminCard(id,c){
  const deleteBtn=isDefault?'':`<button class="table-action danger" type="button" data-task-delete="${A.escape(id)}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>删除任务</button>`;
  const actions=isNew?`<div class="task-card-actions"><button class="table-action" type="button" data-task-create-cancel>取消</button></div>`:`<div class="task-card-actions">${shelfSwitch}${deleteBtn}</div>`;
  const shelvedClass=(!isNew&&!enabled)?' is-shelved':'';
- if(id==='invite')return `<form class="task-admin-card${shelvedClass}" data-task-form="invite"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4><span class="task-admin-kind">每日任务</span>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${linkField('link','专属邀请链接基础地址',task.link,'系统自动追加 inviteCode')}${number('daily','每日邀请人数',task.daily,'0 表示不限')}${number('inviter','邀请人奖励',task.inviter,'云贝')}${number('friend','被邀请人奖励',task.friend,'云贝')}</div>${footer('invite','保存邀请任务')}</form>`;
- if(id==='checkin')return `<form class="task-admin-card${shelvedClass}" data-task-form="checkin"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4><span class="task-admin-kind">每日任务</span>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${[0,1,2,3,4].map(n=>number(`reward-${n}`,`第 ${n+1} 次`,state.config.supplyRules?.checkin?.rewards?.[n]??1,'云贝')).join('')}</div>${footer('checkin','保存签到任务')}</form>`;
- const meta=isNew?'自定义任务':(isDefault?'成长任务':'自定义任务');
+ const defTag=isNew?'自定义任务':defaultTaskTag(id,task);
+ const tagVal=isNew?String(task?.tag||'自定义任务'):getTaskTag(id,task);
  const kindClass=(!isDefault)?' custom':'';
- return `<form class="task-admin-card ${isNew?'is-creating':''}${shelvedClass}" data-task-form="${A.escape(id)}" ${isNew?'hidden':''}><div class="task-admin-head">${icon}<h4>${A.escape(task.name||'新建云贝任务')}</h4><span class="task-admin-kind${kindClass}">${meta}</span>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${number('reward','获得云贝',task.reward,'云贝')}</div>${footer(id,'保存任务')}</form>`;
+ const kindBadge=`<label class="task-admin-kind${kindClass} is-editable" title="点击直接编辑任务标签"><span class="task-kind-grid"><span class="task-kind-sizer" aria-hidden="true">${A.escape(tagVal||defTag)}</span><input type="text" class="task-admin-kind-input" data-task-tag-pill="${A.escape(id)}" data-default-tag="${A.escape(defTag)}" maxlength="16" value="${A.escape(tagVal)}" aria-label="任务标签"></span><svg class="task-kind-edit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></label>`;
+ const tagField=`<label><span>任务标签</span><input name="tag" type="text" maxlength="16" list="yb-task-tag-presets" data-task-tag-field="${A.escape(id)}" placeholder="${A.escape(defTag)}" value="${A.escape(tagVal)}" required><small>用户端卡片角标（亦可直接点击右上角标签编辑）</small></label>`;
+ if(id==='invite')return `<form class="task-admin-card${shelvedClass}" data-task-form="invite"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4>${kindBadge}${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${tagField}${number('daily','每日邀请人数',task.daily,'0 表示不限')}${linkField('link','专属邀请链接基础地址',task.link,'系统自动追加 inviteCode')}${number('inviter','邀请人奖励',task.inviter,'云贝')}${number('friend','被邀请人奖励',task.friend,'云贝')}</div>${footer('invite','保存邀请任务')}</form>`;
+ if(id==='checkin')return `<form class="task-admin-card${shelvedClass}" data-task-form="checkin"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4>${kindBadge}${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${tagField}${[0,1,2,3,4].map(n=>number(`reward-${n}`,`第 ${n+1} 次`,state.config.supplyRules?.checkin?.rewards?.[n]??1,'云贝')).join('')}</div>${footer('checkin','保存签到任务')}</form>`;
+ return `<form class="task-admin-card ${isNew?'is-creating':''}${shelvedClass}" data-task-form="${A.escape(id)}" ${isNew?'hidden':''}><div class="task-admin-head">${icon}<h4>${A.escape(task.name||'新建云贝任务')}</h4>${kindBadge}${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${number('reward','获得云贝',task.reward,'云贝')}${tagField}</div>${footer(id,'保存任务')}</form>`;
 }
 function renderTaskAdmin(){
  const box=$('#task-admin-cards'),c=taskCfg(),form=$('#supply-task-config');if(!box||!form)return;
@@ -7184,8 +7201,41 @@ document.addEventListener('change',e=>{
  reader.onload=()=>{const dataUrl=String(reader.result||'');if(id==='__new__'){window.__newTaskIcon=dataUrl;renderTaskAdmin();input.value='';return;}if(!state.config.yunbeiTasks?.tasks?.[id])state.config.yunbeiTasks.tasks[id]={};state.config.yunbeiTasks.tasks[id].icon=dataUrl;try{persist();renderTaskAdmin();renderAll();toast('任务图标已更新。');}catch(err){toast('图标过大，保存失败，请换一张小图。');input.value='';}};
  reader.readAsDataURL(file);
 });
+function syncTaskTagInputs(sourceEl){
+ const form=sourceEl.closest('[data-task-form]');if(!form)return;
+ const pill=form.querySelector('[data-task-tag-pill]'),fieldEl=form.querySelector('[data-task-tag-field]'),sizer=form.querySelector('.task-kind-sizer');
+ const val=sourceEl.value;
+ if(sourceEl===pill&&fieldEl&&fieldEl.value!==val)fieldEl.value=val;
+ if(sourceEl===fieldEl&&pill&&pill.value!==val)pill.value=val;
+ if(sizer)sizer.textContent=val||(pill?.dataset.defaultTag||'自定义任务');
+}
+document.addEventListener('input',e=>{
+ if(e.target.matches('[data-task-tag-pill],[data-task-tag-field]'))syncTaskTagInputs(e.target);
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.matches('[data-task-tag-pill]')){e.preventDefault();e.target.blur();}
+});
+document.addEventListener('focusout',e=>{
+ if(!e.target.matches('[data-task-tag-pill],[data-task-tag-field]'))return;
+ const form=e.target.closest('[data-task-form]');if(!form)return;
+ const id=form.dataset.taskForm,pill=form.querySelector('[data-task-tag-pill]');
+ const fallback=pill?.dataset.defaultTag||'自定义任务';
+ const nextTag=String(e.target.value||'').trim()||fallback;
+ e.target.value=nextTag;
+ syncTaskTagInputs(e.target);
+ if(id&&id!=='__new__'&&isAdmin()&&state.config?.yunbeiTasks?.tasks?.[id]){
+  const prevTag=getTaskTag(id,state.config.yunbeiTasks.tasks[id]);
+  if(prevTag!==nextTag){
+   state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],tag:nextTag};
+   persist();renderTaskCenter();
+   const statusSpan=form.querySelector('[id^="growth-dirty-task-"]');
+   if(statusSpan)statusSpan.textContent='标签已保存 · 上架状态已同步';
+   toast('任务标签已更新为“'+nextTag+'”。');
+  }
+ }
+});
 document.addEventListener('submit',e=>{
- if(e.target.matches('[data-task-form]')){e.preventDefault();if(!isAdmin())return;if(!e.target.reportValidity())return;setSaveFeedback(e.target,'saved');const form=e.target,id=form.dataset.taskForm,d=new FormData(form),num=n=>Math.max(0,Math.round(Number(d.get(n))||0));const name=String(d.get('name')||'').trim()||'云贝任务';const desc=String(d.get('desc')||'').trim()||'完成任务获得云贝。';if(!state.config.yunbeiTasks.tasks)state.config.yunbeiTasks.tasks={};if(id==='__new__'){const newId=uid('TASK');state.config.yunbeiTasks.tasks[newId]={name,desc,reward:Number(d.get('reward'))||0,icon:window.__newTaskIcon||'',custom:true,enabled:true};try{persist();renderTaskAdmin();renderAll();setSaveFeedback(form,'saved');hideTaskCreateForm();toast(name+'已添加并上架。');}catch(err){setSaveFeedback(form,'error');throw err;}return;}const prevEnabled=state.config.yunbeiTasks.tasks[id]?.enabled!==false;state.config.yunbeiTasks.tasks[id]={...(state.config.yunbeiTasks.tasks[id]||{}),name,desc,enabled:prevEnabled};if(id==='invite')state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],link:String(d.get('link')||'https://www.genescloud.cn/home').trim()||'https://www.genescloud.cn/home'};if(id==='invite'){state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],daily:num('daily'),inviter:num('inviter'),friend:num('friend')};}else if(id==='checkin'){const rewards=[0,1,2,3,4].map(n=>num('reward-'+n));state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],rewards};if(!state.config.supplyRules?.checkin)state.config.supplyRules.checkin={enabled:true,rewards,unlockAt:5,perk:'volcano'};state.config.supplyRules.checkin.rewards=rewards;A.data.weekRules[weekStart(A.day())]={...(A.data.weekRules[weekStart(A.day())]||{enabled:state.config.supplyRules.checkin.enabled??true,perk:'volcano',unlockAt:5}),rewards};}else{state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],reward:num('reward')};}
+ if(e.target.matches('[data-task-form]')){e.preventDefault();if(!isAdmin())return;if(!e.target.reportValidity())return;setSaveFeedback(e.target,'saved');const form=e.target,id=form.dataset.taskForm,d=new FormData(form),num=n=>Math.max(0,Math.round(Number(d.get(n))||0));const name=String(d.get('name')||'').trim()||'云贝任务';const desc=String(d.get('desc')||'').trim()||'完成任务获得云贝。';const pillVal=String(form.querySelector('[data-task-tag-pill]')?.value||'').trim();const tag=String(d.get('tag')||pillVal||'').trim()||(id==='__new__'?'自定义任务':defaultTaskTag(id,state.config?.yunbeiTasks?.tasks?.[id]));if(!state.config.yunbeiTasks.tasks)state.config.yunbeiTasks.tasks={};if(id==='__new__'){const newId=uid('TASK');state.config.yunbeiTasks.tasks[newId]={name,desc,tag,reward:num('reward'),icon:window.__newTaskIcon||'',custom:true,enabled:true};try{persist();renderTaskAdmin();renderAll();setSaveFeedback(form,'saved');hideTaskCreateForm();toast(name+'已添加并上架。');}catch(err){setSaveFeedback(form,'error');throw err;}return;}const prevEnabled=state.config.yunbeiTasks.tasks[id]?.enabled!==false;state.config.yunbeiTasks.tasks[id]={...(state.config.yunbeiTasks.tasks[id]||{}),name,desc,tag,enabled:prevEnabled};if(id==='invite')state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],link:String(d.get('link')||'https://www.genescloud.cn/home').trim()||'https://www.genescloud.cn/home'};if(id==='invite'){state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],daily:num('daily'),inviter:num('inviter'),friend:num('friend')};}else if(id==='checkin'){const rewards=[0,1,2,3,4].map(n=>num('reward-'+n));state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],rewards};if(!state.config.supplyRules?.checkin)state.config.supplyRules.checkin={enabled:true,rewards,unlockAt:5,perk:'volcano'};state.config.supplyRules.checkin.rewards=rewards;A.data.weekRules[weekStart(A.day())]={...(A.data.weekRules[weekStart(A.day())]||{enabled:state.config.supplyRules.checkin.enabled??true,perk:'volcano',unlockAt:5}),rewards};}else{state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],reward:num('reward')};}
  try{persist();renderTaskAdmin();renderAll();setSaveFeedback(form,'saved');toast(name+'已保存并同步用户端。');}catch(err){setSaveFeedback(form,'error');throw err;}return;}
 });
 window.addEventListener('storage',()=>{applyConfig();applyRechargeActivity(activeRechargeActivity());renderAll();});
