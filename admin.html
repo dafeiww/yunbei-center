@@ -4363,10 +4363,10 @@ html body #panel-profile button.cat-outline-btn.cat-del-btn:hover {
 }
 html body #admin-category-modal button.cat-outline-btn.cat-del-btn.is-locked,
 html body #admin-category-modal button.cat-outline-btn.cat-del-btn:disabled {
-  background: #f8fafc !important;
-  border: 1px solid #e2e8f0 !important;
-  color: #94a3b8 !important;
-  opacity: 1 !important;
+  background: #fffafa !important;
+  border: 1px solid #fecdd3 !important;
+  color: #f87171 !important;
+  opacity: .72 !important;
   cursor: not-allowed !important;
 }
 html body #admin-category-modal button.cat-outline-btn.cat-save-btn {
@@ -6477,7 +6477,9 @@ function ybCategoryBadgeHtml(cat){
 window.ybCategoryColorClass=ybCategoryColorClass;
 window.ybCategoryBadgeHtml=ybCategoryBadgeHtml;
 function prepareState(){
- if(!state.config)state.config=defaultConfig();applyConfig();
+ if(!state.config)state.config=defaultConfig();
+ if(state.taskUndoneReset!=='2026-12-16-all-tasks-undone-v3'){state.taskData={completed:[],rewarded:[],dailyDone:{},checkinDate:'',invite:{date:'',count:0}};state.userProfile={};if(state.supply)state.supply.checks=[];if(Array.isArray(state.config.customCategories))state.config.customCategories=state.config.customCategories.filter(c=>String(c||'').trim()!=='项目分享');state.taskUndoneReset='2026-12-16-all-tasks-undone-v3';try{persist();}catch{}}
+ applyConfig();
  if(state.skillBundleVersion!==1){if(!state.config.catalog.some(p=>p.id==='bio-skill'))state.config.catalog.push(skillBundleProduct());state.skillBundleVersion=1;applyConfig();}
  const activeSampleProducts=()=>{
   const list=(Array.isArray(catalog)&&catalog.length?catalog:defaultCatalog()).filter(p=>p&&p.id!=='storage'&&p.id!=='share'&&p.kind!=='storage'&&p.enabled!==false);
@@ -8311,7 +8313,7 @@ document.addEventListener('click',event=>{const cloudParent=event.target.closest
 
 (() => {
  const initial={checks:[],perks:[],friends:[],usage:[],pass:null,offset:0};
- if(state.taskUndoneReset!=='2026-12-16-all-tasks-undone-v2'&&state.supply){state.supply.checks=[];}
+ if(state.taskUndoneReset!=='2026-12-16-all-tasks-undone-v3'&&state.supply){state.supply.checks=[];}
  const s=state.supply=Object.assign(initial,state.supply||{});
  const day=()=>dateKey(new Date(Date.now()+s.offset*86400000));
  const start=()=>weekStart(day());
@@ -8403,9 +8405,9 @@ function confirmPayNow(){const quote=pendingRecharge||rechargeQuote();if(!quote)
 function ybTaskCfg(){
  const d={activityName:'科研云贝任务活动',enabled:true,tasks:{
   invite:{name:'邀请好友得云贝',desc:'仅对未注册基因云的新用户有效，对方注册成功即可获得云贝',link:'https://www.genescloud.cn/home',daily:3,inviter:10,friend:10},
-  profile:{name:'完善个人中心',desc:'前往个人中心补充职称、单位与研究方向。',reward:3},
-  checkin:{name:'签到得云贝',desc:'每周任选 5 天，按后台配置奖励。',reward:1},
-  wechat:{name:'绑定微信',desc:'绑定后可同步消息和快捷登录。',reward:3},
+  profile:{name:'完善个人中心',desc:'补充职称、单位和研究方向。',reward:3},
+  checkin:{name:'签到得云贝',desc:'每周任选 5 天签到，累计可得 5 云贝。',reward:1},
+  wechat:{name:'绑定微信',desc:'绑定微信账号，支持扫码便捷登录。',reward:3},
   avatar:{name:'上传头像',desc:'上传头像，让协作更亲切。',reward:1}
  }};
  const defIds=['invite','profile','checkin','wechat','avatar'];
@@ -8417,7 +8419,7 @@ function ybTaskCfg(){
  const legacy={invite:c.invite,profile:c.profile,checkin:c.checkin,wechat:c.wechat,avatar:c.avatar};
  defIds.forEach(id=>{if(!c.tasks[id])c.tasks[id]={...d.tasks[id],...(legacy[id]||{}),enabled:legacyDel.has(id)?false:true};});
  const tasks={};
- defIds.forEach(id=>{const raw=c.tasks[id]||{};const m={...d.tasks[id],...raw};if(!m.name)m.name=d.tasks[id].name;if(!m.desc)m.desc=d.tasks[id].desc;if(m.reward==null&&d.tasks[id].reward!=null)m.reward=d.tasks[id].reward;m.enabled=legacyDel.has(id)?false:(m.enabled!==false);delete m.custom;if(id==='invite'&&m.desc==='只有未注册基因云的新账号有效，双方注册成功即得云贝。')m.desc='仅对未注册基因云的新用户有效，对方注册成功即可获得云贝';if(id==='profile'&&m.desc==='补充昵称、研究方向和所在单位。')m.desc='补充职称、单位和研究方向。';if(id==='avatar'&&m.name==='上传个人图像')m.name='上传头像';tasks[id]=m;c.tasks[id]=m;});
+ defIds.forEach(id=>{const raw=c.tasks[id]||{};const m={...d.tasks[id],...raw};if(!m.name)m.name=d.tasks[id].name;if(!m.desc)m.desc=d.tasks[id].desc;if(m.reward==null&&d.tasks[id].reward!=null)m.reward=d.tasks[id].reward;m.enabled=legacyDel.has(id)?false:(m.enabled!==false);delete m.custom;if(id==='invite'&&m.desc==='只有未注册基因云的新账号有效，双方注册成功即得云贝。')m.desc='仅对未注册基因云的新用户有效，对方注册成功即可获得云贝';if(id==='profile'&&m.desc==='补充昵称、研究方向和所在单位。')m.desc='补充职称、单位和研究方向。';if(id==='checkin'&&(m.desc==='每周任选 5 天，按后台配置奖励。'||!m.desc))m.desc='每周任选 5 天签到，累计可得 5 云贝。';if(id==='wechat'&&m.desc==='绑定后可同步消息和快捷登录。')m.desc='绑定微信账号，支持扫码便捷登录。';if(id==='profile'&&m.desc==='前往个人中心补充职称、单位与研究方向。')m.desc='补充职称、单位和研究方向。';if(id==='avatar'&&m.name==='上传个人图像')m.name='上传头像';tasks[id]=m;c.tasks[id]=m;});
  Object.keys(c.tasks||{}).forEach(id=>{if(!tasks[id]){const ct={...(c.tasks[id]||{}),custom:true,enabled:c.tasks[id]?.enabled!==false};tasks[id]=ct;c.tasks[id]=ct;}});
  tasks.checkin.enabled=true;if(c.tasks?.checkin)c.tasks.checkin.enabled=true;if(state.config?.supplyRules?.checkin)state.config.supplyRules.checkin.enabled=true;
  return {...d,...c,tasks};
@@ -8439,7 +8441,7 @@ function syncProfileFormUI(){
  }
 }
 window.syncProfileFormUI=syncProfileFormUI;
-const YB_TASK_UNDONE_RESET='2026-12-16-all-tasks-undone-v2';
+const YB_TASK_UNDONE_RESET='2026-12-16-all-tasks-undone-v3';
 function ensureTaskData(){
  if(state.taskUndoneReset!==YB_TASK_UNDONE_RESET){
   state.taskData={completed:[],rewarded:[],dailyDone:{},checkinDate:'',invite:{date:day(),count:0}};
@@ -8478,7 +8480,7 @@ function renderTaskCenter(){
  [...DEFAULT_YUNBEI_TASK_IDS,...Object.keys(c.tasks||{})].filter((id,i,arr)=>c.tasks[id]&&c.tasks[id].enabled!==false&&(id!=='checkin'||state.config?.supplyRules?.checkin?.enabled!==false)&&arr.indexOf(id)===i).forEach(id=>{
   const t=c.tasks[id];
   if(id==='invite')cards.push(taskCard('invite',t.name,t.desc,`${t.inviter}/${t.friend}`,`今日 ${limit===0?'不限':count+'/'+limit} 位 · 已成功 ${records.length} 位`));
-  else if(id==='checkin'){const signedToday=state.taskData.checkinDate===day()||done();cards.push(taskCard('checkin',t.name,t.desc,rule().rewards[Math.min(checks().length,4)]||0,'',signedToday));}
+  else if(id==='checkin'){const signedToday=state.taskData.checkinDate===day()||done();const wkSum=(rule().rewards||[1,1,1,1,1]).slice(0,5).reduce((a,b)=>a+Math.max(0,Math.round(Number(b)||0)),0);const ckDesc=(!t.desc||t.desc.includes('按后台配置')||t.desc.includes('累计可得'))?`每周任选 5 天签到，累计可得 ${wkSum} 云贝。`:t.desc;cards.push(taskCard('checkin',t.name,ckDesc,rule().rewards[Math.min(checks().length,4)]||0,'',signedToday));}
   else if(id==='profile')cards.push(taskCard('profile',t.name,t.desc,t.reward,''));
   else if(id==='wechat')cards.push(taskCard('wechat',t.name,t.desc,t.reward,''));
   else if(id==='avatar')cards.push(taskCard('avatar',t.name,t.desc,t.reward,''));
@@ -8702,7 +8704,7 @@ document.addEventListener('submit',e=>{
  if(e.target.matches('[data-activity-form]')){e.preventDefault();if(!isAdmin())return;if(!e.target.reportValidity())return;const id=e.target.dataset.activityForm,a=rechargeActivities().find(x=>x.id===id);if(!a)return;const d=new FormData(e.target);const read=n=>Math.round(Number(d.get(n))*10)/10;const name=String(d.get('name')||'').trim();const discount=Math.round(Number(d.get('discount'))*10)/10;const tiers=a.tiers.map((t,i)=>({...t,yuan:Math.max(0,Math.round(Number(d.get(`yuan-${i}`))||0)),enabled:true}));if(!Number.isFinite(discount)||discount<1||discount>10){setSaveFeedback(e.target,'error');toast('折扣需填写 1–10，可保留一位小数。');return;}if(!name){setSaveFeedback(e.target,'error');toast('请填写活动名称。');return;}if(tiers.length>8){setSaveFeedback(e.target,'error');toast('最多 8 个充值档位。');return;}Object.assign(a,{name,discount,tiers});activityEditingId='';applyRechargeActivity(a);persist();renderAdminLists();renderAll();toast('充值活动已保存并同步用户端。');return;}
 
   if(e.target.id==='supply-discount-form'){e.preventDefault();if(!isAdmin()){toast('请使用管理员账号保存。');return;}if(!e.target.reportValidity()){return;}setSaveFeedback(e.target,'saved');const d=new FormData(e.target),read=n=>Math.round(Number(d.get(n))*10)/10,values={first:read('first'),second:read('second'),later:read('later')};if(Object.values(values).some(v=>!Number.isFinite(v)||v<1||v>10)){setSaveFeedback(e.target,'error');toast('折扣需填写 1–10，可保留一位小数。');return;}state.config.rechargeDiscounts=values;try{persist();renderAdminLists();renderAll();if(typeof updateAdminPlanForm==='function')updateAdminPlanForm('paid');setSaveFeedback(e.target,'saved');toast('充值折扣已保存。');}catch(err){setSaveFeedback(e.target,'error');throw err;}return;}
-  const form=e.target.closest('[data-growth-form]');if(!form)return;e.preventDefault();if(!isAdmin()){toast('请使用管理员账号保存。');return;}if(!form.reportValidity())return;setSaveFeedback(form,'saved');const key=form.dataset.growthForm,next=readDraft(key);const ints=key==='checkin'?next.rewards:key==='recharge'?next.weeks.map(v=>v.uses):[];if(ints.some(n=>!Number.isSafeInteger(n)||n<0)){setSaveFeedback(form,'error');toast('奖励数量需填写非负整数。');return;}const published=A.clone(A.config());published[key]=next;published.version++;published.updatedAt=new Date().toISOString();state.config.supplyRules=published;if(key==='checkin'){A.data.weekRules[weekStart(A.day())]=A.clone(next);if(!state.config.yunbeiTasks)state.config.yunbeiTasks={};if(!state.config.yunbeiTasks.tasks)state.config.yunbeiTasks.tasks={};state.config.yunbeiTasks.tasks.checkin={...(state.config.yunbeiTasks.tasks.checkin||{name:'签到得云贝',desc:'每周任选 5 天，按后台配置奖励。'}),enabled:Boolean(next.enabled),reward:Number(next.rewards[0]||0)};state.config.yunbeiTasks.checkin={...(state.config.yunbeiTasks.checkin||{}),reward:Number(next.rewards[0]||0)};}if(key==='recharge'&&A.data.pass){next.weeks.forEach((v,n)=>{if(A.data.pass.weeks[n])A.data.pass.weeks[n].link=v.link;});}drafts[key]=A.clone(next);const summary=key==='checkin'?'第 1–5 次奖励 '+next.rewards.join('/')+' 云贝，每周任选 5 天':key==='recharge'?next.weeks.map(v=>`${v.name} × ${v.uses}${v.link?' · 已配置跳转':''}`).join(' → '):'邀请人 '+next.inviter.join('/')+'；好友 '+next.friend.join('/')+' 云贝';A.data.configHistory.unshift({key,version:published.version,time:displayDate(published.updatedAt,true),summary:(next.enabled?'开启 · ':'暂停 · ')+summary});try{persist();A.refresh();renderPreview(key);setSaveFeedback(form,'saved');toast(labels[key]+'配置已保存，按页面说明的范围生效。');}catch(err){setSaveFeedback(form,'error');throw err;}});
+  const form=e.target.closest('[data-growth-form]');if(!form)return;e.preventDefault();if(!isAdmin()){toast('请使用管理员账号保存。');return;}if(!form.reportValidity())return;setSaveFeedback(form,'saved');const key=form.dataset.growthForm,next=readDraft(key);const ints=key==='checkin'?next.rewards:key==='recharge'?next.weeks.map(v=>v.uses):[];if(ints.some(n=>!Number.isSafeInteger(n)||n<0)){setSaveFeedback(form,'error');toast('奖励数量需填写非负整数。');return;}const published=A.clone(A.config());published[key]=next;published.version++;published.updatedAt=new Date().toISOString();state.config.supplyRules=published;if(key==='checkin'){A.data.weekRules[weekStart(A.day())]=A.clone(next);if(!state.config.yunbeiTasks)state.config.yunbeiTasks={};if(!state.config.yunbeiTasks.tasks)state.config.yunbeiTasks.tasks={};state.config.yunbeiTasks.tasks.checkin={...(state.config.yunbeiTasks.tasks.checkin||{name:'签到得云贝',desc:'每周任选 5 天签到，累计可得 5 云贝。'}),enabled:Boolean(next.enabled),reward:Number(next.rewards[0]||0)};state.config.yunbeiTasks.checkin={...(state.config.yunbeiTasks.checkin||{}),reward:Number(next.rewards[0]||0)};}if(key==='recharge'&&A.data.pass){next.weeks.forEach((v,n)=>{if(A.data.pass.weeks[n])A.data.pass.weeks[n].link=v.link;});}drafts[key]=A.clone(next);const summary=key==='checkin'?'第 1–5 次奖励 '+next.rewards.join('/')+' 云贝，每周任选 5 天':key==='recharge'?next.weeks.map(v=>`${v.name} × ${v.uses}${v.link?' · 已配置跳转':''}`).join(' → '):'邀请人 '+next.inviter.join('/')+'；好友 '+next.friend.join('/')+' 云贝';A.data.configHistory.unshift({key,version:published.version,time:displayDate(published.updatedAt,true),summary:(next.enabled?'开启 · ':'暂停 · ')+summary});try{persist();A.refresh();renderPreview(key);setSaveFeedback(form,'saved');toast(labels[key]+'配置已保存，按页面说明的范围生效。');}catch(err){setSaveFeedback(form,'error');throw err;}});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-growth-action]');if(!b||!isAdmin())return;const action=b.dataset.growthAction;if(action==='preview'){state.role='user';persist();renderAll();setTab('recharge');return;}if(action==='rules'){A.showRules();return;}if(action==='export')exportCsv('科研补给奖励记录.csv',[['日期','用户','来源','奖励','数量','状态'],...filteredEvents().map(x=>[x.day,x.who,x.source,x.kind,x.amount,x.source==='权益使用'?'已使用':'已到账'])]);});
  renderTaskAdmin();
 rechargeActivities();applyRechargeActivity(activeRechargeActivity());renderRechargeActivities();renderTaskAdmin();
