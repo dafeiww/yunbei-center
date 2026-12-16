@@ -5886,7 +5886,7 @@ function prepareState(){
   const existingApps=Array.isArray(state.invoiceApplications)?state.invoiceApplications.filter(a=>a&&!a.demo):[];
   const seededApps=[
    {id:'FP2026120101',applicant:'周悦',type:'company',title:'派森诺生物科研课题组',taxId:'91310115687345192B',email:'zhouyue@genescloud.cn',note:'转录组测序云分析项目',status:'pending',created:addDays(nowIso(),-2),orderIds:['CZ2026110018','CZ2026110019'],totalCents:24000,demo:true},
-   {id:'FP2026112904',applicant:'林知远',type:'company',title:'上海转化医学联合研究中心',taxId:'91310115MA1K4892X',email:'linzy@transmed-lab.cn',note:'单细胞测序课题报销',status:'failed',failReason:'纳税人识别号与单位全称不一致，请核对后重新提交',created:addDays(nowIso(),-4),orderIds:['CZ2026110015','CZ2026110016'],totalCents:16000,demo:true},
+   {id:'FP2026112904',applicant:'林知远',type:'company',title:'上海转化医学联合研究中心',taxId:'91310115MA1K4892X',email:'linzy@transmed-lab.cn',note:'单细胞测序课题报销',status:'failed',failReason:'税控校验未通过：纳税人识别号与单位全称不一致，请修改后重新提交',created:addDays(nowIso(),-4),orderIds:['CZ2026110015','CZ2026110016'],totalCents:16000,demo:true},
    {id:'FP2026112802',applicant:'陈晨',type:'company',title:'华东多组学临床重点实验室',taxId:'91310000784256193K',email:'chenchen@ec-omics.org',note:'2026Q4 科研算力与绘图充值',status:'issued',number:'26312000000198452106',issuedAt:addDays(nowIso(),-5),created:addDays(nowIso(),-6),orderIds:['CZ2026110012'],totalCents:40000,demo:true},
    {id:'FP2026112003',applicant:'王宁',type:'personal',title:'王宁',taxId:'',email:'wangning@genescloud.cn',note:'',status:'issued',number:'26312000000198310482',issuedAt:addDays(nowIso(),-10),created:addDays(nowIso(),-11),orderIds:['CZ2026110005'],totalCents:8000,demo:true}
   ];
@@ -6176,7 +6176,7 @@ function exchange(productIds){
     }
 
 function renderInvoiceModalBody(orderCount,totalCents,rejectReason=''){
- const banner=rejectReason?`<div class="inv-reject-banner"><strong>未通过原因：</strong>${esc(rejectReason)}</div>`:'';
+ const banner=rejectReason?`<div class="inv-reject-banner"><strong>开票失败原因：</strong>${esc(rejectReason)}</div>`:'';
  return `${banner}<p class="modal-intro">共关联 <strong>${orderCount}</strong> 笔充值订单，开票金额 <strong>${money(totalCents)}</strong>（按实付金额开具数电普通发票）。</p><form id="invoice-form" novalidate><div class="radio-group" role="group" aria-label="发票抬头类型"><button type="button" class="radio-btn" data-invoice-type="company" aria-pressed="false">企业 / 单位</button><button type="button" class="radio-btn" data-invoice-type="personal" aria-pressed="false">个人</button></div><div class="field"><label for="invoice-title">发票抬头 <span>*</span></label><input id="invoice-title" name="title" required maxlength="100" autocomplete="organization" aria-describedby="invoice-title-error"><span class="field-error" id="invoice-title-error" hidden></span></div><div class="field" id="tax-field"><label for="invoice-tax">纳税人识别号 <span>*</span></label><input id="invoice-tax" name="taxId" required maxlength="20" spellcheck="false" placeholder="请输入 15–20 位统一社会信用代码" aria-describedby="tax-help invoice-tax-error"><small id="tax-help">请确保单位全称与统一社会信用代码完全一致。</small><span class="field-error" id="invoice-tax-error" hidden></span></div><div class="form-row"><div class="field"><label for="invoice-email">接收邮箱 <span>*</span></label><input id="invoice-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="如 research@example.com" aria-describedby="invoice-email-error"><span class="field-error" id="invoice-email-error" hidden></span></div><div class="field"><label for="invoice-note">备注（选填）</label><input id="invoice-note" name="note" maxlength="120" placeholder="如：课题编号或项目名称"></div></div><div class="modal-error" id="modal-error" hidden></div><div class="modal-actions"><button type="button" class="btn" data-action="close">取消</button><button type="submit" class="btn primary">${rejectReason?'重新提交申请':'提交开票申请'}</button></div></form>`;
 }
 function invoiceForm(ids){
@@ -6235,12 +6235,11 @@ function invoiceDetails(idOrOrderId){
   toast('未找到对应的开票记录。');return;
  }
  const issued=app.status==='issued',failed=app.status==='failed',pending=app.status==='pending';
- const headTitle=issued?'电子发票已开具':(failed?'开票申请未通过':'开票申请审核中');
+ const headTitle=issued?'电子发票已开具':(failed?'电子发票开具失败':'电子发票开具中');
  const modalTitle=issued?'电子发票详情':(failed?'开票失败详情':'发票申请详情');
  const ordIds=app.orderIds||[];
- const adminReviewBtns=(isAdmin()&&pending)?`<button class="btn inv-btn-danger" type="button" data-admin-invoice-reject="${esc(app.id)}">驳回申请</button><button class="btn primary" type="button" data-admin-invoice-approve="${esc(app.id)}">确认开票</button>`:'';
- const userActionBtn=(!isAdmin()&&issued)?`<button class="btn primary" type="button" data-download-invoice="${esc(app.id)}">${icon('download')}下载 PDF</button>`:((!isAdmin()&&failed)?`<button class="btn primary" type="button" data-resubmit-invoice="${esc(app.id)}">修改重提</button>`:(isAdmin()&&issued?`<button class="btn primary" type="button" data-download-invoice="${esc(app.id)}">${icon('download')}下载 PDF</button>`:''));
- openModal(modalTitle,`<div class="exchange-preview">${icon('file')}<div><h3>${headTitle}</h3><p>申请编号 ${esc(app.id)}</p></div></div>${failed&&app.failReason?`<div class="inv-reject-banner"><strong>未通过原因：</strong>${esc(app.failReason)}</div>`:''}${issued?`<div class="detail-line"><span>发票号码</span><strong class="num">${esc(app.number||'26312000000198000001')}</strong></div><div class="detail-line"><span>开票时间</span><strong>${displayDate(app.issuedAt||app.created,true)}</strong></div>`:''}<div class="detail-line"><span>抬头类型</span><strong>${app.type==='personal'?'个人':'企业 / 单位'}</strong></div><div class="detail-line"><span>发票抬头</span><strong>${esc(app.title||'个人')}</strong></div>${app.type!=='personal'?`<div class="detail-line"><span>纳税人识别号</span><strong style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">${esc(app.taxId||'—')}</strong></div>`:''}<div class="detail-line"><span>接收邮箱</span><strong>${esc(app.email||'research@genescloud.cn')}</strong></div><div class="detail-line"><span>关联充值单（${ordIds.length||1} 笔）</span><strong style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;text-align:right;max-width:62%;overflow-wrap:anywhere">${esc(ordIds.join('、')||'—')}</strong></div><div class="detail-line"><span>开票金额</span><strong>${money(app.totalCents)}</strong></div><div class="detail-line"><span>申请时间</span><strong>${displayDate(app.created,true)}</strong></div>${app.note?`<div class="detail-line"><span>备注</span><strong>${esc(app.note)}</strong></div>`:''}<div class="modal-actions"><button class="btn" type="button" data-action="close">关闭</button>${adminReviewBtns}${userActionBtn}</div>`);
+ const actionBtn=issued?`<button class="btn primary" type="button" data-download-invoice="${esc(app.id)}">${icon('download')}下载 PDF</button>`:((!isAdmin()&&failed)?`<button class="btn primary" type="button" data-resubmit-invoice="${esc(app.id)}">修改重提</button>`:'');
+ openModal(modalTitle,`<div class="exchange-preview">${icon('file')}<div><h3>${headTitle}</h3><p>申请编号 ${esc(app.id)}</p></div></div>${failed&&app.failReason?`<div class="inv-reject-banner"><strong>失败原因：</strong>${esc(app.failReason)}</div>`:''}${issued?`<div class="detail-line"><span>发票号码</span><strong class="num">${esc(app.number||'26312000000198000001')}</strong></div><div class="detail-line"><span>开票时间</span><strong>${displayDate(app.issuedAt||app.created,true)}</strong></div>`:''}<div class="detail-line"><span>抬头类型</span><strong>${app.type==='personal'?'个人':'企业 / 单位'}</strong></div><div class="detail-line"><span>发票抬头</span><strong>${esc(app.title||'个人')}</strong></div>${app.type!=='personal'?`<div class="detail-line"><span>纳税人识别号</span><strong style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">${esc(app.taxId||'—')}</strong></div>`:''}<div class="detail-line"><span>接收邮箱</span><strong>${esc(app.email||'research@genescloud.cn')}</strong></div><div class="detail-line"><span>关联充值单（${ordIds.length||1} 笔）</span><strong style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;text-align:right;max-width:62%;overflow-wrap:anywhere">${esc(ordIds.join('、')||'—')}</strong></div><div class="detail-line"><span>开票金额</span><strong>${money(app.totalCents)}</strong></div><div class="detail-line"><span>申请时间</span><strong>${displayDate(app.created,true)}</strong></div>${app.note?`<div class="detail-line"><span>备注</span><strong>${esc(app.note)}</strong></div>`:''}<div class="modal-actions"><button class="btn" type="button" data-action="close">关闭</button>${actionBtn}</div>`);
 }
 
 function amountToChineseCents(cents){
@@ -7881,7 +7880,7 @@ $('#panel-admin').insertAdjacentHTML('beforeend',`
   </article>
  </section>`);
 function adminInvoiceRecords(){return allInvoiceApplications();}
-let adminInvoiceFilter='all',adminInvoiceQuery='',rejectingAdminInvoiceId=null;
+let adminInvoiceFilter='all',adminInvoiceQuery='';
 const selectedAdminInvoices=new Set();
 function filteredAdminInvoices(){
  const all=adminInvoiceRecords();
@@ -7889,49 +7888,16 @@ function filteredAdminInvoices(){
  const q=adminInvoiceQuery.trim().toLowerCase();
  return q?byStatus.filter(i=>`${i.id} ${i.applicant||'当前用户'} ${i.title||''} ${(i.orderIds||[]).join(' ')}`.toLowerCase().includes(q)):byStatus;
 }
-function approveAdminInvoice(appId){
- if(!isAdmin())return;
- const app=findInvoiceApp(appId);if(!app||app.status!=='pending')return;
- const invNo='263120000001'+String(Math.floor(10000000+Math.random()*89999999));
- syncInvoiceAppToState({...app,status:'issued',number:invNo,issuedAt:nowIso(),failReason:''});
- persist();closeModal();renderAll();
- toast(`已完成开票（发票号 ${invNo}），用户端可下载 PDF。`);
-}
-function openRejectAdminInvoiceModal(appId){
- if(!isAdmin())return;
- const app=findInvoiceApp(appId);if(!app)return;
- rejectingAdminInvoiceId=app.id;
- openModal('驳回开票申请',`<p class="modal-intro">驳回申请 <strong>${esc(app.id)}</strong>（抬头：<strong>${esc(app.title||'个人')}</strong>，金额 <strong>${money(app.totalCents)}</strong>）。驳回后关联充值订单将自动释放，用户可修改资料重新提交。</p><form id="admin-invoice-reject-form"><div class="field"><label for="admin-reject-reason">驳回原因 <span>*</span></label><input id="admin-reject-reason" name="reason" required maxlength="120" placeholder="请输入具体未通过原因，便于用户核对修改" value="纳税人识别号与单位全称不一致，请核对后重新提交"><div class="inv-reject-presets"><button type="button" class="inv-reject-preset" data-reject-preset="纳税人识别号与单位全称不一致，请核对后重新提交">税号与抬头不一致</button><button type="button" class="inv-reject-preset" data-reject-preset="发票抬头信息填写不完整，请补充完整单位全称">抬头填写不完整</button><button type="button" class="inv-reject-preset" data-reject-preset="接收邮箱地址异常无法投递，请更换有效邮箱">接收邮箱无法投递</button></div></div><div class="modal-actions"><button type="button" class="btn" data-action="close">取消</button><button type="submit" class="btn primary">确认驳回</button></div></form>`);
- setTimeout(()=>$('#admin-reject-reason')?.select(),20);
-}
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-admin-invoice-filter]');
  if(b){adminInvoiceFilter=b.dataset.adminInvoiceFilter;selectedAdminInvoices.clear();renderAdminInvoices();return;}
- const preset=e.target.closest('[data-reject-preset]');
- if(preset){const inp=$('#admin-reject-reason');if(inp){inp.value=preset.dataset.rejectPreset;inp.focus();}return;}
- const approveBtn=e.target.closest('[data-admin-invoice-approve]');
- if(approveBtn){approveAdminInvoice(approveBtn.dataset.adminInvoiceApprove);return;}
- const rejectBtn=e.target.closest('[data-admin-invoice-reject]');
- if(rejectBtn){openRejectAdminInvoiceModal(rejectBtn.dataset.adminInvoiceReject);return;}
  const detBtn=e.target.closest('[data-admin-invoice-detail]');
  if(detBtn){invoiceDetails(detBtn.dataset.adminInvoiceDetail);return;}
  if(e.target.closest('#admin-invoice-export')){
   const rows=filteredAdminInvoices();
   const target=selectedAdminInvoices.size?rows.filter(i=>selectedAdminInvoices.has(i.id)):rows;
   const stMap={pending:'开票中',issued:'已开票',failed:'开票失败'};
-  exportCsv('发票申请记录.csv',[['申请编号','申请人','抬头类型','发票抬头','订单数量','开票金额','状态','备注/原因'],...target.map(i=>[i.id,i.applicant||'当前用户',i.type==='personal'?'个人':'企业',i.title,i.orderIds?.length||1,money(i.totalCents),stMap[i.status]||'开票中',i.failReason||i.note||''])]);
- }
-});
-document.addEventListener('submit',e=>{
- if(e.target.id==='admin-invoice-reject-form'){
-  e.preventDefault();if(!isAdmin()||!rejectingAdminInvoiceId)return;
-  const reason=String($('#admin-reject-reason')?.value||'').trim();
-  if(!reason){toast('请填写驳回原因。','error');return;}
-  const app=findInvoiceApp(rejectingAdminInvoiceId);if(!app)return;
-  syncInvoiceAppToState({...app,status:'failed',failReason:reason});
-  rejectingAdminInvoiceId=null;
-  persist();closeModal();renderAll();
-  toast('已驳回该开票申请，关联充值订单已释放可重新开票。');
+  exportCsv('发票申请记录.csv',[['申请编号','申请人','抬头类型','发票抬头','订单数量','开票金额','状态','备注/失败原因'],...target.map(i=>[i.id,i.applicant||'当前用户',i.type==='personal'?'个人':'企业',i.title,i.orderIds?.length||1,money(i.totalCents),stMap[i.status]||'开票中',i.failReason||i.note||''])]);
  }
 });
 document.addEventListener('input',e=>{if(e.target.id==='admin-invoice-search'){adminInvoiceQuery=e.target.value;selectedAdminInvoices.clear();renderAdminInvoices();}});
@@ -7962,8 +7928,8 @@ function renderAdminInvoices(){
  const stMeta={pending:{cls:'pending',label:'开票中'},issued:{cls:'success',label:'已开票'},failed:{cls:'failed',label:'开票失败'}};
  body.innerHTML=rows.map(i=>{
   const checked=selectedAdminInvoices.has(i.id),st=stMeta[i.status]||stMeta.pending;
-  const ops=i.status==='pending'
-   ?`<div class="admin-inv-actions"><button type="button" class="table-action inv-btn-primary" data-admin-invoice-approve="${esc(i.id)}">确认开票</button><button type="button" class="table-action inv-btn-danger" data-admin-invoice-reject="${esc(i.id)}">驳回</button><button type="button" class="table-action inv-btn-subtle" data-admin-invoice-detail="${esc(i.id)}">详情</button></div>`
+  const ops=i.status==='issued'
+   ?`<div class="admin-inv-actions"><button type="button" class="table-action inv-btn-ghost" data-download-invoice="${esc(i.id)}">${icon('download')}<span>下载 PDF</span></button><button type="button" class="table-action inv-btn-subtle" data-admin-invoice-detail="${esc(i.id)}">详情</button></div>`
    :`<div class="admin-inv-actions"><button type="button" class="table-action inv-btn-subtle" data-admin-invoice-detail="${esc(i.id)}">查看详情</button></div>`;
   return `<tr class="${checked?'is-row-selected':''}"><td class="yb-check-col"><input type="checkbox" class="yb-row-check" data-admin-invoice-check="${esc(i.id)}" ${checked?'checked':''} aria-label="选择申请 ${esc(i.id)}"></td><td class="inv-app-id">${esc(i.id)}</td><td>${esc(i.applicant||'当前用户')}</td><td><span class="inv-type-badge ${i.type==='personal'?'is-personal':''}">${i.type==='personal'?'个人':'企业'}</span></td><td><div class="order-name">${esc(i.title||'个人')}</div>${i.status==='failed'&&i.failReason?`<div class="inv-fail-reason">${esc(i.failReason)}</div>`:''}</td><td class="num">${fmt(i.orderIds?.length||1)} 笔</td><td class="num" style="color:#0f172a;font-weight:700">${money(i.totalCents)}</td><td><span class="tag ${st.cls} ro-status-tag"><i aria-hidden="true"></i>${st.label}</span></td><td>${ops}</td></tr>`;
  }).join('')||'<tr class="admin-invoice-empty"><td colspan="9">暂无符合条件的发票申请</td></tr>';
