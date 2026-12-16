@@ -4028,6 +4028,131 @@ th.yb-th-filterable {
 #admin-supply-checkin .growth-form-footer {
   justify-content: flex-end !important;
 }
+.task-rule-note {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.task-rule-note strong {
+  color: #1e293b;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.task-profile-fields-box {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.task-profile-fields-box > span {
+  font-size: 11px;
+  color: #677684;
+}
+.task-profile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.task-profile-chip {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid #dce3e9;
+  background: #fff;
+  font-size: 12px;
+  color: #334155;
+  cursor: pointer;
+  user-select: none;
+}
+.task-profile-chip input[type="checkbox"] {
+  width: 14px !important;
+  height: 14px !important;
+  min-height: 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  accent-color: #1890ff;
+}
+.task-admin-fields select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #dce3e9;
+  border-radius: 6px;
+  font-size: 12px;
+  background: #fff;
+  color: #576775;
+}
+.modal-once-rule {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 4px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.avatar-upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 16px;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+  text-align: center;
+}
+.avatar-upload-box:hover {
+  border-color: #1890ff;
+  background: #f0f7ff;
+}
+.avatar-upload-preview {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #e6f4ff;
+  border: 2px solid #bae0ff;
+  color: #1890ff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.avatar-upload-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.avatar-upload-preview .icon {
+  width: 28px;
+  height: 28px;
+}
+.avatar-upload-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+.avatar-upload-hint {
+  font-size: 12px;
+  color: #64748b;
+}
+
 
 #admin-product-form-title:focus-visible {
   outline: 2px solid #3278ce;
@@ -4136,6 +4261,11 @@ th.yb-th-filterable {
           <div class="surface-heading"><h2>个人资料</h2></div>
           <dl class="yunbei-profile-details">
             <div class="detail-line"><dt>用户名</dt><dd>科研探索者</dd></div>
+            <div class="detail-line"><dt>真实姓名</dt><dd id="profile-realname-val">暂未填写</dd></div>
+            <div class="detail-line"><dt>所属单位</dt><dd id="profile-org-val">暂未填写</dd></div>
+            <div class="detail-line"><dt>院系 / 课题组</dt><dd id="profile-dept-val">暂未填写</dd></div>
+            <div class="detail-line"><dt>职称 / 身份</dt><dd id="profile-title-val">暂未填写</dd></div>
+            <div class="detail-line"><dt>研究方向</dt><dd id="profile-field-val">暂未填写</dd></div>
             <div class="detail-line"><dt>账号绑定 · 微信</dt><dd id="profile-wechat-status"></dd></div>
           </dl>
         </article>
@@ -7550,7 +7680,7 @@ function confirmPayNow(){const quote=pendingRecharge||rechargeQuote();if(!quote)
 function ybTaskCfg(){
  const d={activityName:'科研云贝任务活动',enabled:true,tasks:{
   invite:{name:'邀请好友得云贝',desc:'仅对未注册基因云的新用户有效，对方注册成功即可获得云贝',link:'https://www.genescloud.cn/home',daily:3,inviter:10,friend:10},
-  profile:{name:'完善个人中心',desc:'补充职称、单位和研究方向。',reward:3},
+  profile:{name:'完善个人中心',desc:'补充姓名、单位、院系/课题组、职称与研究方向。',reward:3,requiredFields:['realname','org','dept','title','field']},
   checkin:{name:'签到得云贝',desc:'每周任选 5 天，按后台配置奖励。',reward:1},
   wechat:{name:'绑定微信',desc:'绑定后可同步消息和快捷登录。',reward:3},
   avatar:{name:'上传头像',desc:'上传头像，让协作更亲切。',reward:1}
@@ -7572,8 +7702,12 @@ function ybTaskCfg(){
 const DEFAULT_YUNBEI_TASK_IDS=['invite','profile','checkin','wechat','avatar'];
 function isDefaultYunbeiTask(id){return DEFAULT_YUNBEI_TASK_IDS.includes(id);}
 window.ybTaskCfg=ybTaskCfg;window.DEFAULT_YUNBEI_TASK_IDS=DEFAULT_YUNBEI_TASK_IDS;window.isDefaultYunbeiTask=isDefaultYunbeiTask;
-function ensureTaskData(){if(!state.taskData)state.taskData={completed:[],checkinDate:'',invite:{date:'',count:0}};if(!Array.isArray(state.taskData.completed))state.taskData.completed=[];if(state.taskData.invite?.date!==day())state.taskData.invite={date:day(),count:0};}
-function taskCompleted(id){ensureTaskData();return state.taskData.completed.includes(id);}
+const PROFILE_FIELD_DEFS=[['realname','真实姓名'],['org','所属单位'],['dept','院系 / 课题组'],['title','职称 / 身份'],['field','研究方向'],['email','联系邮箱']];
+window.PROFILE_FIELD_DEFS=PROFILE_FIELD_DEFS;
+function getProfileReqFields(t){const arr=Array.isArray(t?.requiredFields)&&t.requiredFields.length?t.requiredFields:['realname','org','dept','title','field'];return arr.filter(k=>PROFILE_FIELD_DEFS.some(d=>d[0]===k));}
+window.getProfileReqFields=getProfileReqFields;
+function ensureTaskData(){if(!state.taskData)state.taskData={completed:[],rewarded:[],dailyDone:{},checkinDate:'',invite:{date:'',count:0}};if(!Array.isArray(state.taskData.completed))state.taskData.completed=[];if(!Array.isArray(state.taskData.rewarded))state.taskData.rewarded=[...state.taskData.completed];if(!state.taskData.dailyDone||typeof state.taskData.dailyDone!=='object')state.taskData.dailyDone={};if(state.taskData.invite?.date!==day())state.taskData.invite={date:day(),count:0};}
+function taskCompleted(id){ensureTaskData();const t=ybTaskCfg().tasks?.[id];if(t?.custom&&t?.freq==='daily')return state.taskData.dailyDone[id]===day();return state.taskData.completed.includes(id);}
 function inviteDailyCount(){ensureTaskData();return state.taskData.invite.count;}
 function inviteDailyLimit(){const c=ybTaskCfg();return Math.max(0,Number(c.tasks?.invite?.daily??c.invite?.daily)||0);}
 function inviteAllRecords(){return [...(state.invites||[]),...(state.inviteExamples||[])].sort((a,b)=>Date.parse(b.created)-Date.parse(a.created));}
@@ -7598,22 +7732,54 @@ function renderTaskCenter(){
   const t=c.tasks[id];
   if(id==='invite')cards.push(taskCard('invite',t.name,t.desc,`${t.inviter}/${t.friend}`,`今日 ${limit===0?'不限':count+'/'+limit} 位 · 已成功 ${records.length} 位`));
   else if(id==='checkin'){const signedToday=state.taskData.checkinDate===day()||done();cards.push(taskCard('checkin',t.name,t.desc,rule().rewards[Math.min(checks().length,4)]||0,'',signedToday));}
-  else if(id==='profile')cards.push(taskCard('profile',t.name,t.desc,t.reward,''));
-  else if(id==='wechat')cards.push(taskCard('wechat',t.name,t.desc,t.reward,''));
-  else if(id==='avatar')cards.push(taskCard('avatar',t.name,t.desc,t.reward,''));
+  else if(id==='profile')cards.push(taskCard('profile',t.name,t.desc,t.reward,'每账号仅首次完成发放，解绑重绑或修改不重复奖励'));
+  else if(id==='wechat')cards.push(taskCard('wechat',t.name,t.desc,t.reward,'每账号仅首次完成发放，解绑重绑或修改不重复奖励'));
+  else if(id==='avatar')cards.push(taskCard('avatar',t.name,t.desc,t.reward,'每账号仅首次完成发放，解绑重绑或修改不重复奖励'));
   else cards.push(taskCard(id,t.name,t.desc,t.reward||0,''));
  });
  const rows=records.slice(0,10).map(r=>`<tr><td class="record-title"><div class="invite-person"><div><strong>${esc(r.name)}</strong>${r.demo?'<span class="table-demo">历史示例</span>':''}</div></div></td><td data-label="邀请码"><b>${esc(state.inviteCode)}</b></td><td data-label="我的奖励">+${r.reward||c.tasks.invite?.inviter||10} 云贝</td><td data-label="好友奖励">+${r.friendReward||c.tasks.invite?.friend||10} 云贝</td><td data-label="状态"><span class="tag success">${r.status==='rewarded'?'邀请成功':'已完成'}</span></td></tr>`).join('');
  box.innerHTML=cards.length?`<div class="yunbei-task-grid">${cards.join('')}</div>`:`<div class="surface" style="padding:36px 24px;text-align:center;color:#6c7d8c"><strong style="display:block;font-size:15px;color:#3d4f60;margin-bottom:4px">暂无上架中的云贝任务</strong><span style="font-size:12px">管理员上架任务后将在此展示</span></div>`;
 }
-function completeTask(id,reward,label){ensureTaskData();if(state.taskData.completed.includes(id))return;state.taskData.completed.push(id);addCredit(reward,'task',label);log('当前用户','任务奖励','云贝',reward);persist();renderAll();toast(label+'，'+reward+' 云贝已到账。');}
+function completeTask(id,reward,label){
+ ensureTaskData();
+ const t=ybTaskCfg().tasks?.[id];
+ const isDailyCustom=Boolean(t?.custom&&t?.freq==='daily');
+ if(isDailyCustom){
+  if(state.taskData.dailyDone[id]===day())return;
+  state.taskData.dailyDone[id]=day();
+  addCredit(reward,'task',label);log('当前用户','任务奖励','云贝',reward);persist();renderAll();toast(label+'，'+reward+' 云贝已到账。');
+  return;
+ }
+ if(!state.taskData.completed.includes(id))state.taskData.completed.push(id);
+ if(state.taskData.rewarded.includes(id)){
+  persist();renderAll();toast(label+'（每账号仅首次完成发放，本次不重复奖励）。');
+  return;
+ }
+ state.taskData.rewarded.push(id);
+ addCredit(reward,'task',label);log('当前用户','任务奖励','云贝',reward);persist();renderAll();toast(label+'，'+reward+' 云贝已到账。');
+}
 function taskCheckin(){if(ybTaskCfg().tasks?.checkin?.enabled===false)return toast('该任务已下架。');ensureTaskData();if(state.taskData.checkinDate===day()||done())return toast('今天已完成签到任务。');state.taskData.checkinDate=day();sign();put();}
 function openTaskModal(id){
  const c=ybTaskCfg(),t=c.tasks?.[id];if(!t||t.enabled===false){toast('该任务已下架。');return;}
  if(id==='invite'){const records=inviteAllRecords(),rows=records.slice(0,10).map(r=>`<tr><td><div class="invite-person"><div><strong>${esc(r.name)}</strong>${r.demo?'<span class="table-demo">示例</span>':''}</div></div></td><td>${displayDate(r.created)}</td><td class="num">+${r.reward||c.tasks.invite.inviter}</td><td class="num">+${r.friendReward||c.tasks.invite.friend}</td><td><span class="tag success">邀请成功</span></td></tr>`).join('');openModal('邀请好友得云贝',`<div class="invite-modal-top"><div class="invite-modal-field"><span>邀请链接（已包含邀请码）</span><input readonly value="${esc(inviteShareUrl())}" onclick="this.select()"></div><button class="btn primary" type="button" data-action="copy-invite-link">复制邀请链接</button></div><div class="invite-modal-summary"><span>今日已邀请 ${inviteDailyCount()}/${inviteDailyLimit()||'不限'} 位</span><span>累计邀请 ${records.length} 位</span><span>链接内邀请码自动识别 · 仅未注册新账号有效</span></div><div class="invite-modal-list"><table><thead><tr><th>平台用户名</th><th>邀请时间</th><th>我的奖励</th><th>好友奖励</th><th>状态</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="empty-state">还没有邀请记录，复制链接邀请好友吧。</td></tr>'}</tbody></table></div>`);return;}
- if(id==='profile'){openModal('完善个人中心',`<form id="task-profile-form"><div class="field"><label for="task-name">职称</label><input id="task-name" required maxlength="40" placeholder="暂未设置职位"></div><div class="field"><label for="task-org">单位</label><input id="task-org" required maxlength="60" placeholder="暂未设置单位"></div><div class="field"><label for="task-field">研究方向</label><input id="task-field" required maxlength="60" placeholder="暂未设置研究方向"></div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="submit">保存并领奖</button></div></form>`);return;}
- if(id==='wechat'){openModal(t.name||'绑定微信',`<div class="wechat-bind-modal"><div class="wechat-bind-qr">${qrSvg('https://genescloud.cn/wechat-bind?code='+esc(state.inviteCode||'DEMO'),190)}</div><div class="wechat-bind-tip">请使用微信扫描二维码完成绑定</div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="button" data-action="wechat-bind-confirm">我已扫码绑定</button></div></div>`);return;}
- if(id==='avatar'){openModal(t.name||'上传头像',`<form id="task-avatar-form"><div class="field"><label for="task-avatar">选择头像</label><input id="task-avatar" type="file" accept="image/*" required></div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="submit">上传并领奖</button></div></form>`);return;}
+ if(id==='profile'){
+  const reqKeys=getProfileReqFields(t),pf=state.userProfile||{};
+  const fieldHtml=reqKeys.map(k=>{
+   if(k==='realname')return `<div class="field"><label for="task-realname">真实姓名 *</label><input id="task-realname" name="realname" required maxlength="30" value="${esc(pf.realname||'')}" placeholder="请输入真实姓名"></div>`;
+   if(k==='org')return `<div class="field"><label for="task-org">所属单位 *</label><input id="task-org" name="org" required maxlength="60" value="${esc(pf.org||'')}" placeholder="如：复旦大学、中国科学院分子细胞科学卓越创新中心"></div>`;
+   if(k==='dept')return `<div class="field"><label for="task-dept">院系 / 课题组 *</label><input id="task-dept" name="dept" required maxlength="60" value="${esc(pf.dept||'')}" placeholder="如：生命科学学院 / 张三课题组"></div>`;
+   if(k==='title')return `<div class="field"><label for="task-name">职称 / 身份 *</label><select id="task-name" name="title" required><option value="">请选择职称或身份</option>${['教授 / 研究员','副教授 / 副研究员','讲师 / 助理研究员','博士后','博士研究生','硕士研究生','本科生','医院临床 / 检验医师','企业研发人员','其他'].map(opt=>`<option value="${esc(opt)}" ${pf.title===opt?'selected':''}>${esc(opt)}</option>`).join('')}</select></div>`;
+   if(k==='field')return `<div class="field"><label for="task-field">研究方向 *</label><input id="task-field" name="field" required maxlength="60" value="${esc(pf.field||'')}" placeholder="如：单细胞转录组、宏基因组、空间代谢组"></div>`;
+   if(k==='email')return `<div class="field"><label for="task-email">联系邮箱 *</label><input id="task-email" name="email" type="email" required maxlength="80" value="${esc(pf.email||'')}" placeholder="请输入常用科研邮箱"></div>`;
+   return '';
+  }).join('');
+  openModal(t.name||'完善个人中心',`<form id="task-profile-form">${fieldHtml}<div class="modal-once-rule">每账号仅首次完成发放，解绑重绑或修改不重复奖励。</div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="submit">保存并领奖</button></div></form>`);
+  return;
+ }
+ if(id==='wechat'){openModal(t.name||'绑定微信',`<div class="wechat-bind-modal"><div class="wechat-bind-qr">${qrSvg(inviteShareUrl()+'&bind=wechat',190)}</div><div class="wechat-bind-tip">请使用微信扫描二维码完成绑定</div><div class="modal-once-rule" style="text-align:left">每账号仅首次完成发放，解绑重绑或修改不重复奖励。</div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="button" data-action="wechat-bind-confirm">我已扫码绑定</button></div></div>`);return;}
+ if(id==='avatar'){openModal(t.name||'上传头像',`<form id="task-avatar-form"><label class="avatar-upload-box" for="task-avatar"><span class="avatar-upload-preview" id="task-avatar-preview"><svg class="icon"><use href="#i-image"></use></svg></span><span class="avatar-upload-title" id="task-avatar-name">点击选择头像图片上传</span><span class="avatar-upload-hint">支持 JPG、PNG、WEBP 格式，大小不超过 2MB</span><input id="task-avatar" type="file" accept="image/png,image/jpeg,image/webp" required style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none"></label><div class="modal-once-rule">每账号仅首次完成发放，解绑重绑或修改不重复奖励。</div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="submit">上传并领奖</button></div></form>`);const inp=$('#task-avatar');if(inp){inp.addEventListener('change',()=>{const f=inp.files?.[0];if(!f)return;if(f.size>2*1024*1024){toast('头像图片请控制在 2MB 以内。');inp.value='';return;}const nm=$('#task-avatar-name'),pv=$('#task-avatar-preview');if(nm)nm.textContent='已选择：'+f.name;const rd=new FileReader();rd.onload=()=>{if(pv)pv.innerHTML='<img src="'+esc(String(rd.result||''))+'" alt="头像预览">';};rd.readAsDataURL(f);});}return;}
+ const targetLink=String(t.link||'').trim();
+ if(targetLink){if(targetLink.startsWith('#')){setTab(targetLink.slice(1));}else{window.open(targetLink,'_blank','noopener,noreferrer');}}
  completeTask(id,Number(t.reward)||0,(t.name||'云贝任务')+'已完成');
 }
 function taskInviteSubmit(){
@@ -7621,10 +7787,10 @@ function taskInviteSubmit(){
  if(!name||!account)return fail('请填写平台用户名和账号。');const limit=inviteDailyLimit();if(limit>0&&inviteDailyCount()>=limit)return fail('今日邀请人数已达上限。');const c=ybTaskCfg();const exists=inviteAllRecords().some(r=>String(r.friendKey||'').toLowerCase()===account);if(exists)return fail('该账号已在基因云注册过，只有新注册账号才能获得邀请奖励。');
  const id=uid('INV');state.invites.unshift({id,friendKey:account,name,reward:c.tasks.invite.inviter,friendReward:c.tasks.invite.friend,created:nowIso(),status:'rewarded'});state.taskData.invite.count++;addCredit(c.tasks.invite.inviter,'invite','邀请好友注册 · '+name,id);log('受邀好友：'+name,'好友奖励','云贝',c.tasks.invite.friend,id);persist();closeModal();renderAll();toast('邀请成功，双方云贝已到账。');
 }
-document.addEventListener('click',e=>{const wb=e.target.closest('[data-action="wechat-bind-confirm"]');if(wb){closeModal();completeTask('wechat',(ybTaskCfg().tasks.wechat?.reward??3),'微信绑定成功');return;}const b=e.target.closest('[data-supply-task]');if(!b||b.disabled)return;e.preventDefault();const id=b.dataset.supplyTask;if(id==='wechat-unbind'){setTab('profile');return;}if(id==='checkin')return taskCheckin();openTaskModal(id);});
+document.addEventListener('click',e=>{const ub=e.target.closest('[data-action="wechat-do-unbind"]');if(ub){ensureTaskData();state.taskData.completed=state.taskData.completed.filter(x=>x!=='wechat');persist();renderAll();const pw=$('#profile-wechat-status');if(pw)pw.textContent='未绑定';toast('已解除微信绑定（重新绑定将不再重复发放首次云贝奖励）。');return;}const wb=e.target.closest('[data-action="wechat-bind-confirm"]');if(wb){closeModal();completeTask('wechat',(ybTaskCfg().tasks.wechat?.reward??3),'微信绑定成功');return;}const b=e.target.closest('[data-supply-task]');if(!b||b.disabled)return;e.preventDefault();const id=b.dataset.supplyTask;if(id==='wechat-unbind'){setTab('profile');return;}if(id==='checkin')return taskCheckin();openTaskModal(id);});
 document.addEventListener('submit',e=>{
  if(e.target.id==='task-invite-form'){e.preventDefault();taskInviteSubmit();return;}
- if(e.target.id==='task-profile-form'){e.preventDefault();if(e.target.reportValidity()){closeModal();completeTask('profile',(ybTaskCfg().tasks.profile?.reward??3),'个人中心已完善');}return;}
+ if(e.target.id==='task-profile-form'){e.preventDefault();if(e.target.reportValidity()){const fd=new FormData(e.target);state.userProfile={...(state.userProfile||{}),...Object.fromEntries(fd.entries())};closeModal();completeTask('profile',(ybTaskCfg().tasks.profile?.reward??3),'个人中心已完善');}return;}
  if(e.target.id==='task-wechat-form'){e.preventDefault();if(e.target.reportValidity()){closeModal();completeTask('wechat',(ybTaskCfg().tasks.wechat?.reward??3),'微信绑定成功');}return;}
  if(e.target.id==='task-avatar-form'){e.preventDefault();if(e.target.reportValidity()){closeModal();completeTask('avatar',(ybTaskCfg().tasks.avatar?.reward??1),'个人头像已上传');}return;}
 });
@@ -7817,7 +7983,7 @@ function taskAdminCard(id,c){
  const icon=`<span class="task-admin-icon ${id==='wechat'?'wechat':''} ${savedIcon?'has-icon':'no-icon'}" aria-hidden="true">${savedIcon?`<img class="task-icon-img" src="${A.escape(savedIcon)}" alt="">`:`<svg class="icon"><use href="#i-${taskIcon(id)}"></use></svg>`}</span><input class="task-icon-file" data-task-icon-file="${A.escape(id)}" type="file" accept="image/*" hidden><div class="task-icon-actions"><button class="table-action" type="button" data-task-icon-upload="${A.escape(id)}">${savedIcon?'更换图标':'上传图标'}</button></div>`;
  const footer=(id,save)=>`<div class="growth-form-footer"><span id="growth-dirty-task-${id}"></span><button class="btn primary" type="submit">${save}</button></div>`;
  const field=(name,label,value,_small='',attrs='')=>`<label><span>${label}</span><input name="${name}" type="text" maxlength="80" value="${A.escape(value||'')}" required ${attrs}></label>`;
- const linkField=(name,label,value,_small='')=>`<label class="task-admin-link-field"><span>${label}</span><input name="${name}" type="url" maxlength="300" value="${A.escape(value||'')}" required></label>`;
+ const linkField=(name,label,value,placeholder='',req=true)=>`<label class="task-admin-link-field"><span>${label}</span><input name="${name}" type="url" maxlength="300" value="${A.escape(value||'')}" ${placeholder?`placeholder="${A.escape(placeholder)}"`:''} ${req?'required':''}></label>`;
  const number=(name,label,value,_small='',attrs='')=>`<label><span>${label}</span><input name="${name}" type="number" min="0" max="100000" step="1" value="${Number(value||0)}" required ${attrs}></label>`;
  const shelfSwitch=`<label class="admin-switch task-shelf-switch" title="${enabled?'点击下架任务':'点击上架任务'}"><input type="checkbox" aria-label="${enabled?'下架':'上架'} ${A.escape(task?.name||'云贝任务')}" data-task-enable="${A.escape(id)}" ${enabled?'checked':''}><span class="switch-track"><i></i></span><em>${enabled?'已上架':'已下架'}</em></label>`;
  const deleteBtn=isDefault?'':`<button class="table-action danger" type="button" data-task-delete="${A.escape(id)}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>删除任务</button>`;
@@ -7826,9 +7992,13 @@ function taskAdminCard(id,c){
  const defTag=isNew?'自定义任务':defaultTaskTag(id,task);
  const tagVal=isNew?String(task?.tag||'自定义任务'):getTaskTag(id,task);
  const tagField=`<label><span>任务标签</span><input name="tag" type="text" maxlength="16" list="yb-task-tag-presets" data-task-tag-field="${A.escape(id)}" data-default-tag="${A.escape(defTag)}" placeholder="${A.escape(defTag)}" value="${A.escape(tagVal)}" required></label>`;
- if(id==='invite')return `<form class="task-admin-card${shelvedClass}" data-task-form="invite"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${tagField}${number('daily','每日邀请人数',task.daily,'0 表示不限')}${linkField('link','专属邀请链接基础地址',task.link,'系统自动追加 inviteCode')}${number('inviter','邀请人奖励',task.inviter,'云贝')}${number('friend','被邀请人奖励',task.friend,'云贝')}</div>${footer('invite','保存邀请任务')}</form>`;
+ if(id==='invite')return `<form class="task-admin-card${shelvedClass}" data-task-form="invite"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${tagField}${number('daily','每日邀请人数',task.daily,'0 表示不限')}${linkField('link','专属邀请链接基础地址',task.link,'',true)}${number('inviter','邀请人奖励',task.inviter,'云贝')}${number('friend','被邀请人奖励',task.friend,'云贝')}</div>${footer('invite','保存邀请任务')}</form>`;
  if(id==='checkin')return `<form class="task-admin-card${shelvedClass}" data-task-form="checkin"><div class="task-admin-head">${icon}<h4>${A.escape(task.name)}</h4>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${tagField}${[0,1,2,3,4].map(n=>number(`reward-${n}`,`第 ${n+1} 次`,state.config.supplyRules?.checkin?.rewards?.[n]??1,'云贝')).join('')}</div>${footer('checkin','保存签到任务')}</form>`;
- return `<form class="task-admin-card ${isNew?'is-creating':''}${shelvedClass}" data-task-form="${A.escape(id)}" ${isNew?'hidden':''}><div class="task-admin-head">${icon}<h4>${A.escape(task.name||'新建云贝任务')}</h4>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${tagField}${number('reward','获得云贝',task.reward,'云贝')}</div>${footer(id,'保存任务')}</form>`;
+ const onceRuleIds=['profile','wechat','avatar'];
+ const onceRuleHtml=onceRuleIds.includes(id)?`<div class="task-rule-note"><strong>发放规则</strong><span>每账号仅首次完成发放，解绑重绑或修改不重复奖励${id==='avatar'?'（用户端弹窗展示圆形头像预览上传组件，支持 JPG/PNG/WEBP ≤ 2MB）':''}</span></div>`:'';
+ const profileFieldsHtml=id==='profile'?`<div class="task-profile-fields-box"><span>完善资料必填项（勾选后同步用户端填写弹窗）</span><div class="task-profile-chips">${PROFILE_FIELD_DEFS.map(([k,lbl])=>`<label class="task-profile-chip"><input type="checkbox" name="reqField" value="${k}" ${getProfileReqFields(task).includes(k)?'checked':''}><span>${lbl}</span></label>`).join('')}</div></div>`:'';
+ const customExtraHtml=isDefault?'':`<label class="task-admin-link-field"><span>任务链接</span><input name="link" type="text" maxlength="300" value="${A.escape(task?.link||'')}" placeholder="请输入点击“去完成”跳转的目标页面链接" required></label>`;
+ return `<form class="task-admin-card ${isNew?'is-creating':''}${shelvedClass}" data-task-form="${A.escape(id)}" ${isNew?'hidden':''}><div class="task-admin-head">${icon}<h4>${A.escape(task.name||'新建云贝任务')}</h4>${actions}</div><div class="task-admin-fields">${field('name','任务名称',task.name,'用户端卡片标题')}${field('desc','任务备注',task.desc,'用户端卡片说明')}${tagField}${number('reward','获得云贝',task.reward,'云贝')}${profileFieldsHtml}${customExtraHtml}${onceRuleHtml}</div>${footer(id,'保存任务')}</form>`;
 }
 function renderTaskAdmin(){
  const box=$('#task-admin-cards'),c=taskCfg(),form=$('#supply-task-config');if(!box||!form)return;
@@ -7886,7 +8056,7 @@ document.addEventListener('focusout',e=>{
  }
 });
 document.addEventListener('submit',e=>{
- if(e.target.matches('[data-task-form]')){e.preventDefault();if(!isAdmin())return;if(!e.target.reportValidity())return;setSaveFeedback(e.target,'saved');const form=e.target,id=form.dataset.taskForm,d=new FormData(form),num=n=>Math.max(0,Math.round(Number(d.get(n))||0));const name=String(d.get('name')||'').trim()||'云贝任务';const desc=String(d.get('desc')||'').trim()||'完成任务获得云贝。';const tag=String(d.get('tag')||'').trim()||(id==='__new__'?'自定义任务':defaultTaskTag(id,state.config?.yunbeiTasks?.tasks?.[id]));if(!state.config.yunbeiTasks.tasks)state.config.yunbeiTasks.tasks={};if(id==='__new__'){const newId=uid('TASK');state.config.yunbeiTasks.tasks[newId]={name,desc,tag,reward:num('reward'),icon:window.__newTaskIcon||'',custom:true,enabled:true};try{persist();renderTaskAdmin();renderAll();setSaveFeedback(form,'saved');hideTaskCreateForm();toast(name+'已添加并上架。');}catch(err){setSaveFeedback(form,'error');throw err;}return;}const prevEnabled=state.config.yunbeiTasks.tasks[id]?.enabled!==false;state.config.yunbeiTasks.tasks[id]={...(state.config.yunbeiTasks.tasks[id]||{}),name,desc,tag,enabled:prevEnabled};if(id==='invite')state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],link:String(d.get('link')||'https://www.genescloud.cn/home').trim()||'https://www.genescloud.cn/home'};if(id==='invite'){state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],daily:num('daily'),inviter:num('inviter'),friend:num('friend')};}else if(id==='checkin'){const rewards=[0,1,2,3,4].map(n=>num('reward-'+n));state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],rewards};if(!state.config.supplyRules?.checkin)state.config.supplyRules.checkin={enabled:true,rewards,unlockAt:5,perk:'volcano'};state.config.supplyRules.checkin.rewards=rewards;A.data.weekRules[weekStart(A.day())]={...(A.data.weekRules[weekStart(A.day())]||{enabled:state.config.supplyRules.checkin.enabled??true,perk:'volcano',unlockAt:5}),rewards};}else{state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],reward:num('reward')};}
+ if(e.target.matches('[data-task-form]')){e.preventDefault();if(!isAdmin())return;if(!e.target.reportValidity())return;setSaveFeedback(e.target,'saved');const form=e.target,id=form.dataset.taskForm,d=new FormData(form),num=n=>Math.max(0,Math.round(Number(d.get(n))||0));const name=String(d.get('name')||'').trim()||'云贝任务';const desc=String(d.get('desc')||'').trim()||'完成任务获得云贝。';const tag=String(d.get('tag')||'').trim()||(id==='__new__'?'自定义任务':defaultTaskTag(id,state.config?.yunbeiTasks?.tasks?.[id]));if(!state.config.yunbeiTasks.tasks)state.config.yunbeiTasks.tasks={};if(id==='__new__'){const newId=uid('TASK');const customLink=String(d.get('link')||'').trim();const freq=d.get('freq')==='daily'?'daily':'once';state.config.yunbeiTasks.tasks[newId]={name,desc,tag,reward:num('reward'),freq,link:customLink,icon:window.__newTaskIcon||'',custom:true,enabled:true};try{persist();renderTaskAdmin();renderAll();setSaveFeedback(form,'saved');hideTaskCreateForm();toast(name+'已添加并上架。');}catch(err){setSaveFeedback(form,'error');throw err;}return;}const prevEnabled=state.config.yunbeiTasks.tasks[id]?.enabled!==false;state.config.yunbeiTasks.tasks[id]={...(state.config.yunbeiTasks.tasks[id]||{}),name,desc,tag,enabled:prevEnabled};if(id==='invite')state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],link:String(d.get('link')||'https://www.genescloud.cn/home').trim()||'https://www.genescloud.cn/home'};if(id==='invite'){state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],daily:num('daily'),inviter:num('inviter'),friend:num('friend')};}else if(id==='checkin'){const rewards=[0,1,2,3,4].map(n=>num('reward-'+n));state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],rewards};if(!state.config.supplyRules?.checkin)state.config.supplyRules.checkin={enabled:true,rewards,unlockAt:5,perk:'volcano'};state.config.supplyRules.checkin.rewards=rewards;A.data.weekRules[weekStart(A.day())]={...(A.data.weekRules[weekStart(A.day())]||{enabled:state.config.supplyRules.checkin.enabled??true,perk:'volcano',unlockAt:5}),rewards};}else{const extra={};if(id==='profile'){const picked=d.getAll('reqField').filter(Boolean);if(!picked.length){toast('请至少勾选 1 项完善资料必填项。');return;}extra.requiredFields=picked;}if(!isDefaultYunbeiTask(id)){extra.link=String(d.get('link')||'').trim();extra.freq=d.get('freq')==='daily'?'daily':'once';}state.config.yunbeiTasks.tasks[id]={...state.config.yunbeiTasks.tasks[id],reward:num('reward'),...extra};}
  try{persist();renderTaskAdmin();renderAll();setSaveFeedback(form,'saved');toast(name+'已保存并同步用户端。');}catch(err){setSaveFeedback(form,'error');throw err;}return;}
 });
 window.addEventListener('storage',()=>{applyConfig();applyRechargeActivity(activeRechargeActivity());renderAll();});
