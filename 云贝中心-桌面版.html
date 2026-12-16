@@ -5882,7 +5882,7 @@ function prepareState(){
  if(Array.isArray(state.rechargeExamples)){
   state.rechargeExamples.forEach(o=>{if(o&&o.invoice&&String(o.invoice.id||'').startsWith('DEMOCZFP'))o.invoice=null;});
  }
- if(!Array.isArray(state.invoiceApplications)||state.invoiceAppSeedVersion!==2){
+ if(!Array.isArray(state.invoiceApplications)||state.invoiceAppSeedVersion!==3){
   const existingApps=Array.isArray(state.invoiceApplications)?state.invoiceApplications.filter(a=>a&&!a.demo):[];
   const seededApps=[
    {id:'FP2026120101',applicant:'周悦',type:'company',title:'派森诺生物科研课题组',taxId:'91310115687345192B',email:'zhouyue@genescloud.cn',note:'转录组测序云分析项目',status:'pending',created:addDays(nowIso(),-2),orderIds:['CZ2026110018','CZ2026110019'],totalCents:24000,demo:true},
@@ -5893,7 +5893,7 @@ function prepareState(){
   const mergedMap=new Map();
   [...existingApps,...seededApps].forEach(a=>{if(a&&a.id&&!mergedMap.has(a.id))mergedMap.set(a.id,a);});
   state.invoiceApplications=[...mergedMap.values()];
-  state.invoiceAppSeedVersion=2;
+  state.invoiceAppSeedVersion=3;
  }
  if(state.integerYunbeiVersion!==1||!Number.isInteger(state.balance)||(Array.isArray(state.ledger)&&state.ledger.some(r=>!Number.isInteger(r.delta)||!Number.isInteger(r.balance)))){
   const ri=v=>Math.round(Number(v)||0)||0;
@@ -6176,8 +6176,8 @@ function exchange(productIds){
     }
 
 function renderInvoiceModalBody(orderCount,totalCents,failReason=''){
- const banner=failReason?`<div class="inv-reject-banner"><strong>开票失败原因：</strong>${esc(failReason)}</div>`:'';
- return `${banner}<p class="modal-intro">共关联 <strong>${orderCount}</strong> 笔充值订单，开票金额 <strong>${money(totalCents)}</strong>（按实付金额自动开具数电普通发票）。</p><form id="invoice-form" novalidate><div class="radio-group" role="group" aria-label="发票抬头类型"><button type="button" class="radio-btn" data-invoice-type="company" aria-pressed="false">企业 / 单位</button><button type="button" class="radio-btn" data-invoice-type="personal" aria-pressed="false">个人</button></div><div class="field"><label for="invoice-title">发票抬头 <span>*</span></label><input id="invoice-title" name="title" required maxlength="100" autocomplete="organization" aria-describedby="invoice-title-error"><span class="field-error" id="invoice-title-error" hidden></span></div><div class="field" id="tax-field"><label for="invoice-tax">纳税人识别号 <span>*</span></label><input id="invoice-tax" name="taxId" required maxlength="20" spellcheck="false" placeholder="请输入 15–20 位统一社会信用代码" aria-describedby="tax-help invoice-tax-error"><small id="tax-help">请确保单位全称与统一社会信用代码完全一致。</small><span class="field-error" id="invoice-tax-error" hidden></span></div><div class="form-row"><div class="field"><label for="invoice-email">接收邮箱 <span>*</span></label><input id="invoice-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="如 research@example.com" aria-describedby="invoice-email-error"><span class="field-error" id="invoice-email-error" hidden></span></div><div class="field"><label for="invoice-note">备注（选填）</label><input id="invoice-note" name="note" maxlength="120" placeholder="如：课题编号或项目名称"></div></div><div class="modal-error" id="modal-error" hidden></div><div class="modal-actions"><button type="button" class="btn" data-action="close">取消</button><button type="submit" class="btn primary">${failReason?'重新提交申请':'提交开票申请'}</button></div></form>`;
+ const banner=failReason?`<div class="inv-reject-banner"><strong>未通过原因：</strong>${esc(failReason)}</div>`:'';
+ return `${banner}<p class="modal-intro">共关联 <strong>${orderCount}</strong> 笔充值订单，开票金额 <strong>${money(totalCents)}</strong>。开票完成后电子发票将自动发送至接收邮箱，同时支持在「开票记录」下载 PDF。</p><form id="invoice-form" novalidate><div class="radio-group" role="group" aria-label="发票抬头类型"><button type="button" class="radio-btn" data-invoice-type="company" aria-pressed="false">企业 / 单位</button><button type="button" class="radio-btn" data-invoice-type="personal" aria-pressed="false">个人</button></div><div class="field"><label for="invoice-title">发票抬头 <span>*</span></label><input id="invoice-title" name="title" required maxlength="100" autocomplete="organization" aria-describedby="invoice-title-error"><span class="field-error" id="invoice-title-error" hidden></span></div><div class="field" id="tax-field"><label for="invoice-tax">纳税人识别号 <span>*</span></label><input id="invoice-tax" name="taxId" required maxlength="20" spellcheck="false" placeholder="请输入 15–20 位统一社会信用代码" aria-describedby="invoice-tax-error"><span class="field-error" id="invoice-tax-error" hidden></span></div><div class="form-row"><div class="field"><label for="invoice-email">接收邮箱 <span>*</span></label><input id="invoice-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="如 research@example.com" aria-describedby="invoice-email-error"><span class="field-error" id="invoice-email-error" hidden></span></div><div class="field"><label for="invoice-note">备注（选填）</label><input id="invoice-note" name="note" maxlength="120" placeholder="如：课题编号或项目名称"></div></div><div class="modal-error" id="modal-error" hidden></div><div class="modal-actions"><button type="button" class="btn" data-action="close">取消</button><button type="submit" class="btn primary">${failReason?'重新提交申请':'提交开票申请'}</button></div></form>`;
 }
 function invoiceForm(ids){
  const orders=ids.map(orderById).filter(o=>isInvoiceEligible(o)&&getInvoiceState(o)==='available');
@@ -6207,7 +6207,7 @@ function resubmitInvoiceForm(appId){
   email:app.email||'',
   note:app.note||''
  };
- openModal('修改并重新提交开票',renderInvoiceModalBody(invoiceTargets.length||1,app.totalCents||0,app.failReason||'税控系统校验未通过，请核对后重新提交'));
+ openModal('修改并重新提交开票',renderInvoiceModalBody(invoiceTargets.length||1,app.totalCents||0,app.failReason||'财务或税务开票校验未通过，请核对后重新提交'));
  applyInvoiceType();
  $('#invoice-title').value=app.title||'';
  $('#invoice-tax').value=app.taxId||'';
@@ -6235,11 +6235,12 @@ function invoiceDetails(idOrOrderId){
   toast('未找到对应的开票记录。');return;
  }
  const issued=app.status==='issued',failed=app.status==='failed';
- const headTitle=issued?'电子发票已开具':(failed?'电子发票开具失败':'电子发票开具中');
+ const headTitle=issued?'电子发票已开具':(failed?'开票未通过':'财务审核与税局开票中');
+ const headSub=issued?'已自动发送至接收邮箱，并已同步回传至本页':(failed?'关联充值订单已释放，可修改信息后重新提交':`申请编号 ${esc(app.id)} · 开票完成后自动发至邮箱并支持页面下载`);
  const modalTitle=issued?'电子发票详情':(failed?'开票失败详情':'发票申请详情');
  const ordIds=app.orderIds||[];
  const actionBtn=issued?`<button class="btn primary" type="button" data-download-invoice="${esc(app.id)}">${icon('download')}下载 PDF</button>`:((!isAdmin()&&failed)?`<button class="btn primary" type="button" data-resubmit-invoice="${esc(app.id)}">修改重提</button>`:'');
- openModal(modalTitle,`<div class="exchange-preview">${icon('file')}<div><h3>${headTitle}</h3><p>申请编号 ${esc(app.id)}</p></div></div>${failed&&app.failReason?`<div class="inv-reject-banner"><strong>失败原因：</strong>${esc(app.failReason)}</div>`:''}${issued?`<div class="detail-line"><span>发票号码</span><strong class="num">${esc(app.number||'26312000000198000001')}</strong></div><div class="detail-line"><span>开票时间</span><strong>${displayDate(app.issuedAt||app.created,true)}</strong></div>`:''}<div class="detail-line"><span>抬头类型</span><strong>${app.type==='personal'?'个人':'企业 / 单位'}</strong></div><div class="detail-line"><span>发票抬头</span><strong>${esc(app.title||'个人')}</strong></div>${app.type!=='personal'?`<div class="detail-line"><span>纳税人识别号</span><strong style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">${esc(app.taxId||'—')}</strong></div>`:''}<div class="detail-line"><span>接收邮箱</span><strong>${esc(app.email||'research@genescloud.cn')}</strong></div><div class="detail-line"><span>关联充值单（${ordIds.length||1} 笔）</span><strong style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;text-align:right;max-width:62%;overflow-wrap:anywhere">${esc(ordIds.join('、')||'—')}</strong></div><div class="detail-line"><span>开票金额</span><strong>${money(app.totalCents)}</strong></div><div class="detail-line"><span>申请时间</span><strong>${displayDate(app.created,true)}</strong></div>${app.note?`<div class="detail-line"><span>备注</span><strong>${esc(app.note)}</strong></div>`:''}<div class="modal-actions"><button class="btn" type="button" data-action="close">关闭</button>${actionBtn}</div>`);
+ openModal(modalTitle,`<div class="exchange-preview">${icon('file')}<div><h3>${headTitle}</h3><p>${headSub}</p></div></div>${failed&&app.failReason?`<div class="inv-reject-banner"><strong>失败原因：</strong>${esc(app.failReason)}</div>`:''}<div class="detail-line"><span>申请编号</span><strong style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">${esc(app.id)}</strong></div>${issued?`<div class="detail-line"><span>发票号码</span><strong class="num">${esc(app.number||'26312000000198000001')}</strong></div><div class="detail-line"><span>开票时间</span><strong>${displayDate(app.issuedAt||app.created,true)}</strong></div>`:''}<div class="detail-line"><span>抬头类型</span><strong>${app.type==='personal'?'个人':'企业 / 单位'}</strong></div><div class="detail-line"><span>发票抬头</span><strong>${esc(app.title||'个人')}</strong></div>${app.type!=='personal'?`<div class="detail-line"><span>纳税人识别号</span><strong style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">${esc(app.taxId||'—')}</strong></div>`:''}<div class="detail-line"><span>接收邮箱</span><strong>${esc(app.email||'research@genescloud.cn')}${issued?'（已发送）':''}</strong></div><div class="detail-line"><span>关联充值单（${ordIds.length||1} 笔）</span><strong style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;text-align:right;max-width:62%;overflow-wrap:anywhere">${esc(ordIds.join('、')||'—')}</strong></div><div class="detail-line"><span>开票金额</span><strong>${money(app.totalCents)}</strong></div><div class="detail-line"><span>申请时间</span><strong>${displayDate(app.created,true)}</strong></div>${app.note?`<div class="detail-line"><span>备注</span><strong>${esc(app.note)}</strong></div>`:''}<div class="modal-actions"><button class="btn" type="button" data-action="close">关闭</button>${actionBtn}</div>`);
 }
 
 function amountToChineseCents(cents){
@@ -6358,7 +6359,7 @@ function submitInvoice(event){
  persist();saveInvoiceDraft();closeModal();
  invoiceDraft={type:invoiceType,companyTitle:'',personalTitle:'',taxId:'',email:'',note:''};
  renderAll();setTab('invoices');invoiceDetails(invoice.id);
- toast('开票申请已提交，可在开票记录查看进度。');
+ toast('开票申请已提交，开具完成后将自动发送至邮箱并支持页面下载。');
 }
 
 function openCheckinProgress({start,end,rewards,count,earned,checkedIn,enabled=true,reward=null,supply=false}){
