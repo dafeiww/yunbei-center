@@ -2096,7 +2096,7 @@ body:not(.recharge-tab-active) .task-admin-card button[data-task-delete]:hover {
   #admin-invoice-count { color: #637887; font-size: 12px; white-space: nowrap; }
   #admin-invoices .table-wrap { overflow-x: auto; }
   #admin-invoices table { width: 100%; min-width: 700px; table-layout: fixed; }
-  #admin-invoices :is(th, td) { padding: 10px 8px; font-size: 13px; line-height: 1.5; }
+  #admin-invoices :is(th, td) { padding: 10px 8px; font-size: 13px; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; }
   #admin-invoices th { padding-block: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; }
   #admin-invoices :is(th, td):first-child { padding-inline-start: var(--invoice-inset); }
   #admin-invoices :is(th, td):last-child { padding-inline-end: var(--invoice-inset); }
@@ -6177,9 +6177,8 @@ function renderInvoices(){
  body.innerHTML=pageRows.map(a=>{
   const st=statusMeta[a.status]||statusMeta.pending;
   const ordList=a.orderIds||[];
-  const ordSummary=ordList.length>1?`${ordList.length} 笔合并<small title="${esc(ordList.join('、'))}">${esc(ordList[0])} 等</small>`:`1 笔订单<small>${esc(ordList[0]||'—')}</small>`;
+  const ordSummary=`${fmt(ordList.length||1)} 笔`;
   const typeBadge=`<span class="inv-type-badge ${a.type==='personal'?'is-personal':''}">${a.type==='personal'?'个人':'企业'}</span>`;
-  const failSub=(a.status==='failed'&&a.failReason)?`<span class="inv-fail-reason">${esc(a.failReason)}</span>`:'';
   let actionsHtml='';
   if(a.status==='issued'){
    actionsHtml=`<button type="button" class="table-action inv-btn-ghost" data-download-invoice="${esc(a.id)}">${icon('download')}<span>下载 PDF</span></button><button type="button" class="table-action inv-btn-subtle" data-invoice-order="${esc(a.id)}">详情</button>`;
@@ -6188,8 +6187,7 @@ function renderInvoices(){
   }else{
    actionsHtml=`<button type="button" class="table-action inv-btn-subtle" data-invoice-order="${esc(a.id)}">查看详情</button>`;
   }
-  const emailHtml=`<div class="inv-email-cell">${esc(a.email||'—')}${a.status==='issued'?'<div class="inv-email-tag">金蝶已发邮箱</div>':''}</div>`;
-  return `<tr><td data-label="申请编号" class="inv-app-id">${esc(a.id)}</td><td data-label="发票抬头"><div class="inv-title-wrap"><div class="inv-title-main"><span class="inv-title-text">${esc(a.title||'个人')}</span>${typeBadge}</div>${failSub}</div></td><td data-label="开票金额" class="inv-amount-cell">${money(a.totalCents)}</td><td data-label="关联订单" class="inv-orders-cell">${ordSummary}</td><td data-label="接收邮箱">${emailHtml}</td><td data-label="申请时间" class="inv-time-cell">${displayDate(a.created,true)}</td><td data-label="开票状态"><span class="tag ${st.cls} ro-status-tag"><i aria-hidden="true"></i>${st.label}</span></td><td data-label="操作"><div class="inv-actions-cell">${actionsHtml}</div></td></tr>`;
+  return `<tr><td data-label="申请编号" class="inv-app-id">${esc(a.id)}</td><td data-label="发票抬头"><div class="inv-title-main"><span class="inv-title-text">${esc(a.title||'个人')}</span>${typeBadge}</div></td><td data-label="开票金额" class="inv-amount-cell">${money(a.totalCents)}</td><td data-label="关联订单" class="inv-orders-cell">${ordSummary}</td><td data-label="接收邮箱" class="inv-email-cell">${esc(a.email||'—')}</td><td data-label="申请时间" class="inv-time-cell">${displayDate(a.created,true)}</td><td data-label="开票状态"><span class="tag ${st.cls} ro-status-tag"><i aria-hidden="true"></i>${st.label}</span></td><td data-label="操作"><div class="inv-actions-cell">${actionsHtml}</div></td></tr>`;
  }).join('')||'<tr><td colspan="8" style="text-align:center;padding:44px;color:#788a99">暂无符合条件的开票记录</td></tr>';
  $('#invoice-record-total').textContent=items.length?`共 ${items.length} 条 · 第 ${(invoicePage-1)*INVOICE_PAGE_SIZE+1}–${Math.min(invoicePage*INVOICE_PAGE_SIZE,items.length)} 条`:'暂无记录';
  $('#invoice-pagination').innerHTML=`<button class="invoice-page-btn" data-invoice-page="${invoicePage-1}" ${invoicePage===1?'disabled':''} aria-label="上一页">上一页</button>${Array.from({length:pages},(_,i)=>`<button class="invoice-page-btn ${i+1===invoicePage?'current':''}" data-invoice-page="${i+1}" ${i+1===invoicePage?'aria-current="page"':''}>${i+1}</button>`).join('')}<button class="invoice-page-btn" data-invoice-page="${invoicePage+1}" ${invoicePage===pages?'disabled':''} aria-label="下一页">下一页</button>`;
@@ -8026,7 +8024,7 @@ function renderAdminInvoices(){
   }else{
    ops=`<div class="admin-inv-actions"><button type="button" class="table-action inv-btn-subtle" data-admin-invoice-detail="${esc(i.id)}">查看详情</button></div>`;
   }
-  return `<tr class="${checked?'is-row-selected':''}"><td class="yb-check-col"><input type="checkbox" class="yb-row-check" data-admin-invoice-check="${esc(i.id)}" ${checked?'checked':''} aria-label="选择申请 ${esc(i.id)}"></td><td class="inv-app-id">${esc(i.id)}</td><td>${esc(i.applicant||'当前用户')}</td><td><div class="inv-title-main"><span class="order-name">${esc(i.title||'个人')}</span>${typeBadge}</div>${i.status==='failed'&&i.failReason?`<div class="inv-fail-reason">${esc(i.failReason)}</div>`:''}</td><td class="inv-email-cell">${esc(i.email||'—')}${i.status==='issued'?'<div class="inv-email-tag">已发邮箱 · 已回传</div>':''}</td><td class="num">${fmt(i.orderIds?.length||1)} 笔</td><td class="num" style="color:#0f172a;font-weight:700">${money(i.totalCents)}</td><td><span class="tag ${st.cls} ro-status-tag"><i aria-hidden="true"></i>${st.label}</span></td><td>${ops}</td></tr>`;
+  return `<tr class="${checked?'is-row-selected':''}"><td class="yb-check-col"><input type="checkbox" class="yb-row-check" data-admin-invoice-check="${esc(i.id)}" ${checked?'checked':''} aria-label="选择申请 ${esc(i.id)}"></td><td class="inv-app-id">${esc(i.id)}</td><td>${esc(i.applicant||'当前用户')}</td><td><div class="inv-title-main"><span class="order-name">${esc(i.title||'个人')}</span>${typeBadge}</div></td><td class="inv-email-cell">${esc(i.email||'—')}</td><td class="num">${fmt(i.orderIds?.length||1)} 笔</td><td class="num" style="color:#0f172a;font-weight:700">${money(i.totalCents)}</td><td><span class="tag ${st.cls} ro-status-tag"><i aria-hidden="true"></i>${st.label}</span></td><td>${ops}</td></tr>`;
  }).join('')||'<tr class="admin-invoice-empty"><td colspan="9">暂无符合条件的发票记录</td></tr>';
 }
 const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdminInvoices();renderAdminInvoices();};
