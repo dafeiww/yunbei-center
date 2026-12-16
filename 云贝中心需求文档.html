@@ -33,13 +33,13 @@ a:hover{text-decoration:underline}
 <p><strong>云贝中心</strong>是派森诺基因云（GenesCloud）平台的统一虚拟资产、权益兑换、<strong>PAI 对话（PAI 智研 · 研序）</strong> AI 算力结算与充值开票管理中心，划分为<strong>用户端</strong>与<strong>管理员端</strong>两大角色视图：</p>
 <ul>
 <li><strong>用户端</strong>：提供通用账户充值、每周签到与云贝任务奖励获取、兑换商城商品兑换与记录查询、通用账户与 AI 专用账户双向划拨及 AI 账户流水追溯、全渠道云贝收支明细查询，以及充值订单单笔/合并开票与开票记录跟踪下载。</li>
-<li><strong>管理员端</strong>：提供签到配置（含上下架）、充值活动管理、云贝任务配置、商城商品与兑换记录管理、全平台用户 AI 划拨与消费明细核对，以及对接金蝶/税局回传结果的发票台账查询导出与运营数据统计。</li>
+<li><strong>管理员端</strong>：提供签到配置、充值活动管理、云贝任务配置、商城商品与兑换记录管理、全平台用户 AI 划拨与消费明细核对，以及对接金蝶/税局回传结果的发票台账查询导出与运营数据统计。</li>
 </ul>
 <h2>2. 全局布局、导航与通用视觉规范</h2>
 <h3>2.1 顶部平台深色导航栏</h3>
 <ul>
 <li><strong>左侧品牌与主站入口</strong>：派森诺基因云 Logo，主导航链接依次为 <code>云分析</code>、<code>云图汇</code>、<code>PAI 对话</code>（直达 PAI 智研 · 研序工作台）、<code>云学院</code>。</li>
-<li><strong>右侧全局操作区</strong>：<code>我的云贝</code>（点击回到云贝充值）、<code>问题反馈</code>、<code>签到</code>（打开本周签到弹窗；当管理员将签到配置设为「已下架」时自动隐藏）、<code>项目中心</code>、个人头像（个人中心）。</li>
+<li><strong>右侧全局操作区</strong>：<code>我的云贝</code>（点击回到云贝充值）、<code>问题反馈</code>、<code>签到</code>（打开本周签到弹窗）、<code>项目中心</code>、个人头像（个人中心）。</li>
 </ul>
 <h3>2.2 页面标题栏规范</h3>
 <ul>
@@ -79,7 +79,7 @@ a:hover{text-decoration:underline}
 <li>标题行：<code>通用账户</code> + <code>云贝明细 &gt;</code> 胶囊按钮（点击跳转至「云贝明细」页）。</li>
 <li>余额主展示区：上方说明文字 <code>当前可用余额</code>，下方展示 <code>#784120</code> 棕褐色大字号整数余额 + <code>云贝</code> 单位。</li>
 <li>余额构成行：纯文本展示 <code>充值云贝 X | 奖励云贝 Y</code>（不展示累计获得、累计使用）。</li>
-<li><strong>右侧签到联动区</strong>（当管理员在「签到配置」设为已下架时整块隐藏）：</li>
+<li><strong>右侧签到联动区</strong>：</li>
 <li>暖白描边按钮 <code>签到领云贝 +N</code>（今日已签后变为 <code>已签到 · 查看进度</code>）。</li>
 <li>下方文字链 <code>本周 X/5 天 · 已获 Y 云贝 &gt;</code>（点击打开「签到得云贝」进度弹窗）。</li>
 <li><strong>跨页返回条</strong>：若用户从「AI 额度兑换」点击「去充值」进入本页，页面顶部出现 <code>返回 AI 额度兑换</code> 快捷返回条。</li>
@@ -110,11 +110,11 @@ a:hover{text-decoration:underline}
 </ul>
 <h3>4.3 云贝任务（<code>#panel-invite</code>）</h3>
 <ul>
-<li><strong>布局与同步机制</strong>：采用 2 列任务卡片网格，实时读取管理员在「任务配置」与「签到配置」中处于<strong>已上架</strong>状态的任务；若全部下架则展示空状态提示 <code>暂无上架中的云贝任务</code>。</li>
+<li><strong>布局与同步机制</strong>：采用 2 列任务卡片网格，常驻展示「签到得云贝」任务，并实时读取管理员在「任务配置」中处于<strong>已上架</strong>状态的任务。</li>
 <li><strong>单张任务卡片结构</strong>：左侧任务图标（支持后台自定义图标）、顶部彩色分类角标（由后台「任务标签」字段配置，如 <code>每日任务</code>、<code>成长任务</code>、<code>自定义任务</code> 等）、任务标题、任务说明、左下角进度小字（仅「邀请好友得云贝」展示今日与累计邀请进度，其余任务均不展示左下角完成状态文字）；右侧奖励数值（如 <code>+3 云贝</code> 或 <code>10/10 云贝</code>）及操作按钮。</li>
 <li><strong>内置任务交互明细</strong>：</li>
 </ul>
-<table><thead><tr><th>任务名称</th><th>默认角标</th><th>默认说明文案</th><th>左下角状态文案</th><th>右侧按钮与点击交互</th></tr></thead><tbody><tr><td><strong>邀请好友得云贝</strong></td><td><code>每日任务</code></td><td>仅对未注册基因云的新用户有效，对方注册成功即可获得云贝</td><td><code>今日 X/上限 位 · 已成功 N 位</code></td><td><code>去邀请</code>：打开邀请弹窗，展示含 <code>inviteCode</code> 的只读专属链接与 <code>复制邀请链接</code> 按钮、今日/累计邀请统计，以及邀请记录表（<code>平台用户名 / 邀请时间 / 我的奖励 / 好友奖励 / 状态</code>）</td></tr><tr><td><strong>签到得云贝</strong></td><td><code>每日任务</code></td><td>每周任选 5 天，按后台配置奖励。</td><td><strong>无任何状态/时间文字</strong>（保持空白整洁）</td><td>未签显示 <code>去完成</code>（点击完成今日签到），今日已签或本周满 5 次显示禁用态 <code>已完成</code></td></tr><tr><td><strong>完善个人中心</strong></td><td><code>成长任务</code></td><td>补充职称、单位和研究方向。</td><td><strong>无任何状态文字</strong>（仅由右侧按钮表达状态）</td><td><code>去完成</code>：打开弹窗填写必填项 <code>职称</code>、<code>单位</code>、<code>研究方向</code>，提交后领奖并变为禁用态 <code>已完成</code></td></tr><tr><td><strong>上传头像</strong></td><td><code>成长任务</code></td><td>上传头像，让协作更亲切。</td><td><strong>无任何状态文字</strong>（仅由右侧按钮表达状态）</td><td><code>去完成</code>：打开图片文件选择弹窗，上传后领奖并变为禁用态 <code>已完成</code></td></tr><tr><td><strong>自定义任务</strong></td><td>后台配置</td><td>后台配置</td><td><strong>无任何状态文字</strong>（仅由右侧按钮表达状态）</td><td><code>去完成</code>：点击直接完成任务并发放对应整数云贝</td></tr></tbody></table>
+<table><thead><tr><th>任务名称</th><th>默认角标</th><th>默认说明文案</th><th>左下角状态文案</th><th>右侧按钮与点击交互</th></tr></thead><tbody><tr><td><strong>邀请好友得云贝</strong></td><td><code>每日任务</code></td><td>仅对未注册基因云的新用户有效，对方注册成功即可获得云贝</td><td><code>今日 X/上限 位 · 已成功 N 位</code></td><td><code>去邀请</code>：打开邀请弹窗，展示含 <code>inviteCode</code> 的只读专属链接与 <code>复制邀请链接</code> 按钮、今日/累计邀请统计，以及邀请记录表（<code>平台用户名 / 邀请时间 / 我的奖励 / 好友奖励 / 状态</code>）</td></tr><tr><td><strong>签到得云贝</strong></td><td><code>每日任务</code></td><td>每周任选 5 天，按后台配置奖励。</td><td><strong>无任何状态/时间文字</strong>（保持空白整洁）</td><td>未签显示 <code>去完成</code>（点击完成今日签到），今日已签或本周满 5 次显示禁用态 <code>已完成</code></td></tr><tr><td><strong>完善个人中心</strong></td><td><code>成长任务</code></td><td>补充职称、单位和研究方向。</td><td><strong>无任何状态文字</strong>（仅由右侧按钮表达状态）</td><td><code>去完成</code>：打开弹窗填写必填项 <code>职称</code>、<code>单位</code>、<code>研究方向</code>，提交后领奖并变为禁用态 <code>已完成</code></td></tr><tr><td><strong>绑定微信</strong></td><td><code>成长任务</code></td><td>绑定后可同步消息和快捷登录。</td><td><strong>无任何状态文字</strong>（仅由右侧按钮表达状态）</td><td>未绑定显示 <code>去完成</code>（打开微信扫码绑定弹窗，点击 <code>我已扫码绑定</code> 领奖）；已绑定显示次级按钮 <code>去解绑</code></td></tr><tr><td><strong>上传头像</strong></td><td><code>成长任务</code></td><td>上传头像，让协作更亲切。</td><td><strong>无任何状态文字</strong>（仅由右侧按钮表达状态）</td><td><code>去完成</code>：打开图片文件选择弹窗，上传后领奖并变为禁用态 <code>已完成</code></td></tr><tr><td><strong>自定义任务</strong></td><td>后台配置</td><td>后台配置</td><td><strong>无任何状态文字</strong>（仅由右侧按钮表达状态）</td><td><code>去完成</code>：点击直接完成任务并发放对应整数云贝</td></tr></tbody></table>
 <h3>4.4 兑换商城（<code>#panel-shop</code>）</h3>
 <p>页面顶部提供 <strong><code>商城商品</code></strong> 与 <strong><code>兑换记录</code></strong> 两个一级切换 Tab（间距 <code>32px</code>）：</p>
 <h4>（1）<code>商城商品</code> 页签</h4>
@@ -268,7 +268,7 @@ a:hover{text-decoration:underline}
 <h2>5. 管理员端页面功能需求（1:1 拆解）</h2>
 <h3>5.1 云贝配置 → 签到配置（<code>#admin-supply-checkin</code>）</h3>
 <ul>
-<li><strong>卡片头部与上下架开关</strong>：左侧标题 <code>签到配置</code> 与规则概述，右上角提供统一胶囊开关 <strong><code>已上架 / 已下架</code></strong>（切换即时生效并持久化：下架后配置卡呈虚线弱化态，用户端「云贝充值」签到按钮、「云贝任务」签到卡片及顶栏「签到」入口同步隐藏；上架后立即恢复）。</li>
+<li><strong>卡片头部</strong>：展示标题 <code>签到配置</code> 与规则说明（<code>一周任选 5 天，第 1–5 次奖励可分别设置，保存后实时同步用户端。</code>），签到为常驻功能，<strong>不设下架开关</strong>。</li>
 <li><strong>周期与奖励设置</strong>：展示固定统计周期（北京时间周一至周日，任选 5 天不要求连续）；提供 <code>第 1 次</code> 至 <code>第 5 次</code> 共 5 个非负整数云贝输入框，下方实时汇总 <code>每人每周最多获得 X 云贝</code>，底部 <code>保存并生效</code>。</li>
 </ul>
 <h3>5.2 云贝配置 → 充值配置（<code>#admin-recharge-activity</code>）</h3>
@@ -279,11 +279,12 @@ a:hover{text-decoration:underline}
 <h3>5.3 云贝配置 → 任务配置（<code>#admin-supply-tasks</code>）</h3>
 <ul>
 <li><strong>极简界面规范</strong>：顶部工具栏仅保留 <code>云贝任务配置</code> 标题与右侧 <code>添加云贝任务</code> 主按钮；<strong>不包含「签到得云贝」卡片</strong>（签到统一在「签到配置」管理）；卡片标题栏不重复出现标签编辑胶囊，所有表单输入框下方<strong>不展示任何辅助解释小字</strong>，卡片底部左侧不展示冗余状态文字。</li>
-<li><strong>内置默认任务卡片（共 3 项，仅支持右上角 <code>已上架 / 已下架</code> 开关，无删除按钮）</strong>：</li>
+<li><strong>内置默认任务卡片（共 4 项，仅支持右上角 <code>已上架 / 已下架</code> 开关，无删除按钮）</strong>：</li>
 </ul>
 <ol>
 <li><code>邀请好友得云贝</code>：支持更换/上传图标（<code>&lt;= 300KB</code>），表单字段为 <code>任务名称</code>、<code>任务备注</code>、<code>任务标签</code>（支持预设建议或自由输入自定义角标，实时同步用户端卡片角标）、<code>每日邀请人数</code>、<code>专属邀请链接基础地址</code>、<code>邀请人奖励</code>、<code>被邀请人奖励</code>，底部 <code>保存邀请任务</code>；</li>
 <li><code>完善个人中心</code>：支持更换/上传图标，表单字段为 <code>任务名称</code>、<code>任务备注</code>、<code>任务标签</code>、<code>获得云贝</code>，底部 <code>保存任务</code>；</li>
+<li><code>绑定微信</code>：同上 4 个字段 + <code>保存任务</code>；</li>
 <li><code>上传头像</code>：同上 4 个字段 + <code>保存任务</code>。</li>
 </ol>
 <ul>
