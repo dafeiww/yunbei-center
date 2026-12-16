@@ -4810,6 +4810,43 @@ html body #panel-shop #categories.yb-shop-cat-pills button.yb-cat-pill.active {
   box-shadow: none !important;
 }
 
+
+/* 8-Column Admin Shop Product Table (所需云贝 & 对应金额 separated) & Clean User Product Cards */
+#admin-shop-panel .admin-shop-table { min-width: 920px; }
+#admin-shop-panel .admin-shop-table th:nth-child(1) { width: 128px !important; }
+#admin-shop-panel .admin-shop-table th:nth-child(2) { width: 22% !important; }
+#admin-shop-panel .admin-shop-table th:nth-child(3) { width: 13% !important; }
+#admin-shop-panel .admin-shop-table th:nth-child(4) { width: 9% !important; }
+#admin-shop-panel .admin-shop-table th:nth-child(5) { width: 12% !important; }
+#admin-shop-panel .admin-shop-table th:nth-child(6) { width: 11% !important; }
+#admin-shop-panel .admin-shop-table th:nth-child(7) { width: 104px !important; }
+#admin-shop-panel .admin-shop-table .admin-product-money {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#products .product-card {
+  display: flex;
+  flex-direction: column;
+}
+#products .product-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+#products .product-footer {
+  margin-top: auto;
+  padding-top: 13px;
+}
+#products .product-desc {
+  margin-bottom: 14px;
+}
+#products .product-body h3:has(+ .product-footer) {
+  margin-bottom: 14px;
+}
+
 </style>
 </head>
 <body>
@@ -6871,7 +6908,7 @@ function renderProducts() {
       const pcEl=$('#product-count');if(pcEl){pcEl.textContent='';pcEl.hidden=true;}
       $('#products').innerHTML=items.map(p=>{
         const generic=p.kind==='generic';
-        return `<article class="product-card"><div class="product-art" style="--art-bg:${({storage:'#edf2f5',share:'#f5eeea'})[p.kind]||'#f4f7f8'};--art-color:${({storage:'#628492',share:'#9f7b63'})[p.kind]||'#8296a2'}"><div class="mobile-art">${icon(p.icon||'gift')}</div><span class="product-badge ${ybCategoryColorClass(p.category)}">${esc(p.badge||p.category)}</span>${p.cover?`<img class="product-cover" src="${esc(p.cover)}" alt="${esc(p.name)} 封面">`:visual(p.id)}</div><div class="product-body"><h3>${esc(p.name)}${p.id==='ai'?'<small>AI</small>':''}</h3>${p.desc?`<p class="product-desc">${esc(p.desc)}</p>`:''}<div class="product-meta">${generic?`${icon('gift')}<span>兑换单位：${esc(p.unit)}</span>`:`${icon('clock')}<span>${esc(p.duration||'')}</span><i></i><span>${esc([p.amount,p.unit].filter(Boolean).join(' '))}</span>`}</div><div class="product-footer"><div class="price"><strong class="num">${fmt(p.price)}</strong><span>云贝${generic?' / '+esc(p.unit):''}</span></div><button class="exchange-btn ${state.balance<p.price?'needs-more':''}" data-exchange="${esc(p.id)}" aria-label="${esc(p.name)}，${state.balance<p.price?'还差 '+fmt(p.price-state.balance)+' 云贝，查看获取方式':'兑换需 '+fmt(p.price)+' 云贝'}">${state.balance<p.price?'还差 '+fmt(p.price-state.balance):'立即兑换'}</button></div></div></article>`;
+        return `<article class="product-card"><div class="product-art" style="--art-bg:${({storage:'#edf2f5',share:'#f5eeea'})[p.kind]||'#f4f7f8'};--art-color:${({storage:'#628492',share:'#9f7b63'})[p.kind]||'#8296a2'}"><div class="mobile-art">${icon(p.icon||'gift')}</div><span class="product-badge ${ybCategoryColorClass(p.category)}">${esc(p.badge||p.category)}</span>${p.cover?`<img class="product-cover" src="${esc(p.cover)}" alt="${esc(p.name)} 封面">`:visual(p.id)}</div><div class="product-body"><h3>${esc(p.name)}${p.id==='ai'?'<small>AI</small>':''}</h3>${p.desc?`<p class="product-desc">${esc(p.desc)}</p>`:''}<div class="product-footer"><div class="price"><strong class="num">${fmt(p.price)}</strong><span>云贝${generic&&p.unit?' / '+esc(p.unit):''}</span></div><button class="exchange-btn ${state.balance<p.price?'needs-more':''}" data-exchange="${esc(p.id)}" aria-label="${esc(p.name)}，${state.balance<p.price?'还差 '+fmt(p.price-state.balance)+' 云贝，查看获取方式':'兑换需 '+fmt(p.price)+' 云贝'}">${state.balance<p.price?'还差 '+fmt(p.price-state.balance):'立即兑换'}</button></div></div></article>`;
       }).join('')||`<div class="no-results">${icon('search')}<div>暂未找到相关商品</div><p>换个关键词试试，或查看全部商品。</p><button class="table-action" data-action="clear-search">查看全部</button></div>`;
     }
 
@@ -7474,17 +7511,18 @@ function renderAdminLists(){
   </article>`;
  }).join('')||'<div class="admin-empty">暂无充值档位，请在上方添加。</div>');
 
- shop.innerHTML=`<table class="admin-shop-table" aria-label="商城商品列表"><thead><tr><th scope="col">封面</th><th scope="col">商品名称</th><th scope="col">权益分类</th><th scope="col">兑换单位</th><th scope="col">所需云贝 / 金额</th><th scope="col">上架状态</th><th scope="col">操作</th></tr></thead><tbody>${shopProducts.map(p=>{
+ shop.innerHTML=`<table class="admin-shop-table" aria-label="商城商品列表"><thead><tr><th scope="col">封面</th><th scope="col">商品名称</th><th scope="col">权益分类</th><th scope="col">兑换单位</th><th scope="col">所需云贝</th><th scope="col">对应金额</th><th scope="col">上架状态</th><th scope="col">操作</th></tr></thead><tbody>${shopProducts.map(p=>{
   const enabled=p.enabled!==false;
   return `<tr data-product-row="${esc(p.id)}" class="${enabled?'':'product-offline'}">
    <td><div class="admin-table-cover">${p.cover?`<img src="${esc(p.cover)}" alt="${esc(p.name)} 封面">`:`${icon(p.icon||'gift')}<span>默认封面</span>`}</div></td>
    <td class="admin-product-name">${esc(p.name)}</td>
    <td>${ybCategoryBadgeHtml(p.category)}</td><td>${esc(p.unit||'—')}</td>
-   <td class="num admin-product-price">${fmt(p.price)}<small>云贝 / ${money(productAmountCents(p.price))}</small></td>
+   <td class="num admin-product-price">${fmt(p.price)}<small>云贝</small></td>
+   <td class="num admin-product-money">${money(productAmountCents(p.price))}</td>
    <td><label class="admin-switch"><input type="checkbox" aria-label="${enabled?'下架':'上架'} ${esc(p.name)}" data-admin-product-enabled="${esc(p.id)}" ${enabled?'checked':''}><span class="switch-track"><i></i></span><em>${enabled?'上架':'下架'}</em></label></td>
    <td class="admin-row-actions"><button type="button" class="table-action shop-edit" data-admin-edit-product="${esc(p.id)}" aria-controls="admin-product-form" aria-label="编辑 ${esc(p.name)}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M14.1 4.1l5.8 5.8M4 20l1-5.8L16.5 2.7a2.2 2.2 0 0 1 3.1 3.1L8.1 17.3z"></path></svg>编辑</button><button type="button" class="table-action danger" data-admin-delete-product="${esc(p.id)}" aria-label="删除 ${esc(p.name)}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>删除</button></td>
   </tr>`;
- }).join('')||'<tr><td colspan="7" class="admin-table-empty">暂无商品，请在上方添加。</td></tr>'}</tbody></table>`;
+ }).join('')||'<tr><td colspan="8" class="admin-table-empty">暂无商品，请在上方添加。</td></tr>'}</tbody></table>`;
 }
 
 function readAdminPlanForm(source='paid'){
