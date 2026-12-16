@@ -771,7 +771,8 @@ html:has(#yb-ai-modal-shell[open]){overflow:hidden}
 .yb-ai-dialog-content .dialog-rows b.positive,.yb-ai-dialog-content .dialog-rows b.amount-in{color:#156fbe}
 .yb-ai-dialog-content .dialog-rows b.amount-out{color:#ad5714}
 .yb-ai-dialog-content .dialog-rows b.amount-spend{color:#263650}
-.yb-ai-dialog-content .dialog-rows .total{padding-top:10px;border-top:1px dashed #e4e8ef;color:#1768b2;font-weight:650}
+.yb-ai-dialog-content .dialog-rows .dialog-divider{grid-column:1/-1;height:0;margin:3px 0;border:0;border-top:1px dashed #e4e8ef}
+.yb-ai-dialog-content .dialog-rows .total{color:#1768b2;font-weight:650}
 .yb-ai-dialog-content .tag{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:550;line-height:1.4;border:1px solid transparent}
 .yb-ai-dialog-content .tag:before{content:"";height:5px;width:5px;border-radius:50%;background:currentColor}
 .yb-ai-dialog-content .tag.blue{color:#156ec4;background:#eaf4ff;border-color:#d1e6fb}
@@ -1733,43 +1734,32 @@ function openUsage(id){
    time:l.time||now(),
    model:fallbackModel,
    depth:l.depth||'高',
-   project:l.project||'',
-   session:l.session||'',
-   space:l.space||'',
-   note:l.note||fallbackModel,
    input:Number(l.input)||142600,
    output:Number(l.output)||48500,
    reasoning:Number(l.reasoning)||31400,
    tokens:Number(l.tokens)||222500,
    charge:Math.abs(Number(l.amount)||0),
-   before:Number(l.before)||0,
    after:Number(l.after)||0
   };
  }
  const m=model(x.model)||{name:x.model||'glm-5.3-flash'};
  const totalTok=x.tokens||((Number(x.input)||0)+(Number(x.output)||0)+(Number(x.reasoning)||0));
- const projRow=x.project?'<span>所属科研项目</span><b>'+escapeHtml(x.project)+'</b>':'';
- const sessRow=x.session?'<span>关联会话</span><b>'+escapeHtml(x.session)+(x.space?'（'+escapeHtml(x.space)+'）':'')+'</b>':(x.note&&!x.project?'<span>消费说明</span><b>'+escapeHtml(x.note)+'</b>':'');
  const modelLabel=escapeHtml(m.name)+(x.depth?' · 思考深度 '+escapeHtml(x.depth):'');
- const reasonRow=x.reasoning?'<span>思考过程 Token</span><b>'+number(x.reasoning)+'</b>':'';
+ const reasonRow=Number(x.reasoning)>0?'<span>思考 Token</span><b>'+number(x.reasoning)+'</b>':'';
  modal('AI 消费详情','',
   '<div class="dialog-rows">'+
   '<span>交易流水号</span><b class="dialog-serial">'+escapeHtml(x.id)+'</b>'+
   '<span>交易时间</span><b>'+escapeHtml(x.time)+'</b>'+
   (role==='admin'?'<span>所属用户</span><b>'+escapeHtml(person(x.user)?.name||x.user||'林一')+'（'+escapeHtml(x.user||'U1001')+'）</b>':'')+
-  '<span>消费应用</span><b>PAI 对话（PAI 智研 · 研序）</b>'+
-  projRow+
-  sessRow+
   '<span>调用模型</span><b>'+modelLabel+'</b>'+
+  '<hr class="dialog-divider">'+
   '<span>输入 Token</span><b>'+number(x.input||0)+'</b>'+
   '<span>输出 Token</span><b>'+number(x.output||0)+'</b>'+
   reasonRow+
-  '<span>累计消耗 Token</span><b>'+number(totalTok)+'</b>'+
-  '<span>扣减账户</span><b>AI 专用账户</b>'+
-  '<span class="total">实际扣费</span><b class="total">'+money(x.charge)+' 云贝</b>'+
-  '<span>扣费前 AI 余额</span><b>'+money(x.before)+' 云贝</b>'+
-  '<span>扣费后 AI 余额</span><b'+(x.after<0?' class="neg-val"':'')+'>'+money(x.after)+' 云贝</b>'+
-  '<span>结算状态</span><b>'+tag('已结算','green')+'</b>'+
+  '<span>合计 Token</span><b>'+number(totalTok)+'</b>'+
+  '<hr class="dialog-divider">'+
+  '<span class="total">本次扣费</span><b class="total">−'+money(x.charge)+' 云贝</b>'+
+  '<span>扣费后余额</span><b'+(x.after<0?' class="neg-val"':'')+'>'+money(x.after)+' 云贝</b>'+
   '</div>',
   doneButton()
  );
@@ -1778,22 +1768,19 @@ function openUsage(id){
 function openLedger(id){
  const x=ledger.find(v=>v.id===id);
  if(!x){if(usage.some(y=>y.id===id))openUsage(id);return;}
+ if(x.type==='AI 调用扣费'){openUsage(id);return;}
  const uName=person(x.user)?.name||x.user||'林一';
- const hasUsageDetail=x.type==='AI 调用扣费'||usage.some(y=>y.id===x.id);
- modal('账户流水详情','',
+ modal('划拨流水详情','',
   '<div class="dialog-rows">'+
   '<span>交易流水号</span><b class="dialog-serial">'+escapeHtml(x.id)+'</b>'+
   '<span>交易时间</span><b>'+escapeHtml(x.time)+'</b>'+
-  '<span>业务类型</span><b>'+tag(x.type==='AI 调用扣费'?'AI 消费':x.type,typeTagKind(x))+'</b>'+
-  '<span>用户</span><b>'+escapeHtml(uName)+'</b>'+
-  '<span>变动说明</span><b>'+escapeHtml(x.note||'—')+'</b>'+
-  '<span>AI 账户变动</span><b class="'+amountClass(x)+'">'+(x.amount>0?'+':'−')+money(Math.abs(x.amount))+' 云贝</b>'+
-  (x.before!==undefined?'<span>变动前 AI 账户余额</span><b>'+money(x.before)+' 云贝</b>':'')+
-  '<span>变动后 AI 账户余额</span><b'+(x.after<0?' class="neg-val"':'')+'>'+money(x.after)+' 云贝</b>'+
-  (x.generalAfter!==undefined?'<span>变动后通用账户余额</span><b'+(x.generalAfter<0?' class="neg-val"':'')+'>'+money(x.generalAfter)+' 云贝</b>':'')+
-  '<span>处理状态</span><b>'+tag(recordStatus(x),'green')+'</b>'+
+  (role==='admin'?'<span>所属用户</span><b>'+escapeHtml(uName)+'（'+escapeHtml(x.user||'U1001')+'）</b>':'')+
+  '<hr class="dialog-divider">'+
+  '<span>划拨云贝</span><b class="'+amountClass(x)+'">'+(x.amount>0?'+':'−')+money(Math.abs(x.amount))+' 云贝</b>'+
+  '<span>变动后 AI 余额</span><b'+(x.after<0?' class="neg-val"':'')+'>'+money(x.after)+' 云贝</b>'+
+  (x.generalAfter!==undefined?'<span>变动后通用余额</span><b'+(x.generalAfter<0?' class="neg-val"':'')+'>'+money(x.generalAfter)+' 云贝</b>':'')+
   '</div>',
-  hasUsageDetail?'<button class="btn" type="button" data-dialog-action="usage" data-id="'+escapeHtml(x.id)+'">查看消费详情</button>'+doneButton():doneButton()
+  doneButton()
  );
 }
 
