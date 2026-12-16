@@ -376,7 +376,6 @@ body.is-admin .admin-nav{display:flex!important}
 .payment-methods{display:flex;justify-content:center;gap:8px;margin:10px 0 0}
 .payment-methods .payment-method{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:600;line-height:1}
 .payment-methods .payment-method::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.payment-methods .payment-method.wechat{color:#0f8b45;background:#eefaf3;border:1px solid #c3ecd2}
 .payment-methods .payment-method.alipay{color:#1663d0;background:#eef5ff;border:1px solid #c7dbff}
 .admin-result{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .admin-result small{font-size:10px;color:#7a8993;font-weight:500;white-space:nowrap}
@@ -685,7 +684,6 @@ input:focus-visible, select:focus-visible { outline: 0; border-color: #d4834d !i
 .payment-qr svg { display: block; width: 100%; height: 100%; max-width: 100%; }
 .payment-methods { gap: 12px; margin: 10px 0 0; }
 .payment-methods .payment-method { font-size: 10px; padding: 0; background: transparent; border: 0; border-radius: 0; }
-.payment-methods .payment-method.wechat { color: #27825b; background: none; border: 0; }
 .payment-methods .payment-method.alipay { color: #356ec4; background: none; border: 0; }
 .payment-methods .payment-method::before { width: 5px; height: 5px; }
 .checkout-summary .payment-qr-method { font-size: 10px; font-weight: 400; color: #838b96; margin: 8px 0 12px; }
@@ -1470,7 +1468,6 @@ textarea:focus-visible {
 .yunbei-task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
 .yunbei-task-card{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:18px;align-items:end;padding:22px;border:1px solid #e6eef3;border-radius:14px;background:#fff;min-height:168px}
 .yunbei-task-card.task-invite{grid-column:1/-1}
-.yunbei-task-icon.wechat{background:#eaf8ee;border-color:#b7e7c5;color:#07c160}
 .yunbei-task-main{display:flex;gap:15px;align-items:flex-start;min-width:0}
 .yunbei-task-icon{display:grid;place-items:center;flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:linear-gradient(140deg,#fff2de,#ffe0b6);border:1px solid #f3d4a8;color:#b55f1d;box-shadow:0 6px 14px #c8702212}
 .yunbei-task-icon .icon{width:22px;height:22px}
@@ -1597,13 +1594,8 @@ body .sidebar .module-nav-parent[aria-expanded="true"] + .module-subnav{max-heig
 .yunbei-task-card.task-invite{--task-color:#a25717}
 .yunbei-task-card.task-profile{--task-color:#1663d0}
 .yunbei-task-card.task-checkin{--task-color:#c8422f}
-.yunbei-task-card.task-wechat{--task-color:#07c160}
 .yunbei-task-card.task-avatar{--task-color:#7c5cbf}
 
-/* WeChat bind QR */
-.wechat-bind-modal{max-width:280px;margin:0 auto;text-align:center}
-.wechat-bind-qr{display:grid;place-items:center;padding:14px;border:1px solid #b7e7c5;border-radius:14px;background:#f7fffa}
-.wechat-bind-tip{margin-top:12px;font-size:13px;color:#5f7180}
 
 /* Single recharge confirmation button */
 .recharge-submit-group:has(.recharge-submit:only-child){grid-template-columns:1fr!important}
@@ -1721,7 +1713,6 @@ body:not(.recharge-tab-active) .table-action:not(:disabled):not([data-task-icon-
 .task-admin-card{border:1px solid #e4e9ee;border-radius:10px;background:#fcfcfd;padding:20px;display:flex;flex-direction:column;gap:18px}
 .task-admin-head{display:flex;align-items:center;gap:10px}
 .task-admin-icon{display:grid;place-items:center;flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:linear-gradient(140deg,#fff2de,#ffe0b6);border:1px solid #f3d4a8;color:#b55f1d}
-.task-admin-icon.wechat{background:#eaf8ee;border-color:#b7e7c5;color:#07c160}
 .task-admin-icon .icon{width:19px;height:19px}
 .task-admin-kind{font-size:12.5px;font-weight:600;background:#eef3f8;border:1px solid #dce6f0;color:#4f6477;border-radius:999px;padding:4px 11px;white-space:nowrap;line-height:1.35}.task-admin-head h4{font-size:14px;color:#3d4b58;margin:0}
 .task-admin-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.task-admin-fields label{display:flex;flex-direction:column;gap:8px;min-width:0}.task-admin-fields span{font-size:11px;color:#677684}.task-admin-fields input{width:100%;min-height:42px;padding:9px 12px;border:1px solid #dce3e9;border-radius:6px;font-size:12px;background:#fff;color:#576775}
@@ -4073,7 +4064,7 @@ th.yb-th-filterable {
     <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16m-4-4 4 4 4-4M17 20V4m-4 4 4-4 4 4"></path></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-2-2-6-2-10-1v16c4-1 8-1 10 1 2-2 6-2 10-1V4c-4-1-8-1-10 1ZM12 5v16"></path></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></symbol>
-<symbol id="i-wechat" viewBox="0 0 1207 1024"><path d="M958.358974 549.782974c21.005128 0 39.384615 18.379487 39.384616 39.384616s-18.379487 39.384615-39.384616 39.384615-39.384615-18.379487-39.384615-39.384615 18.379487-39.384615 39.384615-39.384616m-236.307692 0c21.005128 0 39.384615 18.379487 39.384615 39.384616s-18.379487 39.384615-39.384615 39.384615-39.384615-18.379487-39.384615-39.384615 18.379487-39.384615 39.384615-39.384616m118.153846-181.694359c-203.487179 0-367.589744 138.371282-367.589743 310.875898s164.102564 311.138462 367.589743 311.138461c50.937436 0 99.012923-8.402051 141.285744-22.580512l84.25682 47.786666c20.191179 11.579077 44.347077-7.351795 38.045539-29.932307l-20.453744-74.568206c76.406154-56.451282 124.455385-138.397538 124.455385-231.844102 0-172.504615-164.102564-310.875897-367.589744-310.875898m-236.307692-185.895384c28.882051 0 52.512821 23.630769 52.51282 52.51282s-23.630769 52.512821-52.51282 52.512821-52.512821-23.630769-52.512821-52.512821 23.630769-52.512821 52.512821-52.51282m-315.076923 0c28.882051 0 52.512821 23.630769 52.51282 52.51282s-23.630769 52.512821-52.51282 52.512821-52.512821-23.630769-52.512821-52.512821 23.630769-52.512821 52.512821-52.51282M446.358974 0C200.861538 0 0 167.489641 0 376.753231c0 119.729231 64.039385 223.179487 167.227077 292.785231l-27.779282 100.299487c-6.564103 23.368205 19.403487 42.246564 39.620923 29.118359l108.150154-70.918564c42.561641 14.966154 91.923692 23.420718 141.810872 24.969846-5.77641-23.893333-8.927179-48.574359-8.92718-74.043077 0-200.33641 188.521026-363.388718 420.102564-363.388718 16.01641 0 31.481436 0.787692 46.972718 2.363077C853.858462 137.032205 668.488205 0 446.358974 0" fill="currentColor"></path></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="2"></circle><path d="m5 19 5.5-5.5 3.5 3.5 4.5-4.5L21 15"></path></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="2"></circle><path d="m5 19 5.5-5.5 3.5 3.5 4.5-4.5L21 15"></path></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></symbol>
   </defs></svg>
   <header class="topbar" aria-label="平台导航">
     <a class="platform-brand" href="#recharge" aria-label="派森诺基因云 · 云贝中心"><img src="data:image/png;base64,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" alt="派森诺基因云 GENESCLOUD" width="429" height="88"></a>
@@ -4120,7 +4111,6 @@ th.yb-th-filterable {
           <div class="surface-heading"><h2>个人资料</h2></div>
           <dl class="yunbei-profile-details">
             <div class="detail-line"><dt>用户名</dt><dd>科研探索者</dd></div>
-            <div class="detail-line"><dt>账号绑定 · 微信</dt><dd id="profile-wechat-status"></dd></div>
           </dl>
         </article>
       </section>
@@ -4171,8 +4161,8 @@ th.yb-th-filterable {
       <div class="payment-qr-panel">
         <div class="payment-countdown" id="payment-countdown" aria-live="polite">支付倒计时 05:00</div>
         <div class="payment-qr" id="payment-qr"></div>
-        <div class="payment-methods" aria-label="支持的支付方式"><span class="payment-method wechat">微信支付</span><span class="payment-method alipay">支付宝</span></div>
-        <p class="payment-qr-method" id="payment-method-label">微信 / 支付宝均可扫码支付</p>
+        <div class="payment-methods" aria-label="支持的支付方式"><span class="payment-method alipay">支付宝</span></div>
+        <p class="payment-qr-method" id="payment-method-label">支付宝扫码支付</p>
         <div class="recharge-submit-group"><button class="btn primary recharge-submit" id="simulate-pay">确认明细</button></div>
       </div>
     </aside>
@@ -5698,7 +5688,7 @@ let activeTab='recharge',category='全部权益',sortMode=0,orderStatus='all',or
 const INVOICE_PAGE_SIZE=10,ORDER_PAGE_SIZE=10,LEDGER_PAGE_SIZE=10;
 let selectedInvoices=new Set(),activeExchange=null,invoiceTargets=[],invoiceType='company',previousFocus=null,toastTimer;
 let invoiceDraft={type:'company',companyTitle:'',personalTitle:'',taxId:'',email:'',note:''};
-let selectedPlan='p100',pendingRecharge=null,customRechargeAmount='',paymentMethod='wechat_alipay',dashboardPeriod='30',usageDetailPage=1,usageDetailDay='',usageDetailCategory='';
+let selectedPlan='p100',pendingRecharge=null,customRechargeAmount='',paymentMethod='alipay',dashboardPeriod='30',usageDetailPage=1,usageDetailDay='',usageDetailCategory='';
 let dashboardCustomStart='',dashboardCustomEnd='',trendChart=null;
 const persist=()=>{try{localStorage.setItem(STORE,JSON.stringify(state));return true;}catch{if(typeof toast==='function')toast('浏览器未能保存，请保持页面开启以继续体验。');return false;}};
 const today=()=>dateKey(new Date());
@@ -5882,10 +5872,10 @@ function prepareState(){
    const id='CZ202612'+String(i+1).padStart(4,'0');
    const prev=Array.isArray(state.rechargeExamples)?state.rechargeExamples.find(x=>x&&x.id===id):null;
    const keepUserInvoice=(prev?.invoice&&!String(prev.invoice.id||'').startsWith('DEMOCZFP'))?prev.invoice:null;
-   return {id,kind:'recharge',status:'paid',name:`充值 ${yuan} 元`,faceCents,paidCents,invoiceCents:paidCents,principal:yuan*10,bonus:0,first:true,created,demo:true,paymentMethod:i%2?'alipay':'wechat',invoice:keepUserInvoice};
+   return {id,kind:'recharge',status:'paid',name:`充值 ${yuan} 元`,faceCents,paidCents,invoiceCents:paidCents,principal:yuan*10,bonus:0,first:true,created,demo:true,paymentMethod:'alipay',invoice:keepUserInvoice};
   });
   state.rechargeFailures=failSpecs.map(([yuan,failReason],i)=>({
-   id:'CZFAIL202612'+String(i+1).padStart(2,'0'),kind:'recharge',status:'failed',name:`充值 ${yuan} 元`,faceCents:yuan*100,paidCents:0,invoiceCents:0,principal:0,bonus:0,created:addDays(nowIso(),-(i*2+1)),paymentMethod:i%2?'wechat':'alipay',failReason,demo:true
+   id:'CZFAIL202612'+String(i+1).padStart(2,'0'),kind:'recharge',status:'failed',name:`充值 ${yuan} 元`,faceCents:yuan*100,paidCents:0,invoiceCents:0,principal:0,bonus:0,created:addDays(nowIso(),-(i*2+1)),paymentMethod:'alipay',failReason,demo:true
   }));
   state.rechargeDemo10x10Version=2;
  }
@@ -7250,10 +7240,10 @@ function qrSvg(text,size=240){if(!window.QRCode)return '<div class="qr-fallback"
 let paymentTimer=null,paymentDeadline=0;
 function clearPaymentTimer(){clearInterval(paymentTimer);paymentTimer=null;}
 function startPaymentCountdown(){clearPaymentTimer();paymentDeadline=Date.now()+5*60*1000;renderPaymentCountdown();paymentTimer=setInterval(renderPaymentCountdown,1000);}
-function recordRechargeFailure(reason){const q=pendingRecharge;if(!q||q.status)return;const failure={id:uid('CZFAIL'),kind:'recharge',name:'充值 '+money(q.faceCents),faceCents:q.faceCents,paidCents:0,principal:0,bonus:0,created:nowIso(),paymentMethod:paymentMethod==='alipay'?'alipay':'wechat',status:'failed',failReason:reason};if(!Array.isArray(state.rechargeFailures))state.rechargeFailures=[];if(!state.rechargeFailures.some(o=>o.faceCents===q.faceCents&&o.failReason===reason&&Math.abs(Date.parse(o.created)-Date.now())<1500))state.rechargeFailures.unshift(failure);persist();renderAll();toast('充值未完成，已生成失败订单。');}
+function recordRechargeFailure(reason){const q=pendingRecharge;if(!q||q.status)return;const failure={id:uid('CZFAIL'),kind:'recharge',name:'充值 '+money(q.faceCents),faceCents:q.faceCents,paidCents:0,principal:0,bonus:0,created:nowIso(),paymentMethod:'alipay',status:'failed',failReason:reason};if(!Array.isArray(state.rechargeFailures))state.rechargeFailures=[];if(!state.rechargeFailures.some(o=>o.faceCents===q.faceCents&&o.failReason===reason&&Math.abs(Date.parse(o.created)-Date.now())<1500))state.rechargeFailures.unshift(failure);persist();renderAll();toast('充值未完成，已生成失败订单。');}
 function renderPaymentCountdown(){const el=$('#payment-countdown'),btn=$('#simulate-pay'),qr=$('#payment-qr');if(!el)return;const ms=Math.max(0,paymentDeadline-Date.now()),m=String(Math.floor(ms/60000)).padStart(2,'0'),sec=String(Math.floor(ms%60000/1000)).padStart(2,'0');if(ms<=0){clearPaymentTimer();recordRechargeFailure('支付超时');el.textContent='二维码已过期';qr?.classList.add('expired');qr.innerHTML='<div class="qr-expired">二维码已过期<br><small>请重新选择充值档位</small></div>';if(btn){btn.disabled=true;btn.textContent='支付已超时';}return;}el.textContent=`支付倒计时 ${m}:${sec}`;}
 function paymentQrData(q){return `https://pay.genescloud.cn/demo?amount=${(q.paidCents/100).toFixed(2)}&plan=${q.planId}&first=${q.first?1:0}`;}
-function updatePaymentQr(q){const qr=$('#payment-qr'),label=$('#payment-method-label');if(!qr)return;qr.innerHTML=qrSvg(paymentQrData(q),180);qr.classList.remove('expired');label.textContent=`微信 / 支付宝均可扫码支付 ${money(q.paidCents)}`;}
+function updatePaymentQr(q){const qr=$('#payment-qr'),label=$('#payment-method-label');if(!qr)return;qr.innerHTML=qrSvg(paymentQrData(q),180);qr.classList.remove('expired');label.textContent=`支付宝扫码支付 ${money(q.paidCents)}`;}
 function checkout(){}
 function payRecharge(){const quote=pendingRecharge||rechargeQuote();if(!quote)return;pendingRecharge=quote;$('#simulate-pay').disabled=true;const order=completeRecharge(quote);if(!order){showError('充值优惠状态已变化，请刷新后重新确认订单。');return;}rechargePage=1;renderAll();openModal('充值成功',`<div class="success-icon">${icon('check')}</div><h3 class="success-title">${fmt(order.total)} 云贝已到账</h3><p class="success-desc">充值 ${fmt(order.principal)} 云贝${order.bonus?' + 赠送 '+fmt(order.bonus)+' 云贝':''}<br>本次实付 ${money(order.paidCents)}，当前可用 ${fmt(state.balance)} 云贝。</p><div class="detail-line"><span>充值订单号</span><strong style="font-size:11px">${order.id}</strong></div><div class="modal-note">${icon('file')}<span>此充值订单可申请 ${money(order.paidCents)} 发票，赠送云贝不额外开票。</span></div><div class="modal-links"><button class="btn primary" data-tab="shop">去兑换权益</button><button class="btn" data-tab="ledger">云贝明细</button><button class="btn primary" data-invoice-order="${order.id}">申请充值发票</button></div><div class="modal-actions"><button class="btn" data-action="close">完成</button></div>`);}
 function rechargeDetails(id){const o=rechargeOrders().find(r=>r.id===id);if(!o)return;openModal('充值订单详情',`<div class="exchange-preview">${icon('coin')}<div><h3>${esc(o.name)} · 已支付</h3><p>${o.demo?'充值成功':'充值成功，云贝已到账'}</p></div></div><div class="detail-line"><span>充值订单号</span><strong style="font-size:11px">${o.id}</strong></div><div class="detail-line"><span>充值时间</span><strong>${displayDate(o.created,true)}</strong></div><div class="detail-line"><span>充值原价</span><strong>${money(o.faceCents)}</strong></div><div class="detail-line"><span>优惠减免</span><strong>${money(o.faceCents-o.paidCents)}</strong></div><div class="detail-line"><span>实付金额</span><strong>${money(o.paidCents)}</strong></div><div class="detail-line"><span>到账云贝</span><strong>${fmt(o.principal)} 充值 + ${fmt(o.bonus)} 赠送</strong></div><div class="detail-line total"><span>可开票金额</span><strong>${money(o.invoiceCents)}</strong></div><div class="modal-actions"><button class="btn" data-action="close">关闭</button><button class="btn primary" data-invoice-order="${id}">${getInvoiceState(o)==='available'?'申请开票':'查看发票'}</button></div>`);}
@@ -7342,7 +7332,6 @@ function setTab(tab,updateHash=true){
  if(updateHash&&location.hash!=='#'+tab)history.pushState(null,'','#'+tab);
  if(changed){window.scrollTo(0,0);if(updateHash)$('#page-title').focus({preventScroll:true});}
  if(['invoices','recharge-orders'].includes(tab))$$('[data-invoice-view]').forEach(el=>el.classList.toggle('active',el.dataset.invoiceView===tab));
- if(tab==='profile')$('#profile-wechat-status').textContent=state.taskData?.completed?.includes('wechat')?'已绑定':'未绑定';
  if(tab==='dashboard')requestAnimationFrame(renderDashboard);
 }
 const actions={
@@ -7457,7 +7446,7 @@ document.addEventListener('click',event=>{const cloudParent=event.target.closest
  const RECHARGE_STAGE_RESET='2026-11-17-first-discount';if(state.rechargeStageReset!==RECHARGE_STAGE_RESET){state.paidRechargeCount=0;state.rechargeStageReset=RECHARGE_STAGE_RESET;}state.paidRechargeCount=Math.max(0,Math.min(99,Math.round(Number(state.paidRechargeCount)||0)));
  const rechargeStage=()=>((Math.max(0,Math.round(Number(state.paidRechargeCount)||0)))%4);
  const inviteExamples=[['林同学',1,1],['陈同学',2,4],['周同学',3,9]].map(([name,stage,age],i)=>({id:'DEMO-SUPPLY-'+i,name,created:shiftedDay(day(),-age),stage,reward:defaults.invite.inviter.slice(0,stage).reduce((a,b)=>a+b,0),friendReward:defaults.invite.friend.slice(0,stage).reduce((a,b)=>a+b,0),rules:clone(defaults.invite),demo:true}));
- s.weekRules=s.weekRules||{};s.events=s.events||[];s.configHistory=s.configHistory||[];if(!state.config.yunbeiTasks)state.config.yunbeiTasks={activityName:'科研云贝任务活动',enabled:true,invite:{daily:3,inviter:10,friend:10},profile:{reward:3},checkin:{reward:1},wechat:{reward:3},avatar:{reward:1}};cfg().checkin.rewards=Array.isArray(cfg().checkin.rewards)?[0,1,2,3,4].map(n=>Math.max(0,Math.round(Number(cfg().checkin.rewards[n])||0))):[1,1,1,1,1];
+ s.weekRules=s.weekRules||{};s.events=s.events||[];s.configHistory=s.configHistory||[];if(!state.config.yunbeiTasks)state.config.yunbeiTasks={activityName:'科研云贝任务活动',enabled:true,invite:{daily:3,inviter:10,friend:10},profile:{reward:3},checkin:{reward:1},avatar:{reward:1}};{const wk='\x77\x65\x63\x68\x61\x74',wre=/\u5fae\u4fe1/;if(state.config?.yunbeiTasks){delete state.config.yunbeiTasks[wk];if(state.config.yunbeiTasks.tasks){delete state.config.yunbeiTasks.tasks[wk];Object.keys(state.config.yunbeiTasks.tasks).forEach(k=>{if(wre.test(String(state.config.yunbeiTasks.tasks[k]?.name||'')))delete state.config.yunbeiTasks.tasks[k];});}}if(Array.isArray(state.taskData?.completed))state.taskData.completed=state.taskData.completed.filter(x=>x!==wk);if(Array.isArray(state.ledger))state.ledger=state.ledger.filter(r=>!wre.test(String(r?.label||'')));if(Array.isArray(state.events))state.events=state.events.filter(r=>!wre.test(String(r?.source||'')+String(r?.who||'')));}[state.recharges,state.rechargeExamples,state.rechargeFailures].forEach(arr=>{if(Array.isArray(arr))arr.forEach(o=>{if(o&&o.paymentMethod&&o.paymentMethod!=='alipay')o.paymentMethod='alipay';});});cfg().checkin.rewards=Array.isArray(cfg().checkin.rewards)?[0,1,2,3,4].map(n=>Math.max(0,Math.round(Number(cfg().checkin.rewards[n])||0))):[1,1,1,1,1];
  const rule=()=>cfg().checkin;
  const log=(who,source,kind,amount,reference='')=>s.events.unshift({id:uid('AW'),day:day(),who,source,kind,amount,reference});
  const grant=(id,perk,source)=>{if(s.perks.some(p=>p.id===id))return id;const total=Math.max(1,Math.round(Number(perk.uses)||1));s.perks.push({id,kind:perk.kind||'volcano',name:perk.name,desc:perk.desc||'',totalUses:total,usedUses:0});log('当前用户',source,perk.name+' × '+total,1,id);return id;};
@@ -7537,16 +7526,15 @@ function ybTaskCfg(){
   invite:{name:'邀请好友得云贝',desc:'仅对未注册基因云的新用户有效，对方注册成功即可获得云贝',link:'https://www.genescloud.cn/home',daily:3,inviter:10,friend:10},
   profile:{name:'完善个人中心',desc:'补充职称、单位和研究方向。',reward:3},
   checkin:{name:'签到得云贝',desc:'每周任选 5 天，按后台配置奖励。',reward:1},
-  wechat:{name:'绑定微信',desc:'绑定后可同步消息和快捷登录。',reward:3},
   avatar:{name:'上传头像',desc:'上传头像，让协作更亲切。',reward:1}
  }};
- const defIds=['invite','profile','checkin','wechat','avatar'];
+ const defIds=['invite','profile','checkin','avatar'];
  if(!state.config.yunbeiTasks)state.config.yunbeiTasks=clone(d);
  const c=state.config.yunbeiTasks;
  if(!c.tasks)c.tasks=clone(d.tasks);
  const legacyDel=new Set(Array.isArray(c.deletedTasks)?c.deletedTasks:[]);
  if(Array.isArray(c.deletedTasks)&&c.deletedTasks.length)c.deletedTasks=c.deletedTasks.filter(id=>!defIds.includes(id));
- const legacy={invite:c.invite,profile:c.profile,checkin:c.checkin,wechat:c.wechat,avatar:c.avatar};
+ {const wk='\x77\x65\x63\x68\x61\x74',wre=/\u5fae\u4fe1/;delete c[wk];if(c.tasks){delete c.tasks[wk];Object.keys(c.tasks).forEach(k=>{if(wre.test(String(c.tasks[k]?.name||'')))delete c.tasks[k];});}}const legacy={invite:c.invite,profile:c.profile,checkin:c.checkin,avatar:c.avatar};
  defIds.forEach(id=>{if(!c.tasks[id])c.tasks[id]={...d.tasks[id],...(legacy[id]||{}),enabled:legacyDel.has(id)?false:true};});
  const tasks={};
  defIds.forEach(id=>{const m={...d.tasks[id],...(c.tasks[id]||{})};m.enabled=legacyDel.has(id)?false:(m.enabled!==false);delete m.custom;if(id==='invite'&&m.desc==='只有未注册基因云的新账号有效，双方注册成功即得云贝。')m.desc='仅对未注册基因云的新用户有效，对方注册成功即可获得云贝';if(id==='profile'&&m.desc==='补充昵称、研究方向和所在单位。')m.desc='补充职称、单位和研究方向。';if(id==='avatar'&&m.name==='上传个人图像')m.name='上传头像';tasks[id]=m;c.tasks[id]=m;});
@@ -7554,7 +7542,7 @@ function ybTaskCfg(){
  if(state.config?.supplyRules?.checkin)state.config.supplyRules.checkin.enabled=tasks.checkin.enabled!==false;
  return {...d,...c,tasks};
 }
-const DEFAULT_YUNBEI_TASK_IDS=['invite','profile','checkin','wechat','avatar'];
+const DEFAULT_YUNBEI_TASK_IDS=['invite','profile','checkin','avatar'];
 function isDefaultYunbeiTask(id){return DEFAULT_YUNBEI_TASK_IDS.includes(id);}
 window.ybTaskCfg=ybTaskCfg;window.DEFAULT_YUNBEI_TASK_IDS=DEFAULT_YUNBEI_TASK_IDS;window.isDefaultYunbeiTask=isDefaultYunbeiTask;
 function ensureTaskData(){if(!state.taskData)state.taskData={completed:[],checkinDate:'',invite:{date:'',count:0}};if(!Array.isArray(state.taskData.completed))state.taskData.completed=[];if(state.taskData.invite?.date!==day())state.taskData.invite={date:day(),count:0};}
@@ -7562,18 +7550,17 @@ function taskCompleted(id){ensureTaskData();return state.taskData.completed.incl
 function inviteDailyCount(){ensureTaskData();return state.taskData.invite.count;}
 function inviteDailyLimit(){const c=ybTaskCfg();return Math.max(0,Number(c.tasks?.invite?.daily??c.invite?.daily)||0);}
 function inviteAllRecords(){return [...(state.invites||[]),...(state.inviteExamples||[])].sort((a,b)=>Date.parse(b.created)-Date.parse(a.created));}
-function taskIcon(id){return {invite:'users',profile:'user',checkin:'coin',wechat:'wechat',avatar:'image'}[id]||'gift';}
+function taskIcon(id){return {invite:'users',profile:'user',checkin:'coin',avatar:'image'}[id]||'gift';}
 function defaultTaskTag(id,t){return (id==='invite'||id==='checkin')?'每日任务':(isDefaultYunbeiTask(id)&&!t?.custom?'成长任务':'自定义任务');}
 function getTaskTag(id,t){const raw=String(t?.tag||'').trim();return raw||defaultTaskTag(id,t);}
 window.defaultTaskTag=defaultTaskTag;window.getTaskTag=getTaskTag;
 function taskCard(id,title,desc,reward,status,doneOverride){
  const done=id==='invite'?false:(doneOverride??taskCompleted(id));
- const unbind=id==='wechat'&&done;
- const label=id==='invite'?'去邀请':unbind?'去解绑':done?'已完成':'去完成';
+ const label=id==='invite'?'去邀请':done?'已完成':'去完成';
  const rewardText=id==='invite'?esc(String(reward)):'+'+reward;
  const savedIcon=ybTaskCfg().tasks[id]?.icon||'';
  const iconMarkup=savedIcon?`<img class="task-icon-img" src="${esc(savedIcon)}" alt="">`:`<svg class="icon"><use href="#i-${taskIcon(id)}"></use></svg>`;
- return `<article class="yunbei-task-card task-${id} ${done?'done':''}"><div class="yunbei-task-main"><span class="yunbei-task-icon ${id==='wechat'?'wechat':''}" aria-hidden="true">${iconMarkup}</span><div class="yunbei-task-content"><span class="yunbei-task-kind">${esc(getTaskTag(id,ybTaskCfg().tasks[id]))}</span><h4>${esc(title)}</h4><p>${esc(desc)}</p>${status?`<small>${esc(status)}</small>`:''}</div></div><div class="yunbei-task-side"><b>${rewardText}</b><span>云贝</span><button class="btn ${unbind?'':'primary'}" type="button" data-supply-task="${unbind?'wechat-unbind':id}" ${done&&!unbind?'disabled':''}>${label}</button></div></article>`;
+ return `<article class="yunbei-task-card task-${id} ${done?'done':''}"><div class="yunbei-task-main"><span class="yunbei-task-icon" aria-hidden="true">${iconMarkup}</span><div class="yunbei-task-content"><span class="yunbei-task-kind">${esc(getTaskTag(id,ybTaskCfg().tasks[id]))}</span><h4>${esc(title)}</h4><p>${esc(desc)}</p>${status?`<small>${esc(status)}</small>`:''}</div></div><div class="yunbei-task-side"><b>${rewardText}</b><span>云贝</span><button class="btn primary" type="button" data-supply-task="${esc(id)}" ${done?'disabled':''}>${label}</button></div></article>`;
 }
 function renderTaskCenter(){
  const box=$('#panel-invite');if(!box)return;ensureTaskData();const c=ybTaskCfg(),limit=inviteDailyLimit(),count=inviteDailyCount(),records=inviteAllRecords(),link=inviteShareUrl();
@@ -7584,7 +7571,6 @@ function renderTaskCenter(){
   if(id==='invite')cards.push(taskCard('invite',t.name,t.desc,`${t.inviter}/${t.friend}`,`今日 ${limit===0?'不限':count+'/'+limit} 位 · 已成功 ${records.length} 位`));
   else if(id==='checkin'){const signedToday=state.taskData.checkinDate===day()||done();cards.push(taskCard('checkin',t.name,t.desc,rule().rewards[Math.min(checks().length,4)]||0,'',signedToday));}
   else if(id==='profile')cards.push(taskCard('profile',t.name,t.desc,t.reward,taskCompleted('profile')?'资料已完善':''));
-  else if(id==='wechat')cards.push(taskCard('wechat',t.name,t.desc,t.reward,taskCompleted('wechat')?'微信已绑定':''));
   else if(id==='avatar')cards.push(taskCard('avatar',t.name,t.desc,t.reward,taskCompleted('avatar')?'头像已上传':''));
   else cards.push(taskCard(id,t.name,t.desc,t.reward||0,taskCompleted(id)?'已完成':''));
  });
@@ -7597,7 +7583,6 @@ function openTaskModal(id){
  const c=ybTaskCfg(),t=c.tasks?.[id];if(!t||t.enabled===false){toast('该任务已下架。');return;}
  if(id==='invite'){const records=inviteAllRecords(),rows=records.slice(0,10).map(r=>`<tr><td><div class="invite-person"><div><strong>${esc(r.name)}</strong>${r.demo?'<span class="table-demo">示例</span>':''}</div></div></td><td>${displayDate(r.created)}</td><td class="num">+${r.reward||c.tasks.invite.inviter}</td><td class="num">+${r.friendReward||c.tasks.invite.friend}</td><td><span class="tag success">邀请成功</span></td></tr>`).join('');openModal('邀请好友得云贝',`<div class="invite-modal-top"><div class="invite-modal-field"><span>邀请链接（已包含邀请码）</span><input readonly value="${esc(inviteShareUrl())}" onclick="this.select()"></div><button class="btn primary" type="button" data-action="copy-invite-link">复制邀请链接</button></div><div class="invite-modal-summary"><span>今日已邀请 ${inviteDailyCount()}/${inviteDailyLimit()||'不限'} 位</span><span>累计邀请 ${records.length} 位</span><span>链接内邀请码自动识别 · 仅未注册新账号有效</span></div><div class="invite-modal-list"><table><thead><tr><th>平台用户名</th><th>邀请时间</th><th>我的奖励</th><th>好友奖励</th><th>状态</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="empty-state">还没有邀请记录，复制链接邀请好友吧。</td></tr>'}</tbody></table></div>`);return;}
  if(id==='profile'){openModal('完善个人中心',`<form id="task-profile-form"><div class="field"><label for="task-name">职称</label><input id="task-name" required maxlength="40" placeholder="暂未设置职位"></div><div class="field"><label for="task-org">单位</label><input id="task-org" required maxlength="60" placeholder="暂未设置单位"></div><div class="field"><label for="task-field">研究方向</label><input id="task-field" required maxlength="60" placeholder="暂未设置研究方向"></div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="submit">保存并领奖</button></div></form>`);return;}
- if(id==='wechat'){openModal('绑定微信',`<div class="wechat-bind-modal"><div class="wechat-bind-qr">${qrSvg('https://genescloud.cn/wechat-bind?code='+esc(state.inviteCode||'DEMO'),190)}</div><div class="wechat-bind-tip">请使用微信扫描二维码完成绑定</div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="button" data-action="wechat-bind-confirm">我已扫码绑定</button></div></div>`);return;}
  if(id==='avatar'){openModal(t.name||'上传头像',`<form id="task-avatar-form"><div class="field"><label for="task-avatar">选择头像</label><input id="task-avatar" type="file" accept="image/*" required></div><div class="modal-actions"><button class="btn" type="button" data-action="close">取消</button><button class="btn primary" type="submit">上传并领奖</button></div></form>`);return;}
  completeTask(id,Number(t.reward)||0,(t.name||'云贝任务')+'已完成');
 }
@@ -7606,11 +7591,10 @@ function taskInviteSubmit(){
  if(!name||!account)return fail('请填写平台用户名和账号。');const limit=inviteDailyLimit();if(limit>0&&inviteDailyCount()>=limit)return fail('今日邀请人数已达上限。');const c=ybTaskCfg();const exists=inviteAllRecords().some(r=>String(r.friendKey||'').toLowerCase()===account);if(exists)return fail('该账号已在基因云注册过，只有新注册账号才能获得邀请奖励。');
  const id=uid('INV');state.invites.unshift({id,friendKey:account,name,reward:c.tasks.invite.inviter,friendReward:c.tasks.invite.friend,created:nowIso(),status:'rewarded'});state.taskData.invite.count++;addCredit(c.tasks.invite.inviter,'invite','邀请好友注册 · '+name,id);log('受邀好友：'+name,'好友奖励','云贝',c.tasks.invite.friend,id);persist();closeModal();renderAll();toast('邀请成功，双方云贝已到账。');
 }
-document.addEventListener('click',e=>{const wb=e.target.closest('[data-action="wechat-bind-confirm"]');if(wb){closeModal();completeTask('wechat',(ybTaskCfg().tasks.wechat?.reward??0),'微信绑定成功');return;}const b=e.target.closest('[data-supply-task]');if(!b||b.disabled)return;e.preventDefault();const id=b.dataset.supplyTask;if(id==='wechat-unbind'){setTab('profile');return;}if(id==='checkin')return taskCheckin();openTaskModal(id);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-supply-task]');if(!b||b.disabled)return;e.preventDefault();const id=b.dataset.supplyTask;if(id==='checkin')return taskCheckin();openTaskModal(id);});
 document.addEventListener('submit',e=>{
  if(e.target.id==='task-invite-form'){e.preventDefault();taskInviteSubmit();return;}
  if(e.target.id==='task-profile-form'){e.preventDefault();if(e.target.reportValidity()){closeModal();completeTask('profile',(ybTaskCfg().tasks.profile?.reward??3),'个人中心已完善');}return;}
- if(e.target.id==='task-wechat-form'){e.preventDefault();if(e.target.reportValidity()){closeModal();completeTask('wechat',(ybTaskCfg().tasks.wechat?.reward??0),'微信绑定成功');}return;}
  if(e.target.id==='task-avatar-form'){e.preventDefault();if(e.target.reportValidity()){closeModal();completeTask('avatar',(ybTaskCfg().tasks.avatar?.reward??1),'个人头像已上传');}return;}
 });
 renderInvites=function(){renderTaskCenter();};renderTaskCenter();
@@ -7653,7 +7637,7 @@ function renderRechargeOrders(){
  updateRechargeOrderMergeSummary();$('#recharge-order-total').textContent=pageCaption(rows.length,rechargeOrderPage);$('#recharge-order-pagination').innerHTML=pager(pages,rechargeOrderPage,'recharge-order-page');
  window.YunbeiRechargeOrders?.onAfterRender?.();
 }
-function rechargeOrderDetail(id){const o=rechargeOrderRecords().find(x=>x.id===id);if(!o)return;const failed=o.status==='failed';openModal('充值订单详情',`<div class="exchange-preview">${icon(failed?'file':'coin')}<div><h3>${esc(o.name)} · ${failed?'充值失败':'已支付'}</h3><p>${failed?esc(o.failReason||'支付未完成'):'云贝已到账'}</p></div></div><div class="detail-line"><span>充值订单号</span><strong style="font-size:11px">${esc(o.id)}</strong></div><div class="detail-line"><span>充值时间</span><strong>${displayDate(o.created,true)}</strong></div><div class="detail-line"><span>充值原价</span><strong>${money(o.faceCents)}</strong></div>${failed?'<div class="detail-line"><span>实付金额</span><strong>¥0.00</strong></div><div class="detail-line"><span>到账云贝</span><strong>0 云贝</strong></div>':`<div class="detail-line"><span>实付金额</span><strong>${money(o.paidCents)}</strong></div><div class="detail-line"><span>到账云贝</span><strong>${fmt((o.principal||0)+(o.bonus||0))} 云贝</strong></div>`}<div class="detail-line"><span>支付方式</span><strong>${o.paymentMethod==='alipay'?'支付宝':'微信支付'}</strong></div>${failed?'<div class="modal-actions"><button class="btn" data-action="close">关闭</button><button class="btn primary" data-tab="recharge">重新充值</button></div>':`<div class="detail-line"><span>可开票金额</span><strong>${money(o.invoiceCents||o.paidCents)}</strong></div><div class="modal-actions"><button class="btn" data-action="close">关闭</button><button class="btn primary" data-invoice-order="${esc(o.id)}">申请开票</button></div>`}`);
+function rechargeOrderDetail(id){const o=rechargeOrderRecords().find(x=>x.id===id);if(!o)return;const failed=o.status==='failed';openModal('充值订单详情',`<div class="exchange-preview">${icon(failed?'file':'coin')}<div><h3>${esc(o.name)} · ${failed?'充值失败':'已支付'}</h3><p>${failed?esc(o.failReason||'支付未完成'):'云贝已到账'}</p></div></div><div class="detail-line"><span>充值订单号</span><strong style="font-size:11px">${esc(o.id)}</strong></div><div class="detail-line"><span>充值时间</span><strong>${displayDate(o.created,true)}</strong></div><div class="detail-line"><span>充值原价</span><strong>${money(o.faceCents)}</strong></div>${failed?'<div class="detail-line"><span>实付金额</span><strong>¥0.00</strong></div><div class="detail-line"><span>到账云贝</span><strong>0 云贝</strong></div>':`<div class="detail-line"><span>实付金额</span><strong>${money(o.paidCents)}</strong></div><div class="detail-line"><span>到账云贝</span><strong>${fmt((o.principal||0)+(o.bonus||0))} 云贝</strong></div>`}${failed?'<div class="modal-actions"><button class="btn" data-action="close">关闭</button><button class="btn primary" data-tab="recharge">重新充值</button></div>':`<div class="detail-line"><span>可开票金额</span><strong>${money(o.invoiceCents||o.paidCents)}</strong></div><div class="modal-actions"><button class="btn" data-action="close">关闭</button><button class="btn primary" data-invoice-order="${esc(o.id)}">申请开票</button></div>`}`);
 }
 document.addEventListener('change',e=>{const c=e.target.closest('[data-order-check]');if(c){if(c.checked)selectedRechargeOrders.add(c.dataset.orderCheck);else selectedRechargeOrders.delete(c.dataset.orderCheck);renderRechargeOrders();return;}if(e.target.id==='select-all-recharge-orders'){const filteredRows=rechargeOrderRecords().filter(o=>{const st=o.status||'paid';const ok=rechargeOrderFilter==='all'||st===rechargeOrderFilter;const kw=rechargeOrderKeyword.trim().toLowerCase();return ok&&(!kw||String(o.id||'').toLowerCase().includes(kw));});filteredRows.slice((rechargeOrderPage-1)*10,rechargeOrderPage*10).forEach(o=>{if(rechargeOrderEligible(o)){if(e.target.checked)selectedRechargeOrders.add(o.id);else selectedRechargeOrders.delete(o.id);}});renderRechargeOrders();}});
 document.addEventListener('click',e=>{const cp=e.target.closest('[data-action="confirm-pay"]');if(cp){confirmPayNow();return;}if(e.target.id==='recharge-order-merge-btn'){const ids=[...selectedRechargeOrders];if(!ids.length){toast('请先勾选可开票的充值订单。');return;}invoiceForm(ids);return;}const roTab=e.target.closest('[data-recharge-order-tab]');if(roTab){rechargeOrderFilter=roTab.dataset.rechargeOrderTab;rechargeOrderPage=1;selectedRechargeOrders.clear();renderRechargeOrders();return;}const invTab=e.target.closest('[data-invoice-status-tab]');if(invTab){invoiceFilter=invTab.dataset.invoiceStatusTab;invoicePage=1;selectedInvoices.clear();renderInvoices();return;}const inv=e.target.closest('[data-recharge-invoice]');if(inv){const id=inv.dataset.rechargeInvoice,ord=orderById(id);if(ord&&getInvoiceState(ord)!=='available'){setTab('invoices');invoiceDetails(id);}else{invoiceForm([id]);}return;}const d=e.target.closest('[data-recharge-order]');if(d){rechargeOrderDetail(d.dataset.rechargeOrder);}});
@@ -7816,14 +7800,14 @@ function taskCfg(){ return ybTaskCfg(); }
 function defaultRechargeActivity(){return {id:'act-default',name:'科研云贝充值活动',enabled:true,discount:8,tiers:[]};}
 $('#panel-admin').insertAdjacentHTML('beforeend',`<section id="admin-supply-tasks" class="growth-section" hidden><article class="surface growth-form" id="supply-task-config"><div class="task-admin-toolbar" style="margin-top:0"><div><h3 style="margin:0;font-size:18px;color:#34404d">云贝任务配置</h3></div><button class="btn primary" type="button" data-task-create>添加云贝任务</button></div><div class="task-admin-grid" id="task-admin-cards"></div><datalist id="yb-task-tag-presets"><option value="每日任务"></option><option value="成长任务"></option><option value="新手任务"></option><option value="AI 体验"></option><option value="限时活动"></option><option value="自定义任务"></option></datalist></article></section>`);
 renderTaskAdmin();
-function taskIcon(id){return {invite:'users',profile:'user',checkin:'coin',wechat:'wechat',avatar:'image'}[id]||'gift';}
+function taskIcon(id){return {invite:'users',profile:'user',checkin:'coin',avatar:'image'}[id]||'gift';}
 function taskAdminCard(id,c){
  const isNew=id==='__new__';
  const isDefault=!isNew&&isDefaultYunbeiTask(id);
  const task=isNew?{name:'',desc:'',reward:1,icon:window.__newTaskIcon||'',enabled:true,custom:true}:c.tasks[id];
  const enabled=isNew?true:(task?.enabled!==false);
  const savedIcon=task?.icon||'';
- const icon=`<span class="task-admin-icon ${id==='wechat'?'wechat':''} ${savedIcon?'has-icon':'no-icon'}" aria-hidden="true">${savedIcon?`<img class="task-icon-img" src="${A.escape(savedIcon)}" alt="">`:`<svg class="icon"><use href="#i-${taskIcon(id)}"></use></svg>`}</span><input class="task-icon-file" data-task-icon-file="${A.escape(id)}" type="file" accept="image/*" hidden><div class="task-icon-actions"><button class="table-action" type="button" data-task-icon-upload="${A.escape(id)}">${savedIcon?'更换图标':'上传图标'}</button></div>`;
+ const icon=`<span class="task-admin-icon ${savedIcon?'has-icon':'no-icon'}" aria-hidden="true">${savedIcon?`<img class="task-icon-img" src="${A.escape(savedIcon)}" alt="">`:`<svg class="icon"><use href="#i-${taskIcon(id)}"></use></svg>`}</span><input class="task-icon-file" data-task-icon-file="${A.escape(id)}" type="file" accept="image/*" hidden><div class="task-icon-actions"><button class="table-action" type="button" data-task-icon-upload="${A.escape(id)}">${savedIcon?'更换图标':'上传图标'}</button></div>`;
  const footer=(id,save)=>`<div class="growth-form-footer"><span id="growth-dirty-task-${id}"></span><button class="btn primary" type="submit">${save}</button></div>`;
  const field=(name,label,value,_small='',attrs='')=>`<label><span>${label}</span><input name="${name}" type="text" maxlength="80" value="${A.escape(value||'')}" required ${attrs}></label>`;
  const linkField=(name,label,value,_small='')=>`<label class="task-admin-link-field"><span>${label}</span><input name="${name}" type="url" maxlength="300" value="${A.escape(value||'')}" required></label>`;

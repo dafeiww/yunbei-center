@@ -99,8 +99,8 @@ a:hover{text-decoration:underline}
 <ol>
 <li><code>支付倒计时 05:00</code>（5 分钟倒计时；归零后显示 <code>二维码已过期</code>，自动记入一条失败原因为 <code>支付超时</code> 的充值失败订单，按钮置灰显示 <code>支付已超时</code>）；</li>
 <li><code>164 × 164px</code> 动态支付二维码框；</li>
-<li>支付渠道标识：<code>● 微信支付</code>（绿点）与 <code>● 支付宝</code>（蓝点）；</li>
-<li>提示文案：<code>微信 / 支付宝均可扫码支付 ¥XX.XX</code>；</li>
+<li>支付渠道标识：<code>● 支付宝</code>（蓝点）；</li>
+<li>提示文案：<code>支付宝扫码支付 ¥XX.XX</code>；</li>
 <li>底部居中主按钮 <code>确认明细</code>（宽度 <code>164px</code>，与二维码外框等宽居中对齐）：点击弹出 <strong>「支付确认明细」</strong> 二次核对弹窗（展示充值原价、折扣优惠、到账云贝、实付金额及 <code>确认支付</code> 按钮）；确认支付后余额立即入账、写入云贝明细与充值订单，并自动跳转至「充值订单」页。</li>
 </ol>
 <h3>4.2 签到得云贝弹窗</h3>
@@ -114,7 +114,7 @@ a:hover{text-decoration:underline}
 <li><strong>单张任务卡片结构</strong>：左侧任务图标（支持后台自定义图标）、顶部彩色分类角标（由后台「任务标签」字段配置，如 <code>每日任务</code>、<code>成长任务</code>、<code>自定义任务</code> 等）、任务标题、任务说明、左下角状态小字（仅部分任务有）；右侧奖励数值（如 <code>+3 云贝</code> 或 <code>10/10 云贝</code>）及操作按钮。</li>
 <li><strong>内置任务交互明细</strong>：</li>
 </ul>
-<table><thead><tr><th>任务名称</th><th>默认角标</th><th>默认说明文案</th><th>左下角状态文案</th><th>右侧按钮与点击交互</th></tr></thead><tbody><tr><td><strong>邀请好友得云贝</strong></td><td><code>每日任务</code></td><td>仅对未注册基因云的新用户有效，对方注册成功即可获得云贝</td><td><code>今日 X/上限 位 · 已成功 N 位</code></td><td><code>去邀请</code>：打开邀请弹窗，展示含 <code>inviteCode</code> 的只读专属链接与 <code>复制邀请链接</code> 按钮、今日/累计邀请统计，以及邀请记录表（<code>平台用户名 / 邀请时间 / 我的奖励 / 好友奖励 / 状态</code>）</td></tr><tr><td><strong>签到得云贝</strong></td><td><code>每日任务</code></td><td>每周任选 5 天，按后台配置奖励。</td><td><strong>无任何状态/时间文字</strong>（保持空白整洁）</td><td>未签显示 <code>去完成</code>（点击完成今日签到），今日已签或本周满 5 次显示禁用态 <code>已完成</code></td></tr><tr><td><strong>完善个人中心</strong></td><td><code>成长任务</code></td><td>补充职称、单位和研究方向。</td><td>完成后显示 <code>资料已完善</code></td><td><code>去完成</code>：打开弹窗填写必填项 <code>职称</code>、<code>单位</code>、<code>研究方向</code>，提交后领奖并变为禁用态 <code>已完成</code></td></tr><tr><td><strong>绑定微信</strong></td><td><code>成长任务</code></td><td>绑定后可同步消息和快捷登录。</td><td>完成后显示 <code>微信已绑定</code></td><td>未绑定显示 <code>去完成</code>（打开微信扫码绑定弹窗，点击 <code>我已扫码绑定</code> 领奖）；已绑定显示次级按钮 <code>去解绑</code></td></tr><tr><td><strong>上传头像</strong></td><td><code>成长任务</code></td><td>上传头像，让协作更亲切。</td><td>完成后显示 <code>头像已上传</code></td><td><code>去完成</code>：打开图片文件选择弹窗，上传后领奖并变为禁用态 <code>已完成</code></td></tr><tr><td><strong>自定义任务</strong></td><td>后台配置</td><td>后台配置</td><td>完成后显示 <code>已完成</code></td><td><code>去完成</code>：点击直接完成任务并发放对应整数云贝</td></tr></tbody></table>
+<table><thead><tr><th>任务名称</th><th>默认角标</th><th>默认说明文案</th><th>左下角状态文案</th><th>右侧按钮与点击交互</th></tr></thead><tbody><tr><td><strong>邀请好友得云贝</strong></td><td><code>每日任务</code></td><td>仅对未注册基因云的新用户有效，对方注册成功即可获得云贝</td><td><code>今日 X/上限 位 · 已成功 N 位</code></td><td><code>去邀请</code>：打开邀请弹窗，展示含 <code>inviteCode</code> 的只读专属链接与 <code>复制邀请链接</code> 按钮、今日/累计邀请统计，以及邀请记录表（<code>平台用户名 / 邀请时间 / 我的奖励 / 好友奖励 / 状态</code>）</td></tr><tr><td><strong>签到得云贝</strong></td><td><code>每日任务</code></td><td>每周任选 5 天，按后台配置奖励。</td><td><strong>无任何状态/时间文字</strong>（保持空白整洁）</td><td>未签显示 <code>去完成</code>（点击完成今日签到），今日已签或本周满 5 次显示禁用态 <code>已完成</code></td></tr><tr><td><strong>完善个人中心</strong></td><td><code>成长任务</code></td><td>补充职称、单位和研究方向。</td><td>完成后显示 <code>资料已完善</code></td><td><code>去完成</code>：打开弹窗填写必填项 <code>职称</code>、<code>单位</code>、<code>研究方向</code>，提交后领奖并变为禁用态 <code>已完成</code></td></tr><tr><td><strong>上传头像</strong></td><td><code>成长任务</code></td><td>上传头像，让协作更亲切。</td><td>完成后显示 <code>头像已上传</code></td><td><code>去完成</code>：打开图片文件选择弹窗，上传后领奖并变为禁用态 <code>已完成</code></td></tr><tr><td><strong>自定义任务</strong></td><td>后台配置</td><td>后台配置</td><td>完成后显示 <code>已完成</code></td><td><code>去完成</code>：点击直接完成任务并发放对应整数云贝</td></tr></tbody></table>
 <h3>4.4 兑换商城（<code>#panel-shop</code>）</h3>
 <p>页面顶部提供 <strong><code>商城商品</code></strong> 与 <strong><code>兑换记录</code></strong> 两个一级切换 Tab（间距 <code>32px</code>）：</p>
 <h4>（1）<code>商城商品</code> 页签</h4>
@@ -279,12 +279,11 @@ a:hover{text-decoration:underline}
 <h3>5.3 云贝配置 → 任务配置（<code>#admin-supply-tasks</code>）</h3>
 <ul>
 <li><strong>极简界面规范</strong>：顶部工具栏仅保留 <code>云贝任务配置</code> 标题与右侧 <code>添加云贝任务</code> 主按钮；<strong>不包含「签到得云贝」卡片</strong>（签到统一在「签到配置」管理）；卡片标题栏不重复出现标签编辑胶囊，所有表单输入框下方<strong>不展示任何辅助解释小字</strong>，卡片底部左侧不展示冗余状态文字。</li>
-<li><strong>内置默认任务卡片（共 4 项，仅支持右上角 <code>已上架 / 已下架</code> 开关，无删除按钮）</strong>：</li>
+<li><strong>内置默认任务卡片（共 3 项，仅支持右上角 <code>已上架 / 已下架</code> 开关，无删除按钮）</strong>：</li>
 </ul>
 <ol>
 <li><code>邀请好友得云贝</code>：支持更换/上传图标（<code>&lt;= 300KB</code>），表单字段为 <code>任务名称</code>、<code>任务备注</code>、<code>任务标签</code>（支持预设建议或自由输入自定义角标，实时同步用户端卡片角标）、<code>每日邀请人数</code>、<code>专属邀请链接基础地址</code>、<code>邀请人奖励</code>、<code>被邀请人奖励</code>，底部 <code>保存邀请任务</code>；</li>
 <li><code>完善个人中心</code>：支持更换/上传图标，表单字段为 <code>任务名称</code>、<code>任务备注</code>、<code>任务标签</code>、<code>获得云贝</code>，底部 <code>保存任务</code>；</li>
-<li><code>绑定微信</code>：同上 4 个字段 + <code>保存任务</code>；</li>
 <li><code>上传头像</code>：同上 4 个字段 + <code>保存任务</code>。</li>
 </ol>
 <ul>
