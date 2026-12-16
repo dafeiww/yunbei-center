@@ -1811,6 +1811,16 @@ body.is-admin:not(.admin-recharge-active) .admin-tabs button.active { background
 .task-card-actions .task-shelf-switch .switch-track i { width:16px; height:16px; }
 .task-card-actions .task-shelf-switch input:checked + .switch-track i { transform:translateX(14px); }
 .task-card-actions .task-shelf-switch em { font-size:12px; font-weight:600; min-width:36px; }
+#admin-supply-checkin .growth-editor-layout:not(:has(.growth-preview)) { grid-template-columns:1fr; }
+#admin-supply-checkin .growth-form-heading { align-items:center; }
+#admin-supply-checkin .checkin-shelf-switch { min-height:32px; padding:4px 11px; border-radius:8px; border:1px solid #dbe5eb; background:#fff; gap:8px; flex-shrink:0; }
+#admin-supply-checkin .checkin-shelf-switch .switch-track { width:34px; height:20px; }
+#admin-supply-checkin .checkin-shelf-switch .switch-track i { width:16px; height:16px; }
+#admin-supply-checkin .checkin-shelf-switch input:checked + .switch-track i { transform:translateX(14px); }
+#admin-supply-checkin .checkin-shelf-switch em { font-size:12px; font-weight:600; min-width:38px; }
+#admin-supply-checkin .growth-form.is-shelved { background:#f7f9fb; border-style:dashed; }
+#admin-supply-checkin .growth-form.is-shelved .growth-day-inputs,
+#admin-supply-checkin .growth-form.is-shelved .growth-budget { opacity:.72; }
 .task-admin-card.is-shelved { background:#f7f9fb; border-style:dashed; }
 .task-admin-card.is-shelved .task-admin-head h4 { color:#7a8a99; }
 .task-admin-card.is-shelved .task-admin-fields { opacity:.74; }
@@ -2613,11 +2623,11 @@ tr.is-row-selected td {
   #admin-invoices th:nth-child(2) { width: 15% !important; }
   #admin-invoices th:nth-child(3) { width: 10% !important; }
   #admin-invoices th:nth-child(4) { width: 8% !important; }
-  #admin-invoices th:nth-child(5) { width: 22% !important; }
-  #admin-invoices th:nth-child(6) { width: 9% !important; }
-  #admin-invoices th:nth-child(7) { width: 11% !important; }
+  #admin-invoices th:nth-child(5) { width: 19% !important; }
+  #admin-invoices th:nth-child(6) { width: 8% !important; }
+  #admin-invoices th:nth-child(7) { width: 10% !important; }
   #admin-invoices th:nth-child(8) { width: 10% !important; }
-  #admin-invoices th:nth-child(9) { width: 11% !important; }
+  #admin-invoices th:nth-child(9) { width: 16% !important; }
 }
 @media (max-width: 800px) {
   td.yb-check-col:before { display: none !important; }
@@ -2943,6 +2953,215 @@ tr.is-row-selected td {
   border-radius: 50%;
   background: currentColor;
   flex-shrink: 0;
+}
+/* Unified high-contrast styling for 开票记录 (#panel-invoices) & 管理端发票审核 */
+#panel-invoices thead th {
+  color: #334155 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+#panel-invoices tbody td {
+  color: #334155;
+  font-size: 13px;
+  vertical-align: middle;
+}
+#panel-invoices tbody tr:hover td {
+  background: #f8fbff !important;
+}
+#panel-invoices .inv-app-id,
+#admin-invoices .inv-app-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #334155 !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: -.1px;
+}
+#panel-invoices .inv-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+#panel-invoices .inv-title-main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#panel-invoices .inv-title-text {
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 13px;
+}
+.inv-type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  flex-shrink: 0;
+}
+.inv-type-badge.is-personal {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #e2e8f0;
+}
+.inv-fail-reason {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #dc2626;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+#panel-invoices .inv-amount-cell {
+  color: #0f172a !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+}
+#panel-invoices .inv-orders-cell {
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+#panel-invoices .inv-orders-cell small {
+  display: block;
+  margin-top: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #64748b;
+  font-size: 11.5px;
+  font-weight: 400;
+}
+#panel-invoices .inv-time-cell {
+  color: #64748b;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#panel-invoices .ro-status-tag,
+#admin-invoices .ro-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+#panel-invoices .ro-status-tag > i,
+#admin-invoices .ro-status-tag > i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.tag.pending.ro-status-tag {
+  background: #fffbeb !important;
+  border: 1px solid #fde68a !important;
+  color: #b45309 !important;
+}
+#panel-invoices .inv-actions-cell,
+#admin-invoices .admin-inv-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.inv-btn-ghost,
+.inv-btn-subtle,
+.inv-btn-danger {
+  box-sizing: border-box;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 11px !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+  box-shadow: none !important;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.inv-btn-ghost {
+  background: #ffffff !important;
+  border: 1px solid #69b1ff !important;
+  color: #1890ff !important;
+}
+.inv-btn-ghost:hover {
+  background: #eff6ff !important;
+  border-color: #1890ff !important;
+  color: #0958d9 !important;
+}
+.inv-btn-ghost .icon {
+  width: 13px;
+  height: 13px;
+}
+.inv-btn-subtle {
+  background: #ffffff !important;
+  border: 1px solid #dbe3ec !important;
+  color: #475569 !important;
+  font-weight: 500 !important;
+}
+.inv-btn-subtle:hover {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #1e293b !important;
+}
+.inv-btn-danger {
+  background: #fff8f8 !important;
+  border: 1px solid #fca5a5 !important;
+  color: #dc2626 !important;
+}
+.inv-btn-danger:hover {
+  background: #fef2f2 !important;
+  border-color: #ef4444 !important;
+  color: #b91c1c !important;
+}
+.inv-reject-banner {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.inv-reject-banner strong {
+  font-weight: 650;
+}
+.inv-reject-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.inv-reject-preset {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #dbe3ec;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.inv-reject-preset:hover {
+  border-color: #69b1ff;
+  background: #eff6ff;
+  color: #1677ff;
 }
 /* Failed rows recede subtly so invoiceable paid rows stand out clearly */
 #panel-recharge-orders tbody tr.order-failed td {
@@ -4123,7 +4342,7 @@ th.yb-th-filterable {
             </div>
           </div>
       </section>
-      <section class="page-panel" id="panel-invoices" role="region" aria-labelledby="page-title" hidden><div class="tabs"><button class="tab" data-invoice-view="recharge-orders">充值订单</button><button class="tab active" data-invoice-view="invoices">开票记录</button></div><div class="list-card"><div class="yb-card-head-toolbar"><div class="yb-table-tabs" id="invoice-status-tabs" role="tablist" aria-label="开票记录状态"><button type="button" class="yb-table-tab active" data-invoice-status-tab="all" role="tab" aria-selected="true">全部订单<span class="yb-tab-cnt" id="all-invoice-count">0</span></button><button type="button" class="yb-table-tab" data-invoice-status-tab="available" role="tab" aria-selected="false">待开票<span class="yb-tab-cnt" id="available-invoice-count">0</span></button><button type="button" class="yb-table-tab" data-invoice-status-tab="pending" role="tab" aria-selected="false">开票中<span class="yb-tab-cnt" id="pending-invoice-count">0</span></button><button type="button" class="yb-table-tab" data-invoice-status-tab="issued" role="tab" aria-selected="false">已开票<span class="yb-tab-cnt" id="issued-invoice-count">0</span></button></div><div class="yb-card-head-right"><button type="button" class="yb-reset-filter-link" id="inv-reset-filters" hidden>重置筛选</button><span class="invoice-merge-status" id="invoice-merge-status" role="status" aria-atomic="true">已选 0 笔</span><button type="button" class="table-action invoice-apply" id="merge-invoice" aria-describedby="invoice-merge-status" disabled>合并开票</button></div></div><label class="select-all-mobile"><input type="checkbox" id="select-all-invoices-mobile">选择本页可开票订单</label><div class="table-wrap"><table><thead><tr><th class="check-cell yb-check-col"><input type="checkbox" id="select-all-invoices" class="yb-row-check" aria-label="选择本页可开票订单"></th><th class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="inv-order" aria-haspopup="dialog" aria-expanded="false"><span>订单编号</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="yb-th-chip" data-yb-th-chip="inv-order" hidden></span></button></th><th>实付金额</th><th>可开票金额</th><th class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="inv-status" aria-haspopup="listbox" aria-expanded="false"><span>开票状态</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16l-6.2 7.2v4.6l-3.6 1.8v-6.4L4 6z"></path></svg><span class="yb-th-chip" data-yb-th-chip="inv-status" hidden></span></button></th><th>操作</th></tr></thead><tbody id="invoice-rows"></tbody></table></div><div class="invoice-pagination"><span id="invoice-record-total" role="status"></span><nav id="invoice-pagination" aria-label="发票列表分页"></nav></div><div class="invoice-summary"><span>已选 <span id="invoice-selected">0</span> 笔</span><span>合计 <b class="num" id="invoice-total">¥0.00</b></span><button class="btn primary" id="batch-invoice" disabled>申请开票</button></div></div></section>
+      <section class="page-panel" id="panel-invoices" role="region" aria-labelledby="page-title" hidden><div class="tabs"><button class="tab" data-invoice-view="recharge-orders">充值订单</button><button class="tab active" data-invoice-view="invoices">开票记录</button></div><article class="surface list-card"><div class="yb-card-head-toolbar"><div class="yb-table-tabs" id="invoice-status-tabs" role="tablist" aria-label="开票记录状态"><button type="button" class="yb-table-tab active" data-invoice-status-tab="all" role="tab" aria-selected="true">全部<span class="yb-tab-cnt" id="all-invoice-count">0</span></button><button type="button" class="yb-table-tab" data-invoice-status-tab="pending" role="tab" aria-selected="false">开票中<span class="yb-tab-cnt" id="pending-invoice-count">0</span></button><button type="button" class="yb-table-tab" data-invoice-status-tab="issued" role="tab" aria-selected="false">已开票<span class="yb-tab-cnt" id="issued-invoice-count">0</span></button><button type="button" class="yb-table-tab" data-invoice-status-tab="failed" role="tab" aria-selected="false">开票失败<span class="yb-tab-cnt" id="failed-invoice-count">0</span></button></div><div class="yb-card-head-right"><button type="button" class="yb-reset-filter-link" id="inv-reset-filters" hidden>重置筛选</button></div></div><div class="table-wrap"><table><thead><tr><th class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="inv-order" aria-haspopup="dialog" aria-expanded="false"><span>申请编号</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="yb-th-chip" data-yb-th-chip="inv-order" hidden></span></button></th><th>发票抬头</th><th>开票金额</th><th>关联订单</th><th>申请时间</th><th class="yb-th-filterable"><button type="button" class="yb-th-btn" data-yb-th-pop="inv-status" aria-haspopup="listbox" aria-expanded="false"><span>开票状态</span><svg class="yb-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16l-6.2 7.2v4.6l-3.6 1.8v-6.4L4 6z"></path></svg><span class="yb-th-chip" data-yb-th-chip="inv-status" hidden></span></button></th><th>操作</th></tr></thead><tbody id="invoice-rows"></tbody></table></div><div class="invoice-pagination"><span id="invoice-record-total" role="status"></span><nav id="invoice-pagination" aria-label="发票列表分页"></nav></div></article></section>
       
     </div>
   </main>
@@ -5446,7 +5665,7 @@ const displayDate=(iso,time=false)=>new Intl.DateTimeFormat('zh-CN',{timeZone:'A
 const addDays=(date,days)=>new Date(new Date(date).getTime()+days*86400000).toISOString();
 const shiftedDay=(day,days)=>addDays(day+'T00:00:00Z',days).slice(0,10);
 const isActive=order=>order.expires===null||new Date(order.expires)>new Date();
-const getInvoiceState=order=>order.invoice?.status||'available';
+const getInvoiceState=order=>(!order?.invoice||order.invoice.status==='failed')?'available':(order.invoice.status||'available');
 const exchangeOrders=()=>[...state.orders,...(state.invoiceExamples||[])].sort((a,b)=>Date.parse(b.created)-Date.parse(a.created));
 const isInvoiceEligible=order=>!!order&&order.kind==='recharge'&&order.status==='paid'&&Number.isSafeInteger(order.paidCents)&&order.paidCents>0;
 const rechargeOrders=()=>[...(state.recharges||[]),...(state.rechargeExamples||[]),...(state.rechargeFailures||[])].sort((a,b)=>Date.parse(b.created)-Date.parse(a.created));
@@ -5630,6 +5849,19 @@ function prepareState(){
  if(Array.isArray(state.rechargeExamples)){
   state.rechargeExamples.forEach(o=>{if(o&&o.invoice&&String(o.invoice.id||'').startsWith('DEMOCZFP'))o.invoice=null;});
  }
+ if(!Array.isArray(state.invoiceApplications)||state.invoiceAppSeedVersion!==1){
+  const existingApps=Array.isArray(state.invoiceApplications)?state.invoiceApplications.filter(a=>a&&!a.demo):[];
+  const seededApps=[
+   {id:'FP2026120101',applicant:'周悦',type:'company',title:'派森诺生物科研课题组',taxId:'91310115687345192B',email:'zhouyue@genescloud.cn',note:'转录组测序云分析项目',status:'pending',created:addDays(nowIso(),-2),orderIds:['CZ2026110018','CZ2026110019'],totalCents:24000,demo:true},
+   {id:'FP2026112904',applicant:'林知远',type:'company',title:'上海转化医学联合研究中心',taxId:'91310115MA1K4892X',email:'linzy@transmed-lab.cn',note:'单细胞测序课题报销',status:'failed',failReason:'纳税人识别号与单位全称不一致，请核对后重新提交',created:addDays(nowIso(),-4),orderIds:['CZ2026110015','CZ2026110016'],totalCents:16000,demo:true},
+   {id:'FP2026112802',applicant:'陈晨',type:'company',title:'华东多组学临床重点实验室',taxId:'91310000784256193K',email:'chenchen@ec-omics.org',note:'2026Q4 科研算力与绘图充值',status:'issued',number:'26312000000198452106',issuedAt:addDays(nowIso(),-5),created:addDays(nowIso(),-6),orderIds:['CZ2026110012'],totalCents:40000,demo:true},
+   {id:'FP2026112003',applicant:'王宁',type:'personal',title:'王宁',taxId:'',email:'wangning@genescloud.cn',note:'',status:'issued',number:'26312000000198310482',issuedAt:addDays(nowIso(),-10),created:addDays(nowIso(),-11),orderIds:['CZ2026110005'],totalCents:8000,demo:true}
+  ];
+  const mergedMap=new Map();
+  [...existingApps,...seededApps].forEach(a=>{if(a&&a.id&&!mergedMap.has(a.id))mergedMap.set(a.id,a);});
+  state.invoiceApplications=[...mergedMap.values()];
+  state.invoiceAppSeedVersion=1;
+ }
  if(state.integerYunbeiVersion!==1||!Number.isInteger(state.balance)||(Array.isArray(state.ledger)&&state.ledger.some(r=>!Number.isInteger(r.delta)||!Number.isInteger(r.balance)))){
   const ri=v=>Math.round(Number(v)||0)||0;
   state.balance=ri(state.balance);
@@ -5766,35 +5998,115 @@ function renderOrders() {
       $('#order-pagination').innerHTML=`<button class="invoice-page-btn" data-order-page="${orderPage-1}" ${orderPage===1?'disabled':''} aria-label="上一页">上一页</button>${Array.from({length:pages},(_,i)=>`<button class="invoice-page-btn ${i+1===orderPage?'current':''}" data-order-page="${i+1}" ${i+1===orderPage?'aria-current="page"':''}>${i+1}</button>`).join('')}<button class="invoice-page-btn" data-order-page="${orderPage+1}" ${orderPage===pages?'disabled':''} aria-label="下一页">下一页</button>`;
     }
 
-let invoiceOrderKeyword='';
-function renderInvoices() {
-      const all=invoiceOrders();$('#all-invoice-count').textContent=all.length;
-      const invCounts={all:all.length};
-      for(const status of ['available','pending','issued']){invCounts[status]=all.filter(o=>getInvoiceState(o)===status).length;$('#'+status+'-invoice-count').textContent=invCounts[status];}
-      $$('[data-invoice-status-tab]').forEach(btn=>{
-        const on=btn.dataset.invoiceStatusTab===invoiceFilter;
-        btn.classList.toggle('active',on);
-        btn.setAttribute('aria-selected',String(on));
-      });
-      const invReset=$('#inv-reset-filters');
-      if(invReset)invReset.hidden=(invoiceFilter==='all'&&!invoiceOrderKeyword.trim());
-      const items=invoiceItems(),pages=Math.max(1,Math.ceil(items.length/INVOICE_PAGE_SIZE));invoicePage=Math.max(1,Math.min(invoicePage,pages));selectedInvoices=new Set([...selectedInvoices].filter(id=>items.some(o=>o.id===id&&getInvoiceState(o)==='available')));
-      $('#invoice-rows').innerHTML=invoicePageItems().map(o=>{ const status=getInvoiceState(o);const checked=selectedInvoices.has(o.id);return `<tr class="${checked?'is-row-selected':''}"><td class="check-cell yb-check-col"><input type="checkbox" class="yb-row-check" aria-label="选择订单 ${esc(o.id)}" data-invoice-check="${o.id}" ${status!=='available'?'disabled':''} ${checked?'checked':''}></td><td data-label="订单编号" class="shop-order-mono">${esc(o.id)}</td><td data-label="实付金额" class="num">${money(o.paidCents)}</td><td data-label="可开票金额" class="num" style="color:#5f7b91;font-size:14px">${money(o.invoiceCents)}</td><td data-label="开票状态"><span class="tag ${status==='pending'?'pending':status==='available'?'to-invoice':''}">${{available:'待开票',pending:'开票中',issued:'已开票'}[status]}</span></td><td class="record-actions"><button class="table-action ${status==='available'?'invoice-apply':''}" data-invoice-order="${o.id}">${status==='available'?'申请开票':'查看详情'}</button>${status==='issued'?`<button class="table-action invoice-download" data-download-invoice="${o.id}">${icon('download')}下载 PDF</button>`:''}</td></tr>`;}).join('')||'<tr><td colspan="6" style="text-align:center;padding:48px">暂无符合条件的开票订单</td></tr>';
-      $('#invoice-record-total').textContent=items.length?`共 ${items.length} 条 · 第 ${(invoicePage-1)*INVOICE_PAGE_SIZE+1}–${Math.min(invoicePage*INVOICE_PAGE_SIZE,items.length)} 条`:'暂无记录';
-      $('#invoice-pagination').innerHTML=`<button class="invoice-page-btn" data-invoice-page="${invoicePage-1}" ${invoicePage===1?'disabled':''} aria-label="上一页">上一页</button>${Array.from({length:pages},(_,i)=>`<button class="invoice-page-btn ${i+1===invoicePage?'current':''}" data-invoice-page="${i+1}" ${i+1===invoicePage?'aria-current="page"':''}>${i+1}</button>`).join('')}<button class="invoice-page-btn" data-invoice-page="${invoicePage+1}" ${invoicePage===pages?'disabled':''} aria-label="下一页">下一页</button>`;
-      updateInvoiceSelection();
-    }
-
-function updateInvoiceSelection(){
-      const available=invoicePageItems().filter(o=>getInvoiceState(o)==='available');
-      $('#invoice-selected').textContent=selectedInvoices.size; $('#invoice-total').textContent=money([...selectedInvoices].reduce((s,id)=>s+(orderById(id)?.invoiceCents||0),0)); $('#batch-invoice').disabled=selectedInvoices.size===0;$('#batch-invoice').textContent=selectedInvoices.size>1?'合并开票':'申请开票';const mi=$('#merge-invoice');if(mi){mi.disabled=selectedInvoices.size===0;const status=$('#invoice-merge-status'),text='已选 '+fmt(selectedInvoices.size)+' 笔';if(status&&status.textContent!==text)status.textContent=text;}
-      $('#select-all-invoices').checked=available.length>0&&available.every(o=>selectedInvoices.has(o.id)); $('#select-all-invoices').indeterminate=available.some(o=>selectedInvoices.has(o.id))&&!$('#select-all-invoices').checked; $('#select-all-invoices').disabled=available.length===0;
-      const mobile=$('#select-all-invoices-mobile');mobile.checked=$('#select-all-invoices').checked;mobile.indeterminate=$('#select-all-invoices').indeterminate;mobile.disabled=available.length===0;
-    }
+let invoiceOrderKeyword='',resubmitInvoiceAppId=null;
+function allInvoiceApplications(){
+ const groups=new Map();
+ if(Array.isArray(state.invoiceApplications)){
+  state.invoiceApplications.forEach(a=>{if(a&&a.id)groups.set(a.id,{...a,orderIds:[...new Set(a.orderIds||[])]});});
+ }
+ rechargeOrders().filter(o=>o.invoice&&o.invoice.id).forEach(o=>{
+  const inv=o.invoice;
+  if(!groups.has(inv.id)){
+   groups.set(inv.id,{...inv,orderIds:[...new Set(inv.orderIds||[o.id])]});
+  }else{
+   const g=groups.get(inv.id);
+   g.orderIds=[...new Set([...(g.orderIds||[]),...(inv.orderIds||[o.id])])];
+  }
+ });
+ return [...groups.values()].sort((a,b)=>Date.parse(b.created)-Date.parse(a.created));
+}
+function findInvoiceApp(idOrOrderId){
+ if(!idOrOrderId)return null;
+ const list=allInvoiceApplications();
+ return list.find(a=>a.id===idOrOrderId)||list.find(a=>(a.orderIds||[]).includes(idOrOrderId))||orderById(idOrOrderId)?.invoice||null;
+}
+function syncInvoiceAppToState(updatedApp){
+ if(!Array.isArray(state.invoiceApplications))state.invoiceApplications=[];
+ const idx=state.invoiceApplications.findIndex(a=>a&&a.id===updatedApp.id);
+ if(idx>=0)state.invoiceApplications[idx]={...state.invoiceApplications[idx],...updatedApp};
+ else state.invoiceApplications.unshift({...updatedApp});
+ rechargeOrders().forEach(o=>{
+  if((updatedApp.orderIds||[]).includes(o.id)){
+   if(updatedApp.status==='failed'){
+    if(o.invoice?.id===updatedApp.id)o.invoice=null;
+   }else{
+    o.invoice={...updatedApp};
+   }
+  }
+ });
+}
+function nextInvoiceAppId(){
+ const d=new Date(),ym=String(d.getFullYear())+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+ const existing=new Set(allInvoiceApplications().map(a=>a.id));
+ for(let seq=1;seq<9999;seq++){
+  const cand='FP'+ym+String(seq).padStart(2,'0');
+  if(!existing.has(cand))return cand;
+ }
+ return 'FP'+Date.now();
+}
+function filteredUserInvoices(){
+ const kw=invoiceOrderKeyword.trim().toLowerCase();
+ return allInvoiceApplications().filter(a=>{
+  const stOk=invoiceFilter==='all'||a.status===invoiceFilter;
+  if(!stOk)return false;
+  if(!kw)return true;
+  const hay=[a.id,a.title,a.taxId,...(a.orderIds||[])].join(' ').toLowerCase();
+  return hay.includes(kw);
+ });
+}
+function renderInvoices(){
+ const body=$('#invoice-rows');if(!body)return;
+ if(invoiceFilter==='available')invoiceFilter='all';
+ const all=allInvoiceApplications();
+ const counts={
+  all:all.length,
+  pending:all.filter(a=>a.status==='pending').length,
+  issued:all.filter(a=>a.status==='issued').length,
+  failed:all.filter(a=>a.status==='failed').length
+ };
+ if($('#all-invoice-count'))$('#all-invoice-count').textContent=counts.all;
+ if($('#pending-invoice-count'))$('#pending-invoice-count').textContent=counts.pending;
+ if($('#issued-invoice-count'))$('#issued-invoice-count').textContent=counts.issued;
+ if($('#failed-invoice-count'))$('#failed-invoice-count').textContent=counts.failed;
+ $$('[data-invoice-status-tab]').forEach(btn=>{
+  const on=btn.dataset.invoiceStatusTab===invoiceFilter;
+  btn.classList.toggle('active',on);
+  btn.setAttribute('aria-selected',String(on));
+ });
+ const invReset=$('#inv-reset-filters');
+ if(invReset)invReset.hidden=(invoiceFilter==='all'&&!invoiceOrderKeyword.trim());
+ const items=filteredUserInvoices(),pages=Math.max(1,Math.ceil(items.length/INVOICE_PAGE_SIZE));
+ invoicePage=Math.max(1,Math.min(invoicePage,pages));
+ const pageRows=items.slice((invoicePage-1)*INVOICE_PAGE_SIZE,invoicePage*INVOICE_PAGE_SIZE);
+ const statusMeta={
+  pending:{cls:'pending',label:'开票中'},
+  issued:{cls:'success',label:'已开票'},
+  failed:{cls:'failed',label:'开票失败'}
+ };
+ body.innerHTML=pageRows.map(a=>{
+  const st=statusMeta[a.status]||statusMeta.pending;
+  const ordList=a.orderIds||[];
+  const ordSummary=ordList.length>1?`${ordList.length} 笔合并<small title="${esc(ordList.join('、'))}">${esc(ordList[0])} 等</small>`:`1 笔订单<small>${esc(ordList[0]||'—')}</small>`;
+  const typeBadge=`<span class="inv-type-badge ${a.type==='personal'?'is-personal':''}">${a.type==='personal'?'个人':'企业'}</span>`;
+  const failSub=(a.status==='failed'&&a.failReason)?`<span class="inv-fail-reason">${esc(a.failReason)}</span>`:'';
+  let actionsHtml='';
+  if(a.status==='issued'){
+   actionsHtml=`<button type="button" class="table-action inv-btn-ghost" data-download-invoice="${esc(a.id)}">${icon('download')}<span>下载 PDF</span></button><button type="button" class="table-action inv-btn-subtle" data-invoice-order="${esc(a.id)}">详情</button>`;
+  }else if(a.status==='failed'){
+   actionsHtml=`<button type="button" class="table-action inv-btn-ghost" data-resubmit-invoice="${esc(a.id)}">修改重提</button><button type="button" class="table-action inv-btn-subtle" data-invoice-order="${esc(a.id)}">详情</button>`;
+  }else{
+   actionsHtml=`<button type="button" class="table-action inv-btn-subtle" data-invoice-order="${esc(a.id)}">查看详情</button>`;
+  }
+  return `<tr><td data-label="申请编号" class="inv-app-id">${esc(a.id)}</td><td data-label="发票抬头"><div class="inv-title-wrap"><div class="inv-title-main"><span class="inv-title-text">${esc(a.title||'个人')}</span>${typeBadge}</div>${failSub}</div></td><td data-label="开票金额" class="inv-amount-cell">${money(a.totalCents)}</td><td data-label="关联订单" class="inv-orders-cell">${ordSummary}</td><td data-label="申请时间" class="inv-time-cell">${displayDate(a.created,true)}</td><td data-label="开票状态"><span class="tag ${st.cls} ro-status-tag"><i aria-hidden="true"></i>${st.label}</span></td><td data-label="操作"><div class="inv-actions-cell">${actionsHtml}</div></td></tr>`;
+ }).join('')||'<tr><td colspan="7" style="text-align:center;padding:44px;color:#788a99">暂无符合条件的开票记录</td></tr>';
+ $('#invoice-record-total').textContent=items.length?`共 ${items.length} 条 · 第 ${(invoicePage-1)*INVOICE_PAGE_SIZE+1}–${Math.min(invoicePage*INVOICE_PAGE_SIZE,items.length)} 条`:'暂无记录';
+ $('#invoice-pagination').innerHTML=`<button class="invoice-page-btn" data-invoice-page="${invoicePage-1}" ${invoicePage===1?'disabled':''} aria-label="上一页">上一页</button>${Array.from({length:pages},(_,i)=>`<button class="invoice-page-btn ${i+1===invoicePage?'current':''}" data-invoice-page="${i+1}" ${i+1===invoicePage?'aria-current="page"':''}>${i+1}</button>`).join('')}<button class="invoice-page-btn" data-invoice-page="${invoicePage+1}" ${invoicePage===pages?'disabled':''} aria-label="下一页">下一页</button>`;
+}
+function updateInvoiceSelection(){}
 
 function renderOverview(){
       $('#balance').textContent=fmt(state.balance);if($('#page-balance-value'))$('#page-balance-value').textContent=fmt(state.balance);['balance','page-balance-value','ledger-balance'].forEach(id=>document.getElementById(id)?.classList.toggle('is-negative-balance',Number(state.balance)<0));document.getElementById('wallet-paid')?.classList.toggle('is-negative-balance',Number(state.wallet?.paid)<0);if($('#earned'))$('#earned').textContent=fmt(state.earned);if($('#spent'))$('#spent').textContent=fmt(state.spent);const orderCount=$('#order-count');if(orderCount)orderCount.textContent=exchangeOrders().length;
-      $('#wallet-paid').textContent=fmt(state.wallet.paid);$('#wallet-reward').textContent=fmt(state.wallet.reward);const checkinTaskOn=(state.config?.yunbeiTasks?.tasks?.checkin?.enabled!==false)&&(state.config?.supplyRules?.checkin?.enabled!==false);const wcBtn=$('#wallet-checkin'),wkLink=document.querySelector('.wallet-week-link');if(wcBtn)wcBtn.hidden=!checkinTaskOn;if(wkLink){wkLink.hidden=!checkinTaskOn;if(wkLink.previousElementSibling?.classList.contains('divider'))wkLink.previousElementSibling.hidden=!checkinTaskOn;}const week=checkinWeek(),checkedIn=week.checkedIn;$('#wallet-checkin').disabled=false;$('#wallet-checkin').classList.toggle('is-signed',checkedIn);$('#wallet-checkin-label').textContent=checkedIn?'已签到 · 查看进度':'签到领云贝';$('#wallet-checkin-bonus').hidden=checkedIn;$('#wallet-checkin-bonus').textContent='+'+week.nextReward;$('#wallet-checkin').setAttribute('aria-label',checkedIn?'今日已签到，查看本周累计':'每日签到领取 '+week.nextReward+' 云贝');$('#wallet-checkin use').setAttribute('href',checkedIn?'#i-check-circle':'#i-gift');$('#wallet-checkin-hint').textContent='本周 '+week.count+'/5 天 · 已获 '+week.earned+' 云贝';
+      $('#wallet-paid').textContent=fmt(state.wallet.paid);$('#wallet-reward').textContent=fmt(state.wallet.reward);const checkinTaskOn=(state.config?.yunbeiTasks?.tasks?.checkin?.enabled!==false)&&(state.config?.supplyRules?.checkin?.enabled!==false);const wcBtn=$('#wallet-checkin'),wkLink=document.querySelector('.wallet-week-link'),topSign=document.querySelector('.top-signin');if(wcBtn)wcBtn.hidden=!checkinTaskOn;if(topSign)topSign.hidden=!checkinTaskOn;if(wkLink){wkLink.hidden=!checkinTaskOn;if(wkLink.previousElementSibling?.classList.contains('divider'))wkLink.previousElementSibling.hidden=!checkinTaskOn;}const week=checkinWeek(),checkedIn=week.checkedIn;$('#wallet-checkin').disabled=false;$('#wallet-checkin').classList.toggle('is-signed',checkedIn);$('#wallet-checkin-label').textContent=checkedIn?'已签到 · 查看进度':'签到领云贝';$('#wallet-checkin-bonus').hidden=checkedIn;$('#wallet-checkin-bonus').textContent='+'+week.nextReward;$('#wallet-checkin').setAttribute('aria-label',checkedIn?'今日已签到，查看本周累计':'每日签到领取 '+week.nextReward+' 云贝');$('#wallet-checkin use').setAttribute('href',checkedIn?'#i-check-circle':'#i-gift');$('#wallet-checkin-hint').textContent='本周 '+week.count+'/5 天 · 已获 '+week.earned+' 云贝';
       $('#ledger-balance').textContent=fmt(state.balance);$('#ledger-earned').textContent=fmt(state.earned);$('#ledger-spent').textContent=fmt(state.spent);
     }
 
@@ -5805,7 +6117,7 @@ function openModal(title,html){
     }
 
 function closeModal(){
-      window.clearPaymentTimer?.();if(typeof pendingAdminPublish!=='undefined')pendingAdminPublish=null;saveInvoiceDraft();$('#overlay').hidden=true;$('#modal').classList.remove('checkin-modal','usage-detail-modal');$('#modal-content').innerHTML='';document.body.classList.remove('modal-body-open');$('.main').inert=false;$('.sidebar').inert=false;$('.topbar').inert=false;activeExchange=null;invoiceTargets=[];pendingRecharge=null;
+      window.clearPaymentTimer?.();if(typeof pendingAdminPublish!=='undefined')pendingAdminPublish=null;saveInvoiceDraft();$('#overlay').hidden=true;$('#modal').classList.remove('checkin-modal','usage-detail-modal');$('#modal-content').innerHTML='';document.body.classList.remove('modal-body-open');$('.main').inert=false;$('.sidebar').inert=false;$('.topbar').inert=false;activeExchange=null;invoiceTargets=[];resubmitInvoiceAppId=null;pendingRecharge=null;
       const target=previousFocus?.isConnected&&previousFocus.getClientRects().length?previousFocus:$('#tab-'+activeTab);target?.focus();
     }
 
@@ -5830,28 +6142,73 @@ function exchange(productIds){
       activeExchange=insufficient?null:{ids:productIds,total};
     }
 
+function renderInvoiceModalBody(orderCount,totalCents,rejectReason=''){
+ const banner=rejectReason?`<div class="inv-reject-banner"><strong>未通过原因：</strong>${esc(rejectReason)}</div>`:'';
+ return `${banner}<p class="modal-intro">共关联 <strong>${orderCount}</strong> 笔充值订单，开票金额 <strong>${money(totalCents)}</strong>（按实付金额开具数电普通发票）。</p><form id="invoice-form" novalidate><div class="radio-group" role="group" aria-label="发票抬头类型"><button type="button" class="radio-btn" data-invoice-type="company" aria-pressed="false">企业 / 单位</button><button type="button" class="radio-btn" data-invoice-type="personal" aria-pressed="false">个人</button></div><div class="field"><label for="invoice-title">发票抬头 <span>*</span></label><input id="invoice-title" name="title" required maxlength="100" autocomplete="organization" aria-describedby="invoice-title-error"><span class="field-error" id="invoice-title-error" hidden></span></div><div class="field" id="tax-field"><label for="invoice-tax">纳税人识别号 <span>*</span></label><input id="invoice-tax" name="taxId" required maxlength="20" spellcheck="false" placeholder="请输入 15–20 位统一社会信用代码" aria-describedby="tax-help invoice-tax-error"><small id="tax-help">请确保单位全称与统一社会信用代码完全一致。</small><span class="field-error" id="invoice-tax-error" hidden></span></div><div class="form-row"><div class="field"><label for="invoice-email">接收邮箱 <span>*</span></label><input id="invoice-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="如 research@example.com" aria-describedby="invoice-email-error"><span class="field-error" id="invoice-email-error" hidden></span></div><div class="field"><label for="invoice-note">备注（选填）</label><input id="invoice-note" name="note" maxlength="120" placeholder="如：课题编号或项目名称"></div></div><div class="modal-error" id="modal-error" hidden></div><div class="modal-actions"><button type="button" class="btn" data-action="close">取消</button><button type="submit" class="btn primary">${rejectReason?'重新提交申请':'提交开票申请'}</button></div></form>`;
+}
 function invoiceForm(ids){
-      const orders=ids.map(orderById).filter(o=>isInvoiceEligible(o)&&getInvoiceState(o)==='available');if(!orders.length||orders.length!==ids.length){toast('仅支持已支付且待开票的充值订单。');return;}
-      saveInvoiceDraft();invoiceType=invoiceDraft.type;
-      openModal('申请电子发票',`<p class="modal-intro">已选 ${orders.length} 笔订单，申请金额 <strong>${money(orders.reduce((s,o)=>s+o.invoiceCents,0))}</strong>。<br>按充值订单实付金额开票，优惠减免和赠送云贝不计入金额。</p><form id="invoice-form" novalidate><div class="radio-group" role="group" aria-label="发票抬头类型"><button type="button" class="radio-btn" data-invoice-type="company" aria-pressed="false">企业 / 单位</button><button type="button" class="radio-btn" data-invoice-type="personal" aria-pressed="false">个人</button></div><div class="field"><label for="invoice-title">发票抬头 <span>*</span></label><input id="invoice-title" name="title" required maxlength="100" autocomplete="organization" aria-describedby="invoice-title-error"><span class="field-error" id="invoice-title-error" hidden></span></div><div class="field" id="tax-field"><label for="invoice-tax">纳税人识别号 <span>*</span></label><input id="invoice-tax" name="taxId" required maxlength="20" spellcheck="false" placeholder="请输入 15–20 位字母或数字" aria-describedby="tax-help invoice-tax-error"><small id="tax-help">请与单位开票资料保持一致。</small><span class="field-error" id="invoice-tax-error" hidden></span></div><div class="form-row"><div class="field"><label for="invoice-email">接收邮箱 <span>*</span></label><input id="invoice-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="如 research@example.com" aria-describedby="invoice-email-error"><span class="field-error" id="invoice-email-error" hidden></span></div><div class="field"><label for="invoice-note">备注（选填）</label><input id="invoice-note" name="note" maxlength="120" placeholder="如：项目名称"></div></div><div class="modal-note">${icon('info')}<span>当前为申请流程演示。提交后可查询申请记录，不会产生真实发票或发送邮件；资料保存在当前浏览器。</span></div><p class="draft-hint">暂时关闭会保留本次草稿，刷新页面后清除。</p><div class="modal-error" id="modal-error" hidden></div><div class="modal-actions"><button type="button" class="btn" data-action="close">暂时关闭</button><button type="submit" class="btn primary">提交申请</button></div></form>`);
-      invoiceTargets=orders.map(o=>o.id);applyInvoiceType();$('#invoice-title').value=invoiceDraft[invoiceType+'Title'];$('#invoice-tax').value=invoiceDraft.taxId;$('#invoice-email').value=invoiceDraft.email;$('#invoice-note').value=invoiceDraft.note;$('#invoice-title').focus();
-    }
-
+ const orders=ids.map(orderById).filter(o=>isInvoiceEligible(o)&&getInvoiceState(o)==='available');
+ if(!orders.length||orders.length!==ids.length){toast('仅支持已支付且尚未开票的充值订单。');return;}
+ saveInvoiceDraft();resubmitInvoiceAppId=null;invoiceType=invoiceDraft.type;
+ openModal('申请电子发票',renderInvoiceModalBody(orders.length,orders.reduce((s,o)=>s+(o.invoiceCents||o.paidCents||0),0)));
+ invoiceTargets=orders.map(o=>o.id);applyInvoiceType();
+ $('#invoice-title').value=invoiceDraft[invoiceType+'Title'];
+ $('#invoice-tax').value=invoiceDraft.taxId;
+ $('#invoice-email').value=invoiceDraft.email;
+ $('#invoice-note').value=invoiceDraft.note;
+ $('#invoice-title').focus();
+}
+function resubmitInvoiceForm(appId){
+ const app=findInvoiceApp(appId);
+ if(!app||app.status!=='failed'){toast('该申请当前无需重新提交。');return;}
+ const conflict=(app.orderIds||[]).map(orderById).some(o=>o&&getInvoiceState(o)!=='available'&&o.invoice?.id!==app.id);
+ if(conflict){toast('该申请关联的充值订单已在其他开票记录中提交，无需重复申请。','error');return;}
+ resubmitInvoiceAppId=app.id;
+ invoiceTargets=[...(app.orderIds||[])];
+ invoiceType=app.type==='personal'?'personal':'company';
+ invoiceDraft={
+  type:invoiceType,
+  companyTitle:invoiceType==='company'?(app.title||''):'',
+  personalTitle:invoiceType==='personal'?(app.title||''):'',
+  taxId:app.taxId||'',
+  email:app.email||'',
+  note:app.note||''
+ };
+ openModal('修改并重新提交开票',renderInvoiceModalBody(invoiceTargets.length||1,app.totalCents||0,app.failReason||'开票信息校验未通过，请核对后重新提交'));
+ applyInvoiceType();
+ $('#invoice-title').value=app.title||'';
+ $('#invoice-tax').value=app.taxId||'';
+ $('#invoice-email').value=app.email||'';
+ $('#invoice-note').value=app.note||'';
+ $('#invoice-title').focus();
+}
 function saveInvoiceDraft(){
-      if(!$('#invoice-form'))return;
-      invoiceDraft={...invoiceDraft,type:invoiceType,[invoiceType+'Title']:$('#invoice-title').value,taxId:$('#invoice-tax').value,email:$('#invoice-email').value,note:$('#invoice-note').value};
-    }
-
+ if(!$('#invoice-form')||resubmitInvoiceAppId)return;
+ invoiceDraft={...invoiceDraft,type:invoiceType,[invoiceType+'Title']:$('#invoice-title').value,taxId:$('#invoice-tax').value,email:$('#invoice-email').value,note:$('#invoice-note').value};
+}
 function applyInvoiceType(){
-      $$('[data-invoice-type]').forEach(b=>{b.classList.toggle('selected',b.dataset.invoiceType===invoiceType);b.setAttribute('aria-pressed',String(b.dataset.invoiceType===invoiceType));});$('#tax-field').hidden=invoiceType==='personal';$('#invoice-tax').required=invoiceType==='company';$('#invoice-tax').disabled=invoiceType==='personal';$('#invoice-title').placeholder=invoiceType==='company'?'请输入完整单位名称':'请输入个人姓名';$('#invoice-title').autocomplete=invoiceType==='company'?'organization':'name';
-    }
-
+ $$('[data-invoice-type]').forEach(b=>{b.classList.toggle('selected',b.dataset.invoiceType===invoiceType);b.setAttribute('aria-pressed',String(b.dataset.invoiceType===invoiceType));});
+ $('#tax-field').hidden=invoiceType==='personal';
+ $('#invoice-tax').required=invoiceType==='company';
+ $('#invoice-tax').disabled=invoiceType==='personal';
+ $('#invoice-title').placeholder=invoiceType==='company'?'请输入完整企业或科研单位名称':'请输入个人姓名';
+}
 function fieldError(id,message){const input=$('#'+id),error=$('#'+id+'-error');input.setAttribute('aria-invalid',String(!!message));error.textContent=message;error.hidden=!message;}
-
-function invoiceDetails(id){
-      const o=orderById(id);if(!isInvoiceEligible(o)){toast('只有已支付的充值订单可以开票。');return;}if(!o.invoice){invoiceForm([id]);return;}const i=o.invoice,issued=i.status==='issued';
-      openModal(issued?'电子发票详情':'发票申请详情',`<div class="exchange-preview">${icon('file')}<div><h3>${issued?'已开票 · 示例':'开票申请已提交'}</h3><p>申请编号 ${esc(i.id)}</p></div></div>${issued?`<div class="detail-line"><span>发票编号</span><strong class="num">${esc(i.number||'示例发票')}</strong></div><div class="detail-line"><span>开票时间</span><strong>${displayDate(i.issuedAt||i.created,true)}</strong></div>`:''}<div class="detail-line"><span>发票抬头</span><strong>${esc(i.title)}</strong></div>${i.type==='company'?`<div class="detail-line"><span>纳税人识别号</span><strong style="font-size:11px">${esc(i.taxId)}</strong></div>`:''}<div class="detail-line"><span>接收邮箱</span><strong>${esc(i.email)}</strong></div><div class="detail-line"><span>关联订单</span><strong>${i.orderIds.length} 笔充值订单</strong></div><div class="detail-line"><span>${issued?'开票金额':'申请金额'}</span><strong>${money(i.totalCents)}</strong></div><div class="detail-line"><span>提交时间</span><strong>${displayDate(i.created,true)}</strong></div>${i.note?`<div class="detail-line"><span>备注</span><strong>${esc(i.note)}</strong></div>`:''}<div class="modal-note">${icon('info')}<span>${issued?'这是已开票状态的历史示例，可用于查看发票信息；不代表真实税务发票。':'申请记录保存在当前浏览器。正式使用时连接开票服务后，由服务更新状态并发送电子发票。'}</span></div><div class="modal-actions"><button class="btn" data-action="close">关闭</button>${issued?`<button class="btn primary" data-download-invoice="${o.id}">${icon('download')}下载 PDF</button>`:''}</div>`);
-    }
+function invoiceDetails(idOrOrderId){
+ const app=findInvoiceApp(idOrOrderId);
+ if(!app){
+  const o=orderById(idOrOrderId);
+  if(isInvoiceEligible(o)){invoiceForm([o.id]);return;}
+  toast('未找到对应的开票记录。');return;
+ }
+ const issued=app.status==='issued',failed=app.status==='failed',pending=app.status==='pending';
+ const headTitle=issued?'电子发票已开具':(failed?'开票申请未通过':'开票申请审核中');
+ const modalTitle=issued?'电子发票详情':(failed?'开票失败详情':'发票申请详情');
+ const ordIds=app.orderIds||[];
+ const adminReviewBtns=(isAdmin()&&pending)?`<button class="btn inv-btn-danger" type="button" data-admin-invoice-reject="${esc(app.id)}">驳回申请</button><button class="btn primary" type="button" data-admin-invoice-approve="${esc(app.id)}">确认开票</button>`:'';
+ const userActionBtn=(!isAdmin()&&issued)?`<button class="btn primary" type="button" data-download-invoice="${esc(app.id)}">${icon('download')}下载 PDF</button>`:((!isAdmin()&&failed)?`<button class="btn primary" type="button" data-resubmit-invoice="${esc(app.id)}">修改重提</button>`:(isAdmin()&&issued?`<button class="btn primary" type="button" data-download-invoice="${esc(app.id)}">${icon('download')}下载 PDF</button>`:''));
+ openModal(modalTitle,`<div class="exchange-preview">${icon('file')}<div><h3>${headTitle}</h3><p>申请编号 ${esc(app.id)}</p></div></div>${failed&&app.failReason?`<div class="inv-reject-banner"><strong>未通过原因：</strong>${esc(app.failReason)}</div>`:''}${issued?`<div class="detail-line"><span>发票号码</span><strong class="num">${esc(app.number||'26312000000198000001')}</strong></div><div class="detail-line"><span>开票时间</span><strong>${displayDate(app.issuedAt||app.created,true)}</strong></div>`:''}<div class="detail-line"><span>抬头类型</span><strong>${app.type==='personal'?'个人':'企业 / 单位'}</strong></div><div class="detail-line"><span>发票抬头</span><strong>${esc(app.title||'个人')}</strong></div>${app.type!=='personal'?`<div class="detail-line"><span>纳税人识别号</span><strong style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">${esc(app.taxId||'—')}</strong></div>`:''}<div class="detail-line"><span>接收邮箱</span><strong>${esc(app.email||'research@genescloud.cn')}</strong></div><div class="detail-line"><span>关联充值单（${ordIds.length||1} 笔）</span><strong style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;text-align:right;max-width:62%;overflow-wrap:anywhere">${esc(ordIds.join('、')||'—')}</strong></div><div class="detail-line"><span>开票金额</span><strong>${money(app.totalCents)}</strong></div><div class="detail-line"><span>申请时间</span><strong>${displayDate(app.created,true)}</strong></div>${app.note?`<div class="detail-line"><span>备注</span><strong>${esc(app.note)}</strong></div>`:''}<div class="modal-actions"><button class="btn" type="button" data-action="close">关闭</button>${adminReviewBtns}${userActionBtn}</div>`);
+}
 
 function amountToChineseCents(cents){
       cents=Math.max(0,Math.round(Number(cents)||0));
@@ -5869,13 +6226,14 @@ function amountToChineseCents(cents){
     }
 
 async function downloadInvoice(id){
-      const order=orderById(id);if(!isInvoiceEligible(order)||getInvoiceState(order)!=='issued'){toast('已开票后可下载 PDF。');return;}
-      if(downloadingInvoices.has(id))return;downloadingInvoices.add(id);
-      const buttons=$$('[data-download-invoice]').filter(b=>b.dataset.downloadInvoice===id);buttons.forEach(b=>b.disabled=true);
+      const invoice=findInvoiceApp(id);if(!invoice||invoice.status!=='issued'){toast('已开票后可下载 PDF。');return;}
+      const lockKey=invoice.id;
+      if(downloadingInvoices.has(lockKey))return;downloadingInvoices.add(lockKey);
+      const buttons=$('[data-download-invoice]').filter(b=>b.dataset.downloadInvoice===id||b.dataset.downloadInvoice===lockKey);buttons.forEach(b=>b.disabled=true);
       try{
         if(!window.PDFLib)throw new Error('PDF 组件未加载，请重新打开完整的分享版页面。');
         await document.fonts.ready;
-        const invoice=order.invoice,orders=invoice.orderIds.map(orderById).filter(Boolean),totalCents=Math.max(0,Math.round(invoice.totalCents));
+        const orders=(invoice.orderIds||[]).map(oid=>orderById(oid)||{id:oid,invoiceCents:Math.round((invoice.totalCents||0)/Math.max(1,(invoice.orderIds||[]).length))}),totalCents=Math.max(0,Math.round(invoice.totalCents));
         // Layout follows the ordinary electronic invoice sample in SAT Announcement 2024 No. 11.
         // Seller and 6% tax figures are illustrative; production must download the issued service PDF.
         const rate=.06;
@@ -5935,19 +6293,41 @@ async function downloadInvoice(id){
         const image=await pdf.embedPng(canvas.toDataURL('image/png'));const page=pdf.addPage([680.315,396.85]);page.drawImage(image,{x:0,y:0,width:680.315,height:396.85});
         const bytes=await pdf.save();const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download='电子发票(普通发票)示例-'+(invoice.number||invoice.id)+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('电子发票示例 PDF 已生成。');
       }catch(error){toast(error.message||'下载失败，请重试。');}
-      finally{downloadingInvoices.delete(id);buttons.forEach(b=>{if(b.isConnected)b.disabled=false;});}
+      finally{downloadingInvoices.delete(lockKey);buttons.forEach(b=>{if(b.isConnected)b.disabled=false;});}
     }
 
 function submitInvoice(event){
-      event.preventDefault();const title=$('#invoice-title').value.trim(),taxId=$('#invoice-tax').value.trim().toUpperCase(),email=$('#invoice-email').value.trim(),note=$('#invoice-note').value.trim();$('#invoice-email').value=email;
-      fieldError('invoice-title',title?'':'请填写'+(invoiceType==='company'?'完整单位名称。':'个人姓名。'));
-      fieldError('invoice-tax',invoiceType==='company'&&!/^[A-Z0-9]{15,20}$/.test(taxId)?'请填写 15–20 位字母或数字组成的纳税人识别号。':'');
-      fieldError('invoice-email',!email?'请填写接收邮箱。':!$('#invoice-email').validity.valid?'邮箱格式有误，例如 research@example.com。':'');
-      const invalid=$('[aria-invalid="true"]',$('#invoice-form'));if(invalid){invalid.focus();return;}
-      const orders=invoiceTargets.map(orderById);if(!orders.length||orders.some(o=>!isInvoiceEligible(o)||getInvoiceState(o)!=='available')){showError('订单状态已变化，请关闭弹窗后重新选择。');return;}
-      const invoice={id:`FP${Date.now()}`,type:invoiceType,title,taxId:invoiceType==='company'?taxId:'',email,note,status:'pending',created:nowIso(),applicant:'当前用户',orderIds:orders.map(o=>o.id),totalCents:orders.reduce((s,o)=>s+o.invoiceCents,0)};
-      orders.forEach(o=>o.invoice={...invoice});selectedInvoices.clear();persist();renderAll();saveInvoiceDraft();closeModal();invoiceDraft={type:invoiceType,companyTitle:'',personalTitle:'',taxId:'',email:'',note:''};setTab('invoices');invoiceDetails(orders[0].id);toast('申请已提交，详情可随时查看。');
-    }
+ event.preventDefault();
+ const title=$('#invoice-title').value.trim(),taxId=$('#invoice-tax').value.trim().toUpperCase(),email=$('#invoice-email').value.trim(),note=$('#invoice-note').value.trim();
+ $('#invoice-email').value=email;
+ fieldError('invoice-title',title?'':'请填写'+(invoiceType==='company'?'完整单位名称。':'个人姓名。'));
+ fieldError('invoice-tax',invoiceType==='company'&&!/^[A-Z0-9]{15,20}$/.test(taxId)?'请填写 15–20 位字母或数字组成的纳税人识别号。':'');
+ fieldError('invoice-email',!email?'请填写接收邮箱。':!$('#invoice-email').validity.valid?'邮箱格式有误，例如 research@example.com。':'');
+ const invalid=$('[aria-invalid="true"]',$('#invoice-form'));if(invalid){invalid.focus();return;}
+ if(resubmitInvoiceAppId){
+  const existing=findInvoiceApp(resubmitInvoiceAppId);
+  if(!existing){showError('未找到原开票申请，请关闭后重试。');return;}
+  const conflict=(existing.orderIds||[]).map(orderById).some(o=>o&&getInvoiceState(o)!=='available'&&o.invoice?.id!==existing.id);
+  if(conflict){showError('关联充值订单已在其他申请中开票，无法重复提交。');return;}
+  const updated={...existing,type:invoiceType,title,taxId:invoiceType==='company'?taxId:'',email,note,status:'pending',failReason:'',created:nowIso()};
+  syncInvoiceAppToState(updated);
+  resubmitInvoiceAppId=null;
+  if(typeof selectedRechargeOrders!=='undefined')selectedRechargeOrders.clear();
+  persist();closeModal();renderAll();setTab('invoices');invoiceDetails(updated.id);
+  toast('已修改并重新提交开票申请。');
+  return;
+ }
+ const orders=invoiceTargets.map(orderById);
+ if(!orders.length||orders.some(o=>!isInvoiceEligible(o)||getInvoiceState(o)!=='available')){showError('订单状态已变化，请关闭弹窗后重新选择。');return;}
+ const invoice={id:nextInvoiceAppId(),type:invoiceType,title,taxId:invoiceType==='company'?taxId:'',email,note,status:'pending',failReason:'',created:nowIso(),applicant:'当前用户',orderIds:orders.map(o=>o.id),totalCents:orders.reduce((s,o)=>s+(o.invoiceCents||o.paidCents||0),0)};
+ syncInvoiceAppToState(invoice);
+ selectedInvoices.clear();
+ if(typeof selectedRechargeOrders!=='undefined')selectedRechargeOrders.clear();
+ persist();saveInvoiceDraft();closeModal();
+ invoiceDraft={type:invoiceType,companyTitle:'',personalTitle:'',taxId:'',email:'',note:''};
+ renderAll();setTab('invoices');invoiceDetails(invoice.id);
+ toast('开票申请已提交，可在开票记录查看进度。');
+}
 
 function openCheckinProgress({start,end,rewards,count,earned,checkedIn,enabled=true,reward=null,supply=false}){
   const weekComplete=count>=5;
@@ -6926,6 +7306,7 @@ document.addEventListener('click',event=>{
  if(b.dataset.invoicePage){invoicePage=Number(b.dataset.invoicePage);renderInvoices();return;}
  if(b.dataset.orderDetail){orderDetails(b.dataset.orderDetail);return;}
  if(b.dataset.downloadInvoice){downloadInvoice(b.dataset.downloadInvoice);return;}
+ if(b.dataset.resubmitInvoice){resubmitInvoiceForm(b.dataset.resubmitInvoice);return;}
  if(b.dataset.invoiceOrder){invoiceDetails(b.dataset.invoiceOrder);return;}
  if(b.dataset.invoiceType){saveInvoiceDraft();invoiceType=b.dataset.invoiceType;invoiceDraft.type=invoiceType;applyInvoiceType();$('#invoice-title').value=invoiceDraft[invoiceType+'Title'];fieldError('invoice-title','');fieldError('invoice-tax','');return;}
  if(b.id==='confirm-exchange'){confirmExchange();return;}if(b.id==='checkin'){checkin();return;}if(b.id==='batch-invoice'||b.id==='merge-invoice'){invoiceForm([...selectedInvoices]);return;}
@@ -7119,7 +7500,7 @@ function renderTaskCenter(){
  const box=$('#panel-invite');if(!box)return;ensureTaskData();const c=ybTaskCfg(),limit=inviteDailyLimit(),count=inviteDailyCount(),records=inviteAllRecords(),link=inviteShareUrl();
  const canInvite=limit===0||count<limit;
  const cards=[];
- [...DEFAULT_YUNBEI_TASK_IDS,...Object.keys(c.tasks||{})].filter((id,i,arr)=>c.tasks[id]&&c.tasks[id].enabled!==false&&arr.indexOf(id)===i).forEach(id=>{
+ [...DEFAULT_YUNBEI_TASK_IDS,...Object.keys(c.tasks||{})].filter((id,i,arr)=>c.tasks[id]&&c.tasks[id].enabled!==false&&(id!=='checkin'||state.config?.supplyRules?.checkin?.enabled!==false)&&arr.indexOf(id)===i).forEach(id=>{
   const t=c.tasks[id];
   if(id==='invite')cards.push(taskCard('invite',t.name,t.desc,`${t.inviter}/${t.friend}`,`今日 ${limit===0?'不限':count+'/'+limit} 位 · 已成功 ${records.length} 位`));
   else if(id==='checkin'){const signedToday=state.taskData.checkinDate===day()||done();cards.push(taskCard('checkin',t.name,t.desc,rule().rewards[Math.min(checks().length,4)]||0,'',signedToday));}
@@ -7243,8 +7624,8 @@ window.YunbeiSupply={data:s,config:cfg,defaults,definitions,clone,escape:(value)
  $('.admin-hero').insertAdjacentHTML('beforeend','<div class="growth-header-actions"><button class="btn" type="button" <button class="btn" type="button" data-growth-action="rules">查看生效规则</button></div>');
  const c=drafts.checkin,p=drafts.recharge,i=drafts.invite;
  $('#panel-admin').insertAdjacentHTML('beforeend',`
- <section id="admin-supply-checkin" class="growth-section" hidden><div class="growth-editor-layout"><form class="growth-form surface" data-growth-form="checkin">
- ${formHeader('签到配置页面','一周任选 5 天，第 1–5 次奖励可分别设置')}${switchField('checkin',c.enabled,'开启每周签到奖励')}
+ <section id="admin-supply-checkin" class="growth-section" hidden><div class="growth-editor-layout"><form class="growth-form surface${c.enabled===false?' is-shelved':''}" data-growth-form="checkin">
+ <div class="growth-form-heading"><div><h3>签到配置</h3><p>一周任选 5 天，第 1–5 次奖励可分别设置；上架或下架实时同步用户端。</p></div><label class="admin-switch task-shelf-switch checkin-shelf-switch" title="${c.enabled!==false?'点击下架签到活动':'点击上架签到活动'}"><input type="checkbox" name="enabled" data-checkin-shelf-enable aria-label="上架或下架签到活动" ${c.enabled!==false?'checked':''}><span class="switch-track"><i></i></span><em>${c.enabled!==false?'已上架':'已下架'}</em></label></div>
  <div class="growth-info-line"><span>统计周期</span><strong>北京时间 · 周一至周日</strong><span>任选 5 天，不要求连续</span></div>
  <div class="growth-block-heading"><h4>5 次签到奖励</h4><span>按本周第 1–5 次分别设置</span></div>
  <div class="growth-day-inputs">${c.rewards.slice(0,5).map((v,n)=>`<label><span>第 ${n+1} 次</span>${input('reward-'+n,Number(v||0))}<small>云贝</small></label>`).join('')}</div>
@@ -7301,7 +7682,33 @@ function renderRechargeActivities(){
 
  const discountLabel=$('#plan-discount')?.closest('label');if(discountLabel){discountLabel.querySelector('.admin-line-label').textContent='折扣';discountLabel.querySelector('small').textContent='1–10 折，全档位生效';}
  document.addEventListener('input',e=>{const form=e.target.closest('[data-growth-form]');if(!form)return;const key=form.dataset.growthForm;drafts[key]=readDraft(key);renderPreview(key);});
- document.addEventListener('change',e=>{const form=e.target.closest('[data-growth-form]');if(form){const key=form.dataset.growthForm;drafts[key]=readDraft(key);renderPreview(key);}});
+ document.addEventListener('change',e=>{
+  if(e.target.matches('[data-checkin-shelf-enable]')){
+   if(!isAdmin())return;
+   const enabled=Boolean(e.target.checked);
+   const form=e.target.closest('[data-growth-form="checkin"]');
+   const em=e.target.closest('.checkin-shelf-switch')?.querySelector('em');
+   const lbl=e.target.closest('.checkin-shelf-switch');
+   if(em)em.textContent=enabled?'已上架':'已下架';
+   if(lbl)lbl.title=enabled?'点击下架签到活动':'点击上架签到活动';
+   if(form)form.classList.toggle('is-shelved',!enabled);
+   const published=A.clone(A.config());
+   published.checkin={...published.checkin,enabled};
+   published.version++;published.updatedAt=new Date().toISOString();
+   state.config.supplyRules=published;
+   A.data.weekRules[weekStart(A.day())]={...(A.data.weekRules[weekStart(A.day())]||published.checkin),enabled};
+   if(!state.config.yunbeiTasks)state.config.yunbeiTasks={};
+   if(!state.config.yunbeiTasks.tasks)state.config.yunbeiTasks.tasks={};
+   state.config.yunbeiTasks.tasks.checkin={...(state.config.yunbeiTasks.tasks.checkin||{name:'签到得云贝',desc:'每周任选 5 天，按后台配置奖励。'}),enabled};
+   drafts.checkin=readDraft('checkin');
+   persist();A.refresh();renderAll();renderPreview('checkin');
+   const indicator=$('#growth-dirty-checkin');
+   if(indicator&&!indicator.classList.contains('is-dirty'))indicator.textContent=enabled?'配置已保存 · 上架中':'当前已下架（用户端隐藏）';
+   toast(enabled?'签到配置已上架，用户端已同步。':'签到配置已下架，用户端已隐藏。');
+   return;
+  }
+  const form=e.target.closest('[data-growth-form]');if(form){const key=form.dataset.growthForm;drafts[key]=readDraft(key);renderPreview(key);}
+ });
  document.addEventListener('click',e=>{
  const create=e.target.closest('[data-supply-activity-action="create"]');
  if(create){if(!isAdmin())return;const n=rechargeActivities().length+1;const a={...defaultRechargeActivity(),id:uid('ACT'),name:`充值活动 ${n}`,enabled:false};rechargeActivities().unshift(a);activityEditingId=a.id;persist();renderAdminLists();toast('活动已创建，配置后启用即可同步用户端。');return;}
@@ -7321,7 +7728,7 @@ document.addEventListener('submit',e=>{
  if(e.target.matches('[data-activity-form]')){e.preventDefault();if(!isAdmin())return;if(!e.target.reportValidity())return;const id=e.target.dataset.activityForm,a=rechargeActivities().find(x=>x.id===id);if(!a)return;const d=new FormData(e.target);const read=n=>Math.round(Number(d.get(n))*10)/10;const name=String(d.get('name')||'').trim();const discount=Math.round(Number(d.get('discount'))*10)/10;const tiers=a.tiers.map((t,i)=>({...t,yuan:Math.max(0,Math.round(Number(d.get(`yuan-${i}`))||0)),enabled:true}));if(!Number.isFinite(discount)||discount<1||discount>10){setSaveFeedback(e.target,'error');toast('折扣需填写 1–10，可保留一位小数。');return;}if(!name){setSaveFeedback(e.target,'error');toast('请填写活动名称。');return;}if(tiers.length>8){setSaveFeedback(e.target,'error');toast('最多 8 个充值档位。');return;}Object.assign(a,{name,discount,tiers});activityEditingId='';applyRechargeActivity(a);persist();renderAdminLists();renderAll();toast('充值活动已保存并同步用户端。');return;}
 
   if(e.target.id==='supply-discount-form'){e.preventDefault();if(!isAdmin()){toast('请使用管理员账号保存。');return;}if(!e.target.reportValidity()){return;}setSaveFeedback(e.target,'saved');const d=new FormData(e.target),read=n=>Math.round(Number(d.get(n))*10)/10,values={first:read('first'),second:read('second'),later:read('later')};if(Object.values(values).some(v=>!Number.isFinite(v)||v<1||v>10)){setSaveFeedback(e.target,'error');toast('折扣需填写 1–10，可保留一位小数。');return;}state.config.rechargeDiscounts=values;try{persist();renderAdminLists();renderAll();if(typeof updateAdminPlanForm==='function')updateAdminPlanForm('paid');setSaveFeedback(e.target,'saved');toast('充值折扣已保存。');}catch(err){setSaveFeedback(e.target,'error');throw err;}return;}
-  const form=e.target.closest('[data-growth-form]');if(!form)return;e.preventDefault();if(!isAdmin()){toast('请使用管理员账号保存。');return;}if(!form.reportValidity())return;setSaveFeedback(form,'saved');const key=form.dataset.growthForm,next=readDraft(key);const ints=key==='checkin'?next.rewards:key==='recharge'?next.weeks.map(v=>v.uses):[];if(ints.some(n=>!Number.isSafeInteger(n)||n<0)){setSaveFeedback(form,'error');toast('奖励数量需填写非负整数。');return;}const published=A.clone(A.config());published[key]=next;published.version++;published.updatedAt=new Date().toISOString();state.config.supplyRules=published;if(key==='checkin'){A.data.weekRules[weekStart(A.day())]=A.clone(next);if(!state.config.yunbeiTasks)state.config.yunbeiTasks={};state.config.yunbeiTasks.checkin={...(state.config.yunbeiTasks.checkin||{}),reward:Number(next.rewards[0]||0)};}if(key==='recharge'&&A.data.pass){next.weeks.forEach((v,n)=>{if(A.data.pass.weeks[n])A.data.pass.weeks[n].link=v.link;});}drafts[key]=A.clone(next);const summary=key==='checkin'?'第 1–5 次奖励 '+next.rewards.join('/')+' 云贝，每周任选 5 天':key==='recharge'?next.weeks.map(v=>`${v.name} × ${v.uses}${v.link?' · 已配置跳转':''}`).join(' → '):'邀请人 '+next.inviter.join('/')+'；好友 '+next.friend.join('/')+' 云贝';A.data.configHistory.unshift({key,version:published.version,time:displayDate(published.updatedAt,true),summary:(next.enabled?'开启 · ':'暂停 · ')+summary});try{persist();A.refresh();renderPreview(key);setSaveFeedback(form,'saved');toast(labels[key]+'配置已保存，按页面说明的范围生效。');}catch(err){setSaveFeedback(form,'error');throw err;}});
+  const form=e.target.closest('[data-growth-form]');if(!form)return;e.preventDefault();if(!isAdmin()){toast('请使用管理员账号保存。');return;}if(!form.reportValidity())return;setSaveFeedback(form,'saved');const key=form.dataset.growthForm,next=readDraft(key);const ints=key==='checkin'?next.rewards:key==='recharge'?next.weeks.map(v=>v.uses):[];if(ints.some(n=>!Number.isSafeInteger(n)||n<0)){setSaveFeedback(form,'error');toast('奖励数量需填写非负整数。');return;}const published=A.clone(A.config());published[key]=next;published.version++;published.updatedAt=new Date().toISOString();state.config.supplyRules=published;if(key==='checkin'){A.data.weekRules[weekStart(A.day())]=A.clone(next);if(!state.config.yunbeiTasks)state.config.yunbeiTasks={};if(!state.config.yunbeiTasks.tasks)state.config.yunbeiTasks.tasks={};state.config.yunbeiTasks.tasks.checkin={...(state.config.yunbeiTasks.tasks.checkin||{name:'签到得云贝',desc:'每周任选 5 天，按后台配置奖励。'}),enabled:Boolean(next.enabled),reward:Number(next.rewards[0]||0)};state.config.yunbeiTasks.checkin={...(state.config.yunbeiTasks.checkin||{}),reward:Number(next.rewards[0]||0)};}if(key==='recharge'&&A.data.pass){next.weeks.forEach((v,n)=>{if(A.data.pass.weeks[n])A.data.pass.weeks[n].link=v.link;});}drafts[key]=A.clone(next);const summary=key==='checkin'?'第 1–5 次奖励 '+next.rewards.join('/')+' 云贝，每周任选 5 天':key==='recharge'?next.weeks.map(v=>`${v.name} × ${v.uses}${v.link?' · 已配置跳转':''}`).join(' → '):'邀请人 '+next.inviter.join('/')+'；好友 '+next.friend.join('/')+' 云贝';A.data.configHistory.unshift({key,version:published.version,time:displayDate(published.updatedAt,true),summary:(next.enabled?'开启 · ':'暂停 · ')+summary});try{persist();A.refresh();renderPreview(key);setSaveFeedback(form,'saved');toast(labels[key]+'配置已保存，按页面说明的范围生效。');}catch(err){setSaveFeedback(form,'error');throw err;}});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-growth-action]');if(!b||!isAdmin())return;const action=b.dataset.growthAction;if(action==='preview'){state.role='user';persist();renderAll();setTab('recharge');return;}if(action==='rules'){A.showRules();return;}if(action==='export')exportCsv('科研补给奖励记录.csv',[['日期','用户','来源','奖励','数量','状态'],...filteredEvents().map(x=>[x.day,x.who,x.source,x.kind,x.amount,x.source==='权益使用'?'已使用':'已到账'])]);});
  renderTaskAdmin();
 rechargeActivities();applyRechargeActivity(activeRechargeActivity());renderRechargeActivities();renderTaskAdmin();
@@ -7355,7 +7762,7 @@ function taskAdminCard(id,c){
 }
 function renderTaskAdmin(){
  const box=$('#task-admin-cards'),c=taskCfg(),form=$('#supply-task-config');if(!box||!form)return;
- const ids=[...DEFAULT_YUNBEI_TASK_IDS,...Object.keys(c.tasks||{})].filter((id,i,arr)=>c.tasks[id]&&arr.indexOf(id)===i);
+ const ids=[...DEFAULT_YUNBEI_TASK_IDS,...Object.keys(c.tasks||{})].filter((id,i,arr)=>id!=='checkin'&&c.tasks[id]&&arr.indexOf(id)===i);
  box.innerHTML=ids.map(id=>taskAdminCard(id,c)).join('');
  if(!box.querySelector('[data-task-form="__new__"]'))box.insertAdjacentHTML('afterbegin',taskAdminCard('__new__',c));
  box.querySelector('[data-task-form="__new__"]').hidden=window.__newTaskOpen!==true;
@@ -7423,6 +7830,7 @@ $('#panel-admin').insertAdjacentHTML('beforeend',`
       <button type="button" role="tab" class="yb-table-tab active" data-admin-invoice-filter="all" aria-selected="true">全部<span class="yb-tab-cnt">0</span></button>
       <button type="button" role="tab" class="yb-table-tab" data-admin-invoice-filter="pending" aria-selected="false">开票中<span class="yb-tab-cnt">0</span></button>
       <button type="button" role="tab" class="yb-table-tab" data-admin-invoice-filter="issued" aria-selected="false">已开票<span class="yb-tab-cnt">0</span></button>
+      <button type="button" role="tab" class="yb-table-tab" data-admin-invoice-filter="failed" aria-selected="false">开票失败<span class="yb-tab-cnt">0</span></button>
      </div>
     </div>
     <div class="admin-invoice-tools">
@@ -7439,22 +7847,58 @@ $('#panel-admin').insertAdjacentHTML('beforeend',`
    <div class="shop-pager-bar"><span id="admin-invoice-count" role="status"></span></div>
   </article>
  </section>`);
-function adminInvoiceRecords(){const groups=new Map();rechargeOrders().filter(o=>o.invoice).forEach(o=>{const i=o.invoice;if(!groups.has(i.id))groups.set(i.id,{...i,orderIds:[...new Set(i.orderIds||[o.id])]});else{const g=groups.get(i.id);g.orderIds=[...new Set([...g.orderIds,...(i.orderIds||[o.id])])];g.totalCents=g.orderIds.reduce((sum,id)=>sum+(rechargeOrders().find(x=>x.id===id)?.invoiceCents||0),0);}});const demoApps=[{id:'FP2026120101',applicant:'周悦',type:'company',title:'派森诺生物科研课题组',status:'pending',created:addDays(nowIso(),-2),orderIds:['CZ2026110018','CZ2026110019'],totalCents:24000},{id:'FP2026112802',applicant:'陈晨',type:'company',title:'华东转化医学联合实验室',status:'issued',created:addDays(nowIso(),-6),orderIds:['CZ2026110012'],totalCents:40000},{id:'FP2026112003',applicant:'王宁',type:'personal',title:'王宁',status:'issued',created:addDays(nowIso(),-11),orderIds:['CZ2026110005'],totalCents:8000}];demoApps.forEach(d=>{if(!groups.has(d.id))groups.set(d.id,d);});return [...groups.values()].sort((a,b)=>Date.parse(b.created)-Date.parse(a.created));}
-let adminInvoiceFilter='all',adminInvoiceQuery='';
+function adminInvoiceRecords(){return allInvoiceApplications();}
+let adminInvoiceFilter='all',adminInvoiceQuery='',rejectingAdminInvoiceId=null;
 const selectedAdminInvoices=new Set();
 function filteredAdminInvoices(){
  const all=adminInvoiceRecords();
  const byStatus=adminInvoiceFilter==='all'?all:all.filter(i=>i.status===adminInvoiceFilter);
  const q=adminInvoiceQuery.trim().toLowerCase();
- return q?byStatus.filter(i=>`${i.id} ${i.applicant||'当前用户'} ${i.title||''}`.toLowerCase().includes(q)):byStatus;
+ return q?byStatus.filter(i=>`${i.id} ${i.applicant||'当前用户'} ${i.title||''} ${(i.orderIds||[]).join(' ')}`.toLowerCase().includes(q)):byStatus;
+}
+function approveAdminInvoice(appId){
+ if(!isAdmin())return;
+ const app=findInvoiceApp(appId);if(!app||app.status!=='pending')return;
+ const invNo='263120000001'+String(Math.floor(10000000+Math.random()*89999999));
+ syncInvoiceAppToState({...app,status:'issued',number:invNo,issuedAt:nowIso(),failReason:''});
+ persist();closeModal();renderAll();
+ toast(`已完成开票（发票号 ${invNo}），用户端可下载 PDF。`);
+}
+function openRejectAdminInvoiceModal(appId){
+ if(!isAdmin())return;
+ const app=findInvoiceApp(appId);if(!app)return;
+ rejectingAdminInvoiceId=app.id;
+ openModal('驳回开票申请',`<p class="modal-intro">驳回申请 <strong>${esc(app.id)}</strong>（抬头：<strong>${esc(app.title||'个人')}</strong>，金额 <strong>${money(app.totalCents)}</strong>）。驳回后关联充值订单将自动释放，用户可修改资料重新提交。</p><form id="admin-invoice-reject-form"><div class="field"><label for="admin-reject-reason">驳回原因 <span>*</span></label><input id="admin-reject-reason" name="reason" required maxlength="120" placeholder="请输入具体未通过原因，便于用户核对修改" value="纳税人识别号与单位全称不一致，请核对后重新提交"><div class="inv-reject-presets"><button type="button" class="inv-reject-preset" data-reject-preset="纳税人识别号与单位全称不一致，请核对后重新提交">税号与抬头不一致</button><button type="button" class="inv-reject-preset" data-reject-preset="发票抬头信息填写不完整，请补充完整单位全称">抬头填写不完整</button><button type="button" class="inv-reject-preset" data-reject-preset="接收邮箱地址异常无法投递，请更换有效邮箱">接收邮箱无法投递</button></div></div><div class="modal-actions"><button type="button" class="btn" data-action="close">取消</button><button type="submit" class="btn primary">确认驳回</button></div></form>`);
+ setTimeout(()=>$('#admin-reject-reason')?.select(),20);
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-admin-invoice-filter]');
  if(b){adminInvoiceFilter=b.dataset.adminInvoiceFilter;selectedAdminInvoices.clear();renderAdminInvoices();return;}
+ const preset=e.target.closest('[data-reject-preset]');
+ if(preset){const inp=$('#admin-reject-reason');if(inp){inp.value=preset.dataset.rejectPreset;inp.focus();}return;}
+ const approveBtn=e.target.closest('[data-admin-invoice-approve]');
+ if(approveBtn){approveAdminInvoice(approveBtn.dataset.adminInvoiceApprove);return;}
+ const rejectBtn=e.target.closest('[data-admin-invoice-reject]');
+ if(rejectBtn){openRejectAdminInvoiceModal(rejectBtn.dataset.adminInvoiceReject);return;}
+ const detBtn=e.target.closest('[data-admin-invoice-detail]');
+ if(detBtn){invoiceDetails(detBtn.dataset.adminInvoiceDetail);return;}
  if(e.target.closest('#admin-invoice-export')){
   const rows=filteredAdminInvoices();
   const target=selectedAdminInvoices.size?rows.filter(i=>selectedAdminInvoices.has(i.id)):rows;
-  exportCsv('发票申请记录.csv',[['申请编号','申请人','抬头类型','发票抬头','订单数量','开票金额','状态'],...target.map(i=>[i.id,i.applicant||'当前用户',i.type==='company'?'企业':'个人',i.title,i.orderIds?.length||1,money(i.totalCents),{available:'待开票',pending:'开票中',issued:'已开票'}[i.status]||'待开票'])]);
+  const stMap={pending:'开票中',issued:'已开票',failed:'开票失败'};
+  exportCsv('发票申请记录.csv',[['申请编号','申请人','抬头类型','发票抬头','订单数量','开票金额','状态','备注/原因'],...target.map(i=>[i.id,i.applicant||'当前用户',i.type==='personal'?'个人':'企业',i.title,i.orderIds?.length||1,money(i.totalCents),stMap[i.status]||'开票中',i.failReason||i.note||''])]);
+ }
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id==='admin-invoice-reject-form'){
+  e.preventDefault();if(!isAdmin()||!rejectingAdminInvoiceId)return;
+  const reason=String($('#admin-reject-reason')?.value||'').trim();
+  if(!reason){toast('请填写驳回原因。','error');return;}
+  const app=findInvoiceApp(rejectingAdminInvoiceId);if(!app)return;
+  syncInvoiceAppToState({...app,status:'failed',failReason:reason});
+  rejectingAdminInvoiceId=null;
+  persist();closeModal();renderAll();
+  toast('已驳回该开票申请，关联充值订单已释放可重新开票。');
  }
 });
 document.addEventListener('input',e=>{if(e.target.id==='admin-invoice-search'){adminInvoiceQuery=e.target.value;selectedAdminInvoices.clear();renderAdminInvoices();}});
@@ -7466,8 +7910,31 @@ document.addEventListener('change',e=>{
  const c=e.target.closest('[data-admin-invoice-check]');
  if(c){if(c.checked)selectedAdminInvoices.add(c.dataset.adminInvoiceCheck);else selectedAdminInvoices.delete(c.dataset.adminInvoiceCheck);renderAdminInvoices();}
 });
-function renderAdminInvoices(){const all=adminInvoiceRecords(),rows=filteredAdminInvoices(),body=$('#admin-invoice-rows');if(!body)return;const valid=new Set(rows.map(i=>i.id));for(const id of [...selectedAdminInvoices])if(!valid.has(id))selectedAdminInvoices.delete(id);const counts={all:all.length,pending:all.filter(i=>i.status==='pending').length,issued:all.filter(i=>i.status==='issued').length};$$('[data-admin-invoice-filter]').forEach(b=>{const active=b.dataset.adminInvoiceFilter===adminInvoiceFilter;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));b.querySelector('.yb-tab-cnt').textContent=counts[b.dataset.adminInvoiceFilter];});$('#admin-invoice-count').textContent='共 '+rows.length+' 条'+(selectedAdminInvoices.size?` · 已勾选 ${selectedAdminInvoices.size} 笔`:'');const allBox=$('#admin-invoice-select-all');if(allBox){const chk=rows.filter(i=>selectedAdminInvoices.has(i.id)).length;allBox.checked=rows.length>0&&chk===rows.length;allBox.indeterminate=chk>0&&chk<rows.length;allBox.disabled=rows.length===0;}const expLbl=$('#admin-invoice-export-label');if(expLbl)expLbl.textContent=selectedAdminInvoices.size?`导出已选（${selectedAdminInvoices.size}）`:'导出申请';body.innerHTML=rows.map(i=>{const checked=selectedAdminInvoices.has(i.id);return `<tr class="${checked?'is-row-selected':''}"><td class="yb-check-col"><input type="checkbox" class="yb-row-check" data-admin-invoice-check="${esc(i.id)}" ${checked?'checked':''} aria-label="选择申请 ${esc(i.id)}"></td><td class="record-title"><div class="order-name">${esc(i.id)}</div></td><td>${esc(i.applicant||'当前用户')}</td><td>${i.type==='company'?'企业':'个人'}</td><td>${esc(i.title)}</td><td class="num">${fmt(i.orderIds?.length||1)}</td><td class="num">${money(i.totalCents)}</td><td><span class="tag ${i.status==='issued'?'success':i.status==='pending'?'pending':''}">${{available:'待开票',pending:'开票中',issued:'已开票'}[i.status]||'待开票'}</span></td><td><button type="button" class="table-action admin-invoice-details" data-admin-invoice-detail="${esc(i.orderIds?.[0]||'')}" aria-label="查看申请 ${esc(i.id)} 的详情"><span>查看详情</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button></td></tr>`;}).join('')||'<tr class="admin-invoice-empty"><td colspan="9">暂无符合条件的发票申请</td></tr>';}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-admin-invoice-detail]');if(b)invoiceDetails(b.dataset.adminInvoiceDetail);});
+function renderAdminInvoices(){
+ const all=adminInvoiceRecords(),rows=filteredAdminInvoices(),body=$('#admin-invoice-rows');if(!body)return;
+ const valid=new Set(rows.map(i=>i.id));
+ for(const id of [...selectedAdminInvoices])if(!valid.has(id))selectedAdminInvoices.delete(id);
+ const counts={all:all.length,pending:all.filter(i=>i.status==='pending').length,issued:all.filter(i=>i.status==='issued').length,failed:all.filter(i=>i.status==='failed').length};
+ $$('[data-admin-invoice-filter]').forEach(b=>{
+  const active=b.dataset.adminInvoiceFilter===adminInvoiceFilter;
+  b.classList.toggle('active',active);
+  b.setAttribute('aria-selected',String(active));
+  const cntEl=b.querySelector('.yb-tab-cnt');
+  if(cntEl)cntEl.textContent=counts[b.dataset.adminInvoiceFilter]??0;
+ });
+ $('#admin-invoice-count').textContent='共 '+rows.length+' 条'+(selectedAdminInvoices.size?` · 已勾选 ${selectedAdminInvoices.size} 笔`:'');
+ const allBox=$('#admin-invoice-select-all');
+ if(allBox){const chk=rows.filter(i=>selectedAdminInvoices.has(i.id)).length;allBox.checked=rows.length>0&&chk===rows.length;allBox.indeterminate=chk>0&&chk<rows.length;allBox.disabled=rows.length===0;}
+ const expLbl=$('#admin-invoice-export-label');if(expLbl)expLbl.textContent=selectedAdminInvoices.size?`导出已选（${selectedAdminInvoices.size}）`:'导出申请';
+ const stMeta={pending:{cls:'pending',label:'开票中'},issued:{cls:'success',label:'已开票'},failed:{cls:'failed',label:'开票失败'}};
+ body.innerHTML=rows.map(i=>{
+  const checked=selectedAdminInvoices.has(i.id),st=stMeta[i.status]||stMeta.pending;
+  const ops=i.status==='pending'
+   ?`<div class="admin-inv-actions"><button type="button" class="table-action inv-btn-ghost" data-admin-invoice-approve="${esc(i.id)}">确认开票</button><button type="button" class="table-action inv-btn-danger" data-admin-invoice-reject="${esc(i.id)}">驳回</button><button type="button" class="table-action inv-btn-subtle" data-admin-invoice-detail="${esc(i.id)}">详情</button></div>`
+   :`<div class="admin-inv-actions"><button type="button" class="table-action inv-btn-subtle" data-admin-invoice-detail="${esc(i.id)}">查看详情</button></div>`;
+  return `<tr class="${checked?'is-row-selected':''}"><td class="yb-check-col"><input type="checkbox" class="yb-row-check" data-admin-invoice-check="${esc(i.id)}" ${checked?'checked':''} aria-label="选择申请 ${esc(i.id)}"></td><td class="inv-app-id">${esc(i.id)}</td><td>${esc(i.applicant||'当前用户')}</td><td><span class="inv-type-badge ${i.type==='personal'?'is-personal':''}">${i.type==='personal'?'个人':'企业'}</span></td><td><div class="order-name">${esc(i.title||'个人')}</div>${i.status==='failed'&&i.failReason?`<div class="inv-fail-reason">${esc(i.failReason)}</div>`:''}</td><td class="num">${fmt(i.orderIds?.length||1)} 笔</td><td class="num" style="color:#0f172a;font-weight:700">${money(i.totalCents)}</td><td><span class="tag ${st.cls} ro-status-tag"><i aria-hidden="true"></i>${st.label}</span></td><td>${ops}</td></tr>`;
+ }).join('')||'<tr class="admin-invoice-empty"><td colspan="9">暂无符合条件的发票申请</td></tr>';
+}
 const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdminInvoices();renderAdminInvoices();};
 
 })();
@@ -7694,7 +8161,7 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
 
     const invQ = (typeof invoiceOrderKeyword === 'string' ? invoiceOrderKeyword : '').trim();
     const invSt = typeof invoiceFilter === 'string' ? invoiceFilter : 'all';
-    const invMap = { available: '待开票', pending: '开票中', issued: '已开票' };
+    const invMap = { pending: '开票中', issued: '已开票', failed: '开票失败' };
     updateHeaderTriggerUi('inv-order', Boolean(invQ), invQ);
     updateHeaderTriggerUi('inv-status', invSt !== 'all', invMap[invSt] || '');
 
@@ -7934,9 +8401,9 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
     if (key === 'inv-order') {
       return {
         kind: 'search',
-        placeholder: '输入订单编号搜索',
+        placeholder: '输入申请编号、抬头或订单号搜索',
         getValue: () => invoiceOrderKeyword,
-        setValue: v => { invoiceOrderKeyword = v; invoicePage = 1; selectedInvoices.clear(); renderInvoices(); syncAllHeaderTriggers(); }
+        setValue: v => { invoiceOrderKeyword = v; invoicePage = 1; renderInvoices(); syncAllHeaderTriggers(); }
       };
     }
     if (key === 'ledger-order') {
@@ -8024,17 +8491,17 @@ const beforeAdminInvoices=renderAdminLists;renderAdminLists=function(){beforeAdm
       };
     }
     if (key === 'inv-status') {
-      const all = invoiceOrders();
+      const all = allInvoiceApplications();
       return {
         kind: 'select',
         value: invoiceFilter,
         options: [
-          { value: 'all', label: '全部订单', count: all.length, dot: '#94a3b8' },
-          { value: 'available', label: '待开票', count: all.filter(o => getInvoiceState(o) === 'available').length, dot: '#1890ff' },
-          { value: 'pending', label: '开票中', count: all.filter(o => getInvoiceState(o) === 'pending').length, dot: '#d97706' },
-          { value: 'issued', label: '已开票', count: all.filter(o => getInvoiceState(o) === 'issued').length, dot: '#16a34a' }
+          { value: 'all', label: '全部记录', count: all.length, dot: '#94a3b8' },
+          { value: 'pending', label: '开票中', count: all.filter(a => a.status === 'pending').length, dot: '#d97706' },
+          { value: 'issued', label: '已开票', count: all.filter(a => a.status === 'issued').length, dot: '#16a34a' },
+          { value: 'failed', label: '开票失败', count: all.filter(a => a.status === 'failed').length, dot: '#dc2626' }
         ],
-        onSelect: v => { invoiceFilter = v; invoicePage = 1; selectedInvoices.clear(); renderInvoices(); syncAllHeaderTriggers(); }
+        onSelect: v => { invoiceFilter = v; invoicePage = 1; renderInvoices(); syncAllHeaderTriggers(); }
       };
     }
     return null;
