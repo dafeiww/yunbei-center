@@ -4242,6 +4242,7 @@ th.yb-th-filterable {
   border: 1px solid #ffccc7 !important;
   color: #ff4d4f !important;
 }
+.cat-mgr-actions .table-action[data-has-products="1"] { opacity: .55 !important; }
 .cat-mgr-actions .table-action:disabled {
   opacity: .45 !important;
   cursor: not-allowed !important;
@@ -6841,13 +6842,11 @@ function renderAdminCategoryList(){
  listEl.innerHTML=cats.map(cat=>{
   const prodCnt=countCategoryProducts(cat);
   const isEdit=catMgrEditing===cat;
-  const isDel=catMgrDeleting===cat;
-  const otherCats=cats.filter(c=>c!==cat);
   if(isEdit){
    return `<div class="cat-mgr-item"><div class="cat-mgr-edit-row"><input type="text" data-cat-edit-input="${esc(cat)}" maxlength="20" value="${esc(cat)}" aria-label="编辑分类名称"><button type="button" class="btn primary" style="min-height:32px;padding:4px 12px;font-size:12px" data-cat-save-edit="${esc(cat)}">保存</button><button type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12px" data-cat-cancel-op>取消</button></div></div>`;
   }
-  const migrateHtml=(isDel&&prodCnt>0)?`<div class="cat-mgr-migrate-box"><span class="cat-mgr-migrate-tip">该分类下关联了 <b>${prodCnt}</b> 件商品，请选择迁移的目标分类后再删除：</span><select data-cat-migrate-target="${esc(cat)}">${otherCats.map(oc=>`<option value="${esc(oc)}">${esc(oc)}</option>`).join('')}</select><button type="button" class="btn primary" style="min-height:30px;padding:4px 11px;font-size:12px" data-cat-confirm-migrate="${esc(cat)}">迁移并删除</button><button type="button" class="btn" style="min-height:30px;padding:4px 10px;font-size:12px" data-cat-cancel-op>取消</button></div>`:'';
-  return `<div class="cat-mgr-item"><div class="cat-mgr-item-main"><div class="cat-mgr-info">${ybCategoryBadgeHtml(cat)}<span class="cat-mgr-count">${prodCnt} 件商品</span></div><div class="cat-mgr-actions"><button type="button" class="table-action shop-edit" data-cat-start-edit="${esc(cat)}">编辑</button><button type="button" class="table-action danger" data-cat-delete="${esc(cat)}" ${cats.length<=1?'disabled title="至少需保留 1 个权益分类"':''}>删除</button></div></div>${migrateHtml}</div>`;
+  const delTitle=cats.length<=1?'至少需保留 1 个权益分类':(prodCnt>0?`该分类下仍有 ${prodCnt} 件商品，请先逐条修改或删除对应商品`:'删除该空分类');
+  return `<div class="cat-mgr-item"><div class="cat-mgr-item-main"><div class="cat-mgr-info">${ybCategoryBadgeHtml(cat)}<span class="cat-mgr-count">${prodCnt>0?`已关联 ${prodCnt} 件商品`:'0 件商品（可删除）'}</span></div><div class="cat-mgr-actions"><button type="button" class="table-action shop-edit" data-cat-start-edit="${esc(cat)}">编辑</button><button type="button" class="table-action danger" data-cat-delete="${esc(cat)}" ${cats.length<=1?'disabled':''} data-has-products="${prodCnt>0?'1':'0'}" title="${esc(delTitle)}">删除</button></div></div></div>`;
  }).join('');
  if(catMgrEditing){
   const inp=listEl.querySelector('[data-cat-edit-input]');
@@ -6878,25 +6877,23 @@ function renameAdminCategory(oldName,newName){
  }
  catMgrEditing='';catMgrDeleting='';renderAdminCategoryList();
 }
-function deleteAdminCategory(catName,migrateTarget=''){
+function deleteAdminCategory(catName){
  const cats=getAdminCategories();
  if(cats.length<=1){showAdminAlert('admin-category-alert','至少需保留 1 个权益分类。');return;}
  const prodCnt=countCategoryProducts(catName);
- if(prodCnt>0&&!migrateTarget){
-  catMgrEditing='';catMgrDeleting=catName;showAdminAlert('admin-category-alert','');renderAdminCategoryList();return;
- }
- if(prodCnt>0&&migrateTarget){
-  state.config.catalog.forEach(p=>{if(p&&!isPausedStorageProduct(p)&&String(p.category||'').trim()===catName)p.category=migrateTarget;});
+ if(prodCnt>0){
+  showAdminAlert('admin-category-alert','分类“'+catName+'”下仍关联 '+prodCnt+' 件商品，请先在下方商品列表中逐条修改或删除对应商品后，再删除该分类。');
+  return;
  }
  if(!Array.isArray(state.config.deletedCategories))state.config.deletedCategories=[];
  if(!state.config.deletedCategories.includes(catName))state.config.deletedCategories.push(catName);
  state.config.customCategories=(state.config.customCategories||[]).filter(c=>String(c||'').trim()!==catName);
  if(category===catName)category='全部权益';
  const curSel=$('#product-category')?.value;
- const fallbackSel=curSel===catName?(migrateTarget||getAdminCategories()[0]):curSel;
+ const fallbackSel=curSel===catName?getAdminCategories()[0]:curSel;
  catMgrEditing='';catMgrDeleting='';showAdminAlert('admin-category-alert','');
  persist();applyConfig();refreshProductCategoryOptions(fallbackSel);refreshShopCategories();renderAdmin();renderAll();renderAdminCategoryList();
- toast(prodCnt>0?('已将 '+prodCnt+' 件商品迁移至“'+migrateTarget+'”并删除分类“'+catName+'”。'):('分类“'+catName+'”已删除。'));
+ toast('分类“'+catName+'”已删除。');
 }
 function openAdminCategoryModal(){
  const modal=$('#admin-category-modal'),input=$('#admin-category-name');
