@@ -4003,6 +4003,32 @@ th.yb-th-filterable {
 #admin-product-editor {
   scroll-margin-top: calc(var(--yb-platform-height, 68px) + 12px);
 }
+#admin-product-editor.surface-heading {
+  padding: 2px 0 14px !important;
+  margin: 0 !important;
+}
+#admin-product-editor #admin-product-form-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #3f4b5b;
+}
+#admin-product-editor #admin-product-form-desc:empty,
+#admin-product-form:not(.is-editing) ~ * #admin-product-form-desc,
+#admin-product-editor #admin-product-form-desc {
+  display: none !important;
+}
+#admin-product-form .admin-line-field > small,
+#admin-shop-manage-pane > .admin-caption {
+  display: none !important;
+}
+#admin-supply-checkin #growth-dirty-checkin {
+  display: none !important;
+}
+#admin-supply-checkin .growth-form-footer {
+  justify-content: flex-end !important;
+}
+
 #admin-product-form-title:focus-visible {
   outline: 2px solid #3278ce;
   outline-offset: 4px;
@@ -6717,7 +6743,7 @@ function startEditAdminProduct(id){
  if(preview){preview.hidden=!adminShopCover;preview.src=adminShopCover||'';}
  if(coverState)coverState.textContent=adminShopCover?'已上传封面':'未上传，使用默认封面；建议比例 320 × 128';
  const title=$('#admin-product-form-title'),desc=$('#admin-product-form-desc'),cancel=$('#admin-product-cancel'),submit=$('#admin-product-submit');
- if(title)title.textContent='编辑兑换商品';
+ if(title)title.textContent='编辑兑换商品 · '+(product.name||'');
  if(desc)desc.textContent='正在编辑「'+product.name+'」。';
  if(cancel)cancel.hidden=false;
  if(submit)submit.querySelector('.btn-label')?.replaceChildren(document.createTextNode('保存修改'));
@@ -7693,9 +7719,9 @@ window.YunbeiSupply={data:s,config:cfg,defaults,definitions,clone,escape:(value)
  const c=drafts.checkin,p=drafts.recharge,i=drafts.invite;
  $('#panel-admin').insertAdjacentHTML('beforeend',`
  <section id="admin-supply-checkin" class="growth-section" hidden><div class="growth-editor-layout"><form class="growth-form surface" data-growth-form="checkin">
- <div class="growth-form-heading"><div><h3>签到配置</h3><p>一周任选 5 天，第 1–5 次奖励可分别设置，保存后实时同步用户端。</p></div></div>
+ <div class="growth-form-heading"><div><h3>签到配置</h3></div></div>
  <div class="growth-info-line"><span>统计周期</span><strong>北京时间 · 周一至周日</strong><span>任选 5 天，不要求连续</span></div>
- <div class="growth-block-heading"><h4>5 次签到奖励</h4><span>按本周第 1–5 次分别设置</span></div>
+ <div class="growth-block-heading"><h4>5 次签到奖励</h4></div>
  <div class="growth-day-inputs">${c.rewards.slice(0,5).map((v,n)=>`<label><span>第 ${n+1} 次</span>${input('reward-'+n,Number(v||0))}<small>云贝</small></label>`).join('')}</div>
  <div class="growth-budget"><span>每人每周最多获得</span><strong id="growth-week-total">5 <small>云贝</small></strong></div>
 ${saveFooter('checkin')}</form></div></section>
