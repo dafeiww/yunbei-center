@@ -3,208 +3,360 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>云贝中心需求文档</title>
+<title>云贝中心需求文档 v2.0</title>
 <style>
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f8fa;color:#263e52;margin:0;padding:32px}
-.page{max-width:900px;margin:0 auto;background:#fff;border-radius:16px;padding:40px 44px;box-shadow:0 12px 40px rgba(30,58,74,.08)}
-h1{font-size:30px;margin:0 0 16px}
-h2{font-size:20px;margin:34px 0 14px;border-top:1px solid #e6ecf1;padding-top:22px}
-h3{font-size:16px;margin:24px 0 10px}
-p,li{font-size:14px;line-height:1.7}
-ul,ol{padding-left:22px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:#f4f7fb;color:#1e293b;margin:0;padding:32px 20px}
+.page{max-width:980px;margin:0 auto;background:#fff;border-radius:16px;padding:42px 48px;box-shadow:0 12px 36px rgba(15,23,42,.06);border:1px solid #e2e8f0}
+h1{font-size:28px;margin:0 0 18px;color:#0f172a;letter-spacing:-.3px}
+h2{font-size:20px;margin:36px 0 14px;border-top:1px solid #e2e8f0;padding-top:24px;color:#0f172a}
+h3{font-size:16.5px;margin:24px 0 10px;color:#1e293b}
+h4{font-size:14.5px;margin:18px 0 8px;color:#334155}
+p,li{font-size:14px;line-height:1.75;color:#334155}
+ul,ol{padding-left:22px;margin:8px 0}
 li{margin:5px 0}
-strong{color:#2b3d4b}
-code{background:#f1f5f8;border-radius:5px;padding:2px 6px;font-size:13px}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
-th,td{border-bottom:1px solid #e6ecf1;padding:9px 10px;text-align:left}
-th{color:#8b98a3;font-weight:600}
-blockquote{margin:0 0 24px;padding:14px 18px;background:#f4f8ff;border-left:4px solid #3d8bfd;border-radius:8px;font-size:13px;line-height:1.7}
-.note{color:#8b98a3;font-size:12px;margin-top:30px}
+strong{color:#0f172a}
+code{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:5px;padding:1px 6px;font-size:12.5px;color:#0f172a;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:13px}
+th,td{border:1px solid #e2e8f0;padding:10px 12px;text-align:left;vertical-align:top;line-height:1.6}
+th{background:#f8fafc;color:#334155;font-weight:600;white-space:nowrap}
+blockquote{margin:0 0 24px;padding:14px 18px;background:#f0f7ff;border-left:4px solid #1890ff;border-radius:8px;font-size:13px;line-height:1.8;color:#334155}
+a{color:#1890ff;text-decoration:none}
+a:hover{text-decoration:underline}
+@media(max-width:680px){body{padding:14px}.page{padding:24px 20px}table{display:block;overflow-x:auto}}
 </style>
 </head>
 <body>
 <div class="page">
-<h1>云贝中心页面需求文档</h1>
-<blockquote><div><strong>版本：</strong> v1.2</div><div><strong>更新时间：</strong> 2026-11-25</div><div><strong>在线原型：</strong> <a href="https://dafeiww.github.io/yunbei-center/">https://dafeiww.github.io/yunbei-center/</a></div><div><strong>仓库：</strong> <a href="https://github.com/dafeiww/yunbei-center">https://github.com/dafeiww/yunbei-center</a></div><div><strong>范围：</strong> 本文档只描述当前页面实际存在的内容，未出现在页面上的功能不再写入。</div></blockquote>
-
-<h2>1. 页面结构</h2>
-<p>页面使用顶部产品导航 + 左侧功能导航的布局。</p>
+<h1>云贝中心需求文档（用户端 + 管理端 1:1 页面功能规范）</h1>
+<blockquote><div><strong>版本</strong>：v2.0</div><div><strong>更新时间</strong>：2026-12-16</div><div><strong>编写范围</strong>：严格对照当前线上页面实际展示内容、字段、按钮、弹窗与状态流转 1:1 编写（未出现在页面上的冗余功能一律不写入）</div><div><strong>用户端原型</strong>：<a href="https://dafeiww.github.io/yunbei-center/" target="_blank" rel="noopener">https://dafeiww.github.io/yunbei-center/</a></div><div><strong>管理端原型</strong>：<a href="https://dafeiww.github.io/yunbei-center/admin.html" target="_blank" rel="noopener">https://dafeiww.github.io/yunbei-center/admin.html</a></div><div><strong>AI 额度兑换子模块</strong>：<a href="https://dafeiww.github.io/yunbei-center/ai-account.html" target="_blank" rel="noopener">https://dafeiww.github.io/yunbei-center/ai-account.html</a></div><div><strong>代码仓库</strong>：<a href="https://github.com/dafeiww/yunbei-center" target="_blank" rel="noopener">https://github.com/dafeiww/yunbei-center</a></div></blockquote>
+<h2>1. 产品定位与整体架构</h2>
+<p><strong>云贝中心</strong>是派森诺基因云（GenesCloud）平台的统一虚拟资产、权益兑换、<strong>PAI 对话（PAI 智研 · 研序）</strong> AI 算力结算与充值开票管理中心，划分为<strong>用户端</strong>与<strong>管理员端</strong>两大角色视图：</p>
 <ul>
-<li>顶部：云分析、云图汇、云学院、我的云贝、问题反馈、签到、项目中心、个人中心。</li>
-<li>左侧「云贝中心」：云贝充值、云贝任务、兑换商城、AI额度兑换、云贝明细。</li>
-<li>左侧「发票管理」：充值订单。</li>
-<li>管理员模式下追加「管理员」：云贝配置、发票管理、运营统计。</li>
-<li>一级菜单可展开/折叠，二级菜单使用蓝色背景。</li>
+<li><strong>用户端</strong>：提供通用账户充值、每周签到与云贝任务奖励获取、兑换商城商品兑换与记录查询、通用账户与 AI 专用账户双向划拨及 AI 账户流水追溯、全渠道云贝收支明细查询，以及充值订单单笔/合并开票与开票记录跟踪下载。</li>
+<li><strong>管理员端</strong>：提供签到配置（含上下架）、充值活动管理、云贝任务配置、商城商品与兑换记录管理、全平台用户 AI 划拨与消费明细核对，以及对接金蝶/税局回传结果的发票台账查询导出与运营数据统计。</li>
+</ul>
+<h2>2. 全局布局、导航与通用视觉规范</h2>
+<h3>2.1 顶部平台深色导航栏</h3>
+<ul>
+<li><strong>左侧品牌与主站入口</strong>：派森诺基因云 Logo，主导航链接依次为 <code>云分析</code>、<code>云图汇</code>、<code>PAI 对话</code>（直达 PAI 智研 · 研序工作台）、<code>云学院</code>。</li>
+<li><strong>右侧全局操作区</strong>：<code>我的云贝</code>（点击回到云贝充值）、<code>问题反馈</code>、<code>签到</code>（打开本周签到弹窗；当管理员将签到配置设为「已下架」时自动隐藏）、<code>项目中心</code>、个人头像（个人中心）。</li>
+</ul>
+<h3>2.2 页面标题栏规范</h3>
+<ul>
+<li><strong>左侧</strong>：当前页面一级标题（如 <code>云贝充值</code>、<code>云贝任务</code>、<code>兑换商城</code>、<code>AI 额度兑换</code>、<code>云贝明细</code>、<code>充值订单</code>、<code>发票管理</code>、<code>运营统计</code>）。</li>
+<li><strong>右侧控件</strong>：全局仅展示 <code>项目角色 [管理员 | 用户]</code> 切换器（不展示右上角「可用云贝」胶囊或「使用规则」按钮）；仅在<strong>用户端「AI 额度兑换」</strong>页面额外展示原型状态演示开关 <code>余额演示 [正常 120 | AI 负值]</code>。</li>
+</ul>
+<h3>2.3 左侧深色两级折叠侧边栏</h3>
+<table><thead><tr><th>角色视图</th><th>一级菜单（支持展开/折叠）</th><th>二级菜单项（激活态为品牌蓝 <code>#1890ff</code> 通栏高亮）</th></tr></thead><tbody><tr><td><strong>用户端</strong></td><td><strong>云贝中心</strong></td><td><code>云贝充值</code>、<code>云贝任务</code>、<code>兑换商城</code>、<code>AI 额度兑换</code>、<code>云贝明细</code></td></tr><tr><td><strong>用户端</strong></td><td><strong>发票管理</strong></td><td><code>充值订单</code>（页面内通过顶部 Tab 切换 <code>充值订单</code> 与 <code>开票记录</code>）</td></tr><tr><td><strong>管理员端</strong></td><td><strong>云贝配置中心</strong></td><td><code>云贝配置</code>（页内含 <code>签到配置 / 充值配置 / 任务配置 / 商城配置 / 用户 AI 明细</code> 五个子页签）、<code>发票管理</code>、<code>运营统计</code></td></tr></tbody></table>
+<h3>2.4 全局表格与页签排版规范</h3>
+<ul>
+<li><strong>页签间距</strong>：页面内一级切换 Tab（如 <code>商城商品 / 兑换记录</code>、<code>充值订单 / 开票记录</code>）统一采用 <code>32px</code> 间距与底部品牌蓝指示条。</li>
+<li><strong>全局左对齐与首列单号规范</strong>：全站所有数据表格的表头与单元格（多选复选框列除外）<strong>统一左对齐</strong>；<code>订单编号 / 关联单号 / 交易流水号 / 申请编号</code> 统一置于<strong>第一数据列</strong>，采用等宽数字字体与 <code>#334155</code> 字色。</li>
+</ul>
+<h2>3. 核心计价、严格整数与双账户结算规则</h2>
+<ol>
+<li><strong>人民币与云贝换算基准</strong>：<code>10 云贝 = 1 元人民币</code>（<code>1 云贝 = ¥0.10</code>）。</li>
+<li><strong>全站严格整数规则</strong>：所有账户可用余额、充值到账、签到与任务奖励、商城消耗、双账户双向划拨、AI Token 调用扣费及所有表格/弹窗数值<strong>严格为整数（0 位小数）</strong>，不出现任何小数云贝。</li>
+<li><strong>扣费优先级与开票金额边界</strong>：</li>
+</ol>
+<ul>
+<li>通用账户由「充值云贝」与「奖励云贝」组成，消费或划出时<strong>优先扣减奖励云贝，不足部分再扣减充值云贝</strong>。</li>
+<li><strong>仅已支付的充值订单支持按实际支付金额（实付金额）申请开票</strong>；充值折扣减免金额与签到/任务/活动奖励云贝均不计入可开票金额。</li>
+</ul>
+<ol>
+<li><strong>双账户透支边界差异</strong>：</li>
+</ol>
+<ul>
+<li><strong><code>通用账户</code>（严格非负，<code>&gt;= 0</code>）</strong>：用于商城权益兑换及向 AI 专用账户划入，执行前置余额校验，余额不足时直接拦截并引导充值，<strong>余额永不为负</strong>。</li>
+<li><strong><code>AI 专用账户</code>（支持单次超额后置结算负值，<code>&lt; 0</code>）</strong>：与通用账户 <code>1:1</code> 双向划转，专供 <strong>PAI 对话</strong>等 AI 服务按单次任务实际消耗 Token 后置结算扣减。当单次长上下文或深度推理任务结算金额大于当前 AI 专用账户剩余云贝时，允许结算后余额变为<strong>负整数（以红色 <code>#d63c3c</code> 高亮展示，如 <code>-12 云贝</code>）</strong>；处于负值欠费态时，「← 划出」按钮禁用，后续划入的云贝优先自动抵扣欠费。</li>
+</ul>
+<h2>4. 用户端页面功能需求（1:1 拆解）</h2>
+<h3>4.1 云贝充值（<code>#panel-recharge</code>）</h3>
+<h4>（1）顶部「通用账户」概览卡片</h4>
+<ul>
+<li><strong>视觉与背景</strong>：采用暖金渐变背景（<code>linear-gradient(112deg, #fff0dc 0%, #ffdfbb 65%, #ffd1a1 100%)</code>，边框 <code>#efc69f</code>），左侧配 3D 云贝金币图标，右侧带半透明 3D 云贝浮雕水印。</li>
+<li><strong>左侧账户信息</strong>：</li>
+<li>标题行：<code>通用账户</code> + <code>云贝明细 &gt;</code> 胶囊按钮（点击跳转至「云贝明细」页）。</li>
+<li>余额主展示区：上方说明文字 <code>当前可用余额</code>，下方展示 <code>#784120</code> 棕褐色大字号整数余额 + <code>云贝</code> 单位。</li>
+<li>余额构成行：纯文本展示 <code>充值云贝 X | 奖励云贝 Y</code>（不展示累计获得、累计使用）。</li>
+<li><strong>右侧签到联动区</strong>（当管理员在「签到配置」设为已下架时整块隐藏）：</li>
+<li>暖白描边按钮 <code>签到领云贝 +N</code>（今日已签后变为 <code>已签到 · 查看进度</code>）。</li>
+<li>下方文字链 <code>本周 X/5 天 · 已获 Y 云贝 &gt;</code>（点击打开「签到得云贝」进度弹窗）。</li>
+<li><strong>跨页返回条</strong>：若用户从「AI 额度兑换」点击「去充值」进入本页，页面顶部出现 <code>返回 AI 额度兑换</code> 快捷返回条。</li>
+</ul>
+<h4>（2）左侧「选择充值档位」面板</h4>
+<ul>
+<li><strong>面板头部</strong>：左侧标题 <code>选择充值档位</code>，右侧展示当前生效充值活动名称胶囊（无生效活动时隐藏）。</li>
+<li><strong>固定档位卡片（3 列网格）</strong>：每张卡片展示到账整数云贝（如 <code>1,000 云贝</code>）、右上角折扣角标（如 <code>8折</code>）、<code>原价 ¥100.00</code>、底部分割线与 <code>实付 ¥80.00</code>；当前选中卡片高亮暖橙边框并在右下角显示 <code>✓</code> 选中角标。</li>
+<li><strong>自定义金额卡片</strong>：标题 <code>自定义金额</code>，顶部实时显示换算后整数云贝（默认 <code>0 云贝</code>），内置金额输入框（单位：<code>元</code>，输入正整数金额后按当前折扣实时刷新 <code>= X 云贝</code>、底部 <code>实付 ¥XX.XX</code> 及右侧扫码区金额）。</li>
+</ul>
+<h4>（3）右侧「支付确认」面板</h4>
+<ul>
+<li><strong>头部</strong>：左侧 <code>支付确认</code>，右侧折扣角标（如 <code>8折</code>）。</li>
+<li><strong>价格核对明细行</strong>：依次展示 <code>充值原价</code>、<code>X折优惠（−¥XX.XX，无折扣时隐藏）</code>、<code>云贝</code>、分割线、<code>合计到账（X 云贝）</code>、<code>实付金额（¥XX.XX）</code>。</li>
+<li><strong>居中扫码与确认区（所有元素沿同一垂直中轴线水平居中对齐）</strong>：</li>
+</ul>
+<ol>
+<li><code>支付倒计时 05:00</code>（5 分钟倒计时；归零后显示 <code>二维码已过期</code>，自动记入一条失败原因为 <code>支付超时</code> 的充值失败订单，按钮置灰显示 <code>支付已超时</code>）；</li>
+<li><code>164 × 164px</code> 动态支付二维码框；</li>
+<li>支付渠道标识：<code>● 微信支付</code>（绿点）与 <code>● 支付宝</code>（蓝点）；</li>
+<li>提示文案：<code>微信 / 支付宝均可扫码支付 ¥XX.XX</code>；</li>
+<li>底部居中主按钮 <code>确认明细</code>（宽度 <code>164px</code>，与二维码外框等宽居中对齐）：点击弹出 <strong>「支付确认明细」</strong> 二次核对弹窗（展示充值原价、折扣优惠、到账云贝、实付金额及 <code>确认支付</code> 按钮）；确认支付后余额立即入账、写入云贝明细与充值订单，并自动跳转至「充值订单」页。</li>
+</ol>
+<h3>4.2 签到得云贝弹窗</h3>
+<ul>
+<li><strong>周期规则</strong>：按北京时间周一至周日按周统计，每周任选 5 天签到即可，不要求连续签到。</li>
+<li><strong>弹窗内容</strong>：展示本周累计进度与第 1–5 次阶梯奖励卡片（每张卡片标注 <code>+X</code> 云贝、<code>第 N 次</code> 及 <code>已领取 / 今日可领 / 待解锁</code> 状态）；今日未签且本周未满 5 次时可点击签到，奖励实时计入通用账户「奖励云贝」并生成云贝明细。</li>
+</ul>
+<h3>4.3 云贝任务（<code>#panel-invite</code>）</h3>
+<ul>
+<li><strong>布局与同步机制</strong>：采用 2 列任务卡片网格，实时读取管理员在「任务配置」与「签到配置」中处于<strong>已上架</strong>状态的任务；若全部下架则展示空状态提示 <code>暂无上架中的云贝任务</code>。</li>
+<li><strong>单张任务卡片结构</strong>：左侧任务图标（支持后台自定义图标）、顶部彩色分类角标（由后台「任务标签」字段配置，如 <code>每日任务</code>、<code>成长任务</code>、<code>自定义任务</code> 等）、任务标题、任务说明、左下角状态小字（仅部分任务有）；右侧奖励数值（如 <code>+3 云贝</code> 或 <code>10/10 云贝</code>）及操作按钮。</li>
+<li><strong>内置任务交互明细</strong>：</li>
+</ul>
+<table><thead><tr><th>任务名称</th><th>默认角标</th><th>默认说明文案</th><th>左下角状态文案</th><th>右侧按钮与点击交互</th></tr></thead><tbody><tr><td><strong>邀请好友得云贝</strong></td><td><code>每日任务</code></td><td>仅对未注册基因云的新用户有效，对方注册成功即可获得云贝</td><td><code>今日 X/上限 位 · 已成功 N 位</code></td><td><code>去邀请</code>：打开邀请弹窗，展示含 <code>inviteCode</code> 的只读专属链接与 <code>复制邀请链接</code> 按钮、今日/累计邀请统计，以及邀请记录表（<code>平台用户名 / 邀请时间 / 我的奖励 / 好友奖励 / 状态</code>）</td></tr><tr><td><strong>签到得云贝</strong></td><td><code>每日任务</code></td><td>每周任选 5 天，按后台配置奖励。</td><td><strong>无任何状态/时间文字</strong>（保持空白整洁）</td><td>未签显示 <code>去完成</code>（点击完成今日签到），今日已签或本周满 5 次显示禁用态 <code>已完成</code></td></tr><tr><td><strong>完善个人中心</strong></td><td><code>成长任务</code></td><td>补充职称、单位和研究方向。</td><td>完成后显示 <code>资料已完善</code></td><td><code>去完成</code>：打开弹窗填写必填项 <code>职称</code>、<code>单位</code>、<code>研究方向</code>，提交后领奖并变为禁用态 <code>已完成</code></td></tr><tr><td><strong>绑定微信</strong></td><td><code>成长任务</code></td><td>绑定后可同步消息和快捷登录。</td><td>完成后显示 <code>微信已绑定</code></td><td>未绑定显示 <code>去完成</code>（打开微信扫码绑定弹窗，点击 <code>我已扫码绑定</code> 领奖）；已绑定显示次级按钮 <code>去解绑</code></td></tr><tr><td><strong>上传头像</strong></td><td><code>成长任务</code></td><td>上传头像，让协作更亲切。</td><td>完成后显示 <code>头像已上传</code></td><td><code>去完成</code>：打开图片文件选择弹窗，上传后领奖并变为禁用态 <code>已完成</code></td></tr><tr><td><strong>自定义任务</strong></td><td>后台配置</td><td>后台配置</td><td>完成后显示 <code>已完成</code></td><td><code>去完成</code>：点击直接完成任务并发放对应整数云贝</td></tr></tbody></table>
+<h3>4.4 兑换商城（<code>#panel-shop</code>）</h3>
+<p>页面顶部提供 <strong><code>商城商品</code></strong> 与 <strong><code>兑换记录</code></strong> 两个一级切换 Tab（间距 <code>32px</code>）：</p>
+<h4>（1）<code>商城商品</code> 页签</h4>
+<ul>
+<li><strong>筛选与排序栏</strong>：<code>权益分类</code> 下拉框（全部权益及各启用商品分类）、关键词搜索框（搜索商品名称或说明）、排序下拉框（默认排序、云贝从低到高、云贝从高到低）。</li>
+<li><strong>商品卡片</strong>：展示商品封面插画/图片（<code>320 × 128</code>）、分类角标、商品标题、商品简介、整数云贝价格与兑换单位、<code>立即兑换</code> 按钮。</li>
+<li><strong>「确认兑换」弹窗</strong>：展示商品信息与兑换结果预览、<code>当前可用</code>、<code>兑换后余额</code>、<code>本次支付</code>；若通用账户余额不足，显示差额提示并提供 <code>去充值</code> 按钮；若余额充足，点击 <code>确认兑换</code> 扣减通用账户云贝（优先扣奖励云贝）并生成 <code>YB...</code> 兑换记录与云贝明细。</li>
+</ul>
+<h4>（2）<code>兑换记录</code> 页签</h4>
+<ul>
+<li><strong>顶部右侧操作区</strong>：当存在激活筛选条件时显示 <code>重置筛选</code> 文字链；勾选行后显示 <code>已勾选 N 笔 [清空]</code> 胶囊；最右侧为 <code>导出记录 / 导出已选（N）</code> 按钮（导出 UTF-8 BOM CSV）。</li>
+<li><strong>表格列定义（共 8 列，全部左对齐，无末尾「操作 / 查看详情」列）</strong>：</li>
+</ul>
+<ol>
+<li>多选复选框（支持本页全选与跨页保留勾选）；</li>
+<li><code>订单编号 🔍</code>（点击表头唤起订单号搜索浮层）；</li>
+<li><code>兑换商品</code>；</li>
+<li><code>权益分类 ▽</code>（点击表头唤起分类单选筛选浮层，带分类圆点与数量）；</li>
+<li><code>兑换单位</code>（如 <code>套</code>、<code>件</code>、<code>次</code>、<code>月</code>）；</li>
+<li><code>消耗云贝</code>（兑换成功显示 <code>−N</code>，兑换失败显示 <code>0</code>）；</li>
+<li><code>兑换时间</code>（<code>YYYY.MM.DD HH:mm</code>）；</li>
+<li><code>状态 ▽</code>（点击表头筛选 <code>全部 / 兑换成功 / 兑换失败</code>；行内展示绿色 <code>兑换成功</code> 或红色 <code>兑换失败</code> 标签）。</li>
+</ol>
+<ul>
+<li><strong>分页栏</strong>：左侧 <code>共 N 条 · 第 x–y 条</code>，右侧页码切换与 <code>10 / 20 / 50 条/页</code> 选择器。</li>
+</ul>
+<h3>4.5 AI 额度兑换（<code>#panel-token</code> / <code>ai-account.html</code>）</h3>
+<h4>（1）顶部双账户卡片与双向划拨按钮</h4>
+<ul>
+<li><strong>左侧「通用账户」卡片</strong>：与「云贝充值」顶部通用账户卡片保持完全统一的暖金渐变背景（<code>#fff0dc → #ffdfbb → #ffd1a1</code>，边框 <code>#efc69f</code>）、3D 云贝金币图标与右侧浮雕水印；标题 <code>通用账户</code> + <code>?</code> 悬浮说明（<code>可用于平台其他应用，也可随时划入 AI 专用账户。</code>）；下方标签 <code>当前可用余额</code> + <code>#784120</code> 棕褐色大字号整数余额 + <code>云贝</code>；右侧提供暖白描边按钮 <code>+ 去充值 &gt;</code>。</li>
+<li><strong>中间双向划拨桥</strong>：</li>
+<li><code>划入 →</code>（实心品牌蓝按钮）：打开「从通用账户划入」弹窗。</li>
+<li><code>← 划出</code>（暖香槟描边按钮）：打开「划出 AI 云贝」弹窗；当 <code>AI 专用账户 &lt;= 0</code>（含负值欠费态）时自动置灰禁用。</li>
+<li><strong>右侧「AI 专用账户」卡片</strong>：浅天蓝渐变背景（<code>#f5faff → #ebf5ff → #e3f0fe</code>，边框 <code>#bcddf8</code>）；标题 <code>AI 专用账户</code> + <code>?</code> 悬浮说明（<code>AI 服务按实际用量扣费，未消费的云贝可划回通用账户。</code>）；下方标签 <code>当前可用余额</code> + 大字号整数余额（正常态深色；当后置结算产生负值欠费时，卡片外框变暖红且余额以 <code>#d63c3c</code> 红色显示如 <code>-12 云贝</code>）；右侧提供 <code>前往 PAI 对话 &gt;</code> 按钮。</li>
+</ul>
+<h4>（2）「AI 账户自动划入」自动补给卡片</h4>
+<ul>
+<li><strong>标题</strong>：<code>AI 账户自动划入</code></li>
+<li><strong>规则文案</strong>：<code>AI 账户低于 50 云贝时，通用账户自动划入 50 云贝（通用账户需大于60云贝）。</code></li>
+<li><strong>右侧 Switch 开关</strong>：显示 <code>已开启 / 已关闭</code> 状态并支持即时切换持久化。触发判定条件严格为 <strong><code>AI 专用账户当前可用余额 &lt; 50</code> 且 <code>通用账户当前可用余额 &gt; 60</code></strong>（保证划入 50 云贝后通用账户仍至少留有 &gt;10 云贝余量且绝不为负；当通用账户 <code>&lt;= 60</code> 时不触发自动划入）。</li>
+</ul>
+<h4>（3）双向划拨弹窗</h4>
+<ul>
+<li><strong>前置拦截</strong>：通用账户余额为 <code>0</code> 时点击「划入 →」，弹出「通用账户云贝不足」引导去充值。</li>
+<li><strong>输入与校验</strong>：展示来源账户与目标账户余额对照；提供 <code>50 云贝 / 100 云贝 / 200 云贝</code>（仅小于当前可划拨额时展示）与 <code>全部划入 / 全部划出</code> 快捷按钮；输入框<strong>严格校验大于 0 的整数</strong>且不超过可划拨余额，实时预览划拨后双账户余额，确认后生成 <code>TR-...</code> 流水并同步主站「云贝明细」。</li>
+</ul>
+<h4>（4）「账户流水」列表与精简版详情弹窗</h4>
+<ul>
+<li><strong>工具栏与分类 Tab</strong>：左上角标题 <code>账户流水</code>，右上角 <code>合计</code> 按钮（需先勾选流水，点击后展开分项胶囊汇总：划入总云贝、划出总云贝、AI 消费总云贝，支持 <code>重新合计 / 收起</code>）与 <code>导出 / 导出已选（N）</code> 按钮；下方分类页签为 <code>全部记录</code> | <code>云贝划入</code> | <code>云贝划出</code> | <code>AI 消费</code>（均带实时记录数角标）。</li>
+<li><strong>7 列左对齐表格</strong>：</li>
+</ul>
+<ol>
+<li>多选复选框；</li>
+<li><code>交易流水号 🔍</code>（表头支持按流水号搜索，格式如 <code>PAI-20261212-018</code>、<code>TR-20261212-003</code>）；</li>
+<li><code>业务类型</code>（<code>云贝划入</code> 蓝标 / <code>云贝划出</code> 暖橙标 / <code>AI 消费</code> 星芒标）；</li>
+<li><code>说明</code>（划拨显示 <code>通用账户 → AI 专用账户</code> 或反向；AI 消费展示 <strong>PAI 对话</strong>会话摘要与调用模型，涵盖 <code>glm-5.3-flash</code>、<code>deepseek-r1-bio</code>、<code>qwen-max-research</code>）；</li>
+<li><code>时间 ⇅</code>（<code>YYYY-MM-DD HH:mm</code>，支持点击切换最新/最早排序）；</li>
+<li><code>云贝变动</code>（整数 <code>+N</code> / <code>−N</code>）；</li>
+<li><code>操作</code>（<code>详情</code> 文字链）。</li>
+</ol>
+<ul>
+<li><strong>精简去重后的详情弹窗（列表已展示的应用名、项目名、会话名、扣减账户、扣费前余额、结算状态均不在弹窗重复出现，组间使用连续通栏细分割线）</strong>：</li>
+<li><strong>「AI 消费详情」弹窗</strong>：</li>
+<li>基本信息组：<code>交易流水号</code>、<code>交易时间</code>、<code>调用模型</code>（含思考深度，如 <code>deepseek-r1-bio · 思考深度 高</code>）；</li>
+<li>Token 用量组：<code>输入 Token</code>、<code>输出 Token</code>、<code>思考 Token</code>（仅当思考 Token <code>&gt; 0</code> 时展示）、<code>合计 Token</code>；</li>
+<li>费用结算组：<code>本次扣费（X 云贝）</code>、<code>扣费后余额</code>（若为负数以 <code>#d63c3c</code> 红色展示，如 <code>-12 云贝</code>）；底部按钮 <code>知道了</code>。</li>
+<li><strong>「划拨流水详情」弹窗</strong>：</li>
+<li>基本信息组：<code>交易流水号</code>、<code>交易时间</code>；</li>
+<li>余额变动组：<code>划拨云贝（+X / −X 云贝）</code>、<code>变动后 AI 余额</code>、<code>变动后通用余额</code>；底部按钮 <code>知道了</code>。</li>
+<li><strong>企业级分页器</strong>：支持上下页、<code>•••</code> 5 页快跳、<code>5 / 10 / 20 / 50 条/页</code>（默认 10 条/页）与输入页码跳转。</li>
+</ul>
+<h3>4.6 云贝明细（<code>#panel-ledger</code>）</h3>
+<ul>
+<li><strong>顶部数据概览（3 张无图标纯文字卡片）</strong>：<code>当前可用云贝</code>、<code>累计获得</code>、<code>累计使用</code>（均为整数）。</li>
+<li><strong>筛选与导出栏</strong>：左侧切换 Tab <code>全部明细</code> | <code>云贝收入</code> | <code>云贝支出</code>（带数量角标）；右侧提供 <code>云贝来源</code> 下拉筛选、<code>重置筛选</code>、勾选计数与 <code>导出明细 / 导出已选（N）</code> 按钮。</li>
+<li><strong>表格列定义（共 7 列，全部左对齐，无末尾「操作」列）</strong>：</li>
+</ul>
+<ol>
+<li>多选复选框；</li>
+<li><code>关联单号 🔍</code>（首列单号，支持表头弹窗按单号搜索，无单号显示 <code>—</code>）；</li>
+<li><code>变动说明</code>；</li>
+<li><code>云贝来源</code>（多色语义胶囊区分：云贝充值、每日签到、任务奖励、邀请好友、AI 账户划拨、商城兑换、绘图消耗等）；</li>
+<li><code>发生时间 ⇅</code>（毫秒级时间戳精确排序，支持点击表头切换升/降序）；</li>
+<li><code>云贝变动</code>（收入绿色 <code>+N</code>，支出 <code>−N</code>）；</li>
+<li><code>变动后余额</code>（整数）。</li>
+</ol>
+<h3>4.7 发票管理：充值订单与开票记录（金蝶财务 + 税务局 + 双通道收票链路）</h3>
+<h4>（1）端到端业务流转链路</h4>
+<ol>
+<li>用户在 <strong>「充值订单」</strong> 页勾选 1 笔或多笔充值成功且未开票的订单，填写抬头、税号与接收邮箱提交开票申请（生成 <code>FP...</code> 申请单）。</li>
+<li>申请单推送至<strong>金蝶财务系统由财务审核</strong>：</li>
+</ol>
+<ul>
+<li>若财务审核退回或税务接口校验失败（如税号与单位全称不符），申请单状态回传为 <strong><code>开票失败</code></strong> 并记录原因，同时系统<strong>自动将关联的 <code>CZ...</code> 充值订单释放回可勾选的「去开票」状态</strong>（不在充值订单页显示开票失败，避免锁死订单额度）；</li>
+<li>若财务审核通过，由财务推送至<strong>税务局开具数电发票</strong>。</li>
+</ul>
+<ol>
+<li>税务局开票完成后：</li>
+</ol>
+<ul>
+<li><strong>通道一（邮箱自动投递）</strong>：金蝶系统自动将电子发票发送至用户申请时填写的 <code>接收邮箱</code>；</li>
+<li><strong>通道二（页面同步下载）</strong>：云贝后端自动从金蝶/税局拉取回传电子发票 PDF 与 20 位数电发票号码，申请单状态自动更新为 <strong><code>已开票</code></strong>（全程后台自动同步，无需云贝管理员人工审核或手动触发同步），用户可在「开票记录」随时点击 <code>下载 PDF</code>。</li>
+</ul>
+<h4>（2）页签一：<code>充值订单</code>（<code>#panel-recharge-orders</code> —— 按交易单 <code>CZ...</code> 维度，唯一开票发起入口）</h4>
+<ul>
+<li><strong>卡片头部工具栏</strong>：</li>
+<li>左侧状态 Tab：<code>全部订单</code> | <code>充值成功</code> | <code>充值失败</code>（附实时数量角标）。</li>
+<li>右侧合并开票区：<code>重置筛选</code>（有筛选时展示）、<code>已选 N 笔 · 合计 ¥XX.XX</code>（勾选 <code>&gt; 0</code> 时笔数与金额变为品牌蓝高亮）、实心品牌蓝主按钮 <strong><code>合并开票</code></strong>（未勾选点击时轻提示 <code>请先勾选可开票的充值订单</code>）。</li>
+<li><strong>表格列定义（共 7 列，已精简移除「支付方式」列，全部左对齐）</strong>：</li>
+</ul>
+<ol>
+<li>多选复选框（仅 <code>充值成功</code> 且未开票订单可勾选；<code>开票中</code>、<code>已开票</code> 及 <code>充值失败</code> 订单复选框禁用）；</li>
+<li><code>订单编号 🔍</code>（支持表头搜索 <code>CZ...</code> 单号）；</li>
+<li><code>充值金额</code>（订单原价 <code>¥XX.XX</code>）；</li>
+<li><code>实付金额</code>（成功订单为折后实付金额，失败订单为 <code>¥0.00</code>）；</li>
+<li><code>到账云贝</code>（成功订单为品牌蓝加粗 <code>+1,000 云贝</code>，失败订单为 <code>0 云贝</code>）；</li>
+<li><code>状态 ▽</code>（表头支持状态筛选；行内圆点胶囊 <code>● 充值成功</code> 绿 / <code>● 充值失败</code> 红，失败标签悬浮提示支付超时或取消原因）；</li>
+<li><code>操作</code>（<strong>统一 <code>84 × 28px</code> 尺寸对齐</strong>）：</li>
+</ol>
+<ul>
+<li>未开票：白底蓝框幽灵按钮 <strong><code>去开票</code></strong>（点击打开「申请电子发票」弹窗）；</li>
+<li>开票处理中：暖黄描边按钮 <strong><code>开票中</code></strong>（点击切至「开票记录」并打开对应申请详情）；</li>
+<li>已开具：浅绿描边按钮 <strong><code>已开票</code></strong>（点击切至「开票记录」并打开电子发票详情）；</li>
+<li>充值失败：浅灰底虚线框禁用徽章 <strong><code>⊘ 不可开票</code></strong>（<code>cursor: not-allowed</code>，悬浮提示充值未成功不可开票）。</li>
+<li><strong>统一文字颜色规范</strong>：所有行（含充值成功与充值失败）的 <code>订单编号</code>、<code>充值金额</code>、<code>实付金额</code> 以及失败行的 <code>0 云贝</code> 文字颜色统一为 <code>#334155</code>（<code>13px</code>，字重 <code>500</code>），不作隔行置灰弱化。</li>
+<li><strong>「申请电子发票」弹窗字段</strong>：顶部展示关联订单笔数、合计实付开票金额及双通道收票说明；表单含 <code>抬头类型</code>（<code>企业 / 单位</code> 或 <code>个人</code>）、<code>发票抬头 *</code>、<code>纳税人识别号 *</code>（仅企业展示并校验 15–20 位字母或数字）、<code>接收邮箱 *</code>（必填并校验邮箱格式）、<code>备注（选填）</code>，底部 <code>取消</code> 与 <code>提交开票申请</code>。</li>
+</ul>
+<h4>（3）页签二：<code>开票记录</code>（<code>#panel-invoices</code> —— 按申请单 <code>FP...</code> 维度，零重复待开票与勾选框）</h4>
+<ul>
+<li><strong>卡片头部工具栏</strong>：左侧状态 Tab 为 <strong><code>全部</code> | <code>开票中</code> | <code>已开票</code> | <code>开票失败</code></strong>（不设「待开票」页签、不设复选框列、不设合并开票按钮、不设底部汇总栏与免责声明提示语）；右侧仅在筛选激活时显示 <code>重置筛选</code>。</li>
+<li><strong>表格列定义（共 8 列，全部左对齐，单行紧凑展示，不在列表行内堆叠失败原因小字）</strong>：</li>
+</ul>
+<ol>
+<li><code>申请编号 🔍</code>（<code>FP...</code>，表头支持按申请编号、发票抬头、接收邮箱或关联充值单号搜索）；</li>
+<li><code>发票抬头</code>（单位/个人名称 + <code>企业</code> 蓝标或 <code>个人</code> 灰标）；</li>
+<li><code>开票金额</code>（<code>#0f172a</code> 加粗 <code>¥XX.XX</code>）；</li>
+<li><code>关联订单</code>（展示 <code>N 笔</code>）；</li>
+<li><code>接收邮箱</code>（展示用户填写的收票邮箱）；</li>
+<li><code>申请时间</code>（<code>YYYY.MM.DD HH:mm</code>）；</li>
+<li><code>开票状态 ▽</code>（表头筛选；行内圆点胶囊 <code>● 开票中</code> 琥珀黄 / <code>● 已开票</code> 绿 / <code>● 开票失败</code> 红）；</li>
+<li><code>操作</code>（按语义区分按钮样式）：</li>
+</ol>
+<ul>
+<li><code>已开票</code>：白底蓝框 <strong><code>下载 PDF</code></strong>（直接下载电子发票 PDF）+ 白底浅灰框 <strong><code>详情</code></strong>；</li>
+<li><code>开票失败</code>：实心品牌蓝 <strong><code>修改重提</code></strong> + 白底浅灰框 <strong><code>详情</code></strong>；</li>
+<li><code>开票中</code>：白底浅灰框 <strong><code>查看详情</code></strong>。</li>
+<li><strong>详情弹窗与「修改重提」闭环</strong>：</li>
+<li><strong>详情弹窗</strong>：展示状态说明、红色 <code>失败原因</code> 横幅（仅 <code>开票失败</code> 展示，如金蝶财务退回或税号与单位全称不符）、<code>申请编号</code>、<code>发票号码</code> 与 <code>开票时间</code>（仅 <code>已开票</code>）、<code>抬头类型</code>、<code>发票抬头</code>、<code>纳税人识别号</code>（企业）、<code>接收邮箱</code>（已开票标注 <code>（已发送）</code>）、<code>关联充值单（N 笔完整单号明细）</code>、<code>开票金额</code>、<code>申请时间</code>、<code>备注</code>；底部按状态提供 <code>下载 PDF</code> 或 <code>修改重提</code>。</li>
+<li><strong>修改重提弹窗</strong>：顶部带红色横幅展示上次未通过原因，自动回填原申请的抬头类型、抬头、税号、接收邮箱与备注，修改提交后原 <code>FP...</code> 申请单恢复为 <code>开票中</code> 并重新关联对应充值订单。</li>
+</ul>
+<h2>5. 管理员端页面功能需求（1:1 拆解）</h2>
+<h3>5.1 云贝配置 → 签到配置（<code>#admin-supply-checkin</code>）</h3>
+<ul>
+<li><strong>卡片头部与上下架开关</strong>：左侧标题 <code>签到配置</code> 与规则概述，右上角提供统一胶囊开关 <strong><code>已上架 / 已下架</code></strong>（切换即时生效并持久化：下架后配置卡呈虚线弱化态，用户端「云贝充值」签到按钮、「云贝任务」签到卡片及顶栏「签到」入口同步隐藏；上架后立即恢复）。</li>
+<li><strong>周期与奖励设置</strong>：展示固定统计周期（北京时间周一至周日，任选 5 天不要求连续）；提供 <code>第 1 次</code> 至 <code>第 5 次</code> 共 5 个非负整数云贝输入框，下方实时汇总 <code>每人每周最多获得 X 云贝</code>，底部 <code>保存并生效</code>。</li>
+</ul>
+<h3>5.2 云贝配置 → 充值配置（<code>#admin-recharge-activity</code>）</h3>
+<ul>
+<li><strong>活动列表管理</strong>：右上角提供 <code>创建充值活动</code> 主按钮；每张活动卡片展示 <code>已生效 / 未生效</code> 状态、活动名称、<code>充值折扣 X 折</code> 醒目徽章及已配置档位预览，右侧提供 <code>编辑</code>、<code>生效中 / 已停用</code> 互斥开关（启用某一活动时自动停用其他活动并实时同步用户端充值页）与 <code>删除</code> 按钮。</li>
+<li><strong>活动编辑表单</strong>：支持编辑 <code>活动名称</code>、<code>充值折扣（1–10 折，可保留 1 位小数）</code>，以及充值档位增删管理（最多 8 个档位；输入正整数添加固定金额档并实时预估到账云贝与折后实付；输入 <code>0</code> 元代表启用「自定义金额」档位），点击保存立即同步用户端。</li>
+</ul>
+<h3>5.3 云贝配置 → 任务配置（<code>#admin-supply-tasks</code>）</h3>
+<ul>
+<li><strong>极简界面规范</strong>：顶部工具栏仅保留 <code>云贝任务配置</code> 标题与右侧 <code>添加云贝任务</code> 主按钮；<strong>不包含「签到得云贝」卡片</strong>（签到统一在「签到配置」管理）；卡片标题栏不重复出现标签编辑胶囊，所有表单输入框下方<strong>不展示任何辅助解释小字</strong>，卡片底部左侧不展示冗余状态文字。</li>
+<li><strong>内置默认任务卡片（共 4 项，仅支持右上角 <code>已上架 / 已下架</code> 开关，无删除按钮）</strong>：</li>
+</ul>
+<ol>
+<li><code>邀请好友得云贝</code>：支持更换/上传图标（<code>&lt;= 300KB</code>），表单字段为 <code>任务名称</code>、<code>任务备注</code>、<code>任务标签</code>（支持预设建议或自由输入自定义角标，实时同步用户端卡片角标）、<code>每日邀请人数</code>、<code>专属邀请链接基础地址</code>、<code>邀请人奖励</code>、<code>被邀请人奖励</code>，底部 <code>保存邀请任务</code>；</li>
+<li><code>完善个人中心</code>：支持更换/上传图标，表单字段为 <code>任务名称</code>、<code>任务备注</code>、<code>任务标签</code>、<code>获得云贝</code>，底部 <code>保存任务</code>；</li>
+<li><code>绑定微信</code>：同上 4 个字段 + <code>保存任务</code>；</li>
+<li><code>上传头像</code>：同上 4 个字段 + <code>保存任务</code>。</li>
+</ol>
+<ul>
+<li><strong>新建与管理自定义任务</strong>：点击 <code>添加云贝任务</code> 在列表首部展开新建卡片（右上角提供 <code>取消</code>），填写 <code>任务名称</code>、<code>任务备注</code>、<code>任务标签</code>、<code>获得云贝</code> 及可选图标，保存后自动上架同步至用户端；自定义任务卡片右上角同时提供 <code>已上架 / 已下架</code> 开关与红色描边 <code>删除任务</code> 按钮。</li>
+</ul>
+<h3>5.4 云贝配置 → 商城配置（<code>#admin-shop-panel</code>）</h3>
+<p>页面顶部提供 <strong><code>商品管理</code></strong> 与 <strong><code>兑换记录</code></strong> 两个切换 Tab：</p>
+<h4>（1）<code>商品管理</code> 页签</h4>
+<ul>
+<li><strong>新建 / 编辑兑换商品表单</strong>：包含 <code>商品名称</code>、<code>权益分类</code>（下拉选择现有分类或点击新增分类）、<code>所需云贝</code>（正整数，自动按 <code>10 云贝 = ¥1.00</code> 展示对应金额）、<code>兑换单位</code>（支持常用单位选择或自定义输入）、<code>商品封面</code>（支持上传本地图片预览，未上传使用分类默认插画）。新建商品默认处于待上架状态。</li>
+<li><strong>商品管理列表（共 7 列）</strong>：<code>封面</code> | <code>商品名称</code> | <code>权益分类</code> | <code>兑换单位</code> | <code>所需云贝 / 金额</code> | <code>上架状态</code>（<code>已上架 / 待上架</code> 开关，实时控制用户端商城展示） | <code>操作</code>（蓝框 <code>编辑</code>、红框 <code>删除</code>）。</li>
+</ul>
+<h4>（2）<code>兑换记录</code> 页签</h4>
+<ul>
+<li><strong>工具栏</strong>：支持 <code>重置筛选</code>、勾选计数胶囊与 <code>导出记录 / 导出已选（N）</code>（CSV）。</li>
+<li><strong>表格列定义（共 9 列，全部左对齐，无末尾「操作 / 查看详情」列）</strong>：</li>
+</ul>
+<p>  <code>复选框</code> | <code>订单编号 🔍</code> | <code>兑换用户</code>（用户姓名 + 账号 ID） | <code>兑换商品</code> | <code>权益分类 ▽</code> | <code>兑换单位</code> | <code>消耗云贝</code> | <code>兑换时间</code> | <code>状态 ▽</code>（<code>兑换成功 / 兑换失败</code>），底部配分页器与每页条数选择。</p>
+<h3>5.5 云贝配置 → 用户 AI 明细（<code>#admin-token</code>）</h3>
+<ul>
+<li><strong>工具栏与分类页签</strong>：分类 Tab 为 <code>全部记录</code> | <code>云贝划入</code> | <code>云贝划出</code> | <code>AI 消费</code>（随搜索词实时更新计数角标）；右上角提供全局搜索框（支持搜用户姓名、用户 ID、流水号、PAI 对话模型名或划拨方向）、勾选 <code>合计</code> 汇总按钮与 <code>导出筛选结果 / 导出已选（N）</code> 按钮（导出 <code>用户AI明细.csv</code>）。</li>
+<li><strong>表格列定义（共 9 列，全部左对齐）</strong>：</li>
+</ul>
+<ol>
+<li>多选复选框（全选本页 / 跨页保留）；</li>
+<li><code>交易流水号 🔍</code>（支持表头单号搜索）；</li>
+<li><code>用户</code>（姓名 + 用户 ID）；</li>
+<li><code>业务类型</code>（<code>云贝划入 / 云贝划出 / AI 消费</code>）；</li>
+<li><strong>动态列</strong>（在 <code>全部记录</code> 下表头为 <code>模型 / 划拨方向</code>；在 <code>云贝划入 / 云贝划出</code> 下为 <code>划拨方向</code>；在 <code>AI 消费</code> 下为 <code>调用模型</code>）；</li>
+<li><code>AI 账户变动</code>（整数 <code>+N</code> / <code>−N</code>）；</li>
+<li><code>状态</code>（<code>已完成</code> / <code>已结算</code>）；</li>
+<li><code>时间 ⇅</code>（支持点击切换最新/最早排序）；</li>
+<li><code>操作</code>（<code>详情</code>）。</li>
+</ol>
+<ul>
+<li><strong>精简版详情弹窗</strong>：在用户端精简版「AI 消费详情 / 划拨流水详情」基础上增加一行 <code>所属用户（姓名 + 用户 ID）</code>，其余分组与通栏分割线保持完全一致。</li>
+</ul>
+<h3>5.6 发票管理（<code>#admin-invoices</code> —— 只读发票台账与导出）</h3>
+<ul>
+<li><strong>权限边界</strong>：财务审核在金蝶系统、开票在税务局、电子发票 PDF 与状态由云贝后端自动同步，因此管理端<strong>不设「确认开票」「驳回」或手动「同步状态」按钮</strong>，专供运营与客服核查开票进度、核对接收邮箱、下载已回传发票 PDF 及导出财务对账台账。</li>
+<li><strong>顶部工具栏</strong>：左侧状态 Tab <code>全部</code> | <code>开票中</code> | <code>已开票</code> | <code>开票失败</code>（附实时数量角标）；右侧搜索框（<code>搜索申请编号、申请人、抬头或邮箱</code>）与实心蓝 <code>导出台账 / 导出已选（N）</code> 按钮（导出 <code>发票台账记录.csv</code>）。</li>
+<li><strong>表格列定义（共 9 列，全部左对齐，单行整洁展示，10 条/页分页）</strong>：</li>
+</ul>
+<ol>
+<li>多选复选框（全选本页 / 勾选导出）；</li>
+<li><code>申请编号</code>（<code>FP...</code>）；</li>
+<li><code>申请人</code>；</li>
+<li><code>发票抬头</code>（抬头名称 + <code>企业 / 个人</code> 角标；不在列表行内重复展示红色失败原因小字）；</li>
+<li><code>接收邮箱</code>；</li>
+<li><code>关联订单</code>（<code>N 笔</code>）；</li>
+<li><code>开票金额</code>（加粗 <code>¥XX.XX</code>）；</li>
+<li><code>状态</code>（圆点胶囊 <code>● 开票中</code> / <code>● 已开票</code> / <code>● 开票失败</code>）；</li>
+<li><code>操作</code>：<code>已开票</code> 行展示白底蓝框 <strong><code>下载 PDF</code></strong> + 白底浅灰框 <strong><code>详情</code></strong>；<code>开票中</code> 与 <code>开票失败</code> 行展示白底浅灰框 <strong><code>查看详情</code></strong>（弹窗内完整查看税号、关联充值单明细、发票号或金蝶/税务失败原因）。</li>
+</ol>
+<h3>5.7 运营统计（<code>#panel-operations</code>）</h3>
+<ul>
+<li><strong>统计时间范围</strong>：下拉支持 <code>最近 7 天</code>、<code>最近 30 天</code>（默认）、<code>最近 90 天</code>、<code>全部时间</code>、<code>自定义日期</code>（选择开始日期与结束日期点击 <code>应用</code>，自动校验起止合法性且不超过今日）。</li>
+<li><strong>核心汇总指标卡（共 4 张，人数按用户 ID 去重计算）</strong>：</li>
+</ul>
+<ol>
+<li><code>充值人数</code>（下方副标 <code>成功充值 N 笔</code>）；</li>
+<li><code>兑换人数</code>（下方副标 <code>成功兑换 N 笔</code>）；</li>
+<li><code>充值实收金额</code>（统计周期内 <code>充值成功</code> 订单的实付金额总和 <code>¥XX.XX</code>）；</li>
+<li><code>兑换消耗云贝</code>（统计周期内 <code>兑换成功</code> 订单消耗的整数云贝总和）。</li>
+</ol>
+<ul>
+<li><strong>明细切换与导出列表</strong>：</li>
+<li>顶部支持切换 <strong><code>充值记录</code></strong> 与 <strong><code>兑换记录</code></strong> 两个视图，右侧提供子筛选器（充值视图筛选 <code>全部记录 / 充值成功 / 充值失败</code>；兑换视图按权益分类筛选）及勾选/全量 CSV 导出。</li>
+<li><code>充值记录</code> 表头（7 列）：<code>复选框</code> | <code>订单编号</code> | <code>用户</code>（头像首字 + 姓名 + 账号） | <code>实付金额</code> | <code>到账云贝</code> | <code>充值时间</code> | <code>状态</code>。</li>
+<li><code>兑换记录</code> 表头（9 列）：<code>复选框</code> | <code>订单编号</code> | <code>用户</code> | <code>兑换商品</code> | <code>权益分类</code> | <code>兑换单位</code> | <code>消耗云贝</code> | <code>兑换时间</code> | <code>状态</code>。</li>
 </ul>
 
-<h2>2. 云贝总览</h2>
-<ul>
-<li>支持统计周期切换：最近一周、最近一月、最近三月、自定义。</li>
-<li>支持自定义开始/结束日期查询。</li>
-<li>展示本期使用云贝、充值到账、获得奖励、使用次数。</li>
-<li>展示云贝消耗趋势图。</li>
-<li>展示使用去向汇总。</li>
-<li>展示使用明细，并可查看全部明细。</li>
-<li>页面头部展示可用云贝和「使用规则」入口。</li>
-</ul>
-
-<h2>3. 我的云贝 / 云贝充值</h2>
-<ul>
-<li>顶部按钮为「我的云贝」。</li>
-<li>展示我的可用云贝、充值余额、奖励云贝、累计获得、累计使用。</li>
-<li>提供签到领云贝入口和查看明细入口。</li>
-<li>展示充值档位和自定义充值金额。</li>
-<li>展示充值原价、档位优惠、云贝、合计到账、实付金额。</li>
-<li>提供支付确认、支付方式、支付倒计时。</li>
-<li>充值成功后云贝即时到账。</li>
-</ul>
-<p class="note">在「我的云贝」处展示换算关系：<code>10 云贝 = 1 元</code>。</p>
-
-<h2>4. 云贝任务</h2><p>页面为任务中心形式，按任务卡片展示。每张卡片包含任务图标、任务类型、名称、说明、奖励、状态和操作按钮。</p><h3>4.1 任务清单</h3><ul><li><strong>邀请好友得云贝</strong>：双方各得 10 云贝；仅未注册基因云的新账号有效；每日最多邀请 3 位；支持复制邀请链接。</li><li><strong>完善个人中心</strong>：奖励 3 云贝；需填写职称、单位、研究方向。</li><li><strong>签到得云贝</strong>：奖励 1 云贝；每周任选 5 天，按管理员配置发放。</li><li><strong>绑定微信</strong>：奖励 3 云贝；通过扫码绑定并确认。</li><li><strong>上传个人图像</strong>：奖励 1 云贝；上传头像后完成。</li><li><strong>自定义任务</strong>：管理员可新增、删除任务，用户端按配置展示。</li></ul><h3>4.2 任务展示</h3><ul><li>任务类型分为：每日任务、成长任务、自定义任务。</li><li>已完成任务按钮禁用，并展示对应状态，如“今日已签到”“微信已绑定”“头像已上传”。</li><li>任务完成后云贝奖励自动入账，并同步到云贝明细。</li></ul><h3>4.3 邀请任务</h3><ul><li>展示邀请人奖励、好友注册奖励、邀请人数。</li><li>展示专属邀请链接，支持复制。</li><li>展示邀请步骤说明。</li><li>展示邀请记录表：平台用户名、注册时间、我的奖励、好友奖励、状态。</li><li>支持邀请记录分页。</li></ul><h2>5. 兑换商城</h2>
-<ul>
-<li>支持权益分类筛选。</li>
-<li>支持搜索权益。</li>
-<li>支持排序：推荐排序、云贝从低到高、云贝从高到高。</li>
-<li>展示商品卡片，可进行云贝兑换。</li>
-</ul>
-
-<h2>6. AI额度兑换</h2>
-<ul>
-<li>展示我的可用云贝、已分配可用额度。</li>
-<li>支持输入云贝数量转换为 newAPI 额度。</li>
-<li>提供快捷金额：100、300、500、全部余额。</li>
-<li>提供「分配额度」和「回收未使用额度」。</li>
-<li>提供「额度不足自动消耗云贝」开关。</li>
-<li>云贝不足时展示红色提示并提供「去充值云贝」。</li>
-<li>展示额度与兑换记录表。</li>
-<li>分配、回收、自动补差后余额和额度同步更新。</li>
-</ul>
-
-<h2>7. 云贝明细</h2>
-<ul>
-<li>展示当前可用云贝、累计获得、累计使用。</li>
-<li>支持按全部明细、云贝收入、云贝支出筛选。</li>
-<li>支持来源筛选：充值得云贝、签到得云贝、邀请好友得云贝、权益兑换、云贝绘图。</li>
-<li>支持导出明细。</li>
-<li>记录字段：变动说明、云贝来源、发生时间、云贝变动、变动后余额、关联单号。</li>
-<li>支持分页。</li>
-</ul>
-
-<h2>8. 发票管理</h2>
-<h3>8.1 充值订单</h3>
-<ul>
-<li>展示充值订单，成功与失败订单均可追溯。</li>
-<li>支持筛选全部、待开票、开票中、已开票。</li>
-<li>支持勾选可开票订单。</li>
-<li>支持单笔开票和合并开票。</li>
-<li>展示充值订单、充值金额、实付金额、到账云贝、支付方式、状态、操作。</li>
-</ul>
-<h3>8.2 开票记录</h3>
-<ul>
-<li>支持筛选全部订单、待开票、开票中、已开票。</li>
-<li>提供合并开票按钮。</li>
-<li>展示充值订单、实付金额、可开票金额、开票状态、操作。</li>
-<li>支持查看开票详情。</li>
-<li>展示已选数量、合计金额，并支持申请开票。</li>
-</ul>
-
-<h2>9. 管理员端页面</h2>
-<h3>9.1 云贝配置</h3>
-<ul>
-<li>可新增充值档位。</li>
-<li>可设置充值金额、云贝、赠送云贝、折扣、实付金额。</li>
-<li>可管理充值档位列表。</li>
-<li>可新增商城商品。</li>
-<li>可设置商品名称、分类、所需云贝、对应金额、兑换单位、封面图片。</li>
-<li>可管理商城商品列表。</li>
-<li>支持新增权益分类。</li>
-<li>支持签到配置、首充配置、任务配置。</li>
-<li>保存后同步用户端。</li>
-</ul>
-<h3>9.2 newAPI 额度配置</h3>
-<ul>
-<li>可配置云贝与额度的换算比例。</li>
-<li>可查看累计分配、累计回收、当前账户消耗、净分配额度。</li>
-<li>可查看用户分配和回收记录。</li>
-<li>保存比例后同步用户端。</li>
-</ul>
-<h3>9.3 发票管理</h3>
-<ul>
-<li>展示开票申请列表。</li>
-<li>支持按全部、开票中、已开票筛选。</li>
-<li>字段：申请编号、申请人、抬头类型、发票抬头、订单数量、开票金额、状态、操作。</li>
-<li>支持查看开票详情。</li>
-</ul>
-<h3>9.4 运营统计</h3>
-<ul>
-<li>展示充值人数、兑换人数、充值实收金额、兑换消耗云贝。</li>
-<li>支持切换统计范围。</li>
-<li>支持查看充值记录、兑换记录。</li>
-<li>支持搜索和分页。</li>
-</ul>
-
-<h2>10. 通用交互</h2>
-<ul>
-<li>成功提示使用绿色，错误提示使用红色。</li>
-<li>余额不足提示使用红色。</li>
-<li>功能按钮必须可点击。</li>
-<li>主按钮使用页面主色，充值引导按钮使用橙色渐变。</li>
-<li>一级菜单可展开/折叠。</li>
-<li>管理员/用户切换后页面内容立即刷新。</li>
-</ul></div><div><strong>更新时间：</strong> 2026-11-25</div><div><strong>在线原型：</strong> <a href="https://dafeiww.github.io/yunbei-center/">https://dafeiww.github.io/yunbei-center/</a></div><div><strong>仓库：</strong> <a href="https://github.com/dafeiww/yunbei-center">https://github.com/dafeiww/yunbei-center</a></div></blockquote>
-
-<h2>1. 项目目标</h2>
-<p>云贝中心是一个围绕“云贝”的用户增长、权益兑换和 newAPI 额度分配中心。用户可以：</p>
-<ul><li>充值获得云贝</li><li>用云贝兑换商城权益</li><li>用云贝分配为 newAPI 额度</li><li>额度不足时自动消耗云贝补差</li><li>管理充值、兑换、分配、回收等记录</li><li>申请充值发票并支持多单合并开票</li></ul>
-<p>管理员可以：</p>
-<ul><li>配置充值和兑换规则</li><li>查看/管理用户端相关数据</li><li>配置 newAPI 额度换算比例</li><li>查看额度分配看板和记录</li><li>管理发票订单</li></ul>
-
-<h2>2. 角色与入口</h2>
-<table><tr><th>角色</th><th>说明</th></tr><tr><td>用户</td><td>查看云贝、充值、兑换、分配额度、申请发票</td></tr><tr><td>管理员</td><td>配置规则、查看管理端数据、管理额度与发票</td></tr></table>
-<p>页面支持管理员/用户切换，切换后页面内容和入口需要立即刷新。</p>
-
-<h2>3. 通用导航要求</h2>
-<ul><li>侧边栏为深色主题。</li><li>一级菜单支持展开/折叠。</li><li>一级菜单不使用橙色边框。</li><li>只有二级菜单使用蓝色背景框。</li><li>云贝中心增加图标。</li><li>发票管理作为一级目录。</li><li>发票管理下包含：<ol><li>充值订单</li><li>开票记录</li></ol></li><li>充值订单在前，开票记录在后。</li><li>发票管理一级目录本身不展示页面内容，只负责承载二级入口。</li></ul>
-
-<h2>4. 我的云贝与充值</h2>
-<h3>4.1 文案</h3><ul><li>顶部按钮文案为「我的云贝」。</li><li>页面中的充值入口、充值档位、充值记录统一使用“云贝”表达。</li></ul>
-<h3>4.2 换算关系</h3><ul><li>在「我的云贝」处展示：<code>10 云贝 = 1 元</code></li></ul>
-<h3>4.3 充值</h3><ul><li>用户可选择固定档位或自定义金额充值。</li><li>充值成功后云贝实时到账。</li><li>充值记录需要在发票管理的「充值订单」中展示。</li><li>支持失败订单记录。</li></ul>
-
-<h2>5. 兑换商城</h2>
-<p>用户可以浏览商城内容并使用云贝兑换权益。</p>
-<h3>5.1 商品展示</h3><ul><li>商品卡片需要展示：名称、价格、兑换按钮、说明、标签或优惠信息。</li><li>用户当前云贝余额需要持续展示在页面上。</li></ul>
-<h3>5.2 兑换逻辑</h3><ul><li>兑换成功后扣减云贝。</li><li>云贝不足时给出错误提示。</li><li>兑换记录可追溯。</li></ul>
-
-<h2>6. newAPI 额度分配</h2>
-<h3>6.1 页面名称</h3><ul><li>页面统一理解为「newAPI 额度分配」。</li><li>页面文案尽量使用“额度”，不直接暴露“token 个数”。</li></ul>
-<h3>6.2 用户操作</h3><ul><li>输入希望用于 newAPI 的云贝数量</li><li>选择快捷金额：100、300、500、全部余额</li><li>点击「分配额度」</li><li>点击「回收未使用额度」</li><li>勾选「额度不足自动消耗云贝」</li></ul>
-<h3>6.3 分配规则</h3><ul><li>分配额度不能超过当前云贝余额。</li><li>云贝不足时展示红色提示：“云贝余额不足，请先充值云贝。”</li><li>提示中包含还差多少云贝。</li><li>提供「去充值云贝」按钮。</li><li>「去充值云贝」按钮使用页面的橙色渐变按钮样式。</li><li>分配成功后：云贝余额减少，newAPI 可用额度增加，生成分配记录。</li></ul>
-<h3>6.4 回收规则</h3><ul><li>只有未使用的额度可以回收。</li><li>回收后：云贝余额增加，已分配可用额度同步扣减，生成回收记录。</li><li>没有可回收额度时给出错误提示。</li></ul>
-<h3>6.5 自动补差</h3><ul><li>用户可开启「额度不足自动消耗云贝」。</li><li>开启后，当 newAPI 额度不足时优先自动消耗云贝补差。</li><li>关闭后，额度不足时调用将被拒绝。</li><li>自动补差需要在记录中体现云贝消耗。</li></ul>
-<h3>6.6 展示要求</h3><ul><li>用户端始终展示：我的可用云贝、已分配可用额度。</li><li>已分配可用额度默认为 <code>$0</code>。</li><li>分配记录、回收记录、自动补差记录按时间倒序展示。</li><li>记录时间使用页面统一时间格式。</li><li>兑换次数、分配次数、回收次数需要实时更新。</li></ul>
-
-<h2>7. 管理员端功能</h2><p>管理员端用于配置活动、管理商品和额度规则，并查看核心运营数据。所有配置保存后都应同步到用户端。</p><h3>7.1 权限与入口</h3><ul><li>管理员模式下才展示「管理员」菜单。</li><li>支持在管理员/用户角色间切换，切换后立即刷新页面内容。</li><li>管理员端只处理配置与数据查看，不直接参与真实交易和发票签发。</li></ul><h3>7.2 运营数据看板</h3><ul><li>展示充值人数、兑换人数、充值实收金额、兑换消耗云贝。</li><li>可切换统计范围：最近 7 天、30 天、90 天、全部时间。</li><li>可切换查看充值记录和兑换记录。</li><li>支持搜索用户、订单或商品。</li><li>支持分页展示。</li></ul><h3>7.3 充值配置</h3><ul><li>可新增、编辑、删除充值档位。</li><li>支持设置充值金额、云贝数量、赠送云贝、折扣、实付金额。</li><li>新增档位默认不上架，管理员确认后才对用户展示。</li><li>可创建充值活动，设置活动名称、折扣和档位。</li><li>活动启用后自动同步到用户端。</li></ul><h3>7.4 商城配置</h3><ul><li>可新建、编辑、删除兑换商品。</li><li>支持设置商品名称、分类、价格、单位、封面、标签等。</li><li>支持新增权益分类。</li><li>商品默认不上架，需管理员确认后才展示。</li><li>支持商品上架、下架。</li></ul><h3>7.5 任务与签到配置</h3><ul><li>可配置每周签到奖励，按第 1–5 次分别设置。</li><li>可开启或关闭签到奖励。</li><li>可配置首充三周补给，包括权益名称、说明、次数、跳转链接。</li><li>可配置邀请任务和好友奖励。</li><li>支持新增、删除云贝任务。</li><li>任务保存后同步到用户端。</li></ul><h3>7.6 newAPI 额度配置与看板</h3><ul><li>可配置云贝与额度的换算比例。</li><li>看板展示累计分配、累计回收、当前账户消耗、净分配额度。</li><li>可查看用户分配和回收记录。</li><li>记录字段：用户、操作、云贝变动、额度换算、时间。</li><li>保存比例后立即同步用户端换算和自动补差。</li></ul><h3>7.7 发票管理</h3><ul><li>可查看开票申请列表。</li><li>支持按全部、开票中、已开票筛选。</li><li>可查看申请编号、申请人、抬头类型、发票抬头、订单数量、开票金额、状态和操作。</li><li>支持查看开票详情。</li></ul><h2>8. 发票管理</h2>
-<h3>8.1 页面结构</h3><ul><li>二级目录一：充值订单</li><li>二级目录二：开票记录</li></ul>
-<h3>8.2 充值订单</h3><ul><li>展示已支付充值订单。</li><li>支持勾选多张可开票订单。</li><li>支持合并开票。</li><li>合并开票按钮放在列表表头最右侧。</li><li>每条订单可单独申请开票。</li><li>订单详情中展示：订单号、充值金额、云贝、支付时间、发票状态。</li></ul>
-<h3>8.3 开票记录</h3><ul><li>展示开票申请记录。</li><li>支持查看开票详情。</li><li>支持下载示例 PDF。</li><li>支持多单合并开票。</li></ul>
-<h3>8.4 合并开票</h3><ul><li>用户可勾选多张订单后合并申请一张发票。</li><li>合并开票入口统一放在列表表头右侧。</li><li>未勾选订单时提示用户先选择。</li><li>已开票订单不允许重复开票。</li></ul>
-
-<h2>9. 邀请与好友</h2><ul><li>好友展示字段使用「平台用户名」。</li><li>去掉头像。</li><li>邀请链接包含邀请码。</li><li>支持复制邀请链接。</li></ul>
-
-<h2>10. 错误提示与交互</h2><ul><li>成功提示使用绿色。</li><li>错误提示使用红色。</li><li>余额不足提示必须使用红色。</li><li>弹窗中的错误信息使用红色。</li><li>所有看起来是功能按钮的元素必须可点击。</li><li>看板类指标卡片只能作为展示，不伪装成按钮。</li><li>按钮必须有明确主次：主操作使用主按钮，次操作使用次按钮，页面主色为蓝色，关键充值引导按钮可使用页面橙色渐变。</li></ul>
-
-<h2>11. UI 视觉要求</h2><ul><li>页面使用现有主题色，不引入新的不相关主色。</li><li>侧边栏：蓝色区域顶到头，去掉箭头，去掉橙色边框，只有二级菜单有蓝色背景框。</li><li>发票订单列表不要使用大面积红色底色。</li><li>页面布局保持简洁、清晰、可快速理解。</li></ul>
-
-<h2>12. 数据一致性要求</h2><ul><li>云贝余额、分配额度、消耗额度、回收额度必须实时同步。</li><li>分配后余额减少，回收后余额增加。</li><li>额度不足自动消耗云贝时，额度同步增加。</li><li>记录次数、时间、金额、额度换算必须同步更新。</li><li>管理端记录应与用户端操作保持一致。</li></ul>
-
-<h2>13. 桌面版文件</h2><ul><li>提供可转发的单文件桌面版。</li><li>桌面版文件名：`云贝中心-桌面版.html`</li><li>桌面版与用户端页面保持同步。</li><li>用户可直接通过本地文件打开。</li></ul>
-
-<h2>14. 验收标准</h2><ol><li>用户可以正常查看云贝余额。</li><li>用户可以用云贝分配 newAPI 额度。</li><li>分配额度不能超过当前云贝余额。</li><li>云贝不足时提示红色警示并提供「去充值云贝」。</li><li>未使用的额度可以回收。</li><li>额度不足时可以根据用户设置自动消耗云贝。</li><li>管理员可以配置云贝与额度的换算比例。</li><li>管理员可以看到额度分配看板和记录。</li><li>充值订单可以合并开票。</li><li>发票管理一级菜单下可以进入充值订单和开票记录。</li><li>桌面版文件可以转发并正常打开。</li></ol>
-
-<h2>15. 当前版本范围</h2><p>本需求文档对应当前仓库中的最新原型，包括：</p><ul><li>用户端主页面</li><li>管理员端页面</li><li>桌面版单文件</li><li>newAPI 额度分配</li><li>发票管理</li><li>兑换商城</li><li>云贝充值</li><li>邀请与签到任务</li></ul>
-
-<p class="note">文档生成时间：2026-11-25</p>
 </div>
 </body>
 </html>
