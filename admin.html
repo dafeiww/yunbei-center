@@ -2853,6 +2853,143 @@ tr.is-row-selected td {
     border-top: 1px solid rgba(197, 139, 84, .2);
   }
 }
+/* High-contrast typographic & financial hierarchy for 充值订单 */
+#panel-recharge-orders thead th {
+  color: #334155 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+#panel-recharge-orders tbody td {
+  color: #334155;
+  font-size: 13px;
+}
+#panel-recharge-orders tbody tr:not(.order-failed):hover td {
+  background: #f8fbff !important;
+}
+#panel-recharge-orders tbody tr.is-row-selected td {
+  background: #eff6ff !important;
+}
+#panel-recharge-orders .ro-order-id {
+  color: #1e293b !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  letter-spacing: -.1px;
+}
+#panel-recharge-orders .ro-face-amount {
+  color: #475569 !important;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+#panel-recharge-orders .ro-paid-amount {
+  color: #0f172a !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+}
+#panel-recharge-orders .ro-yunbei-credit {
+  color: #156fbe !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+}
+#panel-recharge-orders .ro-yunbei-credit small {
+  margin-left: 3px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 500;
+}
+#panel-recharge-orders .ro-pay-method {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+#panel-recharge-orders .ro-pay-method > i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #16a34a;
+}
+#panel-recharge-orders .ro-pay-method.is-alipay > i {
+  background: #1677ff;
+}
+#panel-recharge-orders .ro-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+#panel-recharge-orders .ro-status-tag > i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+/* Failed rows recede subtly so invoiceable paid rows stand out clearly */
+#panel-recharge-orders tbody tr.order-failed td {
+  background: #fcfdfe;
+}
+#panel-recharge-orders tbody tr.order-failed .ro-order-id {
+  color: #64748b !important;
+  font-weight: 500 !important;
+}
+#panel-recharge-orders tbody tr.order-failed .ro-face-amount,
+#panel-recharge-orders tbody tr.order-failed .ro-paid-amount,
+#panel-recharge-orders tbody tr.order-failed .ro-yunbei-credit {
+  color: #94a3b8 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+#panel-recharge-orders tbody tr.order-failed .ro-yunbei-credit small {
+  color: #94a3b8;
+  font-weight: 400;
+}
+#panel-recharge-orders tbody tr.order-failed .ro-pay-method {
+  color: #64748b;
+  font-weight: 400;
+}
+#panel-recharge-orders tbody tr.order-failed .ro-pay-method > i {
+  opacity: .5;
+}
+#panel-recharge-orders #recharge-order-merge-summary {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+#panel-recharge-orders #recharge-order-merge-summary .ro-merge-cnt {
+  color: #1e293b;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#panel-recharge-orders #recharge-order-merge-summary .ro-merge-cnt.is-active {
+  color: #1677ff;
+}
+#panel-recharge-orders #recharge-order-merge-summary .ro-merge-sep {
+  margin: 0 3px;
+  color: #cbd5e1;
+}
+#panel-recharge-orders #recharge-order-merge-summary .ro-merge-sum {
+  margin-left: 2px;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+#panel-recharge-orders #recharge-order-merge-summary .ro-merge-sum.is-active {
+  color: #1677ff;
+  font-size: 15px;
+}
 #panel-recharge-orders #recharge-order-merge-btn {
   background: #1890ff !important;
   border: 1px solid #1890ff !important;
@@ -2878,9 +3015,9 @@ tr.is-row-selected td {
   border-radius: 6px !important;
   background: #ffffff !important;
   color: #1890ff !important;
-  border: 1px solid #91caff !important;
+  border: 1px solid #69b1ff !important;
   font-size: 12px !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   line-height: 1 !important;
   box-shadow: none !important;
   text-decoration: none !important;
@@ -7017,7 +7154,7 @@ let rechargeOrderFilter='all',rechargeOrderPage=1,rechargeOrderKeyword='';
 function rechargeOrderRecords(){if(!Array.isArray(state.rechargeFailures))state.rechargeFailures=[];return [...(state.recharges||[]),...(state.rechargeExamples||[]),...(state.rechargeFailures||[])].sort((a,b)=>Date.parse(b.created)-Date.parse(a.created));}
 const selectedRechargeOrders=new Set();
 function rechargeOrderEligible(o){return Boolean(o && (o.kind||'recharge')==='recharge' && (o.status||'paid')==='paid' && (!o.invoice || o.invoice.status==='available'));}
-function updateRechargeOrderMergeSummary(){const list=rechargeOrderRecords().filter(o=>selectedRechargeOrders.has(o.id)&&rechargeOrderEligible(o));const sum=list.reduce((a,o)=>a+(o.invoiceCents||o.paidCents||0),0);const el=$('#recharge-order-merge-summary');if(el)el.textContent=`已选 ${list.length} 笔 · 合计 ${money(sum)}`;}
+function updateRechargeOrderMergeSummary(){const list=rechargeOrderRecords().filter(o=>selectedRechargeOrders.has(o.id)&&rechargeOrderEligible(o));const sum=list.reduce((a,o)=>a+(o.invoiceCents||o.paidCents||0),0);const el=$('#recharge-order-merge-summary');if(el){const act=list.length>0?' is-active':'';el.innerHTML=`已选 <b class="ro-merge-cnt${act}">${list.length}</b> 笔<span class="ro-merge-sep">·</span>合计 <strong class="ro-merge-sum${act}">${money(sum)}</strong>`;}}
 function renderRechargeOrders(){
  const body=$('#recharge-order-rows');if(!body)return;
  const all=rechargeOrderRecords();
@@ -7037,7 +7174,7 @@ function renderRechargeOrders(){
  const rows=all.filter(o=>{const st=o.status||'paid';const ok=rechargeOrderFilter==='all'||st===rechargeOrderFilter;const kw=rechargeOrderKeyword.trim().toLowerCase();return ok&&(!kw||String(o.id||'').toLowerCase().includes(kw));});
  const pages=Math.max(1,Math.ceil(rows.length/10));rechargeOrderPage=Math.max(1,Math.min(rechargeOrderPage,pages));
  selectedRechargeOrders.forEach(id=>{const o=all.find(x=>x.id===id);if(!o||!rechargeOrderEligible(o))selectedRechargeOrders.delete(id);});
- body.innerHTML=rows.slice((rechargeOrderPage-1)*10,rechargeOrderPage*10).map(o=>{const status=o.status||'paid';const isFailed=status==='failed';const eligible=rechargeOrderEligible(o);const invState=getInvoiceState(o);const checked=eligible&&selectedRechargeOrders.has(o.id);const failTip=o.failReason?`充值未成功（${esc(o.failReason)}），不可开具发票`:'充值失败订单不支持开具发票';const actCls=invState==='issued'?' is-issued':(invState==='pending'?' is-pending':'');const opHtml=isFailed?`<span class="recharge-invoice-unavailable" title="${failTip}" aria-label="不可开票"><svg class="ro-ban-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="m6.1 6.1 11.8 11.8"></path></svg><span>不可开票</span></span>`:`<button type="button" class="table-action recharge-invoice-action${actCls}" data-recharge-invoice="${esc(o.id)}">${invState==='issued'?'已开票':(invState==='pending'?'开票中':'去开票')}</button>`;return `<tr class="${isFailed?'order-failed':''} ${checked?'is-row-selected':''}"><td class="yb-check-col" data-label="选择"><input type="checkbox" class="yb-row-check order-check" ${eligible?`data-order-check="${esc(o.id)}" ${checked?'checked':''}`:'disabled'} aria-label="选择订单 ${esc(o.id)}"></td><td data-label="订单编号" class="shop-order-mono">${esc(o.id)}</td><td data-label="充值金额">${money(o.faceCents)}</td><td data-label="实付金额">${money(o.paidCents)}</td><td data-label="到账云贝">${isFailed?'0 云贝':fmt((o.principal||0)+(o.bonus||0))+' 云贝'}</td><td data-label="支付方式">${o.paymentMethod==='alipay'?'支付宝':'微信支付'}</td><td data-label="状态"><span class="tag ${isFailed?'failed':'success'}" ${isFailed&&o.failReason?`title="${esc(o.failReason)}"`:''}>${isFailed?'充值失败':'充值成功'}</span></td><td data-label="操作">${opHtml}</td></tr>`;}).join('')||'<tr><td colspan="8" style="text-align:center;padding:40px;color:#788a99">暂无符合条件的充值订单</td></tr>';
+ body.innerHTML=rows.slice((rechargeOrderPage-1)*10,rechargeOrderPage*10).map(o=>{const status=o.status||'paid';const isFailed=status==='failed';const eligible=rechargeOrderEligible(o);const invState=getInvoiceState(o);const checked=eligible&&selectedRechargeOrders.has(o.id);const failTip=o.failReason?`充值未成功（${esc(o.failReason)}），不可开具发票`:'充值失败订单不支持开具发票';const actCls=invState==='issued'?' is-issued':(invState==='pending'?' is-pending':'');const opHtml=isFailed?`<span class="recharge-invoice-unavailable" title="${failTip}" aria-label="不可开票"><svg class="ro-ban-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="m6.1 6.1 11.8 11.8"></path></svg><span>不可开票</span></span>`:`<button type="button" class="table-action recharge-invoice-action${actCls}" data-recharge-invoice="${esc(o.id)}">${invState==='issued'?'已开票':(invState==='pending'?'开票中':'去开票')}</button>`;return `<tr class="${isFailed?'order-failed':''} ${checked?'is-row-selected':''}"><td class="yb-check-col" data-label="选择"><input type="checkbox" class="yb-row-check order-check" ${eligible?`data-order-check="${esc(o.id)}" ${checked?'checked':''}`:'disabled'} aria-label="选择订单 ${esc(o.id)}"></td><td data-label="订单编号" class="shop-order-mono ro-order-id">${esc(o.id)}</td><td data-label="充值金额" class="ro-face-amount">${money(o.faceCents)}</td><td data-label="实付金额" class="ro-paid-amount">${money(o.paidCents)}</td><td data-label="到账云贝" class="ro-yunbei-credit">${isFailed?'0<small>云贝</small>':'+'+fmt((o.principal||0)+(o.bonus||0))+'<small>云贝</small>'}</td><td data-label="支付方式"><span class="ro-pay-method ${o.paymentMethod==='alipay'?'is-alipay':'is-wechat'}"><i aria-hidden="true"></i>${o.paymentMethod==='alipay'?'支付宝':'微信支付'}</span></td><td data-label="状态"><span class="tag ${isFailed?'failed':'success'} ro-status-tag" ${isFailed&&o.failReason?`title="${esc(o.failReason)}"`:''}><i aria-hidden="true"></i>${isFailed?'充值失败':'充值成功'}</span></td><td data-label="操作">${opHtml}</td></tr>`;}).join('')||'<tr><td colspan="8" style="text-align:center;padding:40px;color:#788a99">暂无符合条件的充值订单</td></tr>';
  const pageEligible=rows.slice((rechargeOrderPage-1)*10,rechargeOrderPage*10).filter(rechargeOrderEligible);
  const roAllBox=$('#select-all-recharge-orders');
  if(roAllBox){
