@@ -4847,6 +4847,102 @@ html body #panel-shop #categories.yb-shop-cat-pills button.yb-cat-pill.active {
   margin-bottom: 14px;
 }
 
+
+/* Custom Popover Dropdown for 云贝明细 来源筛选 (#panel-ledger) */
+#panel-ledger .ledger-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#panel-ledger .yb-dd {
+  position: relative;
+  display: inline-flex;
+}
+html body #panel-ledger button.yb-dd-trigger {
+  appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 11px 0 13px !important;
+  border-radius: 9px !important;
+  border: 1px solid #dbe4ee !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #1e293b !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .03) !important;
+  cursor: pointer !important;
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease !important;
+}
+html body #panel-ledger button.yb-dd-trigger:hover {
+  border-color: #91caff !important;
+  background: #fcfdff !important;
+}
+html body #panel-ledger .yb-dd.is-open button.yb-dd-trigger,
+html body #panel-ledger button.yb-dd-trigger:focus-visible {
+  outline: none !important;
+  border-color: #1890ff !important;
+  box-shadow: 0 0 0 3px rgba(24, 144, 255, .12) !important;
+}
+#panel-ledger .yb-dd-prefix { font-size: 12.5px; color: #64748b; font-weight: 500; }
+#panel-ledger .yb-dd-sep { width: 1px; height: 14px; background: #e2e8f0; }
+#panel-ledger .yb-dd-val { font-size: 13px; font-weight: 600; color: #0f172a; }
+#panel-ledger .yb-dd-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 19px; padding: 0 6px; border-radius: 999px;
+  background: #eff6ff; color: #1677ff; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+#panel-ledger .yb-dd-arrow {
+  width: 15px; height: 15px; color: #64748b; margin-left: 2px;
+  transition: transform .18s ease, color .18s ease;
+}
+#panel-ledger .yb-dd.is-open .yb-dd-arrow { transform: rotate(180deg); color: #1890ff; }
+#panel-ledger .yb-dd-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; background: #94a3b8; }
+#panel-ledger .yb-dd-dot.is-all { background: linear-gradient(135deg, #1890ff 0%, #36cfc9 100%); box-shadow: 0 0 0 2px rgba(24, 144, 255, .15); }
+#panel-ledger .yb-dd-dot.src-recharge { background: #16a34a; }
+#panel-ledger .yb-dd-dot.src-ai { background: #1668dc; }
+#panel-ledger .yb-dd-dot.src-exchange { background: #e07a22; }
+#panel-ledger .yb-dd-dot.src-drawing { background: #7c3aed; }
+#panel-ledger .yb-dd-dot.src-checkin { background: #0891b2; }
+#panel-ledger .yb-dd-dot.src-invite { background: #db2777; }
+#panel-ledger .yb-dd-dot.src-task { background: #6366f1; }
+
+#panel-ledger .yb-dd-menu {
+  position: absolute; top: calc(100% + 7px); right: 0; z-index: 70;
+  min-width: 232px; padding: 6px; border-radius: 12px;
+  background: #ffffff; border: 1px solid #e2e8f0;
+  box-shadow: 0 14px 32px -6px rgba(15, 23, 42, .14), 0 4px 12px -2px rgba(15, 23, 42, .06);
+  display: flex; flex-direction: column; gap: 2px;
+}
+#panel-ledger .yb-dd-menu[hidden] { display: none !important; }
+html body #panel-ledger button.yb-dd-opt {
+  appearance: none !important; width: 100% !important;
+  display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important;
+  min-height: 35px !important; padding: 6px 10px !important; border: 0 !important; border-radius: 8px !important;
+  background: transparent !important; background-image: none !important; box-shadow: none !important;
+  color: #334155 !important; font-size: 13px !important; font-weight: 500 !important; text-align: left !important;
+  cursor: pointer !important; transition: background-color .13s ease, color .13s ease !important;
+}
+html body #panel-ledger button.yb-dd-opt:hover { background: #f1f5f9 !important; color: #0f172a !important; }
+html body #panel-ledger button.yb-dd-opt.is-active { background: #eff6ff !important; color: #1677ff !important; font-weight: 600 !important; }
+#panel-ledger .yb-dd-opt-main { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+#panel-ledger .yb-dd-opt-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#panel-ledger .yb-dd-opt-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+#panel-ledger .yb-dd-opt-cnt {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 19px; padding: 0 6px; border-radius: 999px;
+  background: #f1f5f9; color: #64748b; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+#panel-ledger button.yb-dd-opt.is-active .yb-dd-opt-cnt { background: #dbeafe; color: #1677ff; }
+#panel-ledger .yb-dd-check {
+  width: 15px; height: 15px; color: #1890ff; opacity: 0; transform: scale(.85);
+  transition: opacity .13s ease, transform .13s ease;
+}
+#panel-ledger button.yb-dd-opt.is-active .yb-dd-check { opacity: 1; transform: scale(1); }
+
 </style>
 </head>
 <body>
@@ -5111,7 +5207,18 @@ html body #panel-shop #categories.yb-shop-cat-pills button.yb-cat-pill.active {
   </div>
   <div class="ledger-tools">
    <button type="button" class="yb-reset-filter-link" id="ledger-reset-filters" hidden>重置筛选</button>
-   <select id="ledger-source-filter" class="yb-filter-select" aria-label="云贝来源筛选"><option value="all">全部来源</option><option value="recharge">充值得云贝</option><option value="ai-transfer">AI 账户划拨</option><option value="exchange">权益兑换</option><option value="drawing">云贝绘图</option><option value="checkin">签到得云贝</option><option value="invite">邀请好友得云贝</option><option value="task">任务得云贝</option></select>
+   <div class="yb-dd" id="yb-ledger-src-dd">
+    <button type="button" class="yb-dd-trigger yb-ledger-dd-trigger" id="yb-ledger-src-trigger" aria-haspopup="listbox" aria-expanded="false">
+     <span class="yb-dd-prefix">来源</span>
+     <span class="yb-dd-sep" aria-hidden="true"></span>
+     <span class="yb-dd-dot is-all" id="yb-ledger-src-dot" aria-hidden="true"></span>
+     <span class="yb-dd-val" id="yb-ledger-src-label">全部来源</span>
+     <span class="yb-dd-badge" id="yb-ledger-src-cnt">0</span>
+     <svg class="yb-dd-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.75 10 12.25l4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="yb-dd-menu yb-dd-menu-right" id="yb-ledger-src-menu" role="listbox" aria-label="云贝来源筛选" hidden></div>
+    <select id="ledger-source-filter" class="yb-filter-select" aria-label="云贝来源筛选" hidden><option value="all">全部来源</option><option value="recharge">充值得云贝</option><option value="ai-transfer">AI 账户划拨</option><option value="exchange">权益兑换</option><option value="drawing">云贝绘图</option><option value="checkin">签到得云贝</option><option value="invite">邀请好友得云贝</option><option value="task">任务得云贝</option></select>
+   </div>
    <button type="button" class="btn" data-action="export-ledger"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg><span id="ledger-export-label">导出明细</span></button>
   </div>
  </div>
@@ -8141,7 +8248,39 @@ function exportLedgerCsv(){
  link.remove();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+const LEDGER_SOURCE_OPTIONS=[
+ ['all','全部来源','is-all'],
+ ['recharge','充值得云贝','src-recharge'],
+ ['ai-transfer','AI 账户划拨','src-ai'],
+ ['exchange','权益兑换','src-exchange'],
+ ['drawing','云贝绘图','src-drawing'],
+ ['checkin','签到得云贝','src-checkin'],
+ ['invite','邀请好友得云贝','src-invite'],
+ ['task','任务得云贝','src-task']
+];
+function refreshLedgerSourceDropdown(){
+ const menu=$('#yb-ledger-src-menu'),lbl=$('#yb-ledger-src-label'),cnt=$('#yb-ledger-src-cnt'),dot=$('#yb-ledger-src-dot'),sel=$('#ledger-source-filter');
+ if(!menu)return;
+ if(sel)sel.value=ledgerSource;
+ const kw=ledgerOrderKeyword.trim().toLowerCase();
+ const pool=state.ledger.filter(r=>(!kw||ledgerDisplayOrderNo(r).toLowerCase().includes(kw))&&(ledgerFilter==='all'||(ledgerFilter==='income'?r.delta>0:r.delta<0)));
+ const items=LEDGER_SOURCE_OPTIONS.map(([val,name,color])=>({
+  val,name,color,
+  count:val==='all'?pool.length:pool.filter(r=>r.source===val).length
+ }));
+ const cur=items.find(it=>it.val===ledgerSource)||items[0];
+ if(lbl)lbl.textContent=cur.name;
+ if(cnt)cnt.textContent=String(cur.count);
+ if(dot)dot.className='yb-dd-dot '+cur.color;
+ menu.innerHTML=items.map(it=>{
+  const on=it.val===ledgerSource;
+  return `<button type="button" class="yb-dd-opt${on?' is-active':''}" role="option" aria-selected="${on}" data-yb-ledger-src="${esc(it.val)}"><span class="yb-dd-opt-main"><span class="yb-dd-dot ${it.color}" aria-hidden="true"></span><span class="yb-dd-opt-text">${esc(it.name)}</span></span><span class="yb-dd-opt-right"><span class="yb-dd-opt-cnt">${it.count}</span><svg class="yb-dd-check" viewBox="0 0 20 20" fill="none"><path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`;
+ }).join('');
+ const rst=$('#ledger-reset-filters');
+ if(rst)rst.hidden=(ledgerSource==='all'&&!kw);
+}
 function renderLedger(){
+ refreshLedgerSourceDropdown();
  const bySrc=ledgerItemsBySource();
  const cntAll=$('#ledger-cnt-all'),cntInc=$('#ledger-cnt-income'),cntExp=$('#ledger-cnt-expense');
  if(cntAll)cntAll.textContent=fmt(bySrc.length);
@@ -8346,7 +8485,7 @@ document.addEventListener('submit',event=>{
 $('#product-search').addEventListener('input',renderProducts);$('#order-search').addEventListener('input',()=>{orderPage=1;renderOrders();});$('#sort-select').addEventListener('change',e=>{sortMode=Number(e.target.value);renderProducts();});$('#ledger-source-filter').addEventListener('change',e=>{ledgerSource=e.target.value;ledgerPage=1;selectedLedgerIds.clear();renderLedger();});
 $('#shop-product-cat-select')?.addEventListener('change',e=>{category=e.target.value;refreshShopCategories();renderProducts();});
 function closeYbShopDropdowns(except){
- $$('#panel-shop .yb-dd.is-open').forEach(dd=>{
+ $$('.yb-dd.is-open').forEach(dd=>{
   if(dd===except)return;
   dd.classList.remove('is-open');
   dd.querySelector('.yb-dd-trigger')?.setAttribute('aria-expanded','false');
@@ -8354,7 +8493,7 @@ function closeYbShopDropdowns(except){
  });
 }
 document.addEventListener('click',e=>{
- const trig=e.target.closest('#panel-shop .yb-dd-trigger');
+ const trig=e.target.closest('.yb-dd-trigger');
  if(trig){
   e.preventDefault();
   const dd=trig.closest('.yb-dd'),m=dd?.querySelector('.yb-dd-menu');
@@ -8364,6 +8503,15 @@ document.addEventListener('click',e=>{
   dd.classList.toggle('is-open',open);
   trig.setAttribute('aria-expanded',String(open));
   m.hidden=!open;
+  return;
+ }
+ const ledSrcOpt=e.target.closest('[data-yb-ledger-src]');
+ if(ledSrcOpt){
+  ledgerSource=ledSrcOpt.dataset.ybLedgerSrc||'all';
+  const sel=$('#ledger-source-filter');if(sel)sel.value=ledgerSource;
+  ledgerPage=1;selectedLedgerIds.clear();
+  closeYbShopDropdowns();
+  renderLedger();
   return;
  }
  const catOpt=e.target.closest('[data-yb-cat-opt]');
@@ -8386,7 +8534,7 @@ document.addEventListener('click',e=>{
   renderProducts();
   return;
  }
- if(!e.target.closest('#panel-shop .yb-dd'))closeYbShopDropdowns();
+ if(!e.target.closest('.yb-dd'))closeYbShopDropdowns();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeYbShopDropdowns();});
 $('#invoice-status-select')?.addEventListener('change',e=>{invoiceFilter=e.target.value;invoicePage=1;selectedInvoices.clear();renderInvoices();});
