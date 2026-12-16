@@ -2620,14 +2620,14 @@ tr.is-row-selected td {
   }
   #admin-invoices th.yb-check-col,
   #admin-invoices td.yb-check-col { width: 44px !important; }
-  #admin-invoices th:nth-child(2) { width: 15% !important; }
-  #admin-invoices th:nth-child(3) { width: 10% !important; }
+  #admin-invoices th:nth-child(2) { width: 14% !important; }
+  #admin-invoices th:nth-child(3) { width: 9% !important; }
   #admin-invoices th:nth-child(4) { width: 8% !important; }
-  #admin-invoices th:nth-child(5) { width: 19% !important; }
+  #admin-invoices th:nth-child(5) { width: 18% !important; }
   #admin-invoices th:nth-child(6) { width: 8% !important; }
   #admin-invoices th:nth-child(7) { width: 10% !important; }
   #admin-invoices th:nth-child(8) { width: 10% !important; }
-  #admin-invoices th:nth-child(9) { width: 16% !important; }
+  #admin-invoices th:nth-child(9) { width: 19% !important; }
 }
 @media (max-width: 800px) {
   td.yb-check-col:before { display: none !important; }
@@ -3070,64 +3070,97 @@ tr.is-row-selected td {
 }
 #panel-invoices .inv-actions-cell,
 #admin-invoices .admin-inv-actions {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
-.inv-btn-ghost,
-.inv-btn-subtle,
-.inv-btn-danger {
-  box-sizing: border-box;
+html body :is(#panel-invoices, #admin-invoices) .table-action:is(.inv-btn-primary, .inv-btn-ghost, .inv-btn-subtle, .inv-btn-danger) {
+  box-sizing: border-box !important;
   display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
   height: 28px !important;
   min-height: 28px !important;
   padding: 0 11px !important;
   border-radius: 6px !important;
   font-size: 12px !important;
-  font-weight: 600 !important;
   line-height: 1 !important;
-  white-space: nowrap;
-  box-shadow: none !important;
-  transition: background .15s, border-color .15s, color .15s;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  transform: none !important;
+  transition: background .15s, border-color .15s, color .15s, box-shadow .15s !important;
 }
-.inv-btn-ghost {
+/* 1) 主正向操作（确认开票 / 修改重提）：实心品牌蓝 */
+html body :is(#panel-invoices, #admin-invoices) .table-action.inv-btn-primary:not(:disabled) {
+  background: #1890ff !important;
+  background-image: none !important;
+  border: 1px solid #1890ff !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 4px rgba(24, 144, 255, .20) !important;
+}
+html body :is(#panel-invoices, #admin-invoices) .table-action.inv-btn-primary:not(:disabled):hover {
+  background: #4096ff !important;
+  background-image: none !important;
+  border-color: #4096ff !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(24, 144, 255, .28) !important;
+}
+/* 2) 票据导出操作（下载 PDF）：白底蓝框幽灵按钮 */
+html body :is(#panel-invoices, #admin-invoices) .table-action.inv-btn-ghost:not(:disabled) {
   background: #ffffff !important;
+  background-image: none !important;
   border: 1px solid #69b1ff !important;
   color: #1890ff !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
 }
-.inv-btn-ghost:hover {
+html body :is(#panel-invoices, #admin-invoices) .table-action.inv-btn-ghost:not(:disabled):hover {
   background: #eff6ff !important;
+  background-image: none !important;
   border-color: #1890ff !important;
   color: #0958d9 !important;
 }
-.inv-btn-ghost .icon {
-  width: 13px;
-  height: 13px;
+html body :is(#panel-invoices, #admin-invoices) .table-action.inv-btn-ghost .icon {
+  width: 13px !important;
+  height: 13px !important;
 }
-.inv-btn-subtle {
+/* 3) 负向警示操作（驳回 / 驳回申请）：浅红底红框描边按钮 */
+html body :is(#panel-invoices, #admin-invoices) .table-action.inv-btn-danger:not(:disabled),
+html body #modal .btn.inv-btn-danger:not(:disabled) {
+  background: #fff2f0 !important;
+  background-image: none !important;
+  border: 1px solid #ffa39e !important;
+  color: #cf1322 !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+html body :is(#panel-invoices, #admin-invoices) .table-action.inv-btn-danger:not(:disabled):hover,
+html body #modal .btn.inv-btn-danger:not(:disabled):hover {
+  background: #ffebe8 !important;
+  background-image: none !important;
+  border-color: #ff4d4f !important;
+  color: #a8071a !important;
+  transform: none !important;
+}
+/* 4) 中性辅助查看操作（详情 / 查看详情）：白底浅灰框深灰字轻按钮 */
+html body :is(#panel-invoices, #admin-invoices) .table-action.inv-btn-subtle:not(:disabled) {
   background: #ffffff !important;
-  border: 1px solid #dbe3ec !important;
+  background-image: none !important;
+  border: 1px solid #d8e1eb !important;
   color: #475569 !important;
   font-weight: 500 !important;
+  padding: 0 10px !important;
+  box-shadow: none !important;
 }
-.inv-btn-subtle:hover {
+html body :is(#panel-invoices, #admin-invoices) .table-action.inv-btn-subtle:not(:disabled):hover {
   background: #f8fafc !important;
-  border-color: #cbd5e1 !important;
-  color: #1e293b !important;
-}
-.inv-btn-danger {
-  background: #fff8f8 !important;
-  border: 1px solid #fca5a5 !important;
-  color: #dc2626 !important;
-}
-.inv-btn-danger:hover {
-  background: #fef2f2 !important;
-  border-color: #ef4444 !important;
-  color: #b91c1c !important;
+  background-image: none !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
 }
 .inv-reject-banner {
   margin: 0 0 14px;
@@ -6093,7 +6126,7 @@ function renderInvoices(){
   if(a.status==='issued'){
    actionsHtml=`<button type="button" class="table-action inv-btn-ghost" data-download-invoice="${esc(a.id)}">${icon('download')}<span>下载 PDF</span></button><button type="button" class="table-action inv-btn-subtle" data-invoice-order="${esc(a.id)}">详情</button>`;
   }else if(a.status==='failed'){
-   actionsHtml=`<button type="button" class="table-action inv-btn-ghost" data-resubmit-invoice="${esc(a.id)}">修改重提</button><button type="button" class="table-action inv-btn-subtle" data-invoice-order="${esc(a.id)}">详情</button>`;
+   actionsHtml=`<button type="button" class="table-action inv-btn-primary" data-resubmit-invoice="${esc(a.id)}">修改重提</button><button type="button" class="table-action inv-btn-subtle" data-invoice-order="${esc(a.id)}">详情</button>`;
   }else{
    actionsHtml=`<button type="button" class="table-action inv-btn-subtle" data-invoice-order="${esc(a.id)}">查看详情</button>`;
   }
@@ -7930,7 +7963,7 @@ function renderAdminInvoices(){
  body.innerHTML=rows.map(i=>{
   const checked=selectedAdminInvoices.has(i.id),st=stMeta[i.status]||stMeta.pending;
   const ops=i.status==='pending'
-   ?`<div class="admin-inv-actions"><button type="button" class="table-action inv-btn-ghost" data-admin-invoice-approve="${esc(i.id)}">确认开票</button><button type="button" class="table-action inv-btn-danger" data-admin-invoice-reject="${esc(i.id)}">驳回</button><button type="button" class="table-action inv-btn-subtle" data-admin-invoice-detail="${esc(i.id)}">详情</button></div>`
+   ?`<div class="admin-inv-actions"><button type="button" class="table-action inv-btn-primary" data-admin-invoice-approve="${esc(i.id)}">确认开票</button><button type="button" class="table-action inv-btn-danger" data-admin-invoice-reject="${esc(i.id)}">驳回</button><button type="button" class="table-action inv-btn-subtle" data-admin-invoice-detail="${esc(i.id)}">详情</button></div>`
    :`<div class="admin-inv-actions"><button type="button" class="table-action inv-btn-subtle" data-admin-invoice-detail="${esc(i.id)}">查看详情</button></div>`;
   return `<tr class="${checked?'is-row-selected':''}"><td class="yb-check-col"><input type="checkbox" class="yb-row-check" data-admin-invoice-check="${esc(i.id)}" ${checked?'checked':''} aria-label="选择申请 ${esc(i.id)}"></td><td class="inv-app-id">${esc(i.id)}</td><td>${esc(i.applicant||'当前用户')}</td><td><span class="inv-type-badge ${i.type==='personal'?'is-personal':''}">${i.type==='personal'?'个人':'企业'}</span></td><td><div class="order-name">${esc(i.title||'个人')}</div>${i.status==='failed'&&i.failReason?`<div class="inv-fail-reason">${esc(i.failReason)}</div>`:''}</td><td class="num">${fmt(i.orderIds?.length||1)} 笔</td><td class="num" style="color:#0f172a;font-weight:700">${money(i.totalCents)}</td><td><span class="tag ${st.cls} ro-status-tag"><i aria-hidden="true"></i>${st.label}</span></td><td>${ops}</td></tr>`;
  }).join('')||'<tr class="admin-invoice-empty"><td colspan="9">暂无符合条件的发票申请</td></tr>';
