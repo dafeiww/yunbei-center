@@ -878,11 +878,26 @@ function formatPaiUsageNote(x){
 }
 const ledger=[
  ...usage.map(x=>({id:x.id,user:x.user,time:x.time,type:'AI 调用扣费',amount:-x.charge,before:x.before,after:x.after,model:x.model,depth:x.depth,project:x.project,session:x.session,space:x.space,input:x.input,output:x.output,reasoning:x.reasoning,tokens:x.tokens,note:formatPaiUsageNote(x)})),
- {id:'TR-20261201-001',user:'U1001',time:'2026-12-01 10:20',type:'云贝划入',amount:165,before:0,after:165,generalBefore:385,generalAfter:220,note:'通用账户 → AI 专用账户'},
- {id:'TR-20261202-001',user:'U1001',time:'2026-12-02 09:45',type:'云贝划入',amount:50,before:165,after:215,generalBefore:220,generalAfter:170,note:'通用账户 → AI 专用账户'},
- {id:'TR-20261202-002',user:'U1001',time:'2026-12-02 15:10',type:'云贝划出',amount:-50,before:215,after:165,generalBefore:170,generalAfter:220,note:'AI 专用账户 → 通用账户'},
- {id:'TR-20261203-001',user:'U1001',time:'2026-12-03 11:30',type:'云贝划入',amount:50,before:165,after:215,generalBefore:220,generalAfter:170,note:'自动划入（AI 账户低于 50 云贝）'},
- {id:'TR-20261203-002',user:'U1001',time:'2026-12-03 16:30',type:'云贝划出',amount:-20,before:215,after:195,generalBefore:170,generalAfter:190,note:'AI 专用账户 → 通用账户'},
+ {"id": "TR-20261215-002", "user": "U1001", "time": "2026-12-15 16:45", "type": "云贝划出", "amount": -50, "before": 157, "after": 107, "generalBefore": 365, "generalAfter": 415, "note": "AI 专用账户 → 通用账户"},
+ {"id": "TR-20261215-001", "user": "U1001", "time": "2026-12-15 10:05", "type": "云贝划入", "amount": 100, "before": 57, "after": 157, "generalBefore": 465, "generalAfter": 365, "note": "通用账户 → AI 专用账户"},
+ {"id": "TR-20261214-001", "user": "U1001", "time": "2026-12-14 14:28", "type": "云贝划出", "amount": -35, "before": 92, "after": 57, "generalBefore": 430, "generalAfter": 465, "note": "AI 专用账户 → 通用账户"},
+ {"id": "TR-20261213-001", "user": "U1001", "time": "2026-12-13 11:16", "type": "云贝划入", "amount": 50, "before": 42, "after": 92, "generalBefore": 480, "generalAfter": 430, "note": "自动划入（AI 专用账户低于 50 云贝）"},
+ {"id": "TR-20261212-002", "user": "U1001", "time": "2026-12-12 17:55", "type": "云贝划出", "amount": -45, "before": 200, "after": 155, "generalBefore": 435, "generalAfter": 480, "note": "AI 专用账户 → 通用账户"},
+ {"id": "TR-20261212-001", "user": "U1001", "time": "2026-12-12 09:42", "type": "云贝划入", "amount": 80, "before": 120, "after": 200, "generalBefore": 515, "generalAfter": 435, "note": "通用账户 → AI 专用账户"},
+ {"id": "TR-20261211-001", "user": "U1001", "time": "2026-12-11 16:30", "type": "云贝划出", "amount": -100, "before": 353, "after": 253, "generalBefore": 415, "generalAfter": 515, "note": "AI 专用账户 → 通用账户"},
+ {"id": "TR-20261210-001", "user": "U1001", "time": "2026-12-10 10:50", "type": "云贝划入", "amount": 300, "before": 53, "after": 353, "generalBefore": 715, "generalAfter": 415, "note": "通用账户 → AI 专用账户"},
+ {"id": "TR-20261209-001", "user": "U1001", "time": "2026-12-09 19:10", "type": "云贝划出", "amount": -25, "before": 78, "after": 53, "generalBefore": 390, "generalAfter": 415, "note": "AI 专用账户 → 通用账户"},
+ {"id": "TR-20261208-001", "user": "U1001", "time": "2026-12-08 09:18", "type": "云贝划入", "amount": 50, "before": 28, "after": 78, "generalBefore": 440, "generalAfter": 390, "note": "自动划入（AI 专用账户低于 50 云贝）"},
+ {"id": "TR-20261207-001", "user": "U1001", "time": "2026-12-07 15:48", "type": "云贝划出", "amount": -40, "before": 215, "after": 175, "generalBefore": 400, "generalAfter": 440, "note": "AI 专用账户 → 通用账户"},
+ {"id": "TR-20261206-001", "user": "U1001", "time": "2026-12-06 10:35", "type": "云贝划入", "amount": 120, "before": 95, "after": 215, "generalBefore": 520, "generalAfter": 400, "note": "通用账户 → AI 专用账户"},
+ {"id": "TR-20261205-001", "user": "U1001", "time": "2026-12-05 18:22", "type": "云贝划出", "amount": -60, "before": 205, "after": 145, "generalBefore": 460, "generalAfter": 520, "note": "AI 专用账户 → 通用账户"},
+ {"id": "TR-20261204-001", "user": "U1001", "time": "2026-12-04 11:08", "type": "云贝划入", "amount": 150, "before": 55, "after": 205, "generalBefore": 610, "generalAfter": 460, "note": "通用账户 → AI 专用账户"},
+ {"id": "TR-20261203-001", "user": "U1001", "time": "2026-12-03 16:05", "type": "云贝划出", "amount": -30, "before": 85, "after": 55, "generalBefore": 580, "generalAfter": 610, "note": "AI 专用账户 → 通用账户"},
+ {"id": "TR-20261202-001", "user": "U1001", "time": "2026-12-02 09:20", "type": "云贝划入", "amount": 50, "before": 35, "after": 85, "generalBefore": 630, "generalAfter": 580, "note": "自动划入（AI 专用账户低于 50 云贝）"},
+ {"id": "TR-20261201-001", "user": "U1001", "time": "2026-12-01 14:40", "type": "云贝划出", "amount": -80, "before": 250, "after": 170, "generalBefore": 550, "generalAfter": 630, "note": "AI 专用账户 → 通用账户"},
+ {"id": "TR-20261130-001", "user": "U1001", "time": "2026-11-30 10:12", "type": "云贝划入", "amount": 100, "before": 150, "after": 250, "generalBefore": 650, "generalAfter": 550, "note": "通用账户 → AI 专用账户"},
+ {"id": "TR-20261128-002", "user": "U1001", "time": "2026-11-28 17:15", "type": "云贝划出", "amount": -50, "before": 200, "after": 150, "generalBefore": 600, "generalAfter": 650, "note": "AI 专用账户 → 通用账户"},
+ {"id": "TR-20261128-001", "user": "U1001", "time": "2026-11-28 09:30", "type": "云贝划入", "amount": 200, "before": 0, "after": 200, "generalBefore": 800, "generalAfter": 600, "note": "通用账户 → AI 专用账户"},
  {id:'TR-20261201-002',user:'U1002',time:'2026-12-01 10:24',type:'云贝划入',amount:200,before:0,after:200,generalBefore:390,generalAfter:190,note:'通用账户 → AI 专用账户'},
  {id:'TR-20261204-002',user:'U1002',time:'2026-12-04 11:15',type:'云贝划出',amount:-40,before:200,after:160,generalBefore:190,generalAfter:230,note:'AI 专用账户 → 通用账户'},
  {id:'TR-20261209-004',user:'U1002',time:'2026-12-09 17:05',type:'云贝划出',amount:-60,before:103,after:43,generalBefore:230,generalAfter:290,note:'AI 专用账户 → 通用账户'},
@@ -925,7 +940,7 @@ function scrollAccountTop(){
  if(embeddedHost)embeddedHost.scrollFrame(window.frameElement);
  else window.scrollTo({top:0});
 }
-const localTransferKey='yunbei-ai-transfer-history-v3';
+const localTransferKey='yunbei-ai-transfer-history-v4';
 let recordedTransfers=[];
 const PAGE_SIZE_OPTIONS=[5,10,20,50];
 let homePageSize=10,adminPageSize=10,ledgerPageSize=10,ledgerPageNum=1;

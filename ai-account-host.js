@@ -1,13 +1,44 @@
 /* The AI account exchanges Yunbei with the platform general wallet, supporting auto-replenish and overdrafts. */
 (() => {
-  const ASSET_VERSION = '20261215g';
+  const ASSET_VERSION = '20261216b';
   const LOW_AI_THRESHOLD = 50;
   const AUTO_TRANSFER_STEP = 50;
   const AUTO_MIN_GENERAL_RESERVE = 10;
   const NEGATIVE_NOTIFY_THRESHOLD = 0;
 
   const round6 = n => Math.round(Number(n) || 0) || 0;
-  const defaultAccount = () => ({reward:10000, paid:0, transfers:[], lowRemindEnabled:true, manualOutHoldAi:null, manualOutHoldGen:null});
+  const DEMO_AI_TRANSFERS = [{"id": "TR-20261215-002", "user": "U1001", "time": "2026-12-15 16:45", "type": "云贝划出", "amount": -50, "before": 157, "after": 107, "generalBefore": 365, "generalAfter": 415, "note": "AI 专用账户 → 通用账户"}, {"id": "TR-20261215-001", "user": "U1001", "time": "2026-12-15 10:05", "type": "云贝划入", "amount": 100, "before": 57, "after": 157, "generalBefore": 465, "generalAfter": 365, "note": "通用账户 → AI 专用账户"}, {"id": "TR-20261214-001", "user": "U1001", "time": "2026-12-14 14:28", "type": "云贝划出", "amount": -35, "before": 92, "after": 57, "generalBefore": 430, "generalAfter": 465, "note": "AI 专用账户 → 通用账户"}, {"id": "TR-20261213-001", "user": "U1001", "time": "2026-12-13 11:16", "type": "云贝划入", "amount": 50, "before": 42, "after": 92, "generalBefore": 480, "generalAfter": 430, "note": "自动划入（AI 专用账户低于 50 云贝）"}, {"id": "TR-20261212-002", "user": "U1001", "time": "2026-12-12 17:55", "type": "云贝划出", "amount": -45, "before": 200, "after": 155, "generalBefore": 435, "generalAfter": 480, "note": "AI 专用账户 → 通用账户"}, {"id": "TR-20261212-001", "user": "U1001", "time": "2026-12-12 09:42", "type": "云贝划入", "amount": 80, "before": 120, "after": 200, "generalBefore": 515, "generalAfter": 435, "note": "通用账户 → AI 专用账户"}, {"id": "TR-20261211-001", "user": "U1001", "time": "2026-12-11 16:30", "type": "云贝划出", "amount": -100, "before": 353, "after": 253, "generalBefore": 415, "generalAfter": 515, "note": "AI 专用账户 → 通用账户"}, {"id": "TR-20261210-001", "user": "U1001", "time": "2026-12-10 10:50", "type": "云贝划入", "amount": 300, "before": 53, "after": 353, "generalBefore": 715, "generalAfter": 415, "note": "通用账户 → AI 专用账户"}, {"id": "TR-20261209-001", "user": "U1001", "time": "2026-12-09 19:10", "type": "云贝划出", "amount": -25, "before": 78, "after": 53, "generalBefore": 390, "generalAfter": 415, "note": "AI 专用账户 → 通用账户"}, {"id": "TR-20261208-001", "user": "U1001", "time": "2026-12-08 09:18", "type": "云贝划入", "amount": 50, "before": 28, "after": 78, "generalBefore": 440, "generalAfter": 390, "note": "自动划入（AI 专用账户低于 50 云贝）"}, {"id": "TR-20261207-001", "user": "U1001", "time": "2026-12-07 15:48", "type": "云贝划出", "amount": -40, "before": 215, "after": 175, "generalBefore": 400, "generalAfter": 440, "note": "AI 专用账户 → 通用账户"}, {"id": "TR-20261206-001", "user": "U1001", "time": "2026-12-06 10:35", "type": "云贝划入", "amount": 120, "before": 95, "after": 215, "generalBefore": 520, "generalAfter": 400, "note": "通用账户 → AI 专用账户"}, {"id": "TR-20261205-001", "user": "U1001", "time": "2026-12-05 18:22", "type": "云贝划出", "amount": -60, "before": 205, "after": 145, "generalBefore": 460, "generalAfter": 520, "note": "AI 专用账户 → 通用账户"}, {"id": "TR-20261204-001", "user": "U1001", "time": "2026-12-04 11:08", "type": "云贝划入", "amount": 150, "before": 55, "after": 205, "generalBefore": 610, "generalAfter": 460, "note": "通用账户 → AI 专用账户"}, {"id": "TR-20261203-001", "user": "U1001", "time": "2026-12-03 16:05", "type": "云贝划出", "amount": -30, "before": 85, "after": 55, "generalBefore": 580, "generalAfter": 610, "note": "AI 专用账户 → 通用账户"}, {"id": "TR-20261202-001", "user": "U1001", "time": "2026-12-02 09:20", "type": "云贝划入", "amount": 50, "before": 35, "after": 85, "generalBefore": 630, "generalAfter": 580, "note": "自动划入（AI 专用账户低于 50 云贝）"}, {"id": "TR-20261201-001", "user": "U1001", "time": "2026-12-01 14:40", "type": "云贝划出", "amount": -80, "before": 250, "after": 170, "generalBefore": 550, "generalAfter": 630, "note": "AI 专用账户 → 通用账户"}, {"id": "TR-20261130-001", "user": "U1001", "time": "2026-11-30 10:12", "type": "云贝划入", "amount": 100, "before": 150, "after": 250, "generalBefore": 650, "generalAfter": 550, "note": "通用账户 → AI 专用账户"}, {"id": "TR-20261128-002", "user": "U1001", "time": "2026-11-28 17:15", "type": "云贝划出", "amount": -50, "before": 200, "after": 150, "generalBefore": 600, "generalAfter": 650, "note": "AI 专用账户 → 通用账户"}, {"id": "TR-20261128-001", "user": "U1001", "time": "2026-11-28 09:30", "type": "云贝划入", "amount": 200, "before": 0, "after": 200, "generalBefore": 800, "generalAfter": 600, "note": "通用账户 → AI 专用账户"}];
+  function ensureDemoAiTransfers() {
+    if (!state) return;
+    if (!state.aiCloudAccount) state.aiCloudAccount = defaultAccount();
+    const a = state.aiCloudAccount;
+    if (a.demoTransfersVersion === 2) return;
+    const demoCopy = DEMO_AI_TRANSFERS.map(x => ({...x}));
+    const ledgerFiltered = Array.isArray(state.ledger)
+      ? state.ledger.filter(r => r && r.source !== 'ai-transfer')
+      : [];
+    const demoLedgerRows = demoCopy.map((t, idx) => {
+      const isIn = t.type === '云贝划入';
+      const isAuto = String(t.note || '').includes('自动划入');
+      return {
+        id: 'LSEED_AI_' + (idx + 1),
+        label: isAuto ? '自动划入 AI 专用账户' : (isIn ? '云贝划入 AI 专用账户' : '云贝从 AI 专用账户划回'),
+        delta: -t.amount,
+        balance: t.generalAfter,
+        created: t.time.replace(' ', 'T') + ':00+08:00',
+        orderId: t.id,
+        source: 'ai-transfer',
+        category: 'AI 账户划拨'
+      };
+    });
+    commitAccount({
+      aiCloudAccount: {...a, transfers: demoCopy, demoTransfersVersion: 2},
+      ledger: [...demoLedgerRows, ...ledgerFiltered]
+    }, false);
+    try { if (typeof renderLedger === 'function') renderLedger(); } catch {}
+  }
+
+  const defaultAccount = () => ({reward:10000, paid:0, transfers:DEMO_AI_TRANSFERS.map(x=>({...x})), demoTransfersVersion:2, lowRemindEnabled:true, manualOutHoldAi:null, manualOutHoldGen:null});
   const account = () => state.aiCloudAccount || defaultAccount();
   const blocked = message => ({ok:false,message});
   let returnFromRecharge = false;
@@ -411,6 +442,7 @@
     try{persist();}catch{}
   })();
   migrateLegacyAutoSweep();
+  ensureDemoAiTransfers();
   if(!isAdmin())autoReplenish();
   window.YunbeiAiAccountHost=Object.freeze({snapshot,transfer,autoReplenish,deductAiUsage,deductGeneralUsage,setLowRemind,setAnalysis:checked=>setLowRemind(checked).ok,ensureAnalysisAllocation,recharge,resize,scrollFrame,openAiDialog,closeAiDialog,syncNotifications,resetDismissedNotifications,consumePendingTransfer});
   const originalRender=renderAll;
