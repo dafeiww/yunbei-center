@@ -4963,6 +4963,8 @@ html body #panel-ledger button.yb-dd-opt.is-active { background: #eff6ff !import
 #panel-recharge .payment-countdown.is-expired {
   background: #f1f5f9 !important;
   color: #64748b !important;
+  border-color: #dbe3ec !important;
+  box-shadow: none !important;
 }
 html body #panel-recharge #payment-qr button.qr-expired-mask {
   position: absolute !important;
@@ -5010,11 +5012,6 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
 
 
 /* Option 1: Confirm-First In-Place QR Generation (Anti-Multi-Order Rate Limit, Zero Modal) */
-#panel-recharge .payment-countdown.is-idle {
-  background: #f1f5f9 !important;
-  color: #64748b !important;
-  font-weight: 600 !important;
-}
 #panel-recharge #payment-qr.is-idle {
   background: #f8fbff !important;
   border: 1.5px dashed #bfd8f6 !important;
@@ -5071,6 +5068,7 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
   animation: ybQrSpin .65s linear infinite;
   margin-bottom: 4px;
 }
+#panel-recharge #payment-countdown[hidden],
 #panel-recharge #generate-qr-wrap[hidden],
 #panel-recharge #payment-method-label[hidden] {
   display: none !important;
@@ -5230,7 +5228,7 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
       <div class="quote-total"><span>合计到账</span><strong class="num" id="quote-total">1,050<small>云贝</small></strong></div>
       <div class="quote-pay"><span>实付金额</span><strong class="num" id="quote-paid">¥80.00</strong></div>
       <div class="payment-qr-panel">
-        <div class="payment-countdown is-idle" id="payment-countdown" aria-live="polite">待确认充值金额</div>
+        <div class="payment-countdown" id="payment-countdown" aria-live="polite" hidden>支付倒计时 05:00</div>
         <div class="payment-qr is-idle" id="payment-qr"></div>
         <div class="payment-methods" aria-label="支持的支付方式"><span class="payment-method alipay">支付宝</span></div>
         <p class="payment-qr-method" id="payment-method-label" hidden>支付宝扫码支付</p>
@@ -8466,9 +8464,9 @@ function renderRecharge(){
   $('#recharge-plans').innerHTML='<div class="recharge-empty"><strong>暂无可用充值档位</strong><span>管理员启用档位后即可选择充值。</span></div>';
   const offer=$('#plans-offer-title');if(offer)offer.textContent='暂未开放';
   ['quote-face','quote-discount','quote-principal','quote-total','quote-paid'].forEach(id=>$('#'+id).textContent='—');
-  $('#checkout-first-tag').hidden=true;$('#simulate-pay').disabled=true;
-  $('#payment-qr').innerHTML='<span class="qr-expired">暂无可用档位</span>';$('#payment-method-label').textContent='请选择可用档位后扫码支付';
-  clearPaymentTimer();$('#payment-countdown').textContent='等待选择充值档位';pendingRecharge=null;return;
+  $('#checkout-first-tag').hidden=true;if($('#simulate-pay'))$('#simulate-pay').disabled=true;
+  $('#payment-qr').innerHTML='<span class="qr-expired">暂无可用档位</span>';$('#payment-method-label').hidden=true;if($('#generate-qr-wrap'))$('#generate-qr-wrap').hidden=true;
+  clearPaymentTimer();if($('#payment-countdown'))$('#payment-countdown').hidden=true;pendingRecharge=null;return;
  }
 
  const offer=$('#plans-offer-title');if(offer)offer.textContent=(q.first?'首充 ':'充值 ')+formatZhe(Math.min(...visiblePlans.map(p=>rechargeQuote(p.id).discountZhe)));
@@ -8493,7 +8491,7 @@ function recordRechargeFailure(reason){const q=pendingRecharge;if(!q||q.status)r
 function renderIdleQrPlaceholder(q){
  const qr=$('#payment-qr'),el=$('#payment-countdown'),label=$('#payment-method-label'),wrap=$('#generate-qr-wrap'),btn=$('#generate-qr-btn');
  const valid=Boolean(q&&q.paidCents>0&&q.total>0);
- if(el){el.classList.remove('is-expired');el.classList.add('is-idle');el.textContent=valid?'待确认充值金额':'请先输入充值金额';}
+ if(el){el.hidden=true;el.classList.remove('is-expired','warning');}
  if(qr){
   qr.classList.remove('expired','is-loading');
   qr.classList.add('is-idle');
@@ -8521,7 +8519,7 @@ function generatePaymentQrNow(){
  if(qrGenTimer){clearTimeout(qrGenTimer);qrGenTimer=null;}
  const qr=$('#payment-qr'),el=$('#payment-countdown'),btn=$('#generate-qr-btn');
  if(btn){btn.disabled=true;btn.textContent='正在生成付款码...';}
- if(el){el.classList.remove('is-expired');el.classList.add('is-idle');el.textContent='正在创建订单...';}
+ if(el){el.hidden=true;el.classList.remove('is-expired','warning');}
  if(qr){
   qr.classList.remove('expired');
   qr.classList.add('is-idle','is-loading');
@@ -8542,12 +8540,13 @@ function generatePaymentQrNow(){
 function renderPaymentCountdown(){
  const el=$('#payment-countdown'),qr=$('#payment-qr');
  if(!el)return;
+ el.hidden=false;
  const ms=Math.max(0,paymentDeadline-Date.now()),m=String(Math.floor(ms/60000)).padStart(2,'0'),sec=String(Math.floor(ms%60000/1000)).padStart(2,'0');
  if(ms<=0){
   clearPaymentTimer();
   qrLockedKey='';
   el.textContent='二维码已过期';
-  el.classList.remove('is-idle');
+  el.classList.remove('warning');
   el.classList.add('is-expired');
   if(qr){
    qr.classList.remove('is-idle','is-loading');
@@ -8559,7 +8558,8 @@ function renderPaymentCountdown(){
   }
   return;
  }
- el.classList.remove('is-expired','is-idle');
+ el.classList.remove('is-expired');
+ el.classList.toggle('warning',ms<=60000);
  el.textContent=`支付倒计时 ${m}:${sec}`;
 }
 function paymentQrData(q){return `https://pay.genescloud.cn/demo?amount=${(q.paidCents/100).toFixed(2)}&plan=${q.planId}&first=${q.first?1:0}`;}
