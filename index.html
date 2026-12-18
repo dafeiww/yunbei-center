@@ -5012,38 +5012,86 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
 }
 
 
-/* Option 1: Confirm-First In-Place QR Generation (Anti-Multi-Order Rate Limit, Zero Modal) */
+/* Option 1: Harmonious Confirm-First In-Place Alipay QR Flow (Zero Modal, Clear Alipay Scan Guidance) */
+#panel-recharge .checkout-summary > .quote-pay {
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid #eef1f5;
+}
+#panel-recharge .checkout-summary > .payment-qr-panel {
+  padding: 14px 24px 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#panel-recharge .checkout-summary .payment-countdown {
+  box-sizing: border-box !important;
+  width: 168px !important;
+  min-width: 168px !important;
+  max-width: 168px !important;
+  margin: 0 auto 10px !important;
+  padding: 7px 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid #fecaca !important;
+  background: #fff5f3 !important;
+  color: #c8422f !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+#panel-recharge .checkout-summary .payment-countdown.warning {
+  background: #c8422f !important;
+  border-color: #c8422f !important;
+  color: #ffffff !important;
+}
+#panel-recharge .checkout-summary .payment-countdown.is-expired {
+  background: #f1f5f9 !important;
+  border-color: #dbe3ec !important;
+  color: #64748b !important;
+  box-shadow: none !important;
+}
+#panel-recharge .checkout-summary .payment-qr {
+  width: 168px !important;
+  max-width: 168px !important;
+  height: 168px !important;
+  margin: 0 auto !important;
+  padding: 9px !important;
+  border-radius: 10px !important;
+  border: 1px solid #e4e9f0 !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, .04) !important;
+}
 #panel-recharge #payment-qr.is-idle {
-  background: #f8fbff !important;
-  border: 1.5px dashed #bfd8f6 !important;
+  background: #fafbfd !important;
+  border: 1.5px dashed #d5dde7 !important;
   box-shadow: none !important;
 }
 #panel-recharge #payment-qr.is-idle:hover {
-  border-color: #69b1ff !important;
-  background: #f2f8ff !important;
+  border-color: #b6c4d4 !important;
+  background: #f5f7fa !important;
 }
 #panel-recharge .qr-idle-placeholder {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 10px 8px;
+  gap: 5px;
+  padding: 8px 6px;
   text-align: center;
 }
 #panel-recharge .qr-idle-ico {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #64748b;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 2px;
-  filter: drop-shadow(0 3px 7px rgba(22, 119, 255, .20));
+  margin-bottom: 3px;
 }
 #panel-recharge .qr-idle-ico svg {
-  width: 34px;
-  height: 34px;
+  width: 19px;
+  height: 19px;
 }
 #panel-recharge .qr-idle-placeholder strong {
   font-size: 12.5px;
@@ -5053,113 +5101,32 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
 }
 #panel-recharge .qr-idle-placeholder span {
   font-size: 11px;
-  color: #8b9bb0;
+  color: #94a3b8;
   line-height: 1.3;
 }
 @keyframes ybQrSpin {
   to { transform: rotate(360deg); }
 }
 #panel-recharge .qr-loading-spin {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  border: 2.5px solid #dbeafe;
-  border-top-color: #1890ff;
+  border: 2.5px solid #e2e8f0;
+  border-top-color: #d9822b;
   animation: ybQrSpin .65s linear infinite;
   margin-bottom: 4px;
-}
-#panel-recharge #payment-countdown[hidden],
-#panel-recharge #generate-qr-wrap[hidden] {
-  display: none !important;
-}
-#panel-recharge .checkout-summary .payment-qr {
-  width: 172px !important;
-  max-width: 172px !important;
-  height: 172px !important;
-  border-radius: 10px !important;
-  border: 1.5px solid #91caff !important;
-  box-shadow: 0 6px 16px rgba(22, 119, 255, .09) !important;
-}
-#panel-recharge .alipay-exclusive-card {
-  width: 100%;
-  box-sizing: border-box;
-  margin: 2px 0 14px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1.5px solid #1677ff;
-  background: linear-gradient(135deg, #f0f7ff 0%, #e6f2ff 100%);
-  box-shadow: 0 3px 10px rgba(22, 119, 255, .08);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-#panel-recharge .alipay-exclusive-main {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-  text-align: left;
-}
-#panel-recharge .alipay-brand-ico {
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
-  display: inline-flex;
-  filter: drop-shadow(0 2px 5px rgba(22, 119, 255, .22));
-}
-#panel-recharge .alipay-brand-ico svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-#panel-recharge .alipay-exclusive-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-#panel-recharge .alipay-exclusive-title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #0b2545;
-  line-height: 1.2;
-}
-#panel-recharge .alipay-exclusive-sub {
-  font-size: 11px;
-  color: #2f5f98;
-  font-weight: 500;
-  line-height: 1.25;
-}
-#panel-recharge .alipay-exclusive-scan {
-  width: 26px;
-  height: 26px;
-  flex: 0 0 26px;
-  border-radius: 7px;
-  background: rgba(22, 119, 255, .12);
-  color: #1677ff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-#panel-recharge .alipay-exclusive-scan svg {
-  width: 16px;
-  height: 16px;
 }
 #panel-recharge .qr-alipay-center {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   padding: 2.5px;
-  border-radius: 9px;
+  border-radius: 8px;
   background: #ffffff;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, .18);
+  box-shadow: 0 2px 7px rgba(15, 23, 42, .15);
   pointer-events: none;
   z-index: 2;
   display: flex;
@@ -5171,32 +5138,40 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
   height: 100%;
   display: block;
 }
+#panel-recharge .alipay-scan-guide {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 11px auto 0;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.25;
+}
+#panel-recharge .alipay-scan-guide svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: block;
+}
+#panel-recharge #payment-countdown[hidden],
+#panel-recharge #generate-qr-wrap[hidden] {
+  display: none !important;
+}
 #panel-recharge #generate-qr-wrap {
-  margin-top: 12px !important;
+  margin-top: 11px !important;
 }
 #panel-recharge #generate-qr-btn {
-  width: 172px !important;
-  min-height: 38px !important;
-  height: 38px !important;
+  width: 168px !important;
+  max-width: 168px !important;
+  min-height: 36px !important;
+  height: 36px !important;
   padding: 0 12px !important;
   font-size: 12.5px !important;
-  font-weight: 650 !important;
-  border-radius: 9px !important;
-  background: linear-gradient(180deg, #2b85ff 0%, #1677ff 100%) !important;
-  border: 1px solid #0e68eb !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(22, 119, 255, .25) !important;
-  transition: transform .12s ease, box-shadow .15s ease, background .15s ease !important;
-}
-#panel-recharge #generate-qr-btn:hover:not(:disabled) {
-  background: linear-gradient(180deg, #1677ff 0%, #0958d9 100%) !important;
-  box-shadow: 0 6px 16px rgba(22, 119, 255, .34) !important;
-}
-#panel-recharge #generate-qr-btn:disabled {
-  background: #cbd5e1 !important;
-  border-color: #cbd5e1 !important;
-  color: #ffffff !important;
-  box-shadow: none !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
 }
 
 </style>
@@ -5344,18 +5319,9 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
       <div class="quote-total"><span>合计到账</span><strong class="num" id="quote-total">1,050<small>云贝</small></strong></div>
       <div class="quote-pay"><span>实付金额</span><strong class="num" id="quote-paid">¥80.00</strong></div>
       <div class="payment-qr-panel">
-        <div class="alipay-exclusive-card" role="note" aria-label="请使用支付宝扫码支付">
-          <div class="alipay-exclusive-main">
-            <span class="alipay-brand-ico" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#icon-alipay-brand"></use></svg></span>
-            <div class="alipay-exclusive-copy">
-              <strong class="alipay-exclusive-title">请使用支付宝扫码支付</strong>
-              <span class="alipay-exclusive-sub">打开支付宝「扫一扫」付款 · 实时到账</span>
-            </div>
-          </div>
-          <span class="alipay-exclusive-scan" title="支付宝扫一扫" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="4" y1="12" x2="20" y2="12"/></svg></span>
-        </div>
         <div class="payment-countdown" id="payment-countdown" aria-live="polite" hidden>支付倒计时 05:00</div>
         <div class="payment-qr is-idle" id="payment-qr"></div>
+        <div class="alipay-scan-guide" aria-label="请使用支付宝扫码支付"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-alipay-brand"></use></svg><span>请使用支付宝扫码支付</span></div>
         <div class="recharge-submit-group" id="generate-qr-wrap"><button type="button" class="btn primary recharge-submit" id="generate-qr-btn">确认充值，生成付款码</button></div>
       </div>
     </aside>
@@ -8620,7 +8586,7 @@ function renderIdleQrPlaceholder(q){
   qr.classList.remove('expired','is-loading');
   qr.classList.add('is-idle');
   qr.setAttribute('title',valid?'点击生成支付宝付款码':'请先输入大于 0 的整数充值金额');
-  qr.innerHTML=`<div class="qr-idle-placeholder"><span class="qr-idle-ico" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#icon-alipay-brand"></use></svg></span><strong>${valid?'确认金额后生成付款码':'等待输入充值金额'}</strong><span>支付宝单次锁定 1 笔订单</span></div>`;
+  qr.innerHTML=`<div class="qr-idle-placeholder"><span class="qr-idle-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM19 14v3h2M14 19h3v2M19 19h2v2"/></svg></span><strong>${valid?'确认金额后生成付款码':'等待输入充值金额'}</strong><span>单次仅锁定 1 笔支付订单</span></div>`;
  }
  if(wrap)wrap.hidden=false;
  if(btn){
