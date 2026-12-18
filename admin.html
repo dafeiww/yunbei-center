@@ -5024,11 +5024,16 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
 }
 #panel-recharge .checkout-summary .payment-countdown {
   box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   width: 168px !important;
   min-width: 168px !important;
   max-width: 168px !important;
+  height: 36px !important;
+  min-height: 36px !important;
   margin: 0 auto 10px !important;
-  padding: 7px 12px !important;
+  padding: 0 12px !important;
   border-radius: 8px !important;
   border: 1px solid #fecaca !important;
   background: #fff5f3 !important;
@@ -5138,7 +5143,7 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
   display: none !important;
 }
 #panel-recharge #generate-qr-wrap {
-  margin-top: 11px !important;
+  margin: 0 auto 10px !important;
 }
 #panel-recharge #generate-qr-btn {
   width: 168px !important;
@@ -5296,10 +5301,10 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
       <div class="quote-total"><span>合计到账</span><strong class="num" id="quote-total">1,050<small>云贝</small></strong></div>
       <div class="quote-pay"><span>实付金额</span><strong class="num" id="quote-paid">¥80.00</strong></div>
       <div class="payment-qr-panel">
+        <div class="recharge-submit-group" id="generate-qr-wrap"><button type="button" class="btn primary recharge-submit" id="generate-qr-btn">确认充值，生成付款码</button></div>
         <div class="payment-countdown" id="payment-countdown" aria-live="polite" hidden>支付倒计时 05:00</div>
         <div class="payment-qr is-idle" id="payment-qr"></div>
         <div class="alipay-scan-guide" aria-label="请使用支付宝扫码支付"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-alipay-brand"></use></svg><span>请使用支付宝扫码支付</span></div>
-        <div class="recharge-submit-group" id="generate-qr-wrap"><button type="button" class="btn primary recharge-submit" id="generate-qr-btn">确认充值，生成付款码</button></div>
       </div>
     </aside>
   </div>
