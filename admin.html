@@ -5069,8 +5069,7 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
   margin-bottom: 4px;
 }
 #panel-recharge #payment-countdown[hidden],
-#panel-recharge #generate-qr-wrap[hidden],
-#panel-recharge #payment-method-label[hidden] {
+#panel-recharge #generate-qr-wrap[hidden] {
   display: none !important;
 }
 #panel-recharge .checkout-summary .payment-qr {
@@ -5135,21 +5134,20 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
   font-weight: 500;
   line-height: 1.25;
 }
-#panel-recharge .alipay-exclusive-check {
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
-  border-radius: 50%;
-  background: #1677ff;
-  color: #fff;
+#panel-recharge .alipay-exclusive-scan {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  border-radius: 7px;
+  background: rgba(22, 119, 255, .12);
+  color: #1677ff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(22, 119, 255, .28);
 }
-#panel-recharge .alipay-exclusive-check svg {
-  width: 12px;
-  height: 12px;
+#panel-recharge .alipay-exclusive-scan svg {
+  width: 16px;
+  height: 16px;
 }
 #panel-recharge .qr-alipay-center {
   position: absolute;
@@ -5172,31 +5170,6 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
   width: 100%;
   height: 100%;
   display: block;
-}
-#panel-recharge #payment-method-label {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 172px;
-  box-sizing: border-box;
-  margin: 10px auto 2px !important;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: #eef6ff;
-  border: 1px solid #91caff;
-  color: #0958d9 !important;
-  font-size: 12px !important;
-  font-weight: 650 !important;
-  line-height: 1.25;
-}
-#panel-recharge #payment-method-label svg {
-  width: 15px;
-  height: 15px;
-  flex: 0 0 15px;
-}
-#panel-recharge #payment-method-label[hidden] {
-  display: none !important;
 }
 #panel-recharge #generate-qr-wrap {
   margin-top: 12px !important;
@@ -5371,19 +5344,18 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
       <div class="quote-total"><span>合计到账</span><strong class="num" id="quote-total">1,050<small>云贝</small></strong></div>
       <div class="quote-pay"><span>实付金额</span><strong class="num" id="quote-paid">¥80.00</strong></div>
       <div class="payment-qr-panel">
-        <div class="alipay-exclusive-card" role="note" aria-label="当前支付方式：支付宝扫码支付">
+        <div class="alipay-exclusive-card" role="note" aria-label="请使用支付宝扫码支付">
           <div class="alipay-exclusive-main">
             <span class="alipay-brand-ico" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#icon-alipay-brand"></use></svg></span>
             <div class="alipay-exclusive-copy">
-              <strong class="alipay-exclusive-title">支付宝付款</strong>
-              <span class="alipay-exclusive-sub">打开支付宝扫一扫 · 实时到账</span>
+              <strong class="alipay-exclusive-title">请使用支付宝扫码支付</strong>
+              <span class="alipay-exclusive-sub">打开支付宝「扫一扫」付款 · 实时到账</span>
             </div>
           </div>
-          <span class="alipay-exclusive-check" title="已选中支付宝支付" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          <span class="alipay-exclusive-scan" title="支付宝扫一扫" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="4" y1="12" x2="20" y2="12"/></svg></span>
         </div>
         <div class="payment-countdown" id="payment-countdown" aria-live="polite" hidden>支付倒计时 05:00</div>
         <div class="payment-qr is-idle" id="payment-qr"></div>
-        <p class="payment-qr-method" id="payment-method-label" hidden>支付宝扫码支付</p>
         <div class="recharge-submit-group" id="generate-qr-wrap"><button type="button" class="btn primary recharge-submit" id="generate-qr-btn">确认充值，生成付款码</button></div>
       </div>
     </aside>
@@ -8617,7 +8589,7 @@ function renderRecharge(){
   const offer=$('#plans-offer-title');if(offer)offer.textContent='暂未开放';
   ['quote-face','quote-discount','quote-principal','quote-total','quote-paid'].forEach(id=>$('#'+id).textContent='—');
   $('#checkout-first-tag').hidden=true;if($('#simulate-pay'))$('#simulate-pay').disabled=true;
-  $('#payment-qr').innerHTML='<span class="qr-expired">暂无可用档位</span>';$('#payment-method-label').hidden=true;if($('#generate-qr-wrap'))$('#generate-qr-wrap').hidden=true;
+  $('#payment-qr').innerHTML='<span class="qr-expired">暂无可用档位</span>';if($('#generate-qr-wrap'))$('#generate-qr-wrap').hidden=true;
   clearPaymentTimer();if($('#payment-countdown'))$('#payment-countdown').hidden=true;pendingRecharge=null;return;
  }
 
@@ -8641,7 +8613,7 @@ function startPaymentCountdown(force=false){
 }
 function recordRechargeFailure(reason){const q=pendingRecharge;if(!q||q.status)return;const failure={id:uid('CZFAIL'),kind:'recharge',name:'充值 '+money(q.faceCents),faceCents:q.faceCents,paidCents:0,principal:0,bonus:0,created:nowIso(),paymentMethod:'alipay',status:'failed',failReason:reason};if(!Array.isArray(state.rechargeFailures))state.rechargeFailures=[];if(!state.rechargeFailures.some(o=>o.faceCents===q.faceCents&&o.failReason===reason&&Math.abs(Date.parse(o.created)-Date.now())<1500))state.rechargeFailures.unshift(failure);persist();renderAll();toast('充值未完成，已生成失败订单。');}
 function renderIdleQrPlaceholder(q){
- const qr=$('#payment-qr'),el=$('#payment-countdown'),label=$('#payment-method-label'),wrap=$('#generate-qr-wrap'),btn=$('#generate-qr-btn');
+ const qr=$('#payment-qr'),el=$('#payment-countdown'),wrap=$('#generate-qr-wrap'),btn=$('#generate-qr-btn');
  const valid=Boolean(q&&q.paidCents>0&&q.total>0);
  if(el){el.hidden=true;el.classList.remove('is-expired','warning');}
  if(qr){
@@ -8650,7 +8622,6 @@ function renderIdleQrPlaceholder(q){
   qr.setAttribute('title',valid?'点击生成支付宝付款码':'请先输入大于 0 的整数充值金额');
   qr.innerHTML=`<div class="qr-idle-placeholder"><span class="qr-idle-ico" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#icon-alipay-brand"></use></svg></span><strong>${valid?'确认金额后生成付款码':'等待输入充值金额'}</strong><span>支付宝单次锁定 1 笔订单</span></div>`;
  }
- if(label)label.hidden=true;
  if(wrap)wrap.hidden=false;
  if(btn){
   btn.disabled=!valid;
@@ -8716,7 +8687,7 @@ function renderPaymentCountdown(){
 }
 function paymentQrData(q){return `https://pay.genescloud.cn/demo?amount=${(q.paidCents/100).toFixed(2)}&plan=${q.planId}&first=${q.first?1:0}`;}
 function updatePaymentQr(q){
- const qr=$('#payment-qr'),label=$('#payment-method-label'),wrap=$('#generate-qr-wrap');
+ const qr=$('#payment-qr'),wrap=$('#generate-qr-wrap');
  if(!qr)return;
  const key=quoteLockKey(q);
  if(!key||qrLockedKey!==key){
@@ -8730,7 +8701,6 @@ function updatePaymentQr(q){
  qr.classList.remove('expired','is-idle','is-loading');
  qr.setAttribute('title','演示环境：点击二维码模拟支付宝扫码支付完成');
  if(wrap)wrap.hidden=true;
- if(label){label.hidden=false;label.innerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-alipay-brand"></use></svg><span>支付宝扫码 ${money(q.paidCents)}</span>`;}
 }
 function checkout(){}
 function payRecharge(){const quote=pendingRecharge||rechargeQuote();if(!quote)return;pendingRecharge=quote;$('#simulate-pay').disabled=true;const order=completeRecharge(quote);if(!order){showError('充值优惠状态已变化，请刷新后重新确认订单。');return;}rechargePage=1;renderAll();openModal('充值成功',`<div class="success-icon">${icon('check')}</div><h3 class="success-title">${fmt(order.total)} 云贝已到账</h3><p class="success-desc">充值 ${fmt(order.principal)} 云贝${order.bonus?' + 赠送 '+fmt(order.bonus)+' 云贝':''}<br>本次实付 ${money(order.paidCents)}，当前可用 ${fmt(state.balance)} 云贝。</p><div class="detail-line"><span>充值订单号</span><strong style="font-size:11px">${order.id}</strong></div><div class="modal-note">${icon('file')}<span>此充值订单可申请 ${money(order.paidCents)} 发票，赠送云贝不额外开票。</span></div><div class="modal-links"><button class="btn primary" data-tab="shop">去兑换权益</button><button class="btn" data-tab="ledger">云贝明细</button><button class="btn primary" data-invoice-order="${order.id}">申请充值发票</button></div><div class="modal-actions"><button class="btn" data-action="close">完成</button></div>`);}
