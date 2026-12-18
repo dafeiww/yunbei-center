@@ -5121,21 +5121,27 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
   margin-bottom: 4px;
 }
 #panel-recharge .alipay-scan-guide {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  margin: 12px auto 0;
-  padding: 0;
-  font-size: 13px;
+  width: 168px;
+  min-height: 34px;
+  margin: 10px auto 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #eff6ff;
+  border: 1px solid #d6e6ff;
+  font-size: 12.5px;
   font-weight: 650;
-  color: #1e293b;
+  color: #175cd3;
   line-height: 1.25;
 }
 #panel-recharge .alipay-scan-guide svg {
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
   display: block;
 }
 #panel-recharge #payment-countdown[hidden],
@@ -5159,7 +5165,7 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
 </style>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true"><defs><symbol id="icon-alipay-brand" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="14" fill="#1677ff"></rect><path d="M29.2 12.5L29.2 18.1L13.7 18.1L13.7 23.2L29.2 23.2L29.2 28.1L15.8 28.1L15.8 33.1L23.8 33.1L20.0 34.4C21.9 38.0 24.3 41.1 27.2 43.6C22.8 45.5 17.6 46.7 12.0 47.5C13.0 48.6 14.3 51.0 14.8 52.4C21.0 51.3 26.8 49.6 31.8 46.9C36.4 49.7 42.0 51.5 48.7 52.5C49.5 51.0 50.9 48.7 52.0 47.5C46.2 46.8 41.1 45.6 36.9 43.6C41.3 40.3 44.8 35.8 46.9 30.0L43.3 27.9L42.4 28.1L34.5 28.1L34.5 23.2L50.1 23.2L50.1 18.1L34.5 18.1L34.5 12.5L29.2 12.5ZM24.9 33.1L39.5 33.1C37.7 36.3 35.2 38.9 32.1 40.9C29.0 38.8 26.7 36.2 24.9 33.1Z" fill="#ffffff" fill-rule="evenodd"></path></symbol>
+  <svg class="symbols" aria-hidden="true"><defs><symbol id="icon-alipay-brand" viewBox="0 0 24 24"><rect x="0.2" y="0.1" width="23.6" height="23.8" rx="3.8" fill="#ffffff"></rect><path d="M19.695 15.07c3.426 1.158 4.203 1.22 4.203 1.22V3.846c0-2.124-1.705-3.845-3.81-3.845H3.914C1.808.001.102 1.722.102 3.846v16.31c0 2.123 1.706 3.845 3.813 3.845h16.173c2.105 0 3.81-1.722 3.81-3.845v-.157s-6.19-2.602-9.315-4.119c-2.096 2.602-4.8 4.181-7.607 4.181-4.75 0-6.361-4.19-4.112-6.949.49-.602 1.324-1.175 2.617-1.497 2.025-.502 5.247.313 8.266 1.317a16.796 16.796 0 0 0 1.341-3.302H5.781v-.952h4.799V6.975H4.77v-.953h5.81V3.591s0-.409.411-.409h2.347v2.84h5.744v.951h-5.744v1.704h4.69a19.453 19.453 0 0 1-1.986 5.06c1.424.52 2.702 1.011 3.654 1.333m-13.81-2.032c-.596.06-1.71.325-2.321.869-1.83 1.608-.735 4.55 2.968 4.55 2.151 0 4.301-1.388 5.99-3.61-2.403-1.182-4.438-2.028-6.637-1.809" fill="#1677ff"></path></symbol>
     <linearGradient id="warm-icon-gradient" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="21" y2="23"><stop stop-color="#f2bc75"></stop><stop offset=".5" stop-color="#df9850"></stop><stop offset="1" stop-color="#bd7134"></stop></linearGradient>
     <linearGradient id="warm-icon-on-dark" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="21" y2="23"><stop stop-color="#ffe6b2"></stop><stop offset=".5" stop-color="#ffc67f"></stop><stop offset="1" stop-color="#eaa15c"></stop></linearGradient>
     <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6.5 18a4.5 4.5 0 0 1-.8-8.9A6.5 6.5 0 0 1 18 7.8a5.1 5.1 0 0 1 .5 10.2H6.5Z"></path><path d="m9 13 2 2 4-4"></path></symbol>
@@ -5304,7 +5310,7 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
         <div class="recharge-submit-group" id="generate-qr-wrap"><button type="button" class="btn primary recharge-submit" id="generate-qr-btn">确认充值，生成付款码</button></div>
         <div class="payment-countdown" id="payment-countdown" aria-live="polite" hidden>支付倒计时 05:00</div>
         <div class="payment-qr is-idle" id="payment-qr"></div>
-        <div class="alipay-scan-guide" aria-label="请用支付宝付款"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-alipay-brand"></use></svg><span>请用支付宝付款</span></div>
+        <div class="alipay-scan-guide" aria-label="请用支付宝付款"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-alipay-brand"></use></svg><span>请用支付宝付款</span></div>
       </div>
     </aside>
   </div>
