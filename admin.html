@@ -4943,6 +4943,71 @@ html body #panel-ledger button.yb-dd-opt.is-active { background: #eff6ff !import
 }
 #panel-ledger button.yb-dd-opt.is-active .yb-dd-check { opacity: 1; transform: scale(1); }
 
+
+/* Direct Alipay QR Scan Flow without redundant 确认明细 button or secondary modal */
+#panel-recharge #payment-qr {
+  position: relative !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+  transition: border-color .16s ease, box-shadow .16s ease !important;
+}
+#panel-recharge #payment-qr:not(.expired):hover {
+  border-color: #91caff !important;
+  box-shadow: 0 4px 14px rgba(24, 144, 255, .10) !important;
+}
+#panel-recharge #payment-qr.expired > svg {
+  opacity: .16 !important;
+  filter: blur(2px) !important;
+}
+#panel-recharge .payment-countdown.is-expired {
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+}
+html body #panel-recharge #payment-qr button.qr-expired-mask {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 12px !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  background: rgba(255, 255, 255, .86) !important;
+  background-image: none !important;
+  backdrop-filter: blur(2.5px) !important;
+  box-shadow: none !important;
+  color: #1e293b !important;
+  cursor: pointer !important;
+}
+html body #panel-recharge #payment-qr button.qr-expired-mask svg {
+  width: 22px !important;
+  height: 22px !important;
+  color: #1890ff !important;
+  margin-bottom: 2px !important;
+}
+html body #panel-recharge #payment-qr button.qr-expired-mask strong {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #1e293b !important;
+}
+html body #panel-recharge #payment-qr button.qr-expired-mask span {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #1677ff !important;
+}
+html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
+  text-decoration: underline !important;
+}
+#panel-recharge .checkout-summary .payment-qr-method {
+  margin-bottom: 2px !important;
+}
+
 </style>
 </head>
 <body>
@@ -5092,7 +5157,6 @@ html body #panel-ledger button.yb-dd-opt.is-active { background: #eff6ff !import
         <div class="payment-qr" id="payment-qr"></div>
         <div class="payment-methods" aria-label="支持的支付方式"><span class="payment-method alipay">支付宝</span></div>
         <p class="payment-qr-method" id="payment-method-label">支付宝扫码支付</p>
-        <div class="recharge-submit-group"><button class="btn primary recharge-submit" id="simulate-pay">确认明细</button></div>
       </div>
     </aside>
   </div>
@@ -8339,9 +8403,35 @@ let paymentTimer=null,paymentDeadline=0;
 function clearPaymentTimer(){clearInterval(paymentTimer);paymentTimer=null;}
 function startPaymentCountdown(){clearPaymentTimer();paymentDeadline=Date.now()+5*60*1000;renderPaymentCountdown();paymentTimer=setInterval(renderPaymentCountdown,1000);}
 function recordRechargeFailure(reason){const q=pendingRecharge;if(!q||q.status)return;const failure={id:uid('CZFAIL'),kind:'recharge',name:'充值 '+money(q.faceCents),faceCents:q.faceCents,paidCents:0,principal:0,bonus:0,created:nowIso(),paymentMethod:'alipay',status:'failed',failReason:reason};if(!Array.isArray(state.rechargeFailures))state.rechargeFailures=[];if(!state.rechargeFailures.some(o=>o.faceCents===q.faceCents&&o.failReason===reason&&Math.abs(Date.parse(o.created)-Date.now())<1500))state.rechargeFailures.unshift(failure);persist();renderAll();toast('充值未完成，已生成失败订单。');}
-function renderPaymentCountdown(){const el=$('#payment-countdown'),btn=$('#simulate-pay'),qr=$('#payment-qr');if(!el)return;const ms=Math.max(0,paymentDeadline-Date.now()),m=String(Math.floor(ms/60000)).padStart(2,'0'),sec=String(Math.floor(ms%60000/1000)).padStart(2,'0');if(ms<=0){clearPaymentTimer();recordRechargeFailure('支付超时');el.textContent='二维码已过期';qr?.classList.add('expired');qr.innerHTML='<div class="qr-expired">二维码已过期<br><small>请重新选择充值档位</small></div>';if(btn){btn.disabled=true;btn.textContent='支付已超时';}return;}el.textContent=`支付倒计时 ${m}:${sec}`;}
+function renderPaymentCountdown(){
+ const el=$('#payment-countdown'),qr=$('#payment-qr');
+ if(!el)return;
+ const ms=Math.max(0,paymentDeadline-Date.now()),m=String(Math.floor(ms/60000)).padStart(2,'0'),sec=String(Math.floor(ms%60000/1000)).padStart(2,'0');
+ if(ms<=0){
+  clearPaymentTimer();
+  el.textContent='二维码已过期';
+  el.classList.add('is-expired');
+  if(qr){
+   qr.classList.add('expired');
+   qr.removeAttribute('title');
+   if(!qr.querySelector('.qr-expired-mask')){
+    qr.insertAdjacentHTML('beforeend','<button type="button" class="qr-expired-mask" data-action="refresh-payment-qr" aria-label="刷新支付二维码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><strong>二维码已过期</strong><span>点击刷新</span></button>');
+   }
+  }
+  return;
+ }
+ el.classList.remove('is-expired');
+ el.textContent=`支付倒计时 ${m}:${sec}`;
+}
 function paymentQrData(q){return `https://pay.genescloud.cn/demo?amount=${(q.paidCents/100).toFixed(2)}&plan=${q.planId}&first=${q.first?1:0}`;}
-function updatePaymentQr(q){const qr=$('#payment-qr'),label=$('#payment-method-label');if(!qr)return;qr.innerHTML=qrSvg(paymentQrData(q),180);qr.classList.remove('expired');label.textContent=`支付宝扫码支付 ${money(q.paidCents)}`;}
+function updatePaymentQr(q){
+ const qr=$('#payment-qr'),label=$('#payment-method-label');
+ if(!qr)return;
+ qr.innerHTML=qrSvg(paymentQrData(q),180);
+ qr.classList.remove('expired');
+ qr.setAttribute('title',q&&q.paidCents>0?'演示环境：点击二维码模拟支付宝扫码支付完成':'请先输入充值金额');
+ if(label)label.textContent=`支付宝扫码支付 ${money(q.paidCents)}`;
+}
 function checkout(){}
 function payRecharge(){const quote=pendingRecharge||rechargeQuote();if(!quote)return;pendingRecharge=quote;$('#simulate-pay').disabled=true;const order=completeRecharge(quote);if(!order){showError('充值优惠状态已变化，请刷新后重新确认订单。');return;}rechargePage=1;renderAll();openModal('充值成功',`<div class="success-icon">${icon('check')}</div><h3 class="success-title">${fmt(order.total)} 云贝已到账</h3><p class="success-desc">充值 ${fmt(order.principal)} 云贝${order.bonus?' + 赠送 '+fmt(order.bonus)+' 云贝':''}<br>本次实付 ${money(order.paidCents)}，当前可用 ${fmt(state.balance)} 云贝。</p><div class="detail-line"><span>充值订单号</span><strong style="font-size:11px">${order.id}</strong></div><div class="modal-note">${icon('file')}<span>此充值订单可申请 ${money(order.paidCents)} 发票，赠送云贝不额外开票。</span></div><div class="modal-links"><button class="btn primary" data-tab="shop">去兑换权益</button><button class="btn" data-tab="ledger">云贝明细</button><button class="btn primary" data-invoice-order="${order.id}">申请充值发票</button></div><div class="modal-actions"><button class="btn" data-action="close">完成</button></div>`);}
 function rechargeDetails(id){const o=rechargeOrders().find(r=>r.id===id);if(!o)return;openModal('充值订单详情',`<div class="exchange-preview">${icon('coin')}<div><h3>${esc(o.name)} · 已支付</h3><p>${o.demo?'充值成功':'充值成功，云贝已到账'}</p></div></div><div class="detail-line"><span>充值订单号</span><strong style="font-size:11px">${o.id}</strong></div><div class="detail-line"><span>充值时间</span><strong>${displayDate(o.created,true)}</strong></div><div class="detail-line"><span>充值原价</span><strong>${money(o.faceCents)}</strong></div><div class="detail-line"><span>优惠减免</span><strong>${money(o.faceCents-o.paidCents)}</strong></div><div class="detail-line"><span>实付金额</span><strong>${money(o.paidCents)}</strong></div><div class="detail-line"><span>到账云贝</span><strong>${fmt(o.principal)} 充值 + ${fmt(o.bonus)} 赠送</strong></div><div class="detail-line total"><span>可开票金额</span><strong>${money(o.invoiceCents)}</strong></div><div class="modal-actions"><button class="btn" data-action="close">关闭</button><button class="btn primary" data-invoice-order="${id}">${getInvoiceState(o)==='available'?'申请开票':'查看发票'}</button></div>`);}
@@ -8668,11 +8758,47 @@ cfg().recharge.weeks=(Array.isArray(cfg().recharge.weeks)&&cfg().recharge.weeks.
  const nativeRecharge=renderRecharge;
  renderRecharge=function(){nativeRecharge();const q=rechargeQuote();if(!q)return;const payBtn=$('#simulate-pay');if(payBtn)payBtn.textContent='确认明细';const nameTag=$('#plans-offer-title');const nameWrap=nameTag?.closest('.plans-offer-tag');const actName=String(state.config.rechargeActivityName||'').trim();if(nameTag){nameTag.textContent=actName;if(nameWrap)nameWrap.hidden=!actName;}$('#checkout-first-tag').textContent=q.discountLabel;$('.quote-discount span').textContent=q.discountLabel+'优惠';$('.quote-discount').hidden=q.discountZhe>=10;$('#checkout-first-tag').hidden=false;$$('.plan-rate').forEach(e=>e.hidden=false);renderRechargePass();};
  const nativePay=payRecharge;
- payRecharge=function(){
- const quote=pendingRecharge||rechargeQuote();if(!quote){toast('请先选择充值档位。');return;}
- openModal('支付确认明细',`<div class="exchange-preview">${icon('coin')}<div><h3>请核对支付信息</h3><p>确认后完成本次充值（演示环境不真实扣款）</p></div></div><div class="detail-line"><span>充值原价</span><strong>${money(quote.faceCents)}</strong></div><div class="detail-line"><span>折扣优惠</span><strong>−${money(quote.faceCents-quote.paidCents)}（${quote.discountZhe} 折）</strong></div><div class="detail-line"><span>到账云贝</span><strong>${fmt(quote.total)} 云贝</strong></div><div class="detail-line total"><span>实付金额</span><strong>${money(quote.paidCents)}</strong></div><div class="modal-note">${icon('file')}<span>充值订单可按实付金额申请发票。</span></div><div class="modal-actions"><button class="btn primary" data-action="confirm-pay">确认支付</button></div>`);
-};
-function confirmPayNow(){const quote=pendingRecharge||rechargeQuote();if(!quote)return;$('#simulate-pay').disabled=true;const order=completeRecharge(quote);if(!order){showError('充值优惠状态已变化，请刷新后重新确认订单。');return;}rechargePage=1;pendingRecharge=null;if(typeof clearPaymentTimer==='function')clearPaymentTimer();closeModal();renderAll();toast(`充值成功，${fmt(order.total)} 云贝已到账，实付 ${money(order.paidCents)}`);setTab('recharge-orders');}
+ payRecharge=function(){confirmPayNow();};
+function confirmPayNow(){
+ const quote=pendingRecharge||rechargeQuote();
+ if(!quote||!(quote.paidCents>0)||!(quote.total>0)){
+  toast('请先输入大于 0 的整数充值金额。');
+  $('#custom-amount')?.focus();
+  return;
+ }
+ const sb=$('#simulate-pay');if(sb)sb.disabled=true;
+ const order=completeRecharge(quote);
+ if(!order){showError('充值优惠状态已变化，请刷新后重新扫码。');return;}
+ rechargePage=1;pendingRecharge=null;
+ if(typeof clearPaymentTimer==='function')clearPaymentTimer();
+ if(!$('#overlay').hidden)closeModal();
+ renderAll();
+ toast(`支付宝扫码支付成功，${fmt(order.total)} 云贝已到账（实付 ${money(order.paidCents)}）`);
+ setTab('recharge-orders');
+}
+document.addEventListener('click',e=>{
+ const refreshBtn=e.target.closest('[data-action="refresh-payment-qr"]');
+ if(refreshBtn){
+  e.preventDefault();
+  e.stopPropagation();
+  const q=rechargeQuote();
+  if(q){pendingRecharge=q;updatePaymentQr(q);startPaymentCountdown();}
+  else renderRecharge();
+  toast('支付二维码已刷新。');
+  return;
+ }
+ const qrBox=e.target.closest('#payment-qr');
+ if(qrBox){
+  if(qrBox.classList.contains('expired')){
+   const q=rechargeQuote();
+   if(q){pendingRecharge=q;updatePaymentQr(q);startPaymentCountdown();}
+   else renderRecharge();
+   toast('支付二维码已刷新。');
+   return;
+  }
+  confirmPayNow();
+ }
+});
 function ybTaskCfg(){
  const d={activityName:'科研云贝任务活动',enabled:true,tasks:{
   invite:{name:'邀请好友得云贝',desc:'仅对未注册基因云的新用户有效，对方注册成功即可获得云贝',link:'https://www.genescloud.cn/home',daily:3,inviter:10,friend:10},
