@@ -4956,8 +4956,7 @@ html body #panel-ledger button.yb-dd-opt.is-active { background: #eff6ff !import
   border-color: #91caff !important;
   box-shadow: 0 4px 14px rgba(24, 144, 255, .10) !important;
 }
-#panel-recharge #payment-qr.expired > svg,
-#panel-recharge #payment-qr.expired > .qr-alipay-center {
+#panel-recharge #payment-qr.expired > svg {
   opacity: .16 !important;
   filter: blur(2px) !important;
 }
@@ -5116,44 +5115,22 @@ html body #panel-recharge #payment-qr button.qr-expired-mask:hover span {
   animation: ybQrSpin .65s linear infinite;
   margin-bottom: 4px;
 }
-#panel-recharge .qr-alipay-center {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 30px;
-  height: 30px;
-  padding: 2.5px;
-  border-radius: 8px;
-  background: #ffffff;
-  box-shadow: 0 2px 7px rgba(15, 23, 42, .15);
-  pointer-events: none;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#panel-recharge .qr-alipay-center svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
 #panel-recharge .alipay-scan-guide {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  margin: 11px auto 0;
+  gap: 7px;
+  margin: 12px auto 0;
   padding: 0;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #334155;
+  font-size: 13px;
+  font-weight: 650;
+  color: #1e293b;
   line-height: 1.25;
 }
 #panel-recharge .alipay-scan-guide svg {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 18px;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
   display: block;
 }
 #panel-recharge #payment-countdown[hidden],
@@ -8663,7 +8640,7 @@ function updatePaymentQr(q){
   renderIdleQrPlaceholder(q);
   return;
  }
- qr.innerHTML=qrSvg(paymentQrData(q),180)+'<span class="qr-alipay-center" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#icon-alipay-brand"></use></svg></span>';
+ qr.innerHTML=qrSvg(paymentQrData(q),180);
  qr.classList.remove('expired','is-idle','is-loading');
  qr.setAttribute('title','演示环境：点击二维码模拟支付宝扫码支付完成');
  if(wrap)wrap.hidden=true;
